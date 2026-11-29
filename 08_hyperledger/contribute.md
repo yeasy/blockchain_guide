@@ -12,7 +12,7 @@
 
 * Git：用来从代码仓库获取代码并进行版本管理；
 * Hub：GitHub 官方开发的基于 Git 命令的工具，可以替代 Git 命令，更方便操作 GitHub 仓库；
-* Golang 1.21+：访问 [go.dev](https://go.dev) 进行安装，现代 Go 使用 Go Modules 管理依赖，无需配置 GOPATH；
+* Golang（版本以目标分支 `go.mod` 声明为准）：访问 [go.dev](https://go.dev) 进行安装，现代 Go 使用 Go Modules 管理依赖，无需配置 GOPATH；
 * Docker 24+：用来支持容器环境，macOS 下推荐使用 [Docker Desktop](https://www.docker.com/products/docker-desktop)。
 
 如果是首次使用 Git，可能还会提示配置默认的用户名和 Email 地址等信息。通过如下命令进行简单配置即可：
@@ -196,8 +196,8 @@ $ git commit -a --amend
 
 ```bash
 $ git fetch upstream main && git rebase FETCH_HEAD
-$ git push -d origin issue-xxx
-$ git branch -d issue-xxx
+$ git push -d origin FAB-XXX
+$ git branch -d FAB-XXX
 ```
 
 ### 完整流程

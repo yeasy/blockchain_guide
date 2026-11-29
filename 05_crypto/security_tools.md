@@ -198,8 +198,8 @@ export default defineConfig({
 # 运行测试
 npx hardhat test
 
-# 如已安装 solidity-coverage，可运行覆盖率分析
-npx hardhat coverage
+# 运行覆盖率分析
+npx hardhat test --coverage
 
 # 安全扫描作为独立步骤运行
 slither .
@@ -209,8 +209,10 @@ myth analyze contracts/VulnerableContract.sol -o jsonv2
 **测试示例**：
 
 ```javascript
-const { expect } = require("chai");
-const { ethers } = require("hardhat");
+import { expect } from "chai";
+import { network } from "hardhat";
+
+const { ethers } = await network.create();
 
 describe("VulnerableContract", function () {
     let contract;

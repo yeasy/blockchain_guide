@@ -70,7 +70,7 @@ $ configtxgen \
   -channelID ${APP_CHANNEL}
 
 $ osnadmin channel join \
-  -o orderer:9443 \
+  -o orderer:7053 \
   --ca-file ${ORDERER_ADMIN_TLS_CA} \
   --client-cert ${ORDERER_ADMIN_TLS_SIGN_CERT} \
   --client-key ${ORDERER_ADMIN_TLS_PRIVATE_KEY} \

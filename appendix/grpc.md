@@ -91,15 +91,16 @@ gRPC 更多原理可以参考[官方文档：https://grpc.io/docs/](https://grpc
 
 #### 实现服务端代码
 
-生成的 .pb.go 文件中，服务端相关的核心代码如下，主要定义了 GreeterServer 接口，用户可以自行修改或编写实现代码。
+生成的 _grpc.pb.go 文件中，服务端相关的核心代码如下，主要定义了 GreeterServer 接口，用户可以自行修改或编写实现代码。
 
 ```go
 type GreeterServer interface {
     SayHello(context.Context, *HelloRequest) (*HelloReply, error)
+    mustEmbedUnimplementedGreeterServer()
 }
 
-func RegisterGreeterServer(s *grpc.Server, srv GreeterServer) {
-    s.RegisterService(&_Greeter_serviceDesc, srv)
+func RegisterGreeterServer(s grpc.ServiceRegistrar, srv GreeterServer) {
+    s.RegisterService(&Greeter_ServiceDesc, srv)
 }
 ```
 
@@ -129,7 +130,9 @@ const (
     port = ":50051"
 )
 
-type server struct{ }
+type server struct {
+    pb.UnimplementedGreeterServer
+}
 
 // 这里实现服务端接口中的方法。
 func (s *server) SayHello(ctx context.Context, in *pb.HelloRequest) (*pb.HelloReply, error) {
@@ -170,10 +173,10 @@ type GreeterClient interface {
 }
 
 type greeterClient struct {
-    cc *grpc.ClientConn
+    cc grpc.ClientConnInterface
 }
 
-func NewGreeterClient(cc *grpc.ClientConn) GreeterClient {
+func NewGreeterClient(cc grpc.ClientConnInterface) GreeterClient {
     return &greeterClient{cc}
 }
 
