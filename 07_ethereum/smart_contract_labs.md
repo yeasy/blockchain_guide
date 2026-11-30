@@ -1,6 +1,6 @@
 ## 智能合约开发实验指南
 
-本章提供了一系列循序渐进的实验教程，帮助开发者从零开始掌握以太坊智能合约的开发、部署和交互。所有实验都可以在本地环境中完成，无需花费真实的以太币。
+本章在本地测试链上完成智能合约的开发、部署和交互，无需真实的以太币。实验 5 末尾另设公开测试网选做步骤，需要联网并准备测试代币。
 
 ### 实验 0：搭建开发环境
 
@@ -48,6 +48,8 @@ contract HelloWorld {
 
 Hardhat 是以太坊开发的主流框架，提供测试、调试、部署和本地链模拟能力。本实验使用 Hardhat 3 的 TypeScript + Mocha + ethers.js 工具链。
 
+先运行 `node --version`。Hardhat 3 支持 Node.js 22.13.0 起的 22.x，以及后续仍受维护的偶数主版本，详见 [Hardhat 的 Node.js 支持说明](https://hardhat.org/docs/reference/nodejs-support)。
+
 **安装步骤**：
 
 ```bash
@@ -55,17 +57,8 @@ Hardhat 是以太坊开发的主流框架，提供测试、调试、部署和本
 mkdir ethereum-learning
 cd ethereum-learning
 
-# 初始化 Node.js 项目
-npm init -y
-
-# 安装 Hardhat（Hardhat 3 要求 Node.js 22 或以上）
-npm install --save-dev hardhat
-
-# 初始化 Hardhat 项目
-npx hardhat --init
-
-# 选择 "A TypeScript Hardhat project using Mocha and Ethers.js"
-# 按提示安装 @nomicfoundation/hardhat-toolbox-mocha-ethers 等依赖
+# 在空目录中用 Hardhat 3 初始化项目
+npx hardhat@3 --init --template mocha-ethers
 ```
 
 **项目结构**：
@@ -81,7 +74,7 @@ ethereum-learning/
 ├── test/
 │   └── Counter.ts            # TypeScript 测试文件
 ├── scripts/
-│   └── deploy.ts             # 脚本文件
+│   └── send-op-tx.ts         # 模板自带的示例脚本
 ├── hardhat.config.ts         # Hardhat 配置
 └── package.json
 ```
@@ -95,9 +88,6 @@ npx hardhat compile
 
 # 运行测试
 npx hardhat test
-
-# 启动本地区块链
-npx hardhat node
 ```
 
 如果以上命令都成功执行，恭喜！开发环境已搭建完成。
@@ -205,7 +195,7 @@ describe("SimpleStorage", function () {
             const receipt = await tx.wait();
             if (receipt === null) throw new Error("交易未确认");
             console.log("setValue Gas 消耗:", receipt.gasUsed.toString());
-            // 预期: ~43,000-44,000
+            expect(receipt.gasUsed > 0n).to.equal(true);
         });
 
         it("getValue 是一个只读调用", async function () {
@@ -238,8 +228,8 @@ SimpleStorage
     ✓ 应该正确相加
     ✓ 应该处理大数字
   Gas 消耗分析
+    setValue Gas 消耗: <本次回执的 gasUsed>
     ✓ setValue 是一个状态修改交易
-    setValue Gas 消耗: 43210
     ✓ getValue 是一个只读调用
 
 9 passing
@@ -435,27 +425,25 @@ Ganache 及其旧 CLI 已经 sunset，不再作为新项目的默认本地链。
 **Hardhat Network（推荐默认选择）**：
 
 ```bash
-# 在当前 Hardhat 项目内启动本地 JSON-RPC 节点
+# 在终端 1 的项目根目录启动本地 JSON-RPC 节点
 npx hardhat node
-
-# 在另一个终端连接这个节点运行脚本或测试
-npx hardhat run scripts/interact.ts --network localhost
 ```
+
+保持这个终端运行。实验 4、5 都在终端 2 的同一项目目录中操作，使用节点预置的测试账户和余额。`--network localhost` 让两个脚本连接同一个节点；如果重启节点，需要重新部署合约再交互。参见 [Hardhat 本地节点指南](https://hardhat.org/docs/guides/hardhat-node)。
 
 Hardhat Network 的特点：
 - 默认提供 20 个测试账户，每个账户有充足测试 ETH
 - 和 Hardhat 测试、调试、stack trace、console.log 深度集成
 - 支持主网 fork、快照、时间调整等测试辅助能力
 
-**Foundry Anvil（独立本地节点）**：
+**Foundry Anvil（可选的独立本地节点）**：
 
 ```bash
 # 安装 Foundry 后，启动 Anvil
 anvil
-
-# 使用远程 RPC fork 主网或测试网
-anvil --fork-url https://eth-mainnet.g.alchemy.com/v2/YOUR_API_KEY
 ```
+
+若选择 Anvil，请用它代替本节的 Hardhat 节点，两者默认都监听 8545 端口。需要从远程链状态开始实验时，再给 Anvil 传入 `--fork-url` 与自己的 RPC 地址。
 
 Anvil 的特点：
 - 启动快，适合和 Foundry/Forge/Cast 一起使用
@@ -463,112 +451,11 @@ Anvil 的特点：
 - 默认 RPC 地址通常为 `http://127.0.0.1:8545`
 - 支持 fork、固定区块、自动出块和间隔出块
 
-**在 Hardhat 中连接 Anvil**：
+保持 Anvil 运行，终端 2 可以直接执行实验 4、5 的 `--network localhost` 命令，无需改动模板里的编译器配置。
 
-```typescript
-// hardhat.config.ts
-import { configVariable, defineConfig } from "hardhat/config";
-import hardhatToolboxMochaEthers from "@nomicfoundation/hardhat-toolbox-mocha-ethers";
+### 实验 4：在本地节点部署合约
 
-export default defineConfig({
-    plugins: [hardhatToolboxMochaEthers],
-    solidity: "0.8.28",
-    networks: {
-        anvil: {
-            type: "http",
-            url: "http://127.0.0.1:8545",
-            chainId: 31337
-        },
-        hardhatMainnet: {
-            type: "edr-simulated",
-            chainType: "l1",
-            forking: {
-                url: configVariable("MAINNET_RPC_URL")
-            }
-        }
-    }
-});
-```
-
-**使用 Anvil 运行测试**：
-
-```bash
-# 终端 1：启动 Anvil
-anvil
-
-# 终端 2：运行 Hardhat 测试
-npx hardhat test --network anvil
-```
-
-### 实验 4：在测试网部署合约
-
-**选择测试网**：
-
-- **Sepolia**（推荐）：以太坊应用和智能合约开发的默认测试网
-- **Hoodi**：验证者、质押和协议升级测试网，不是普通 DApp 的默认选择
-- **Polygon Amoy**：Polygon PoS 当前测试网，替代旧 Polygon PoS 测试网
-
-**获取测试代币**：
-
-```bash
-# 访问 Sepolia 水龙头
-# https://sepoliafaucet.com
-# https://www.alchemy.com/faucets/ethereum-sepolia
-
-# Polygon Amoy 测试 POL 可使用 Polygon 文档列出的第三方水龙头
-# https://docs.polygon.technology/tools/gas/matic-faucet/
-```
-
-**配置网络** (`hardhat.config.ts`)：
-
-```typescript
-import { configVariable, defineConfig } from "hardhat/config";
-import hardhatToolboxMochaEthers from "@nomicfoundation/hardhat-toolbox-mocha-ethers";
-
-export default defineConfig({
-    plugins: [hardhatToolboxMochaEthers],
-    solidity: "0.8.28",
-    networks: {
-        sepolia: {
-            type: "http",
-            chainType: "l1",
-            url: configVariable("SEPOLIA_RPC_URL"),
-            accounts: [configVariable("SEPOLIA_PRIVATE_KEY")]
-        },
-        polygonAmoy: {
-            type: "http",
-            chainId: 80002,
-            url: configVariable("POLYGON_AMOY_RPC_URL"),
-            accounts: [configVariable("POLYGON_AMOY_PRIVATE_KEY")]
-        }
-    },
-    verify: {
-        etherscan: {
-            apiKey: configVariable("ETHERSCAN_API_KEY")
-        }
-    }
-});
-```
-
-Hardhat 3 的 `configVariable` 可以从环境变量读取配置值；私钥、API Key 等敏感值优先使用 `hardhat-keystore` 加密保存，避免进入 shell 历史或明文配置文件。
-
-```bash
-# 推荐：使用 Hardhat keystore 保存敏感值
-npx hardhat keystore set SEPOLIA_RPC_URL
-npx hardhat keystore set SEPOLIA_PRIVATE_KEY
-npx hardhat keystore set MAINNET_RPC_URL
-npx hardhat keystore set POLYGON_AMOY_RPC_URL
-npx hardhat keystore set POLYGON_AMOY_PRIVATE_KEY
-npx hardhat keystore set ETHERSCAN_API_KEY
-
-# 临时测试网环境也可以用环境变量，但不要写入仓库、截图或共享终端记录
-export SEPOLIA_RPC_URL="https://eth-sepolia.g.alchemy.com/v2/YOUR_API_KEY"
-export SEPOLIA_PRIVATE_KEY="your_private_key_here"
-export MAINNET_RPC_URL="https://eth-mainnet.g.alchemy.com/v2/YOUR_API_KEY"
-export POLYGON_AMOY_RPC_URL="https://polygon-amoy.g.alchemy.com/v2/YOUR_API_KEY"
-export POLYGON_AMOY_PRIVATE_KEY="your_private_key_here"
-export ETHERSCAN_API_KEY="your_etherscan_api_key_here"
-```
+确认实验 3 的本地节点保持运行。在终端 2 进入包含 `hardhat.config.ts` 的项目根目录，使用实验 1 的 `contracts/SimpleStorage.sol`。
 
 **部署脚本** (`scripts/deploy.ts`)：
 
@@ -587,9 +474,10 @@ await storage.waitForDeployment();
 const address = await storage.getAddress();
 console.log(`SimpleStorage 已部署到: ${address}`);
 
-// 保存地址以供后续使用
+// 按链 ID 保存地址，供同一条链上的交互脚本读取
+const { chainId } = await ethers.provider.getNetwork();
 fs.writeFileSync(
-    "deployed.json",
+    `deployed-${chainId}.json`,
     JSON.stringify({ SimpleStorage: address }, null, 2)
 );
 ```
@@ -597,14 +485,10 @@ fs.writeFileSync(
 **执行部署**：
 
 ```bash
-npx hardhat run scripts/deploy.ts --network sepolia
+npx hardhat run scripts/deploy.ts --network localhost
 ```
 
-**验证合约**（在 Etherscan 上公开代码）：
-
-```bash
-npx hardhat verify --network sepolia CONTRACT_ADDRESS
-```
+脚本输出合约地址，并将地址写入项目根目录的 `deployed-31337.json`（本地节点默认链 ID 为 31337），供下一实验读取。
 
 ### 实验 5：与合约交互
 
@@ -614,10 +498,10 @@ npx hardhat verify --network sepolia CONTRACT_ADDRESS
 import fs from "node:fs";
 import { network } from "hardhat";
 
-const deployment = JSON.parse(fs.readFileSync("deployed.json", "utf8"));
-const contractAddress = deployment.SimpleStorage;
-
 const { ethers } = await network.create();
+const { chainId } = await ethers.provider.getNetwork();
+const deployment = JSON.parse(fs.readFileSync(`deployed-${chainId}.json`, "utf8"));
+const contractAddress = deployment.SimpleStorage;
 const [signer] = await ethers.getSigners();
 console.log(`使用账户: ${signer.address}`);
 
@@ -650,7 +534,58 @@ console.log(`\n10 + 20 = ${result}`);
 **执行交互**：
 
 ```bash
+npx hardhat run scripts/interact.ts --network localhost
+```
+
+首次部署后，应依次看到初始值 `0`、新值 `42` 和加法结果 `30`。在同一节点上再次运行交互脚本时，初始值将是上次写入的 `42`。
+
+#### 选做：在公开测试网部署、交互和验证
+
+**选择测试网**：
+
+- **Sepolia**（推荐）：以太坊应用和智能合约开发的默认测试网
+- **Hoodi**：验证者、质押和协议升级测试网，不是普通 DApp 的默认选择
+- **Polygon Amoy**：Polygon PoS 当前测试网，替代旧 Polygon PoS 测试网
+
+**仅为选定的网络获取测试代币**：
+
+```bash
+# 访问 Sepolia 水龙头
+# https://sepoliafaucet.com
+# https://www.alchemy.com/faucets/ethereum-sepolia
+
+# Polygon Amoy 测试 POL 可使用 Polygon 文档列出的第三方水龙头
+# https://docs.polygon.technology/tools/gas/matic-faucet/
+```
+
+Mocha + ethers 模板的 `hardhat.config.ts` 已包含 `sepolia` 网络，通过 `SEPOLIA_RPC_URL` 和 `SEPOLIA_PRIVATE_KEY` 读取连接地址和签名账户。保留项目现有的编译器和构建配置。若改用 Polygon Amoy，在同一 `networks` 对象中增添一个 HTTP 网络，将 `chainId` 设为 `80002`，并为其单独配置 RPC 地址和测试账户。
+
+以下以 Sepolia 为例。准备一个专用于测试网的账户，在水龙头领取测试 ETH。按提示录入该测试账户的配置：
+
+```bash
+npx hardhat keystore set SEPOLIA_RPC_URL
+npx hardhat keystore set SEPOLIA_PRIVATE_KEY
+```
+
+在项目根目录依次运行以下命令。两个脚本都选择 Sepolia，按该网络的链 ID 保存和读取合约地址。
+
+```bash
+npx hardhat run scripts/deploy.ts --network sepolia --build-profile production
 npx hardhat run scripts/interact.ts --network sepolia
+```
+
+如需在 Etherscan 上验证公开源码，在模板的 `hardhat.config.ts` 中为 `defineConfig` 添加 `verify` 字段：
+
+```diff
+ export default defineConfig({
++  verify: { etherscan: { apiKey: configVariable("ETHERSCAN_API_KEY") } },
+```
+
+先用 keystore 保存 Etherscan API key，再把 `CONTRACT_ADDRESS` 替换为上一步部署输出的地址。验证时使用与部署相同的构建配置。
+
+```bash
+npx hardhat keystore set ETHERSCAN_API_KEY
+npx hardhat verify --network sepolia --build-profile production CONTRACT_ADDRESS
 ```
 
 ### 实验 6：Gas 优化分析
@@ -658,6 +593,9 @@ npx hardhat run scripts/interact.ts --network sepolia
 **合约优化前后对比**：
 
 ```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
 // 不优化的版本
 contract Unoptimized {
     uint256 public counter;
@@ -730,4 +668,4 @@ describe("Gas 优化", function () {
 - 参与 Hackathon，实现真实项目
 - 进行代码审计，学习安全最佳实践
 
-所有代码都已经过测试，可直接使用。祝你开发愉快！
+运行实验时，请以本地测试断言、交易回执和合约读数核对结果。
