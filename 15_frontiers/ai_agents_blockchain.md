@@ -780,6 +780,8 @@ Level 4：时间延迟与取消
 └─ 只有得到人类多签后方可部署
 ```
 
+以 ENS Name Wrapper 为例，主网启用后仍有外部服务尚未支持包装后的名称。人工审批时，可按入口记录已验证的名称状态、仍未支持的组合和复核负责人，再决定是否开放该入口。可对照 [ENS Labs 的发布后记录](https://ens.domains/blog/post/web-update-april-2023)，或用[中文版 Name Wrapper 案例](https://neatkitlab.com/zh-cn/cases/ens-2023-name-wrapper-release)练习如何划定兼容范围。
+
 ##### ETHOS 框架：AI 治理的法律合规
 
 **ETHOS** 框架由学术与法律机构开发，为 AI 在链上治理中的角色定义了标准：
