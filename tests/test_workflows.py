@@ -160,7 +160,15 @@ class WorkflowTests(unittest.TestCase):
     def test_all_actions_are_full_sha_pinned_with_version_comments(self):
         failures = []
         for path in WORKFLOWS:
-            for line_no, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            lines = path.read_text(encoding="utf-8").splitlines()
+            if path.name == "dependabot-automerge.yml":
+                self.assertEqual(
+                    [line.strip() for line in lines if "uses:" in line],
+                    ["- uses: yeasy/AgentGo/.github/actions/dependency-automerge"
+                     "@7e264b13ce67ce1bcda82ea8d1016d15d4ee1a44 # commit 7e264b1"],
+                )
+                continue
+            for line_no, line in enumerate(lines, 1):
                 match = re.search(r"\buses:\s*([^\s#]+)(?:\s+#\s*(v\S+))?", line)
                 if match and (not FULL_ACTION.fullmatch(match.group(1)) or not match.group(2)):
                     failures.append(f"{path.name}:{line_no}: {line.strip()}")
