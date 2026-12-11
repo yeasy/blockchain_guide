@@ -13,10 +13,12 @@ Linux 可按 [Docker Engine 安装文档](https://docs.docker.com/engine/install
 Docker Desktop 自带 Compose。Linux 用户可按 [Compose 插件安装文档](https://docs.docker.com/compose/install/linux/)配置 `docker compose`。本书的容器实操需要支持 `!override` 的 Compose 2.24.4 或更新版本。配套示例中的链码脚本还会调用 `docker-compose`，应为该命令提供同一套可用的 Compose，例如 [Docker 官方文档中的独立安装入口](https://docs.docker.com/compose/install/standalone/)。
 
 ```bash
-docker version --format '{{.Server.Arch}}'
+docker version
 docker compose version
 docker-compose version
 ```
+
+运行本书的实验时，确认 `docker version` 的 `Server` 部分显示 `OS/Arch: linux/arm64`。
 
 ## 3. Fabric 核心镜像
 
