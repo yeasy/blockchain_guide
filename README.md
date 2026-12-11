@@ -4,9 +4,7 @@
 
 **[在 GitBook 阅读第一章 · 区块链的诞生](https://yeasy.gitbook.io/blockchain_guide/01_history)**
 
-[7,000+ GitHub Stars](https://github.com/yeasy/blockchain_guide/stargazers) · [全书目录](https://github.com/yeasy/blockchain_guide/blob/master/SUMMARY.md) · [Fabric 动手实验](09_fabric_deploy/start_docker.md) · [正式 PDF](https://github.com/yeasy/blockchain_guide/releases/latest)
-
-<img src="cover.jpg" width="210" alt="区块链技术指南封面">
+[7,000+ GitHub Stars](https://github.com/yeasy/blockchain_guide/stargazers) · [全书目录](https://github.com/yeasy/blockchain_guide/blob/master/SUMMARY.md) · [正式 PDF](https://github.com/yeasy/blockchain_guide/releases/latest) · [出版图书](#zheng-shi-chu-ban)
 
 ## 关于本书
 
@@ -17,6 +15,20 @@
 本书希望能客观探索区块链概念的来龙去脉，剖析关键技术和原理，同时以 Linux 基金会生态中的重要开源分布式账本项目——超级账本为例讲解具体应用。在开发超级账本项目，以及为企业设计方案过程中，笔者积累了一些实践经验，也通过本书分享出来，希望能有助于分布式账本科技的发展和应用。
 
 本书面向对区块链和金融科技感兴趣的读者。没有技术背景的读者可以先读基础和应用场景。
+
+<a name="zheng-shi-chu-ban"></a>
+
+## 正式出版
+
+**《区块链原理、设计与应用》第 2 版**
+
+机械工业出版社 · 纸质书
+
+[电子书](https://read.douban.com/ebook/156307759/) · [第 2 版勘误](https://github.com/yeasy/blockchain_guide/wiki/%E3%80%8A%E5%8C%BA%E5%9D%97%E9%93%BE%E5%8E%9F%E7%90%86%E3%80%81%E8%AE%BE%E8%AE%A1%E4%B8%8E%E5%BA%94%E7%94%A8%E3%80%8B2%E7%89%88%E5%8B%98%E8%AF%AF%E8%A1%A8)
+
+<img src="_images/blockchain_book2.png" width="165" alt="机械工业出版社《区块链原理、设计与应用》第 2 版实体书封面">
+
+《区块链原理、设计与应用（第 2 版）》围绕超级账本 Fabric 2.x 展开，详细介绍区块链和分布式账本的核心技术，以及企业分布式账本方案的设计、架构和应用。实践时可查阅 [Fabric 官方发布说明](https://github.com/hyperledger/fabric/releases)确认版本。该书已有多种语言版本，有意者欢迎与作者联系。
 
 ## 从哪里开始
 
@@ -68,20 +80,6 @@ mdpress serve
 </details>
 
 ## 延伸阅读
-
-<details>
-
-<summary>纸质书《区块链原理、设计与应用》与勘误</summary>
-
-《区块链原理、设计与应用（第 2 版）》围绕超级账本 Fabric 2.x 展开，详细介绍区块链和分布式账本的核心技术，以及企业分布式账本方案的设计、架构和应用。实践时可查阅 [Fabric 官方发布说明](https://github.com/hyperledger/fabric/releases)确认版本。该书已有多种语言版本，有意者欢迎与作者联系。
-
-<img src="_images/blockchain_book2.png" width="210" alt="区块链原理、设计与应用第二版封面">
-
-第 2 版 · [京东图书](https://item.jd.com/12935394.html) · [当当图书](https://product.dangdang.com/28996031.html) · [勘误表](https://github.com/yeasy/blockchain_guide/wiki/%E3%80%8A%E5%8C%BA%E5%9D%97%E9%93%BE%E5%8E%9F%E7%90%86%E3%80%81%E8%AE%BE%E8%AE%A1%E4%B8%8E%E5%BA%94%E7%94%A8%E3%80%8B2%E7%89%88%E5%8B%98%E8%AF%AF%E8%A1%A8)
-
-[初版（京东）](https://item.jd.com/12159265.html)
-
-</details>
 
 <details>
 
