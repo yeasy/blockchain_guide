@@ -2,7 +2,7 @@
 
 理解分布式记账，从比特币和以太坊读到企业级 Fabric 应用。
 
-**[在线阅读](https://baohua.ai/books/blockchain_guide/)** · [GitBook 阅读](https://yeasy.gitbook.io/blockchain_guide) · [全书目录](https://github.com/yeasy/blockchain_guide/blob/master/SUMMARY.md) · [下载 PDF](https://github.com/yeasy/blockchain_guide/releases/latest) · [出版图书](#zheng-shi-chu-ban)
+**[在线阅读](https://baohua.ai/books/blockchain_guide/)** · [GitBook 阅读](https://yeasy.gitbook.io/blockchain_guide) · [全书目录](https://github.com/yeasy/blockchain_guide/blob/master/SUMMARY.md) · [下载 PDF](https://github.com/yeasy/blockchain_guide/releases/latest) · [进阶阅读](#jin-jie-yue-du)
 
 ## 从哪里开始
 
@@ -17,12 +17,15 @@
 <img src="_images/open-source-cover.jpg" width="150" alt="《区块链技术指南》开源版封面">
 
 <a name="zheng-shi-chu-ban"></a>
+<a name="jin-jie-yue-du"></a>
 
-## 正式出版
+## 进阶阅读
 
 **《区块链原理、设计与应用》第 2 版**
 
-机械工业出版社 · [京东纸书](https://item.jd.com/12935394.html) · [豆瓣电子书](https://read.douban.com/ebook/156307759/) · [第 2 版勘误](https://github.com/yeasy/blockchain_guide/wiki/%E3%80%8A%E5%8C%BA%E5%9D%97%E9%93%BE%E5%8E%9F%E7%90%86%E3%80%81%E8%AE%BE%E8%AE%A1%E4%B8%8E%E5%BA%94%E7%94%A8%E3%80%8B2%E7%89%88%E5%8B%98%E8%AF%AF%E8%A1%A8)
+正式出版，部分主题有更深入的讲解。
+
+[京东图书](https://item.jd.com/12935394.html) · [豆瓣电子书](https://read.douban.com/ebook/156307759/) · 机械工业出版社 · [第 2 版勘误](https://github.com/yeasy/blockchain_guide/wiki/%E3%80%8A%E5%8C%BA%E5%9D%97%E9%93%BE%E5%8E%9F%E7%90%86%E3%80%81%E8%AE%BE%E8%AE%A1%E4%B8%8E%E5%BA%94%E7%94%A8%E3%80%8B2%E7%89%88%E5%8B%98%E8%AF%AF%E8%A1%A8)
 
 <img src="_images/blockchain_book2.png" width="165" alt="《区块链原理、设计与应用》第 2 版封面">
 
