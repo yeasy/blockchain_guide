@@ -1,6 +1,6 @@
 ## 安装 Fabric
 
-本节主要介绍如何安装 Hyperledger Fabric 的相关组件（二进制文件和 Docker 镜像）。
+本节介绍如何安装 Hyperledger Fabric 的二进制工具、镜像和官方示例。[本书的 Compose 实验](start_docker.md)自带演示身份，并从容器内运行 Fabric 工具，可以直接从该实验开始。
 
 Hyperledger Fabric 官方提供了 `install-fabric.sh` 脚本，可以按需下载 Docker 镜像、二进制文件（`peer`、`orderer`、`configtxgen`、`osnadmin` 等）以及示例代码（`fabric-samples`）。
 
@@ -44,10 +44,10 @@ chmod +x install-fabric.sh
 ./install-fabric.sh docker binary samples
 ```
 
-官方脚本默认安装脚本内置的 Fabric 与 Fabric CA 版本，内置的 CA 版本未必是最新补丁版。需要固定版本时显式指定，例如 Fabric v2.5.16 和 Fabric CA v1.5.22：
+官方脚本默认安装脚本内置的 Fabric 与 Fabric CA 版本，内置的 CA 版本未必是最新补丁版。需要固定版本时显式指定，例如 Fabric v2.5.16 和 Fabric CA v1.5.24：
 
 ```bash
-./install-fabric.sh --fabric-version 2.5.16 --ca-version 1.5.22 docker binary samples
+./install-fabric.sh --fabric-version 2.5.16 --ca-version 1.5.24 docker binary samples
 ```
 
 该脚本会执行以下操作：

@@ -12,7 +12,7 @@
 
 Gateway API 支持 Go、Node.js 和 Java 三种语言，源码仓库地址在 github.com/hyperledger/fabric-gateway。
 
-以下是使用 Go 语言 Gateway API 提交交易的简化示例：
+下面以资产合约说明 Go Gateway API 的调用结构。该示例需要所列的资产合约及其客户端证书，不沿用上一节的 `exp02` 函数名。
 
 ```go
 package main
@@ -55,7 +55,7 @@ func main() {
 	contract := network.GetContract("mychaincode")
 
 	// 5. 提交交易（自动完成背书、排序、提交）
-	result, _ := contract.SubmitTransaction("CreateAsset", "asset1", "blue", "10")
+	result, _ := contract.SubmitTransaction("CreateAsset", "asset1", "blue", "10", "Alice", "500")
 	fmt.Printf("Transaction result: %s\n", string(result))
 
 	// 6. 查询账本（仅背书，不提交）

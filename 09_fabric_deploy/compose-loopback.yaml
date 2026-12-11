@@ -1,0 +1,16 @@
+# Keep the Fabric demo ports on this host.
+services:
+  orderer0.example.com:
+    ports: !override ["127.0.0.1:7050:7050", "127.0.0.1:9443:9443"]
+  orderer1.example.com:
+    ports: !override ["127.0.0.1:8050:7050", "127.0.0.1:10443:9443"]
+  orderer2.example.com:
+    ports: !override ["127.0.0.1:9050:7050", "127.0.0.1:11443:9443"]
+  peer0.org1.example.com:
+    ports: !override ["127.0.0.1:7051:7051"]
+  peer1.org1.example.com:
+    ports: !override ["127.0.0.1:8051:7051"]
+  peer0.org2.example.com:
+    ports: !override ["127.0.0.1:9051:7051"]
+  peer1.org2.example.com:
+    ports: !override ["127.0.0.1:10051:7051"]

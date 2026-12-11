@@ -6,6 +6,8 @@
 
 为了解决这些问题，社区自 v1.2.0 版本开始在 Peer 节点上提供了 Discovery 服务，并编写了 discover 客户端工具（位于 discovery/cmd）。该工具可以访问 Peer 节点提供的 Discovery 服务，查询获取指定信息。
 
+本节介绍独立的发现工具。下面的输出用于理解查询结构，其中的签名材料、路径和网络地址属于原示例环境。在 [本书的 Raft 实验](../09_fabric_deploy/start_docker.md) 中，先用 [通道和链码命令](node.md) 检查成员与部署状态。开发应用时，Fabric Gateway 会在服务端调用发现服务，不要求客户端另外运行 `discover`。
+
 ### 主要功能
 
 discover 工具目前提供如下的查询功能：

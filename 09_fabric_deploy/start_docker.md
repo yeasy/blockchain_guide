@@ -1,54 +1,80 @@
 ## 容器方式启动 Fabric 网络
 
-除了上面讲解的手动部署方式，读者还可以使用官方 `fabric-samples` 中的 test network 快速验证 Fabric 网络。该网络基于 Docker Compose，适合学习、开发和测试，不是生产部署模板。
+跟着本节启动一个 Fabric 3.1.4 Raft 实验网络，把三个排序节点和两个组织的四个 Peer 加入 `businesschannel`。然后在[链码生命周期](../10_fabric_op/chaincode_v2.md)中部署 `exp02`，观察两个组织查询到相同的账本余额。
 
-完成 `install-fabric.sh` 安装后，进入 test network 目录：
+### 准备实验环境
 
-```bash
-$ cd $HOME/hyperledger/fabric-samples/test-network
-$ ./network.sh down
-```
-
-启动网络并创建通道：
+使用 ARM64 Docker 环境，例如 Apple 芯片上的 Docker。此示例的外部链码容器固定使用 `linux/arm64`。宿主机需要 Git、curl、GNU Make、Python 3.10 或更高版本，以及支持 `!override` 的 Docker Compose 2.24.4 或更高版本。上游脚本还调用 `docker-compose`，请先确认这个命令也指向可用的 Compose。
 
 ```bash
-$ ./network.sh up createChannel -ca -c businesschannel
+docker version --format '{{.Server.Arch}}'
+docker compose version
+docker-compose version
 ```
 
-其中：
+本实验使用公开的演示身份和固定容器名。请使用独立的测试环境，确保没有占用相同端口和名称的 Fabric 容器。配置会把发布端口限制在本机回环地址。排序节点的管理 API 通过本机 HTTP 调用，节点间的交易连接使用 TLS。Peer 容器挂载 Docker 套接字，这套配置只适合受控实验环境。
 
-* `-ca` 表示使用 Fabric CA 生成测试网络的身份材料；
-* `-c businesschannel` 指定要创建并加入的通道名称；
-* 如需使用 CouchDB 状态数据库，可增加 `-s couchdb`；
-* 如需在 Fabric 3.x 中体验 BFT 排序服务，可使用 `-bft`；该选项不适用于 Fabric 2.x。
+### 启动节点
 
-test network 默认配置较简化：两个 Peer 组织、一个 Orderer 组织，并以本机 Docker Compose 网络隔离运行。生产网络需要独立设计 CA、MSP、TLS、排序服务法定人数、持久化存储、operations endpoint、监控和证书轮换等配置。
-
-网络启动后，可以通过如下命令查看容器：
+在一个新的工作目录中下载[配套示例](https://github.com/yeasy/docker-compose-files/tree/e9003ad54ef000d39f9c9c0e8d154dbc0e4d5e32/hyperledger_fabric/v3.1.4)，切换到本节验证的提交。示例已经包含两组织的演示身份和通道初始区块。
 
 ```bash
-$ docker ps --format 'table {{.Names}}\t{{.Image}}\t{{.Status}}'
+git clone https://github.com/yeasy/docker-compose-files.git
+cd docker-compose-files
+git checkout --detach e9003ad54ef000d39f9c9c0e8d154dbc0e4d5e32
+cd hyperledger_fabric/v3.1.4
+
+curl -fsSL https://raw.githubusercontent.com/yeasy/blockchain_guide/master/09_fabric_deploy/compose-loopback.yaml -o compose-loopback.yaml
+export COMPOSE_PROJECT_NAME=blockchain-guide-fabric
+export NETWORK=blockchain-guide-fabric
+docker network create "$NETWORK"
+docker compose -f docker-compose-2orgs-4peers-raft.yaml -f compose-loopback.yaml up -d --wait --wait-timeout 120
+docker compose -f docker-compose-2orgs-4peers-raft.yaml -f compose-loopback.yaml ps
 ```
 
-如需单独创建通道，可先启动节点，再执行：
+应能看到 3 个排序节点、4 个 Peer 和一个 `fabric-cli`。保留当前目录和终端环境，后续命令都使用同一个 Compose 项目和网络。这里直接用 Compose 启动，上游的 `make start` 会先调用 `make clean`，后者会按镜像名清理当前 Docker 环境中的其他 Fabric 容器。
+
+### 创建通道并加入节点
+
+先确认三个排序节点的管理端点均已就绪，再运行通道命令。
 
 ```bash
-$ ./network.sh up -ca
-$ ./network.sh createChannel -c businesschannel
+for port in 9443 10443 11443; do
+  curl -fsS --retry 12 --retry-delay 1 --retry-all-errors \
+    "http://127.0.0.1:$port/participation/v1/channels" >/dev/null || break
+done
 ```
 
-如需部署官方示例链码，可执行：
+三个端点均返回成功后，继续运行：
 
 ```bash
-$ ./network.sh deployCC \
-    -ccn basic \
-    -ccp ../asset-transfer-basic/chaincode-go \
-    -ccl go \
-    -c businesschannel
+make -j1 channel_test
+make -j1 update_anchors
+make -j1 test_channel_list test_channel_getinfo
 ```
 
-完成测试后清理网络和生成物：
+`channel_test` 先用通道参与 API 让 3 个排序节点加入 `businesschannel`，再让 4 个 Peer 加入同一通道。可用下面的命令分别核对 3 个排序节点。响应的 `channels` 中应包含 `businesschannel`。
 
 ```bash
-$ ./network.sh down
+for port in 9443 10443 11443; do
+  curl -fsS "http://127.0.0.1:$port/participation/v1/channels"
+  printf '\n'
+done
 ```
+
+接下来阅读[第 10 章的链码生命周期](../10_fabric_op/chaincode_v2.md)，完成批准、提交、转账和查询。
+
+### 停止实验
+
+完成第 10 章后，在同一个目录和终端运行以下命令。`--volumes` 会删除本次 Compose 项目的实验账本，下一次可以从初始状态开始。
+
+```bash
+docker compose -f docker-compose-ccaas.yaml down --volumes
+docker compose -f docker-compose-2orgs-4peers-raft.yaml -f compose-loopback.yaml down --volumes
+docker network rm "$NETWORK"
+```
+
+### 选做实验
+
+- 这个 Raft 实验直接使用预生成的身份。要观察 Fabric CA 的 HTTPS 服务，可查看[同一示例仓库的 Fabric 2.5 CA 配置](https://github.com/yeasy/docker-compose-files/blob/e9003ad54ef000d39f9c9c0e8d154dbc0e4d5e32/hyperledger_fabric/v2.5.0/base-raft.yaml)。该目录固定使用独立发布的 Fabric CA 1.5.24。
+- 若要单独体验使用 CA 注册身份、CouchDB 或 BFT 排序，可另开实验环境，按对应版本的[官方 Fabric 测试网络](https://hyperledger-fabric.readthedocs.io/en/latest/test_network.html)操作。官方示例使用 `fabric-samples`，其 `network.sh` 与本节的 Compose 项目是两套环境。

@@ -34,27 +34,20 @@ Orderer 节点负责交易排序和区块生成：
 
 ### 查看节点状态
 
+在 [实验目录](../09_fabric_deploy/start_docker.md) 运行以下命令。第二条在 [安装 exp02](chaincode_v2.md) 之后应能看到该链码的包标识符。
+
 ```bash
-
-# 查看 Peer 节点加入的通道
-peer channel list
-
-# 查看 Peer 节点安装的链码
-peer lifecycle chaincode queryinstalled
+make -j1 test_channel_getinfo
+make -j1 test_cc_queryinstalled
 ```
 
 ### 节点日志管理
 
 ```bash
-
-# 查看 Docker 容器日志
-docker logs peer0.org1.example.com
-
-# 调整日志级别（通过运维服务的 /logspec 接口，详见本章“使用运维服务”一节）
-curl -X PUT -H 'Content-Type: application/json' \
-  -d '{"spec":"gossip=warning:info"}' \
-  http://peer:9443/logspec
+docker logs --tail 80 peer0.org1.example.com
 ```
+
+修改运行时日志级别可使用 [运维服务的 `/logspec` 接口](operation.md)。使用该接口时，需要从可访问运维端点的网络发起请求。
 
 ### Orderer 集群管理
 

@@ -1,5 +1,17 @@
 ## 使用多通道
 
+### 查看实验网络中的通道
+
+在 [Fabric 3.1.4 实验](../09_fabric_deploy/start_docker.md) 创建并加入通道后，请在同一个示例目录运行下面两条命令。
+
+```bash
+docker exec fabric-cli bash -lc \
+  'cd /tmp && source scripts/func.sh && setEnvs 1 0 && peer channel list'
+make -j1 test_channel_getinfo
+```
+
+第一条命令应在 Org1 的第一个 Peer 上显示 `businesschannel`。第二条返回各 Peer 看到的账本高度与区块哈希，账本高度会随着交易和配置变更增长。初始实验只有一个应用通道。下面介绍的是命令如何工作，以及如何在自建网络中管理多个通道。
+
 ### 通道操作命令
 
 命令行下 `peer channel` 命令支持包括 create、fetch、join、list、update、getinfo、signconfigtx 等子命令。其中，create 是带系统通道旧网络中的创建方式；Fabric 2.3+ 推荐使用 `osnadmin channel` 和 Channel Participation API 创建、加入、列出和移除排序节点上的应用通道。fetch、update 命令主要与排序服务打交道；join、list、getinfo 与 Peer 节点打交道，signconfigtx 为本地处理。
@@ -35,19 +47,24 @@ signconfigtx | 本地操作 | 为本地的通道配置更新添加签名。
 
 默认情况下，客户端会从环境变量中读取操作的 Peer 地址和客户端身份信息，因此需要提前指定。
 
-例如，下面命令指定了对 org1 的 peer1 节点执行相关操作命令，身份为组织的管理员 Admin@org1。
+在实验目录运行 `make cli` 进入 CLI 容器，然后执行下列命令。示例脚本的 `setEnvs 1 0` 使用 Org1 管理员身份连接该组织的第一个 Peer，并从挂载的测试证书材料载入信任链。地址、身份和路径都对应本实验网络。
 
 ```bash
-$ CORE_PEER_ADDRESS=peer1:7051 \
-  CORE_PEER_LOCALMSPID="org1" \
-  CORE_PEER_MSPCONFIGPATH=/etc/hyperledger/fabric/crypto/org1/users/Admin@org1/msp \
-  CORE_PEER_TLS_ROOTCERT_FILE=/etc/hyperledger/fabric/crypto/org1/peers/peer1/tls/ca.crt \
-  peer channel <subcommand>
+cd /tmp
+source scripts/func.sh
+setEnvs 1 0
+peer channel list
 ```
+
+后文直接调用 `peer` 的示例沿用这个 CLI 上下文；自行配置的网络请使用自己的节点地址、MSP 和 TLS 根证书。
 
 ### 创建通道
 
 Fabric 2.3 之后推荐使用 **Channel Participation API** 创建应用通道：先用 `configtxgen -outputBlock` 生成应用通道的创世块，再用 `osnadmin channel join` 让各个排序节点加入该通道。Fabric 3.x 已不支持系统通道，依赖系统通道的 `peer channel create` 和 `configtxgen -outputCreateChannelTx` 只能作为 2.x 旧网络的历史流程理解。
+
+实验的创建与加入步骤见 [容器方式启动 Fabric 网络](../09_fabric_deploy/start_docker.md)。如果要自行生成初始区块和管理证书，可阅读 [手动部署参考](../09_fabric_deploy/start_local.md)。
+
+#### 旧系统通道的创建方式
 
 旧 create 子命令由拥有创建通道权限的组织管理员调用，在带系统通道的排序服务上创建新的应用通道，需要提供排序服务地址。
 
@@ -59,26 +76,6 @@ Fabric 2.3 之后推荐使用 **Channel Participation API** 创建应用通道�
 * -t, --timeout duration：创建超时，默认为 10 秒（`10s`）。
 
 旧流程一般通过提前创建的通道配置交易文件来指定配置信息。如果不指定通道配置文件，则默认采用 SampleConsortium 配置和本地的 MSP 组织来构造配置交易结构。
-
-当前推荐流程示例如下，使用应用通道创世块而不是系统通道上的 channel create tx。
-
-```bash
-$ APP_CHANNEL="businesschannel"
-$ configtxgen \
-  -profile ChannelUsingRaft \
-  -outputBlock ./${APP_CHANNEL}.block \
-  -channelID ${APP_CHANNEL}
-
-$ osnadmin channel join \
-  -o orderer:7053 \
-  --ca-file ${ORDERER_ADMIN_TLS_CA} \
-  --client-cert ${ORDERER_ADMIN_TLS_SIGN_CERT} \
-  --client-key ${ORDERER_ADMIN_TLS_PRIVATE_KEY} \
-  --channelID ${APP_CHANNEL} \
-  --config-block ./${APP_CHANNEL}.block
-```
-
-加入成功后，Ordering 服务端会将该通道加入本节点的通道集合。其他排序节点也需要通过 `osnadmin channel join` 加入同一个通道。Peer 节点继续使用应用通道的创世块执行 `peer channel join -b businesschannel.block`。
 
 带系统通道的旧创建过程如下图所示。
 
@@ -105,17 +102,14 @@ $ osnadmin channel join \
 
 join 子命令会让指定的 Peer 节点加入到指定的应用通道。需要提前拥有所加入应用通道的初始区块文件，并且只有属于通道的某个组织的管理员身份可以成功执行该操作。加入通道命令主要通过调用 Peer 的配置系统链码进行处理。
 
-例如，通过如下命令将本地 Peer 加入到应用通道 businesschannel 中。
+实验脚本让四个 Peer 使用同一份应用通道初始区块加入 `businesschannel`。以下命令说明加入单个节点时如何传入该区块。在已经加入通道的 Peer 上，无须重复执行。
 
 该子命令支持选项包括：
 
 * -b, --blockpath string：指定初始区块文件的路径
 
 ```bash
-$ peer channel join \
-  -b ${APP_CHANNEL}.block
-
-Peer joined the channel!
+peer channel join -b "/tmp/channel-artifacts/${APP_CHANNEL_BLOCK}"
 ```
 
 加入应用通道的主要过程如下图所示。
@@ -134,19 +128,18 @@ Peer joined the channel!
 
 ![加入通道时的 Signed Proposal 结构](_images/channel_join_signed_proposal.png)
 
-*注：权限不足情况下，执行加入通道命令可能不会报错，但实际上并没有加入到通道，也不会获取到通道内的数据。*
+执行加入后，用 `peer channel list` 检查目标 Peer 的实际通道成员关系。
 
 ### 列出所加入的通道
 
-list 子命令会列出指定的 Peer 节点已经加入的所有应用通道的列表。加入通道命令也是主要通过调用 Peer 的配置系统链码进行处理。
+list 子命令会列出指定的 Peer 节点已经加入的所有应用通道的列表。它由 Peer 的配置系统链码处理。
 
-例如通过如下命令，可以列出本地 Peer 已经加入的所有应用通道。
+在已配置好节点地址和管理员身份的 CLI 容器中，可以列出指定 Peer 已加入的通道。
 
 ```bash
 $ peer channel list
 Channels peers has joined to:
    businesschannel
-   businesschannel2
 ```
 
 列出所加入应用通道的主要过程如下图所示。
@@ -175,16 +168,18 @@ fetch 子命令会向排序服务进行查询，获取到指定通道的指定�
 
 * -c, --channelID string：所获取的通道的名称；
 
-例如通过如下命令，可以获取到已存在的 businesschannel 应用通道的初始区块，并保存到本地的 businesschannel.block 文件。
+在 CLI 容器中，可以从排序服务取回 `businesschannel` 的第一个和最新区块。下列命令临时切换到排序组织管理员身份，将区块写入容器内的临时目录，然后切回 Org1 管理员身份。
 
 ```bash
-$ peer channel fetch oldest businesschannel_0.block \
-  -c businesschannel \
-  -o orderer:7050
+setOrdererEnvs
+peer channel fetch oldest /tmp/businesschannel-oldest.block \
+  -c "$APP_CHANNEL" -o "$ORDERER0_URL" \
+  --tls --cafile "$ORDERER0_TLS_ROOTCERT"
 
-$ peer channel fetch 1 businesschannel_1.block \
-  -c businesschannel \
-  -o orderer:7050
+peer channel fetch newest /tmp/businesschannel-newest.block \
+  -c "$APP_CHANNEL" -o "$ORDERER0_URL" \
+  --tls --cafile "$ORDERER0_TLS_ROOTCERT"
+setEnvs 1 0
 ```
 
 获取区块的主要过程如下图所示。
@@ -203,7 +198,7 @@ $ peer channel fetch 1 businesschannel_1.block \
 
 ### 更新通道配置
 
-update 子命令的执行过程与 create 命令类似，会向排序服务发起更新配置交易请求。
+`peer channel update` 将由相关组织签名的配置更新发给排序服务。本实验的 `make update_anchors` 会为两个组织提交锚节点配置更新，完成启动流程后无需重做。
 
 该命令执行也需要提前创建的通道更新配置交易文件来指定配置信息。
 
@@ -212,9 +207,7 @@ update 子命令的执行过程与 create 命令类似，会向排序服务发�
 * -c, --channelID string：所更新通道的名称；
 * -f, --file string：指定更新通道所用的交易文件。
 
-例如，通过如下操作来更新通道中的锚节点配置，首先利用 configtxgen 来创建锚节点配置更新文件，之后使用该更新文件对通道进行配置更新操作。
-
-注意：`configtxgen --outputAnchorPeersUpdate` 在 Fabric 2.5 中已弃用，在 Fabric 3.x 中已移除，下面的命令仅供旧网络参考。新流程应按标准通道配置更新流程生成 config update envelope，再用 `peer channel update` 提交。
+`configtxgen --outputAnchorPeersUpdate` 在 Fabric 2.5 中已弃用，在 Fabric 3.x 中已移除。下面保留的是旧网络的命令示意。新版本在获取当前配置后计算配置差异，再将差异封装为已签名的通道配置更新并提交。
 
 ```bash
 $ configtxgen \

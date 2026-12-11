@@ -1,6 +1,6 @@
 ## 物流供应链简单案例
 
-[examples/example06/main.go](examples/example06/main.go) 演示物流公司、快递点、寄件人、收件人和寄货单的基本流程。
+[examples/example06/main.go](https://github.com/yeasy/blockchain_guide/blob/master/11_app_dev/examples/example06/main.go) 演示物流公司、快递点、寄件人、收件人和寄货单的基本流程。
 
 ### 数据结构
 

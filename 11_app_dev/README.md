@@ -8,4 +8,4 @@
 
 本章将介绍 Fabric 链码的基本概念、结构和核心 API（包括推荐使用的 Contract API 和底层的 shim API），并通过六个可独立运行的案例演示如何实现典型区块链应用。通过本章学习，读者将掌握设计和开发链码的实践技巧。
 
-> 六个链码示例分别位于 `examples/example01` 至 `examples/example06`，每个目录都是可独立编译和测试的 `main` 包。可在本目录运行 `go test ./examples/... -count=1` 一次验证全部示例。
+六个链码示例分别位于 `examples/example01` 至 `examples/example06`，每个目录都是可独立编译和测试的 `main` 包。在本目录使用 `go.mod` 要求的 Go 版本运行 `go test ./examples/... -count=1`，即可验证全部示例，无须启动 Fabric 网络。若要观察链码在多个 Peer 上的实际部署与运行，请跟随 [上一章的生命周期练习](../10_fabric_op/chaincode_v2.md)。

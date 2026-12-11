@@ -2,50 +2,20 @@
 
 Hyperledger Fabric 深度依赖容器技术。为了运行 Fabric 网络，你需要准备好 Docker 和 Docker Compose 环境。
 
+如果准备做[本书的容器实验](start_docker.md)，先确认 Docker 环境能运行示例指定的 ARM64 镜像，再检查 Compose 版本。
+
 ## 1. 安装 Docker
 
-### Linux
-
-Docker 官方提供了便利安装脚本，适合开发和测试环境快速安装。生产环境不要依赖该脚本，应按 Docker 针对具体发行版提供的仓库安装步骤执行，并固定可审计的软件源和版本。
-
-```bash
-curl -fsSL https://get.docker.com -o get-docker.sh
-
-# 预览脚本将执行的步骤，不会安装
-sudo sh get-docker.sh --dry-run
-
-# 本地开发/测试环境确认风险后再执行实际安装
-sudo sh get-docker.sh
-```
-
-如果只是本地实验，可在阅读脚本输出并确认风险后运行；生产或长期环境应优先按 Docker 官方针对具体发行版的仓库安装步骤执行。
-
-安装完成后，建议将当前用户加入 `docker` 用户组，以免每次运行命令都需要 `sudo`：
-
-```bash
-sudo usermod -aG docker $USER
-
-# 注销并重新登录后生效
-```
-
-### macOS / Windows
-
-直接下载并安装 **Docker Desktop**：https://www.docker.com/products/docker-desktop
+Linux 可按 [Docker Engine 安装文档](https://docs.docker.com/engine/install/)选择发行版和官方软件仓库。macOS 或 Windows 可使用 [Docker Desktop](https://www.docker.com/products/docker-desktop)。
 
 ## 2. 安装 Docker Compose
 
-Docker Compose 用于定义和运行多容器应用。
-
-*   **Docker Desktop (Mac/Windows)**: 已经内置了 Docker Compose，无需额外安装。
-*   **Linux**: 如果你通过官方脚本安装了最新的 Docker Engine，现在它通常包含 `docker compose` 插件（注意命令中间没有连字符）。
-
-验证安装：
+Docker Desktop 自带 Compose。Linux 用户可按 [Compose 插件安装文档](https://docs.docker.com/compose/install/linux/)配置 `docker compose`。本书的容器实操需要支持 `!override` 的 Compose 2.24.4 或更新版本。配套示例中的链码脚本还会调用 `docker-compose`，应为该命令提供同一套可用的 Compose，例如 [Docker 官方文档中的独立安装入口](https://docs.docker.com/compose/install/standalone/)。
 
 ```bash
+docker version --format '{{.Server.Arch}}'
 docker compose version
-
-# 或者旧版本
-docker-compose --version
+docker-compose version
 ```
 
 ## 3. Fabric 核心镜像
@@ -70,15 +40,15 @@ Fabric 的网络节点大多运行在 Docker 容器中。主要涉及以下核�
 
 ## 4. 获取镜像
 
-如果你使用了上一节提到的 `install-fabric.sh` 脚本，镜像应该已经自动下载完毕。
+[配套 Compose 实验](start_docker.md)会按配置拉取 Fabric 3.1.4 节点镜像，部署 `exp02` 时再构建外部链码镜像。使用上游 `install-fabric.sh` 下载的是 Fabric 官方测试网络所需的镜像。
 
 你也可以手动拉取指定版本的镜像：
 
 ```bash
 
-# 设置版本变量；以当前 Fabric 2.5 LTS 补丁线和 Fabric CA 1.5 补丁线为例
+# 以 Fabric 2.5 LTS 和独立发行的 Fabric CA 为例
 export FABRIC_VERSION=2.5.16
-export CA_VERSION=1.5.22
+export CA_VERSION=1.5.24
 
 # 拉取镜像
 docker pull hyperledger/fabric-peer:$FABRIC_VERSION

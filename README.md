@@ -1,10 +1,10 @@
 # 区块链技术指南
 
-从分布式记账原理出发，理解比特币与以太坊，并动手部署 Fabric 网络、开发链码。
+从分布式记账原理出发，理解比特币与以太坊，动手搭建 Fabric 联盟链并完成一笔可查账的交易。
 
 **[在 GitBook 阅读第一章 · 区块链的诞生](https://yeasy.gitbook.io/blockchain_guide/01_history)**
 
-[全书目录（GitHub）](https://github.com/yeasy/blockchain_guide/blob/master/SUMMARY.md) · [正式 PDF（发布页）](https://github.com/yeasy/blockchain_guide/releases/latest)
+[7,000+ GitHub Stars](https://github.com/yeasy/blockchain_guide/stargazers) · [全书目录](https://github.com/yeasy/blockchain_guide/blob/master/SUMMARY.md) · [Fabric 动手实验](09_fabric_deploy/start_docker.md) · [正式 PDF](https://github.com/yeasy/blockchain_guide/releases/latest)
 
 <img src="cover.jpg" width="210" alt="区块链技术指南封面">
 
@@ -22,7 +22,7 @@
 
 - **区块链基础** · 先读[区块链的诞生](https://yeasy.gitbook.io/blockchain_guide/01_history)、[核心技术概览](https://yeasy.gitbook.io/blockchain_guide/02_overview)和[典型应用场景](https://yeasy.gitbook.io/blockchain_guide/03_scenario)，再从[比特币](https://yeasy.gitbook.io/blockchain_guide/06_bitcoin)了解公链的工作原理。
 - **以太坊开发** · 先读[以太坊](https://yeasy.gitbook.io/blockchain_guide/07_ethereum)的核心概念，再做[智能合约开发实验](https://yeasy.gitbook.io/blockchain_guide/07_ethereum/smart_contract_labs)，最后选读 [Web3 与去中心化金融](https://yeasy.gitbook.io/blockchain_guide/12_web3)。
-- **企业级 Fabric 实践** · 从[安装与部署](https://yeasy.gitbook.io/blockchain_guide/09_fabric_deploy)开始，学习[管理 Fabric 网络](https://yeasy.gitbook.io/blockchain_guide/10_fabric_op)，再按[信息公证链码示例](https://yeasy.gitbook.io/blockchain_guide/11_app_dev/chaincode_example01)练习应用开发。
+- **企业级 Fabric 实践** · [启动 Fabric 3.1.4 Raft 网络](09_fabric_deploy/start_docker.md)，再[部署链码并跨组织验证余额](10_fabric_op/chaincode_v2.md)。要学习如何编写链码，可从[六个 Go 示例](11_app_dev/README.md)入手。
 
 <details>
 

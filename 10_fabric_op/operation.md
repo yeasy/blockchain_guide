@@ -11,6 +11,8 @@ Fabric Peer 和 Orderer 都内置了运维服务（Operations Service）。它�
 
 Peer 的示例监听地址通常为 `127.0.0.1:9443`，Orderer 的示例监听地址通常为 `127.0.0.1:8443`。端口号本身不代表 HTTPS：如果 operations TLS 未启用，使用普通 `http://`；如果启用了 operations TLS，则使用 `https://` 并按配置提供客户端证书。
 
+以下配置和地址用于说明自建网络的运维接口。书中的 Raft 实验没有把运维端口作为宿主机访问入口。示例映射到回环地址的排序节点 9443、10443 和 11443 端口用于通道管理，与运维服务不同。
+
 ### 配置运维服务
 
 Peer 在 `core.yaml` 的 `operations` 和 `metrics` 段配置：

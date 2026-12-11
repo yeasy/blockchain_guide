@@ -1,6 +1,6 @@
 ## 社区能源共享
 
-[examples/example05/main.go](examples/example05/main.go) 演示社区能源微网中的家庭账户和电力交易。
+[examples/example05/main.go](https://github.com/yeasy/blockchain_guide/blob/master/11_app_dev/examples/example05/main.go) 演示社区能源微网中的家庭账户和电力交易。
 
 ### 数据结构
 

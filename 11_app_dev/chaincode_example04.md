@@ -1,6 +1,6 @@
 ## 学历认证
 
-[examples/example04/main.go](examples/example04/main.go) 演示学校、学生和学历变更记录的链上管理。示例为了便于阅读，使用派生字符串模拟地址、公钥、私钥和签名。
+[examples/example04/main.go](https://github.com/yeasy/blockchain_guide/blob/master/11_app_dev/examples/example04/main.go) 演示学校、学生和学历变更记录的链上管理。示例为了便于阅读，使用派生字符串模拟地址、公钥、私钥和签名。
 
 ### 数据结构
 

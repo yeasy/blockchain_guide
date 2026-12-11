@@ -1,6 +1,6 @@
 ## 链码示例二：交易资产
 
-[examples/example02/main.go](examples/example02/main.go) 使用 Go Contract API 实现两个账户之间的整数余额转账。
+[examples/example02/main.go](https://github.com/yeasy/blockchain_guide/blob/master/11_app_dev/examples/example02/main.go) 使用 Go Contract API 实现两个账户之间的整数余额转账。它与 [Fabric 3.1.4 网络练习](../10_fabric_op/chaincode_v2.md) 中通过底层 shim 运行的 `exp02` 是两个实现，交易函数和调用参数各自独立。本节使用书仓中的代码做本地测试。
 
 ### 主要交易函数
 
