@@ -1,6 +1,6 @@
 ### 依赖管理：Go Modules
 
-在 Go 1.11 之前，Go 语言缺乏官方统一的依赖管理机制，社区涌现了如 `dep`, `govendor`, `glide` 等第三方工具。自 Go 1.11 引入并在 Go 1.13 默认开启 **Go Modules** 以来，它已成为 Go 语言管理依赖的事实标准。
+在 Go 1.11 之前，Go 语言缺乏官方统一的依赖管理机制，社区涌现了如 `dep`, `govendor`, `glide` 等第三方工具。**Go Modules** 从 Go 1.11 开始引入，自 Go 1.16 起默认启用模块模式。
 
 #### 什么是 Go Modules
 
@@ -26,15 +26,15 @@ $ go mod init <module-name>
 
 **2. 添加/更新依赖**
 
-当你在代码中 `import` 一个包并运行 `go build` 或 `go test` 时，Go 会自动查找并下载该依赖的最新稳定版本，并将其添加到 `go.mod` 和 `go.sum` 文件中。
+从 Go 1.16 起，如果新导入的包需要更新 `go.mod`，默认运行 `go build` 或 `go test` 会报错。可用 `go get` 添加指定依赖，或用 `go mod tidy` 同步源码所需的依赖。
 
-你也可以手动添加或升级依赖：
+要添加或升级到最新版本，可显式指定 `@latest`：
 
 ```bash
-$ go get example.com/pkg
+$ go get example.com/pkg@latest
 ```
 
-这会下载最新版本。如果需要特定版本：
+如果需要特定版本：
 
 ```bash
 $ go get example.com/pkg@v1.2.3
