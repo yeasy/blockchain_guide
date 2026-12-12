@@ -24,7 +24,7 @@ $ git config user.email "Your-addr@some-email-server"
 
 安装 hub 工具，方便与 GitHub 的仓库进行交互。
 
-Linux 下可以直接从 https://github.com/mislav/hub/releases 下载工具使用（`hub` 仓库已迁至 mislav 名下并进入维护状态，新项目建议改用官方的 GitHub CLI：https://cli.github.com/ ）。
+Linux 用户可以直接[下载 `hub`](https://github.com/mislav/hub/releases)。该仓库已迁至 mislav 名下并进入维护状态，新项目建议改用官方的 [GitHub CLI](https://cli.github.com/)。
 
 macOS 下可以通过 homebrew 工具来安装：
 
@@ -34,11 +34,11 @@ $ brew install hub
 
 ### 获取代码
 
-如果没有 Linux Foundation（LF）ID，可通过 https://identity.linuxfoundation.org 免费注册。
+如果还没有 Linux Foundation（LF）ID，可以[免费注册 LF ID](https://identity.linuxfoundation.org)。
 
 注册并登录 GitHub 个人账号，添加个人 ssh 公钥，否则每次访问仓库可能需要手动输入用户名和密码。
 
-开启双重验证（Two-factor authentication，2FA）后，在 https://github.com/hyperledger 页面申请加入到社区组织内。
+开启双重验证（Two-factor authentication，2FA）后，在 [Hyperledger 的 GitHub 页面](https://github.com/hyperledger)申请加入社区组织。
 
 如果是首次下载项目，则需要从官方仓库获取源码，然后 fork 到自己的仓库中：
 
@@ -134,7 +134,7 @@ $ go test -v -run=TestGetFoo
 
 ### 提交代码
 
-可以查看项目的 GitHub Issue，查看有没有未分配（unassigned）的任务，如果对某个任务感兴趣，可以添加自己为任务的 assignee。任何人都可以自行创建新的任务。如果是较大的特性，还需要先撰写 rfc 来描述设计，可以参考 https://github.com/hyperledger/fabric-rfcs。
+可以查看项目的 GitHub Issue，查看有没有未分配（unassigned）的任务，如果对某个任务感兴趣，可以添加自己为任务的 assignee。任何人都可以自行创建新的任务。如果是较大的特性，还需要先撰写 RFC 来描述设计，可参考 [Fabric 的 RFC 提案](https://github.com/hyperledger/fabric-rfcs)。
 
 初始创建的任务处于 `TODO` 状态；开始工作后可以标记为 `In Progress` 状态；提交对应补丁后需要更新为 `In Review` 状态；任务完成后更新为 `Done` 状态。
 

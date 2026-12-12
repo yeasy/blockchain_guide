@@ -6,9 +6,7 @@
 
 #### 0.1 使用 Remix IDE（无需本地安装）
 
-Remix 是官方提供的浏览器 IDE，无需任何安装，立即可用。
-
-**访问地址**：https://remix.ethereum.org
+在浏览器中打开 [Remix IDE](https://remix.ethereum.org) 即可开始，无需安装。
 
 **优点**：
 - 无需安装，打开浏览器即可
@@ -48,7 +46,7 @@ contract HelloWorld {
 
 Hardhat 是以太坊开发的主流框架，提供测试、调试、部署和本地链模拟能力。本实验使用 Hardhat 3 的 TypeScript + Mocha + ethers.js 工具链。
 
-先运行 `node --version`。Hardhat 3 支持 Node.js 22.13.0 起的 22.x，以及后续仍受维护的偶数主版本，详见 [Hardhat 的 Node.js 支持说明](https://hardhat.org/docs/reference/nodejs-support)。
+先运行 `node --version`。根据 [Hardhat 的 Node.js 支持说明](https://hardhat.org/docs/reference/nodejs-support)，Hardhat 3 支持 Node.js 22.13.0 起的 22.x，以及后续仍受维护的偶数主版本。
 
 **安装步骤**：
 
@@ -429,7 +427,7 @@ Ganache 及其旧 CLI 已经 sunset，不再作为新项目的默认本地链。
 npx hardhat node
 ```
 
-保持这个终端运行。实验 4、5 都在终端 2 的同一项目目录中操作，使用节点预置的测试账户和余额。`--network localhost` 让两个脚本连接同一个节点；如果重启节点，需要重新部署合约再交互。参见 [Hardhat 本地节点指南](https://hardhat.org/docs/guides/hardhat-node)。
+保持这个终端运行。实验 4、5 都在终端 2 的同一项目目录中操作，使用节点预置的测试账户和余额。`--network localhost` 让两个脚本连接同一个 [Hardhat 本地节点](https://hardhat.org/docs/guides/hardhat-node)；如果重启节点，需要重新部署合约再交互。
 
 Hardhat Network 的特点：
 - 默认提供 20 个测试账户，每个账户有充足测试 ETH

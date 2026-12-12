@@ -8,7 +8,7 @@
 
 基于以太坊项目，以太坊团队目前运营了一条公开的区块链平台——以太坊网络。智能合约开发者使用官方提供的工具和以太坊专用应用开发语言 Solidity，可以很容易开发出运行在以太坊网络上的“去中心化”应用（Decentralized Application，DApp）。这些应用将运行在以太坊的虚拟机（Ethereum Virtual Machine，EVM）里。用户通过以太币（Ether）来购买燃料（Gas），维持所部署应用的运行。
 
-以太坊项目的官网网站为 [ethereum.org](https://ethereum.org)，代码托管在 [github.com/ethereum](https://github.com/ethereum)。
+以太坊的项目介绍见[以太坊官网](https://ethereum.org)，代码托管在 [GitHub 的 Ethereum 组织](https://github.com/ethereum)。
 
 ### 以太坊项目简史
 

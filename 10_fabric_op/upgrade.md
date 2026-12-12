@@ -98,6 +98,6 @@ $ fabric-ca-client getcacert -u https://<fabric-ca-server>:7054 --tls.certfiles 
 
 包括 CouchDB 等第三方组件，升级之前最好备份数据文件。
 
-CouchDB 版本自 1.x 版本可以很容易升级到高版本，具体操作可以参考项目文档：https://docs.couchdb.org/en/stable/install/upgrading.html。
+从 CouchDB 1.x 升级到更高版本时，可以按 [CouchDB 升级指南](https://docs.couchdb.org/en/stable/install/upgrading.html)操作。
 
 如果网络仍停留在 Kafka 排序服务上，更稳妥的做法不是继续升级 Kafka，而是尽快按照官方迁移文档转向 Raft，再继续进行 Fabric 主版本升级。

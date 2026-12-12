@@ -6,7 +6,7 @@
 
 超级账本项目受到 Linux 基金会的支持，采用 Linux Foundation ID（LF ID）作为社区唯一的 ID。
 
-个人申请 ID 是完全免费的。可以到 https://identity.linuxfoundation.org/ 进行注册。
+个人可以免费[注册 Linux Foundation ID](https://identity.linuxfoundation.org/)。
 
 用户使用该 ID 可访问 Linux Foundation 相关社区资源。Hyperledger 的协作工具已经迁移，当前问题跟踪和代码协作以 GitHub 为主，实时交流入口以 Hyperledger Discord 为主；Jira、RocketChat 仅作为历史工具理解。
 
@@ -16,7 +16,7 @@
 
 Hyperledger 早期使用 Jira 管理任务和事项。当前开发应优先查看对应项目的 GitHub 仓库、Issues 和 Pull Requests。
 
-社区组织入口可从 <https://github.com/hyperledger> 开始，再进入具体项目仓库查看当前事项。
+从 [Hyperledger 的 GitHub 组织页面](https://github.com/hyperledger)进入具体项目仓库，即可查看当前事项。
 
 登录 GitHub 后，可以在具体项目的 Issues 页面搜索、认领或创建 bug、task、improvement 等事项。
 
@@ -42,7 +42,7 @@ GitHub 是全球最大的开源代码管理仓库服务，微软公司于 2018 �
 
 Discord 支持网页、桌面端和移动端，可用于项目讨论、工作组沟通和新人提问。
 
-当前入口仍可从 <https://chat.hyperledger.org/> 进入，它会指向 Hyperledger Discord。加入后可以选择感兴趣项目的频道。
+加入 [Hyperledger Discord](https://chat.hyperledger.org/) 后，可以选择感兴趣的项目频道。
 
 通常，每个项目或工作组会有对应频道，频道名称和规则以 Discord 服务器当前配置为准。
 
@@ -52,7 +52,7 @@ Discord 支持网页、桌面端和移动端，可用于项目讨论、工作组
 
 例如，大中华区技术工作组的频道为 `twg-china@lists.hyperledger.org`。
 
-用户可在 https://lists.lfdecentralizedtrust.org/g/main/subgroups 看到社区已有的邮件列表并选择加入。
+用户可浏览[社区邮件列表](https://lists.lfdecentralizedtrust.org/g/main/subgroups)，选择感兴趣的列表加入。
 
 ### 提问的智慧
 

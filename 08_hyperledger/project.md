@@ -31,7 +31,7 @@ LFDT 当前治理文件中，项目正式生命周期包括孵化（Incubation�
 
 ![Hyperledger Fabric 项目](_images/fabric.png)
 
-作为最早加入到超级账本项目中的顶级项目，Fabric 由 IBM、DAH 等企业于 2015 年底联合贡献到社区。项目在 GitHub 上地址为 https://github.com/hyperledger/fabric。
+作为最早加入到超级账本项目中的顶级项目，[Fabric](https://github.com/hyperledger/fabric) 由 IBM、DAH 等企业于 2015 年底联合贡献到社区。
 
 该项目的定位是面向企业的分布式账本平台，其创新地引入了权限管理支持，设计上支持可插拔、可扩展，是首个面向联盟链场景的开源项目。
 
@@ -45,7 +45,7 @@ Fabric 是 LFDT/Hyperledger 已毕业项目。官方文档将 Fabric 2.5.x 标�
 
 ![Hyperledger Sawtooth 项目](_images/sawtooth.png)
 
-Sawtooth 项目由 Intel 等企业于 2016 年 4 月提交到社区，包括 sawtooth-core、sawtooth-supply-chain、sawtooth-marketplace、sawtooth-seth、sawtooth-next-directory、sawtooth-explorer 等数十个子项目。核心代码在 GitHub 上地址为 https://github.com/hyperledger-archives/sawtooth-core。
+[Sawtooth](https://github.com/hyperledger-archives/sawtooth-core) 项目由 Intel 等企业于 2016 年 4 月提交到社区，包括 sawtooth-core、sawtooth-supply-chain、sawtooth-marketplace、sawtooth-seth、sawtooth-next-directory、sawtooth-explorer 等数十个子项目。
 
 该项目的定位也是分布式账本平台，基于 Python 语言实现。项目已归档，停止在 Hyperledger 社区内继续活跃维护，历史核心项目的贡献者超过 70 人，提交次数超过 8000 次。
 
@@ -57,7 +57,7 @@ Sawtooth 项目利用 Intel 芯片的专属功能，实现了低功耗的 Proof 
 
 ![Hyperledger Iroha 项目](_images/iroha.png)
 
-Iroha 项目由 Soramitsu 等企业于 2016 年 10 月提交到社区，包括 iroha、iroha-android、iroha-ios、iroha-python、iroha-javascript 等子项目。核心代码在 GitHub 上地址为 https://github.com/hyperledger-iroha/iroha。
+[Iroha](https://github.com/hyperledger-iroha/iroha) 项目由 Soramitsu 等企业于 2016 年 10 月提交到社区，包括 iroha、iroha-android、iroha-ios、iroha-python、iroha-javascript 等子项目。
 
 该项目的定位是分布式账本平台框架，基于 C++ 语言实现。LFDT 项目目录将 Iroha 标记为已毕业项目，贡献者超过 50 人，提交次数已经超过 7000 次。
 
@@ -69,7 +69,7 @@ Iroha 项目在设计上类似 Fabric，同时提供了基于 C++ 的区块链�
 
 ![Hyperledger Explorer 项目](_images/explorer.png)
 
-Explorer 项目由 Intel、DTCC、IBM 等企业于 2016 年 8 月提交到社区。历史核心代码当前重定向到 https://github.com/hyperledger-labs/blockchain-explorer，仓库已归档为只读状态。
+Explorer 项目由 Intel、DTCC、IBM 等企业于 2016 年 8 月提交到社区。原仓库现已重定向到 [Blockchain Explorer 归档库](https://github.com/hyperledger-labs/blockchain-explorer)，仅供只读访问。
 
 该项目的定位是区块链平台的浏览器，基于 Node.js 语言实现，提供 Web 操作界面。用户可以使用它来快速查看底层区块链平台的运行信息，如区块个数、交易情况、网络状况等。
 
@@ -79,7 +79,7 @@ Explorer 项目由 Intel、DTCC、IBM 等企业于 2016 年 8 月提交到社区
 
 ![Hyperledger Cello 项目](_images/cello.png)
 
-Cello 项目由笔者领导的技术团队于 2017 年 1 月贡献到社区。GitHub 上当前核心仓库地址为 https://github.com/hyperledger-cello/cello；历史数据分析仓库已重定向到 https://github.com/hyperledger-cello/cello-analytics 并处于归档只读状态。
+[Cello](https://github.com/hyperledger-cello/cello) 项目由笔者领导的技术团队于 2017 年 1 月贡献到社区。历史数据分析仓库已重定向到 [cello-analytics](https://github.com/hyperledger-cello/cello-analytics)，现已归档，只供查阅。
 
 该项目的定位为区块链网络的操作系统，实现区块链网络自动化部署，以及对区块链网络的运行时管理。使用 Cello，可以让区块链应用人员专注到应用开发，而无需关心底层平台的管理和维护。已有一些企业基于 Cello 项目代码构建了区块链即服务（Blockchain-as-a-Service）平台。
 
@@ -111,7 +111,7 @@ Composer 项目由 IBM 团队于 2017 年 3 月底贡献到社区，试图提供
 
 ![Hyperledger Burrow 项目](_images/burrow.png)
 
-Burrow 项目由 Monax、Intel 等企业于 2017 年 4 月提交到社区。核心代码在 GitHub 上地址为 https://github.com/hyperledger-archives/burrow（项目已被归档，原地址已重定向至归档库）。
+Burrow 项目由 Monax、Intel 等企业于 2017 年 4 月提交到社区。项目已归档，原地址已重定向至 [Burrow 归档库](https://github.com/hyperledger-archives/burrow)。
 
 该项目的前身为 eris-db，基于 Go 语言实现的以太坊虚拟机，目前贡献者超过 20 人，提交次数已经超过 2000 次。
 
@@ -123,7 +123,7 @@ Burrow 项目提供了支持以太坊虚拟机的智能合约区块链平台，�
 
 ![Hyperledger Quilt 项目](_images/quilt.png)
 
-Quilt 项目由 NTT、Ripple 等企业于 2017 年 10 月提交到社区。核心代码在 GitHub 上地址为 https://github.com/hyperledger-archives/quilt。
+[Quilt](https://github.com/hyperledger-archives/quilt) 项目由 NTT、Ripple 等企业于 2017 年 10 月提交到社区。
 
 Quilt 项目前身为 W3C 支持的 Interledger 协议的 Java 实现，主要试图为转账服务提供跨多个区块链平台的支持。项目已归档（仓库迁至 hyperledger-archives，2022 年后停止更新），历史贡献者超过 10 人，提交次数超过 100 次。
 
@@ -133,7 +133,7 @@ Quilt 项目前身为 W3C 支持的 Interledger 协议的 Java 实现，主要�
 
 ![Hyperledger Caliper 项目](_images/caliper.png)
 
-Caliper 项目由华为于 2018 年 3 月提交到社区。核心代码在 GitHub 上地址为 https://github.com/hyperledger-caliper/caliper。
+[Caliper](https://github.com/hyperledger-caliper/caliper) 项目由华为于 2018 年 3 月提交到社区。
 
 Caliper 项目希望能为评测区块链的性能（包括吞吐、延迟、资源使用率等）提供统一的工具套装，主要基于 Node.js 语言实现，支持对 Fabric、Sawtooth、Burrow 等项目进行性能测试。目前贡献者超过 20 人，提交次数超过 400 次。
 
@@ -143,7 +143,7 @@ Caliper 项目希望能为评测区块链的性能（包括吞吐、延迟、资
 
 ![Hyperledger Ursa 项目](_images/ursa.png)
 
-Ursa 项目前身为加密实现库项目，由 Fujitsu、Sovrin、Intel、DFINITY、State Street、IBM、Bitwise IO 等企业的开发者于 2018 年 11 月正式贡献到社区。核心代码在 GitHub 上地址为 https://github.com/hyperledger-archives/ursa。
+[Ursa](https://github.com/hyperledger-archives/ursa) 项目前身为加密实现库项目，由 Fujitsu、Sovrin、Intel、DFINITY、State Street、IBM、Bitwise IO 等企业的开发者于 2018 年 11 月正式贡献到社区。
 
 Ursa 项目曾经提供一套方便、安全的密码学软件库（包括加解密、零知识证明等），为实现区块链平台实现提供便利。主要基于 Rust 语言实现，包括两个子组件（基础密码实现库 Base Crypto 和零知识证明库 Z-Mix）。参与贡献者超过 10 人，提交次数超过 400 次。项目已于 2023 年 4 月停止维护。
 
@@ -153,7 +153,7 @@ Ursa 项目曾经提供一套方便、安全的密码学软件库（包括加解
 
 ![Hyperledger Grid 项目](_images/grid.png)
 
-Grid 项目由 Cargill、Intel 和 Bitwise IO 公司于 2018 年 12 月提交到社区。核心代码在 GitHub 上地址为 https://github.com/hyperledger-archives/grid。
+[Grid](https://github.com/hyperledger-archives/grid) 项目由 Cargill、Intel 和 Bitwise IO 公司于 2018 年 12 月提交到社区。
 
 Grid 项目为开发基于区块链的供应链场景应用提供框架支持和参考实现，包括智能合约、数据模型、领域模型、样例应用等。
 主要基于 Rust 语言实现，并使用 Sabre（基于 WebAssembly/WASM 的智能合约引擎）来运行智能合约。项目已归档（仓库迁至 hyperledger-archives），历史贡献者超过 40 人，提交次数超过 5000 次。
@@ -164,7 +164,7 @@ Grid 项目为开发基于区块链的供应链场景应用提供框架支持和
 
 ![Hyperledger Transact 项目](_images/transact.png)
 
-Transact 项目由 Bitwise IO、Cargill、Intel、IBM、HACERA 等公司于 2019 年 5 月提交到社区。核心代码在 GitHub 上地址为 https://github.com/hyperledger-archives/transact。
+[Transact](https://github.com/hyperledger-archives/transact) 项目由 Bitwise IO、Cargill、Intel、IBM、HACERA 等公司于 2019 年 5 月提交到社区。
 
 Transact 项目为区块链提供交易执行的平台和代码库，其他的框架性项目可以基于 Transact 来管理交易的执行过程和状态。Transact 项目试图打造一个通用的智能合约引擎来支持包括 EVM、WebAssembly 等合约的运行。目前包括 transact、transact-rfcs、transact-contrib 等子项目。
 
@@ -174,7 +174,7 @@ Transact 项目为区块链提供交易执行的平台和代码库，其他的�
 
 ![Hyperledger Aries 项目](_images/aries.png)
 
-Aries 项目由 Sovrin、C3I 和 Evernym 等公司于 2019 年 5 月提交到社区。项目官方页面为 https://www.lfdecentralizedtrust.org/projects/aries。
+[Aries](https://www.lfdecentralizedtrust.org/projects/aries) 项目由 Sovrin、C3I 和 Evernym 等公司于 2019 年 5 月提交到社区。
 
 Aries 项目已归档。官方页面说明，原 Aries 生态的核心组件已经迁移到 ACA-Py、Bifold Wallet、Credo-TS、VCX、DIF Aries RFCs、Aries Agent Test Harness 以及若干 LFDT Labs 仓库中，使用者应直接跟踪这些新位置。
 
@@ -184,7 +184,7 @@ Aries 项目已归档。官方页面说明，原 Aries 生态的核心组件已�
 
 ![Hyperledger Besu 项目](_images/besu.png)
 
-* Besu 项目由 Consensys、Hacera、JPM 和 Redhat 等公司于 2019 年 8 月正式贡献到社区。核心代码在 GitHub 上地址为 https://github.com/besu-eth/besu。
+* [Besu](https://github.com/besu-eth/besu) 项目由 Consensys、Hacera、JPM 和 Redhat 等公司于 2019 年 8 月正式贡献到社区。
 
 Besu 提供对以太坊协议的支持，由 Java 实现。
 
@@ -194,6 +194,6 @@ Besu 提供对以太坊协议的支持，由 Java 实现。
 
 ![Hyperledger Avalon 项目](_images/avalon.png)
 
-* Avalon 项目由 Intel、IEX、IBM 和 Consensys 等公司于 2019 年 9 月正式贡献到社区。主要提供链下的安全计算支持，重点考虑了安全性和可扩展性。项目核心代码在 https://github.com/hyperledger-archives/avalon。
+* [Avalon](https://github.com/hyperledger-archives/avalon) 项目由 Intel、IEX、IBM 和 Consensys 等公司于 2019 年 9 月正式贡献到社区。主要提供链下的安全计算支持，重点考虑了安全性和可扩展性。
 
 项目的邮件列表地址为 avalon@lists.hyperledger.org。
