@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="663" viewBox="0 0 900 663" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title">
+  <title id="title">Three Raft orderers and four peers in two organizations</title>
+  <rect x="0" y="0" width="900" height="663" rx="0" fill="#fff" stroke="none" stroke-width="1.6"/>
+  <rect x="26" y="237" width="848" height="277" rx="10" fill="#f4f6fa" stroke="none" stroke-width="1.6"/>
+  <rect x="71" y="272" width="320" height="214" rx="10" fill="#fff" stroke="#bed0df" stroke-width="1.6"/>
+  <rect x="509" y="272" width="320" height="214" rx="10" fill="#fff" stroke="#bed0df" stroke-width="1.6"/>
+  <path d="M340.5 112 L304.1 94" stroke="#245aa5" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 6"/>
+  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(296 90) rotate(-153.69)" fill="#245aa5"/>
+  <path d="M340.5 112 L376.9 130" stroke="#245aa5" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 6"/>
+  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(385 134) rotate(26.31)" fill="#245aa5"/>
+  <path d="M299 258 L236.8 312.1" stroke="#08786f" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(230 318) rotate(138.99)" fill="#08786f"/>
+  <path d="M299 258 L361.2 203.9" stroke="#08786f" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(368 198) rotate(-41.01)" fill="#08786f"/>
+  <path d="M231 389.5 L231 381" stroke="#08786f" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 6"/>
+  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(231 372) rotate(-90.00)" fill="#08786f"/>
+  <path d="M231 389.5 L231 398" stroke="#08786f" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 6"/>
+  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(231 407) rotate(90.00)" fill="#08786f"/>
+  <path d="M350 562 L238.5 491.7" stroke="#475e76" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 6"/>
+  <path d="M0 0 L-11.8 5.3100000000000005 V-5.3100000000000005 Z" transform="translate(231 487) rotate(-147.78)" fill="#475e76"/>
+  <path d="M450 389.5 L353.9 372.6" stroke="#475e76" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 6"/>
+  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(345 371) rotate(-170.01)" fill="#475e76"/>
+  <path d="M450 389.5 L546.1 406.4" stroke="#475e76" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 6"/>
+  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(555 408) rotate(9.99)" fill="#475e76"/>
+  <path d="M559.5 112 L595.9 94" stroke="#245aa5" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 6"/>
+  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(604 90) rotate(-26.31)" fill="#245aa5"/>
+  <path d="M559.5 112 L523.1 130" stroke="#245aa5" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 6"/>
+  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(515 134) rotate(153.69)" fill="#245aa5"/>
+  <path d="M601 258 L663.2 312.1" stroke="#08786f" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(670 318) rotate(41.01)" fill="#08786f"/>
+  <path d="M601 258 L538.8 203.9" stroke="#08786f" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(532 198) rotate(-138.99)" fill="#08786f"/>
+  <path d="M669 389.5 L669 381" stroke="#08786f" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 6"/>
+  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(669 372) rotate(-90.00)" fill="#08786f"/>
+  <path d="M669 389.5 L669 398" stroke="#08786f" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 6"/>
+  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(669 407) rotate(90.00)" fill="#08786f"/>
+  <path d="M550 562 L661.5 491.7" stroke="#475e76" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 6"/>
+  <path d="M0 0 L-11.8 5.3100000000000005 V-5.3100000000000005 Z" transform="translate(669 487) rotate(-32.22)" fill="#475e76"/>
+  <path d="M450 389.5 L546.1 372.6" stroke="#475e76" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 6"/>
+  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(555 371) rotate(-9.99)" fill="#475e76"/>
+  <path d="M450 389.5 L353.9 406.4" stroke="#475e76" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 6"/>
+  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(345 408) rotate(170.01)" fill="#475e76"/>
+  <path d="M450 58 L344 58" stroke="#245aa5" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 6"/>
+  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(335 58) rotate(180.00)" fill="#245aa5"/>
+  <path d="M450 58 L556 58" stroke="#245aa5" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 6"/>
+  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(565 58) rotate(0.00)" fill="#245aa5"/>
+  <path d="M450 345 L355 345" stroke="#08786f" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 6"/>
+  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(346 345) rotate(180.00)" fill="#08786f"/>
+  <path d="M450 345 L545 345" stroke="#08786f" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 6"/>
+  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(554 345) rotate(0.00)" fill="#08786f"/>
+  <path d="M450 434 L355 434" stroke="#08786f" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 6"/>
+  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(346 434) rotate(180.00)" fill="#08786f"/>
+  <path d="M450 434 L545 434" stroke="#08786f" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 6"/>
+  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(554 434) rotate(0.00)" fill="#08786f"/>
+  <path d="M450 562 L450 206.8" stroke="#475e76" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 6"/>
+  <path d="M0 0 L-11.8 5.3100000000000005 V-5.3100000000000005 Z" transform="translate(450 198) rotate(-90.00)" fill="#475e76"/>
+  <rect x="341" y="476" width="218" height="34" rx="0" fill="#f4f6fa" stroke="none" stroke-width="1.6"/>
+  <text x="450" y="500.2" font-size="21" font-weight="700" fill="#475e76" text-anchor="middle">businesschannel</text>
+  <rect x="127.5" y="27" width="207" height="62" rx="10" fill="#edf4ff" stroke="#245aa5" stroke-width="1.6"/>
+  <text x="231" y="65.6" font-size="22" font-weight="600" fill="#245aa5" text-anchor="middle">orderer1</text>
+  <text x="150" y="302.6" font-size="19" font-weight="700" fill="#08786f" text-anchor="middle">Org1</text>
+  <rect x="117" y="318.5" width="228" height="53" rx="10" fill="#e7f7f3" stroke="#08786f" stroke-width="1.6"/>
+  <text x="231" y="352.6" font-size="22" font-weight="600" fill="#08786f" text-anchor="middle">peer0.org1</text>
+  <rect x="117" y="407.5" width="228" height="53" rx="10" fill="#e7f7f3" stroke="#08786f" stroke-width="1.6"/>
+  <text x="231" y="441.6" font-size="22" font-weight="600" fill="#08786f" text-anchor="middle">peer1.org1</text>
+  <rect x="565.5" y="27" width="207" height="62" rx="10" fill="#edf4ff" stroke="#245aa5" stroke-width="1.6"/>
+  <text x="669" y="65.6" font-size="22" font-weight="600" fill="#245aa5" text-anchor="middle">orderer2</text>
+  <text x="750" y="302.6" font-size="19" font-weight="700" fill="#08786f" text-anchor="middle">Org2</text>
+  <rect x="555" y="318.5" width="228" height="53" rx="10" fill="#e7f7f3" stroke="#08786f" stroke-width="1.6"/>
+  <text x="669" y="352.6" font-size="22" font-weight="600" fill="#08786f" text-anchor="middle">peer0.org2</text>
+  <rect x="555" y="407.5" width="228" height="53" rx="10" fill="#e7f7f3" stroke="#08786f" stroke-width="1.6"/>
+  <text x="669" y="441.6" font-size="22" font-weight="600" fill="#08786f" text-anchor="middle">peer1.org2</text>
+  <rect x="346.5" y="135" width="207" height="62" rx="10" fill="#edf4ff" stroke="#245aa5" stroke-width="1.6"/>
+  <text x="450" y="173.6" font-size="22" font-weight="600" fill="#245aa5" text-anchor="middle">orderer0</text>
+  <rect x="338" y="563" width="224" height="66" rx="10" fill="#162f49" stroke="#162f49" stroke-width="1.6"/>
+  <text x="450" y="603.9" font-size="23" font-weight="700" fill="#fff" text-anchor="middle">Client</text>
+</svg>

@@ -12,7 +12,7 @@ Different keys can map to the same index. A hash table resolves these collisions
 
 ### More Efficient Lookups with Bloom Filters
 
-![Bloom filter](_images/bloom_filter.png)
+![Bloom filter](_images/bloom_filter.svg)
 
 *In the diagram, three hash functions map one item to three positions in a bit array. Inserting the item sets those bits to 1.*
 

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="430" viewBox="0 0 900 430" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title">
+  <title id="title">Design 2. A distributed ledger with digest verification</title>
+  <rect x="0" y="0" width="900" height="430" rx="0" fill="#fff" stroke="none" stroke-width="1.6"/>
+  <text x="302" y="46.6" font-size="25" font-weight="700" fill="#162f49" text-anchor="middle">Ledger entries</text>
+  <text x="771" y="46.6" font-size="25" font-weight="700" fill="#162f49" text-anchor="middle">Participants</text>
+  <rect x="32" y="79" width="34" height="130" rx="4" fill="#245aa5" stroke="none" stroke-width="1.6"/>
+  <rect x="83" y="79" width="34" height="130" rx="4" fill="#08786f" stroke="none" stroke-width="1.6"/>
+  <rect x="134" y="79" width="34" height="130" rx="4" fill="#a23738" stroke="none" stroke-width="1.6"/>
+  <rect x="185" y="79" width="34" height="130" rx="4" fill="#984f0e" stroke="none" stroke-width="1.6"/>
+  <rect x="236" y="79" width="34" height="130" rx="4" fill="#08786f" stroke="none" stroke-width="1.6"/>
+  <rect x="287" y="79" width="34" height="130" rx="4" fill="#245aa5" stroke="none" stroke-width="1.6"/>
+  <rect x="338" y="79" width="34" height="130" rx="4" fill="#245aa5" stroke="none" stroke-width="1.6"/>
+  <rect x="389" y="79" width="34" height="130" rx="4" fill="#a23738" stroke="none" stroke-width="1.6"/>
+  <rect x="440" y="79" width="34" height="130" rx="4" fill="#984f0e" stroke="none" stroke-width="1.6"/>
+  <rect x="491" y="79" width="34" height="130" rx="4" fill="#a23738" stroke="none" stroke-width="1.6"/>
+  <rect x="542" y="79" width="34" height="130" rx="4" fill="#245aa5" stroke="none" stroke-width="1.6"/>
+  <circle cx="766" cy="79" r="16" fill="#245aa5" stroke="none" stroke-width="2"/>
+  <path d="M740 79 L618.2 100.4" stroke="#245aa5" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(609 102) rotate(170.04)" fill="#245aa5"/>
+  <circle cx="766" cy="123" r="16" fill="#08786f" stroke="none" stroke-width="2"/>
+  <path d="M740 123 L618.4 130.4" stroke="#08786f" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(609 131) rotate(176.51)" fill="#08786f"/>
+  <circle cx="766" cy="167" r="16" fill="#984f0e" stroke="none" stroke-width="2"/>
+  <path d="M740 167 L618.4 160.5" stroke="#984f0e" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(609 160) rotate(-176.94)" fill="#984f0e"/>
+  <circle cx="766" cy="211" r="16" fill="#a23738" stroke="none" stroke-width="2"/>
+  <path d="M740 211 L618.2 190.6" stroke="#a23738" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(609 189) rotate(-170.47)" fill="#a23738"/>
+  <path d="M32 248 L32 264" stroke="#475e76" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M219 248 L219 264" stroke="#475e76" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M219 256 L41.4 256" stroke="#984f0e" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(32 256) rotate(180.00)" fill="#984f0e"/>
+  <text x="125.5" y="286.2" font-size="21" font-weight="700" fill="#984f0e" text-anchor="middle">Digest 1</text>
+  <path d="M32 315 L32 331" stroke="#475e76" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M423 315 L423 331" stroke="#475e76" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M423 323 L41.4 323" stroke="#984f0e" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(32 323) rotate(180.00)" fill="#984f0e"/>
+  <text x="227.5" y="353.2" font-size="21" font-weight="700" fill="#984f0e" text-anchor="middle">Digest 2</text>
+  <path d="M32 382 L32 398" stroke="#475e76" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M576 382 L576 398" stroke="#475e76" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M576 390 L41.4 390" stroke="#984f0e" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(32 390) rotate(180.00)" fill="#984f0e"/>
+  <text x="304" y="420.2" font-size="21" font-weight="700" fill="#984f0e" text-anchor="middle">Digest 3</text>
+  <text x="745" y="295.9" font-size="22" font-weight="400" fill="#162f49" text-anchor="middle">Hash the entire</text>
+  <text x="745" y="323.2" font-size="22" font-weight="400" fill="#162f49" text-anchor="middle">history each time.</text>
+</svg>

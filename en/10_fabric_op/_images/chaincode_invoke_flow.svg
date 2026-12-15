@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="885" viewBox="0 0 1100 885" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title">
+  <title id="title">Invoking chaincode and submitting a transaction</title>
+  <rect x="0" y="0" width="1100" height="885" rx="0" fill="#fff" stroke="none" stroke-width="1.6"/>
+  <rect x="16" y="8.5" width="438" height="55" rx="10" fill="#162f49" stroke="#162f49" stroke-width="1.6"/>
+  <text x="235" y="43.9" font-size="23" font-weight="700" fill="#fff" text-anchor="middle">Messages</text>
+  <rect x="16" y="84" width="438" height="259" rx="11" fill="#edf4ff" stroke="none" stroke-width="1.6"/>
+  <rect x="16" y="84" width="5" height="259" rx="2" fill="#245aa5" stroke="none" stroke-width="1.6"/>
+  <text x="37" y="119.6" font-size="22" font-weight="700" fill="#245aa5" text-anchor="start">Client → peer</text>
+  <text x="37" y="203.2" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">ProcessProposal(SignedProposal)</text>
+  <text x="37" y="229.2" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">ENDORSER_TRANSACTION</text>
+  <text x="37" y="255.3" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Application chaincode ID</text>
+  <text x="37" y="281.3" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Channel ID and invocation arguments</text>
+  <path d="M235 346 L235 358.6" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(235 368) rotate(90.00)" fill="#475e76"/>
+  <rect x="16" y="371" width="438" height="259" rx="11" fill="#e7f7f3" stroke="none" stroke-width="1.6"/>
+  <rect x="16" y="371" width="5" height="259" rx="2" fill="#08786f" stroke="none" stroke-width="1.6"/>
+  <text x="37" y="406.6" font-size="22" font-weight="700" fill="#08786f" text-anchor="start">Peer → client</text>
+  <text x="37" y="490.2" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">ProposalResponse</text>
+  <text x="37" y="516.2" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Version: int32 · Timestamp: *Timestamp</text>
+  <text x="37" y="542.3" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Response: *Response · Payload: []byte</text>
+  <text x="37" y="568.3" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Endorsement: *Endorsement</text>
+  <path d="M235 633 L235 645.6" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(235 655) rotate(90.00)" fill="#475e76"/>
+  <rect x="16" y="658" width="438" height="207" rx="11" fill="#edf4ff" stroke="none" stroke-width="1.6"/>
+  <rect x="16" y="658" width="5" height="207" rx="2" fill="#245aa5" stroke="none" stroke-width="1.6"/>
+  <text x="37" y="693.6" font-size="22" font-weight="700" fill="#245aa5" text-anchor="start">Client → orderer</text>
+  <text x="37" y="777.2" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Broadcast(signed Envelope)</text>
+  <text x="37" y="803.3" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Header and transaction payload</text>
+  <rect x="484" y="8.5" width="600" height="55" rx="10" fill="#162f49" stroke="#162f49" stroke-width="1.6"/>
+  <text x="784" y="43.9" font-size="23" font-weight="700" fill="#fff" text-anchor="middle">Processing</text>
+  <rect x="484" y="84" width="600" height="107" rx="11" fill="#edf4ff" stroke="none" stroke-width="1.6"/>
+  <rect x="484" y="84" width="5" height="107" rx="2" fill="#245aa5" stroke="none" stroke-width="1.6"/>
+  <text x="505" y="119.6" font-size="22" font-weight="700" fill="#245aa5" text-anchor="start">Build the invocation specification</text>
+  <text x="505" y="153.2" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Set the target chaincode and arguments in</text>
+  <text x="505" y="179.3" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">ChaincodeSpec. Create a ChaincodeInvocationSpec.</text>
+  <path d="M784 194 L784 206.6" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(784 216) rotate(90.00)" fill="#475e76"/>
+  <rect x="484" y="219" width="600" height="107" rx="11" fill="#edf4ff" stroke="none" stroke-width="1.6"/>
+  <rect x="484" y="219" width="5" height="107" rx="2" fill="#245aa5" stroke="none" stroke-width="1.6"/>
+  <text x="505" y="254.6" font-size="22" font-weight="700" fill="#245aa5" text-anchor="start">Sign the proposal</text>
+  <text x="505" y="288.2" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Use the ENDORSER_TRANSACTION header.</text>
+  <text x="505" y="314.3" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Send the proposal to the endorsing peers.</text>
+  <path d="M784 329 L784 341.6" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(784 351) rotate(90.00)" fill="#475e76"/>
+  <rect x="484" y="354" width="294" height="107" rx="11" fill="#e7f7f3" stroke="none" stroke-width="1.6"/>
+  <rect x="484" y="354" width="5" height="107" rx="2" fill="#08786f" stroke="none" stroke-width="1.6"/>
+  <text x="631" y="389.2" font-size="21" font-weight="700" fill="#08786f" text-anchor="middle">Query</text>
+  <text x="631" y="423.5" font-size="20" font-weight="400" fill="#162f49" text-anchor="middle">Return the result.</text>
+  <text x="631" y="448.3" font-size="20" font-weight="400" fill="#162f49" text-anchor="middle">No ordering is needed.</text>
+  <rect x="790" y="354" width="294" height="107" rx="11" fill="#edf4ff" stroke="none" stroke-width="1.6"/>
+  <rect x="790" y="354" width="5" height="107" rx="2" fill="#245aa5" stroke="none" stroke-width="1.6"/>
+  <text x="937" y="389.2" font-size="21" font-weight="700" fill="#245aa5" text-anchor="middle">Invoke</text>
+  <text x="937" y="423.5" font-size="20" font-weight="400" fill="#162f49" text-anchor="middle">Continue with the</text>
+  <text x="937" y="448.3" font-size="20" font-weight="400" fill="#162f49" text-anchor="middle">endorsement checks.</text>
+  <path d="M934 464 L934 476.6" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(934 486) rotate(90.00)" fill="#475e76"/>
+  <rect x="484" y="489" width="600" height="107" rx="11" fill="#fff4df" stroke="none" stroke-width="1.6"/>
+  <rect x="484" y="489" width="5" height="107" rx="2" fill="#984f0e" stroke="none" stroke-width="1.6"/>
+  <text x="505" y="524.6" font-size="22" font-weight="700" fill="#984f0e" text-anchor="start">Compare response payloads</text>
+  <text x="505" y="558.2" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">If any differ, return an error. Otherwise, combine</text>
+  <text x="505" y="584.3" font-size="20" font-weight="400" fill="#162f49" text-anchor="start">the payload and endorsements in ChaincodeEndorsedAction.</text>
+  <path d="M784 599 L784 611.6" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(784 621) rotate(90.00)" fill="#475e76"/>
+  <rect x="484" y="624" width="600" height="107" rx="11" fill="#edf4ff" stroke="none" stroke-width="1.6"/>
+  <rect x="484" y="624" width="5" height="107" rx="2" fill="#245aa5" stroke="none" stroke-width="1.6"/>
+  <text x="505" y="659.6" font-size="22" font-weight="700" fill="#245aa5" text-anchor="start">Assemble the transaction</text>
+  <text x="505" y="693.2" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Combine the endorsed action and proposal payload</text>
+  <text x="505" y="719.3" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">in ChaincodeActionPayload. Build the Transaction.</text>
+  <path d="M784 734 L784 746.6" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(784 756) rotate(90.00)" fill="#475e76"/>
+  <rect x="484" y="759" width="600" height="107" rx="11" fill="#e7f7f3" stroke="none" stroke-width="1.6"/>
+  <rect x="484" y="759" width="5" height="107" rx="2" fill="#08786f" stroke="none" stroke-width="1.6"/>
+  <text x="505" y="794.6" font-size="22" font-weight="700" fill="#08786f" text-anchor="start">Submit to the orderer</text>
+  <text x="505" y="828.2" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Wrap the transaction and proposal header in an</text>
+  <text x="505" y="854.3" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Envelope, sign it and call Broadcast().</text>
+</svg>

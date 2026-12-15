@@ -42,6 +42,6 @@ The following financial institutions and technology firms are among those that h
 
 Blockchains allow large numbers of participants to share records directly. The potential uses extend to exchanges of information, credit, and assets such as money, securities, patents, copyrights, digital goods, and physical property. Establishing where a blockchain offers a practical advantage takes time and careful testing.
 
-![Types of exchange that blockchains may support](_images/application_circle.png)
+![Types of exchange that blockchains may support](_images/application_circle.svg)
 
 Later chapters examine these applications through case studies.

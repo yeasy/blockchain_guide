@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="954" height="604" viewBox="0 0 954 604" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title">
+  <title id="title">Historical classification of Hyperledger projects</title>
+  <rect x="0" y="0" width="954" height="604" rx="0" fill="#fff" stroke="none" stroke-width="1.6"/>
+  <rect x="23" y="23.5" width="284" height="63" rx="10" fill="#245aa5" stroke="#245aa5" stroke-width="1.6"/>
+  <text x="165" y="63.3" font-size="24" font-weight="700" fill="#fff" text-anchor="middle">Frameworks</text>
+  <rect x="23" y="112" width="284" height="52" rx="10" fill="#edf4ff" stroke="#245aa5" stroke-width="1.6"/>
+  <text x="165" y="145.9" font-size="23" font-weight="500" fill="#245aa5" text-anchor="middle">Fabric</text>
+  <rect x="23" y="180" width="284" height="52" rx="10" fill="#edf4ff" stroke="#245aa5" stroke-width="1.6"/>
+  <text x="165" y="213.9" font-size="23" font-weight="500" fill="#245aa5" text-anchor="middle">Indy</text>
+  <rect x="23" y="248" width="284" height="52" rx="10" fill="#edf4ff" stroke="#245aa5" stroke-width="1.6"/>
+  <text x="165" y="281.9" font-size="23" font-weight="500" fill="#245aa5" text-anchor="middle">Iroha</text>
+  <rect x="23" y="316" width="284" height="52" rx="10" fill="#edf4ff" stroke="#245aa5" stroke-width="1.6"/>
+  <text x="165" y="349.9" font-size="23" font-weight="500" fill="#245aa5" text-anchor="middle">Sawtooth</text>
+  <rect x="335" y="23.5" width="284" height="63" rx="10" fill="#08786f" stroke="#08786f" stroke-width="1.6"/>
+  <text x="477" y="63.3" font-size="24" font-weight="700" fill="#fff" text-anchor="middle">Tools</text>
+  <rect x="335" y="112" width="284" height="52" rx="10" fill="#e7f7f3" stroke="#08786f" stroke-width="1.6"/>
+  <text x="477" y="145.9" font-size="23" font-weight="500" fill="#08786f" text-anchor="middle">Avalon</text>
+  <rect x="335" y="180" width="284" height="52" rx="10" fill="#e7f7f3" stroke="#08786f" stroke-width="1.6"/>
+  <text x="477" y="213.9" font-size="23" font-weight="500" fill="#08786f" text-anchor="middle">Besu</text>
+  <rect x="335" y="248" width="284" height="52" rx="10" fill="#e7f7f3" stroke="#08786f" stroke-width="1.6"/>
+  <text x="477" y="281.9" font-size="23" font-weight="500" fill="#08786f" text-anchor="middle">Burrow</text>
+  <rect x="335" y="316" width="284" height="52" rx="10" fill="#e7f7f3" stroke="#08786f" stroke-width="1.6"/>
+  <text x="477" y="349.9" font-size="23" font-weight="500" fill="#08786f" text-anchor="middle">Caliper</text>
+  <rect x="335" y="384" width="284" height="52" rx="10" fill="#e7f7f3" stroke="#08786f" stroke-width="1.6"/>
+  <text x="477" y="417.9" font-size="23" font-weight="500" fill="#08786f" text-anchor="middle">Cello</text>
+  <rect x="335" y="452" width="284" height="52" rx="10" fill="#e7f7f3" stroke="#08786f" stroke-width="1.6"/>
+  <text x="477" y="485.9" font-size="23" font-weight="500" fill="#08786f" text-anchor="middle">Composer</text>
+  <rect x="335" y="520" width="284" height="52" rx="10" fill="#e7f7f3" stroke="#08786f" stroke-width="1.6"/>
+  <text x="477" y="553.9" font-size="23" font-weight="500" fill="#08786f" text-anchor="middle">Explorer</text>
+  <rect x="647" y="23.5" width="284" height="63" rx="10" fill="#984f0e" stroke="#984f0e" stroke-width="1.6"/>
+  <text x="789" y="63.3" font-size="24" font-weight="700" fill="#fff" text-anchor="middle">Libraries</text>
+  <rect x="647" y="112" width="284" height="52" rx="10" fill="#fff4df" stroke="#984f0e" stroke-width="1.6"/>
+  <text x="789" y="145.9" font-size="23" font-weight="500" fill="#984f0e" text-anchor="middle">Aries</text>
+  <rect x="647" y="180" width="284" height="52" rx="10" fill="#fff4df" stroke="#984f0e" stroke-width="1.6"/>
+  <text x="789" y="213.9" font-size="23" font-weight="500" fill="#984f0e" text-anchor="middle">Grid</text>
+  <rect x="647" y="248" width="284" height="52" rx="10" fill="#fff4df" stroke="#984f0e" stroke-width="1.6"/>
+  <text x="789" y="281.9" font-size="23" font-weight="500" fill="#984f0e" text-anchor="middle">Quilt</text>
+  <rect x="647" y="316" width="284" height="52" rx="10" fill="#fff4df" stroke="#984f0e" stroke-width="1.6"/>
+  <text x="789" y="349.9" font-size="23" font-weight="500" fill="#984f0e" text-anchor="middle">Transact</text>
+  <rect x="647" y="384" width="284" height="52" rx="10" fill="#fff4df" stroke="#984f0e" stroke-width="1.6"/>
+  <text x="789" y="417.9" font-size="23" font-weight="500" fill="#984f0e" text-anchor="middle">Ursa</text>
+</svg>

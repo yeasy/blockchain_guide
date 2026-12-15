@@ -15,7 +15,7 @@ The history of bookkeeping falls into four broad periods.
 
 Developments in trade, computing, and data processing shaped each stage of this history.
 
-![The evolution of bookkeeping](_images/ledger_history.png)
+![The evolution of bookkeeping](_images/ledger_history.svg)
 
 ### Stage 1. Single-Entry Ledgers
 

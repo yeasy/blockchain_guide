@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="828" viewBox="0 0 1050 828" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title">
+  <title id="title">Code submission workflow</title>
+  <rect x="0" y="0" width="1050" height="828" rx="0" fill="#fff" stroke="none" stroke-width="1.6"/>
+  <rect x="28" y="22.5" width="376" height="65" rx="10" fill="#edf4ff" stroke="#245aa5" stroke-width="1.6"/>
+  <text x="216" y="62.6" font-size="22" font-weight="600" fill="#245aa5" text-anchor="middle">Claim a GitHub issue</text>
+  <path d="M216 89 L216 113.6" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(216 123) rotate(90.00)" fill="#475e76"/>
+  <rect x="28" y="124.5" width="376" height="65" rx="10" fill="#edf4ff" stroke="#245aa5" stroke-width="1.6"/>
+  <text x="216" y="164.6" font-size="22" font-weight="600" fill="#245aa5" text-anchor="middle">Clone and fork once</text>
+  <path d="M216 191 L216 215.6" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(216 225) rotate(90.00)" fill="#475e76"/>
+  <rect x="28" y="226.5" width="376" height="65" rx="10" fill="#edf4ff" stroke="#245aa5" stroke-width="1.6"/>
+  <text x="216" y="266.6" font-size="22" font-weight="600" fill="#245aa5" text-anchor="middle">Create a branch</text>
+  <path d="M216 293 L216 317.6" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(216 327) rotate(90.00)" fill="#475e76"/>
+  <rect x="28" y="328.5" width="376" height="65" rx="10" fill="#edf4ff" stroke="#245aa5" stroke-width="1.6"/>
+  <text x="216" y="368.6" font-size="22" font-weight="600" fill="#245aa5" text-anchor="middle">Write the patch</text>
+  <path d="M216 395 L216 419.6" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(216 429) rotate(90.00)" fill="#475e76"/>
+  <rect x="28" y="430.5" width="376" height="65" rx="10" fill="#edf4ff" stroke="#245aa5" stroke-width="1.6"/>
+  <text x="216" y="470.6" font-size="22" font-weight="600" fill="#245aa5" text-anchor="middle">Sign off and commit</text>
+  <path d="M216 497 L216 521.6" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(216 531) rotate(90.00)" fill="#475e76"/>
+  <rect x="28" y="532.5" width="376" height="65" rx="10" fill="#edf4ff" stroke="#245aa5" stroke-width="1.6"/>
+  <text x="216" y="572.6" font-size="22" font-weight="600" fill="#245aa5" text-anchor="middle">Push and open a pull request</text>
+  <path d="M216 599 L216 623.6" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(216 633) rotate(90.00)" fill="#475e76"/>
+  <rect x="28" y="634.5" width="376" height="65" rx="10" fill="#fff4df" stroke="#984f0e" stroke-width="1.6"/>
+  <text x="216" y="674.6" font-size="22" font-weight="600" fill="#984f0e" text-anchor="middle">Review approved?</text>
+  <path d="M216 701 L216 725.6" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(216 735) rotate(90.00)" fill="#475e76"/>
+  <rect x="28" y="736.5" width="376" height="65" rx="10" fill="#e7f7f3" stroke="#08786f" stroke-width="1.6"/>
+  <text x="216" y="776.6" font-size="22" font-weight="600" fill="#08786f" text-anchor="middle">Merge the patch</text>
+  <text x="250" y="725.2" font-size="18" font-weight="700" fill="#08786f" text-anchor="middle">Yes</text>
+  <text x="445" y="105.7" font-size="20" font-weight="400" fill="#475e76" text-anchor="start">hub clone https://github.com/hyperledger/&lt;PROJECT&gt;.git</text>
+  <text x="445" y="130.5" font-size="20" font-weight="400" fill="#475e76" text-anchor="start">cd &lt;PROJECT&gt;</text>
+  <text x="445" y="155.3" font-size="20" font-weight="400" fill="#475e76" text-anchor="start">hub fork --remote-name=origin</text>
+  <text x="445" y="180.1" font-size="20" font-weight="400" fill="#475e76" text-anchor="start">git branch master --set-upstream-to origin/master</text>
+  <text x="445" y="266.6" font-size="22" font-weight="400" fill="#162f49" text-anchor="start">git checkout -b issue-xxx</text>
+  <text x="445" y="470.6" font-size="22" font-weight="400" fill="#162f49" text-anchor="start">git commit -a -s</text>
+  <text x="445" y="559.2" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">git push --set-upstream origin issue-xxx</text>
+  <text x="445" y="585.3" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">hub pull-request</text>
+  <path d="M404 667 L572.6 667" stroke="#984f0e" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(582 667) rotate(0.00)" fill="#984f0e"/>
+  <text x="487" y="649.6" font-size="19" font-weight="700" fill="#984f0e" text-anchor="middle">No</text>
+  <rect x="582" y="636.5" width="416" height="61" rx="10" fill="#fff4df" stroke="#984f0e" stroke-width="1.6"/>
+  <text x="790" y="674.6" font-size="22" font-weight="600" fill="#984f0e" text-anchor="middle">Revise the patch</text>
+  <path d="M790 698 L790 725.6" stroke="#984f0e" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(790 735) rotate(90.00)" fill="#984f0e"/>
+  <rect x="582" y="736.5" width="416" height="61" rx="10" fill="#fff4df" stroke="#984f0e" stroke-width="1.6"/>
+  <text x="790" y="774.6" font-size="22" font-weight="600" fill="#984f0e" text-anchor="middle">git add . &amp;&amp; git commit --amend</text>
+  <path d="M998 767 H1024 V565" stroke="#984f0e" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M1024 565 L909.4 565" stroke="#984f0e" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(900 565) rotate(180.00)" fill="#984f0e"/>
+</svg>

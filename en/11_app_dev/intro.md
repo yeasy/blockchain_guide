@@ -2,7 +2,7 @@
 
 A blockchain application typically combines smart contracts deployed on the network with client software that invokes them.
 
-![A client application, certificate authority, smart contract, and ledger](_images/blockchain_application.png)
+![A client application, certificate authority, smart contract, and ledger](_images/blockchain_application.svg)
 
 *The CA issues a certificate to the application. On the user’s behalf, the application invokes a contract and subscribes to ledger updates. The contract reads and writes ledger state.*
 

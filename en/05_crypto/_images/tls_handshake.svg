@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="721" viewBox="0 0 1080 721" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title">
+  <title id="title">TLS handshake and negotiation</title>
+  <rect x="0" y="0" width="1080" height="721" rx="0" fill="#fff" stroke="none" stroke-width="1.6"/>
+  <rect x="138" y="13.5" width="190" height="55" rx="10" fill="#162f49" stroke="#162f49" stroke-width="1.6"/>
+  <text x="233" y="49.3" font-size="24" font-weight="700" fill="#fff" text-anchor="middle">Client</text>
+  <path d="M233 69 L233 695.6" stroke="#162f49" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(233 705) rotate(90.00)" fill="#162f49"/>
+  <rect x="752" y="13.5" width="190" height="55" rx="10" fill="#162f49" stroke="#162f49" stroke-width="1.6"/>
+  <text x="847" y="49.3" font-size="24" font-weight="700" fill="#fff" text-anchor="middle">Server</text>
+  <path d="M847 69 L847 695.6" stroke="#162f49" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(847 705) rotate(90.00)" fill="#162f49"/>
+  <text x="540" y="118.3" font-size="24" font-weight="700" fill="#245aa5" text-anchor="middle">ClientHello</text>
+  <text x="540" y="149.2" font-size="21" font-weight="400" fill="#162f49" text-anchor="middle">R1, supported versions, ciphers and compression</text>
+  <path d="M235 163 L835.5 163" stroke="#245aa5" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.6 5.67 V-5.67 Z" transform="translate(845 163) rotate(0.00)" fill="#245aa5"/>
+  <text x="114" y="152.6" font-size="19" font-weight="400" fill="#475e76" text-anchor="middle">Generate R1.</text>
+  <text x="540" y="239.3" font-size="24" font-weight="700" fill="#08786f" text-anchor="middle">ServerHello and certificate</text>
+  <text x="540" y="270.2" font-size="21" font-weight="400" fill="#162f49" text-anchor="middle">R2, selected version, cipher and compression</text>
+  <path d="M845 284 L244.4 284" stroke="#08786f" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.6 5.67 V-5.67 Z" transform="translate(235 284) rotate(180.00)" fill="#08786f"/>
+  <text x="114" y="261.8" font-size="19" font-weight="400" fill="#475e76" text-anchor="middle">Verify the server’s</text>
+  <text x="114" y="285.3" font-size="19" font-weight="400" fill="#475e76" text-anchor="middle">certificate.</text>
+  <text x="969" y="261.8" font-size="19" font-weight="400" fill="#475e76" text-anchor="middle">Generate R2.</text>
+  <text x="969" y="285.3" font-size="19" font-weight="400" fill="#475e76" text-anchor="middle">Keep R1 and R2.</text>
+  <text x="540" y="360.3" font-size="24" font-weight="700" fill="#245aa5" text-anchor="middle">ClientKeyExchange</text>
+  <text x="540" y="391.2" font-size="21" font-weight="400" fill="#162f49" text-anchor="middle">Encrypt R3 with the server’s RSA public key.</text>
+  <path d="M235 405 L835.5 405" stroke="#245aa5" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.6 5.67 V-5.67 Z" transform="translate(845 405) rotate(0.00)" fill="#245aa5"/>
+  <text x="114" y="382.8" font-size="19" font-weight="400" fill="#475e76" text-anchor="middle">Generate R3,</text>
+  <text x="114" y="406.3" font-size="19" font-weight="400" fill="#475e76" text-anchor="middle">the premaster secret.</text>
+  <text x="969" y="394.6" font-size="19" font-weight="400" fill="#475e76" text-anchor="middle">Decrypt R3.</text>
+  <text x="540" y="481.3" font-size="24" font-weight="700" fill="#245aa5" text-anchor="middle">ChangeCipherSpec, then Finished</text>
+  <text x="540" y="512.2" font-size="21" font-weight="400" fill="#162f49" text-anchor="middle">Protect the handshake verification data.</text>
+  <path d="M235 526 L835.5 526" stroke="#245aa5" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.6 5.67 V-5.67 Z" transform="translate(845 526) rotate(0.00)" fill="#245aa5"/>
+  <text x="114" y="503.8" font-size="19" font-weight="400" fill="#475e76" text-anchor="middle">Derive session keys</text>
+  <text x="114" y="527.3" font-size="19" font-weight="400" fill="#475e76" text-anchor="middle">from R1, R2 and R3.</text>
+  <text x="969" y="492.0" font-size="19" font-weight="400" fill="#475e76" text-anchor="middle">Derive session keys</text>
+  <text x="969" y="515.6" font-size="19" font-weight="400" fill="#475e76" text-anchor="middle">from R1, R2 and R3.</text>
+  <text x="969" y="539.1" font-size="19" font-weight="400" fill="#475e76" text-anchor="middle">Verify Finished.</text>
+  <text x="540" y="602.3" font-size="24" font-weight="700" fill="#08786f" text-anchor="middle">ChangeCipherSpec, then Finished</text>
+  <text x="540" y="633.2" font-size="21" font-weight="400" fill="#162f49" text-anchor="middle">Send the server’s protected verification data.</text>
+  <path d="M845 647 L244.4 647" stroke="#08786f" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.6 5.67 V-5.67 Z" transform="translate(235 647) rotate(180.00)" fill="#08786f"/>
+  <text x="114" y="636.6" font-size="19" font-weight="400" fill="#475e76" text-anchor="middle">Verify Finished.</text>
+</svg>

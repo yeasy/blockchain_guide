@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="556" viewBox="0 0 1000 556" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title">
+  <title id="title">The evolution of bookkeeping</title>
+  <rect x="0" y="0" width="1000" height="556" rx="0" fill="#fff" stroke="none" stroke-width="1.6"/>
+  <rect x="13.5" y="45" width="205" height="349" rx="10" fill="#edf4ff" stroke="none" stroke-width="1.6"/>
+  <text x="116" y="97.6" font-size="22" font-weight="700" fill="#245aa5" text-anchor="middle">Single-entry</text>
+  <text x="116" y="151.9" font-size="20" font-weight="400" fill="#162f49" text-anchor="middle">Early records</text>
+  <text x="116" y="191.9" font-size="20" font-weight="400" fill="#162f49" text-anchor="middle">of exchanges</text>
+  <path d="M116 394 L116 446" stroke="#245aa5" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="116" cy="446" r="7" fill="#245aa5" stroke="none" stroke-width="2"/>
+  <text x="116" y="500.2" font-size="21" font-weight="700" fill="#245aa5" text-anchor="middle">c. 3500 BCE</text>
+  <rect x="237.5" y="45" width="205" height="349" rx="10" fill="#e7f7f3" stroke="none" stroke-width="1.6"/>
+  <text x="340" y="97.6" font-size="22" font-weight="700" fill="#08786f" text-anchor="middle">Double-entry</text>
+  <text x="340" y="151.9" font-size="20" font-weight="400" fill="#162f49" text-anchor="middle">Debits and credits</text>
+  <path d="M340 394 L340 446" stroke="#08786f" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="340" cy="446" r="7" fill="#08786f" stroke="none" stroke-width="2"/>
+  <text x="340" y="500.2" font-size="21" font-weight="700" fill="#08786f" text-anchor="middle">1490s</text>
+  <rect x="465" y="45" width="286" height="349" rx="10" fill="#edf4ff" stroke="none" stroke-width="1.6"/>
+  <text x="608" y="97.6" font-size="22" font-weight="700" fill="#245aa5" text-anchor="middle">Digital</text>
+  <text x="608" y="151.9" font-size="20" font-weight="400" fill="#162f49" text-anchor="middle">Databases</text>
+  <text x="608" y="191.9" font-size="20" font-weight="400" fill="#162f49" text-anchor="middle">ECC, SHA and P2P</text>
+  <text x="608" y="231.9" font-size="20" font-weight="400" fill="#162f49" text-anchor="middle">eCash and Hashcash</text>
+  <text x="608" y="271.9" font-size="20" font-weight="400" fill="#162f49" text-anchor="middle">B-money</text>
+  <text x="608" y="311.9" font-size="20" font-weight="400" fill="#162f49" text-anchor="middle">Big data and NoSQL</text>
+  <text x="608" y="351.9" font-size="20" font-weight="400" fill="#162f49" text-anchor="middle">Distributed databases</text>
+  <path d="M608 394 L608 446" stroke="#245aa5" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="608" cy="446" r="7" fill="#245aa5" stroke="none" stroke-width="2"/>
+  <text x="608" y="500.2" font-size="21" font-weight="700" fill="#245aa5" text-anchor="middle">1960s–2000s</text>
+  <rect x="775.5" y="45" width="205" height="349" rx="10" fill="#e7f7f3" stroke="none" stroke-width="1.6"/>
+  <text x="878" y="97.6" font-size="22" font-weight="700" fill="#08786f" text-anchor="middle">Distributed</text>
+  <text x="878" y="151.9" font-size="20" font-weight="400" fill="#162f49" text-anchor="middle">Bitcoin (2009)</text>
+  <text x="878" y="191.9" font-size="20" font-weight="400" fill="#162f49" text-anchor="middle">Ethereum (2015)</text>
+  <text x="878" y="231.9" font-size="20" font-weight="400" fill="#162f49" text-anchor="middle">Hyperledger (2015)</text>
+  <path d="M878 394 L878 446" stroke="#08786f" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="878" cy="446" r="7" fill="#08786f" stroke="none" stroke-width="2"/>
+  <text x="878" y="500.2" font-size="21" font-weight="700" fill="#08786f" text-anchor="middle">2009 onward</text>
+  <path d="M23 446 L969 446" stroke="#475e76" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(978 446) rotate(0.00)" fill="#475e76"/>
+</svg>

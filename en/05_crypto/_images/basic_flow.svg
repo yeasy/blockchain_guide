@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="892" height="417" viewBox="0 0 892 417" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title">
+  <title id="title">Basic encryption and decryption process</title>
+  <rect x="0" y="0" width="892" height="417" rx="0" fill="#fff" stroke="none" stroke-width="1.6"/>
+  <rect x="19.5" y="58.5" width="199" height="93" rx="10" fill="#edf4ff" stroke="#245aa5" stroke-width="1.6"/>
+  <text x="119" y="99.0" font-size="22" font-weight="600" fill="#245aa5" text-anchor="middle">Plaintext</text>
+  <text x="119" y="126.2" font-size="22" font-weight="600" fill="#245aa5" text-anchor="middle">ABCDEFG</text>
+  <rect x="330.5" y="70" width="231" height="70" rx="10" fill="#162f49" stroke="#162f49" stroke-width="1.6"/>
+  <text x="446" y="113.3" font-size="24" font-weight="700" fill="#fff" text-anchor="middle">Encrypt</text>
+  <rect x="672.5" y="58.5" width="199" height="93" rx="10" fill="#e7f7f3" stroke="#08786f" stroke-width="1.6"/>
+  <text x="772" y="99.0" font-size="22" font-weight="600" fill="#08786f" text-anchor="middle">Ciphertext</text>
+  <text x="772" y="126.2" font-size="22" font-weight="600" fill="#08786f" text-anchor="middle">0sTn%u9#</text>
+  <path d="M219 105 L320.6 105" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(330 105) rotate(0.00)" fill="#475e76"/>
+  <path d="M562 105 L662.6 105" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(672 105) rotate(0.00)" fill="#475e76"/>
+  <text x="446" y="39.6" font-size="22" font-weight="700" fill="#984f0e" text-anchor="middle">Encryption key</text>
+  <path d="M446 51 L446 60.6" stroke="#984f0e" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(446 70) rotate(90.00)" fill="#984f0e"/>
+  <rect x="19.5" y="261.5" width="199" height="93" rx="10" fill="#edf4ff" stroke="#245aa5" stroke-width="1.6"/>
+  <text x="119" y="301.9" font-size="22" font-weight="600" fill="#245aa5" text-anchor="middle">Ciphertext</text>
+  <text x="119" y="329.2" font-size="22" font-weight="600" fill="#245aa5" text-anchor="middle">0sTn%u9#</text>
+  <rect x="330.5" y="273" width="231" height="70" rx="10" fill="#162f49" stroke="#162f49" stroke-width="1.6"/>
+  <text x="446" y="316.3" font-size="24" font-weight="700" fill="#fff" text-anchor="middle">Decrypt</text>
+  <rect x="672.5" y="261.5" width="199" height="93" rx="10" fill="#e7f7f3" stroke="#08786f" stroke-width="1.6"/>
+  <text x="772" y="301.9" font-size="22" font-weight="600" fill="#08786f" text-anchor="middle">Plaintext</text>
+  <text x="772" y="329.2" font-size="22" font-weight="600" fill="#08786f" text-anchor="middle">ABCDEFG</text>
+  <path d="M219 308 L320.6 308" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(330 308) rotate(0.00)" fill="#475e76"/>
+  <path d="M562 308 L662.6 308" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(672 308) rotate(0.00)" fill="#475e76"/>
+  <text x="446" y="242.6" font-size="22" font-weight="700" fill="#984f0e" text-anchor="middle">Decryption key</text>
+  <path d="M446 254 L446 263.6" stroke="#984f0e" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(446 273) rotate(90.00)" fill="#984f0e"/>
+  <path d="M29 182 L864 182" stroke="#dce5ee" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

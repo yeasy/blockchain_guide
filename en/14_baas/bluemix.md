@@ -19,7 +19,7 @@ IBM announced April 30, 2023, as the end of software support.
 
 The console brought network configuration and administration into a single interface.
 
-![Historical IBM Blockchain administration console](_images/bluemix_dashboard.png)
+![Historical IBM Blockchain administration console, redrawn in English](_images/bluemix_dashboard.svg)
 
 Administrators used the console for four common tasks.
 

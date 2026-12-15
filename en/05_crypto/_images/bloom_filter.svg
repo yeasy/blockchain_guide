@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872" height="384" viewBox="0 0 872 384" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title">
+  <title id="title">Bloom filter</title>
+  <rect x="0" y="0" width="872" height="384" rx="0" fill="#fff" stroke="none" stroke-width="1.6"/>
+  <rect x="331" y="15.5" width="210" height="61" rx="10" fill="#162f49" stroke="#162f49" stroke-width="1.6"/>
+  <text x="436" y="54.3" font-size="24" font-weight="700" fill="#fff" text-anchor="middle">Input item</text>
+  <path d="M436 77 L175.1 141.7" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(166 144) rotate(166.06)" fill="#475e76"/>
+  <rect x="87.5" y="145.5" width="157" height="61" rx="10" fill="#e7f7f3" stroke="#08786f" stroke-width="1.6"/>
+  <text x="166" y="183.9" font-size="23" font-weight="600" fill="#08786f" text-anchor="middle">Hash 1</text>
+  <path d="M166 207 L166 270.6" stroke="#08786f" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(166 280) rotate(90.00)" fill="#08786f"/>
+  <path d="M436 77 L436 134.6" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(436 144) rotate(90.00)" fill="#475e76"/>
+  <rect x="357.5" y="145.5" width="157" height="61" rx="10" fill="#e7f7f3" stroke="#08786f" stroke-width="1.6"/>
+  <text x="436" y="183.9" font-size="23" font-weight="600" fill="#08786f" text-anchor="middle">Hash 2</text>
+  <path d="M436 207 L436 270.6" stroke="#08786f" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(436 280) rotate(90.00)" fill="#08786f"/>
+  <path d="M436 77 L750.8 142.1" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(760 144) rotate(11.68)" fill="#475e76"/>
+  <rect x="681.5" y="145.5" width="157" height="61" rx="10" fill="#e7f7f3" stroke="#08786f" stroke-width="1.6"/>
+  <text x="760" y="183.9" font-size="23" font-weight="600" fill="#08786f" text-anchor="middle">Hash 3</text>
+  <path d="M760 207 L760 270.6" stroke="#08786f" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(760 280) rotate(90.00)" fill="#08786f"/>
+  <rect x="32" y="280" width="52" height="57" rx="4" fill="#f4f6fa" stroke="#fff" stroke-width="1.6"/>
+  <text x="58" y="318.0" font-size="26" font-weight="400" fill="#162f49" text-anchor="middle">0</text>
+  <rect x="86" y="280" width="52" height="57" rx="4" fill="#f4f6fa" stroke="#fff" stroke-width="1.6"/>
+  <text x="112" y="318.0" font-size="26" font-weight="400" fill="#162f49" text-anchor="middle">0</text>
+  <rect x="140" y="280" width="52" height="57" rx="4" fill="#08786f" stroke="#fff" stroke-width="1.6"/>
+  <text x="166" y="318.0" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+  <rect x="194" y="280" width="52" height="57" rx="4" fill="#f4f6fa" stroke="#fff" stroke-width="1.6"/>
+  <text x="220" y="318.0" font-size="26" font-weight="400" fill="#162f49" text-anchor="middle">0</text>
+  <rect x="248" y="280" width="52" height="57" rx="4" fill="#f4f6fa" stroke="#fff" stroke-width="1.6"/>
+  <text x="274" y="318.0" font-size="26" font-weight="400" fill="#162f49" text-anchor="middle">0</text>
+  <rect x="302" y="280" width="52" height="57" rx="4" fill="#f4f6fa" stroke="#fff" stroke-width="1.6"/>
+  <text x="328" y="318.0" font-size="26" font-weight="400" fill="#162f49" text-anchor="middle">0</text>
+  <rect x="356" y="280" width="52" height="57" rx="4" fill="#f4f6fa" stroke="#fff" stroke-width="1.6"/>
+  <text x="382" y="318.0" font-size="26" font-weight="400" fill="#162f49" text-anchor="middle">0</text>
+  <rect x="410" y="280" width="52" height="57" rx="4" fill="#08786f" stroke="#fff" stroke-width="1.6"/>
+  <text x="436" y="318.0" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+  <rect x="464" y="280" width="52" height="57" rx="4" fill="#f4f6fa" stroke="#fff" stroke-width="1.6"/>
+  <text x="490" y="318.0" font-size="26" font-weight="400" fill="#162f49" text-anchor="middle">0</text>
+  <rect x="518" y="280" width="52" height="57" rx="4" fill="#f4f6fa" stroke="#fff" stroke-width="1.6"/>
+  <text x="544" y="318.0" font-size="26" font-weight="400" fill="#162f49" text-anchor="middle">0</text>
+  <rect x="572" y="280" width="52" height="57" rx="4" fill="#f4f6fa" stroke="#fff" stroke-width="1.6"/>
+  <text x="598" y="318.0" font-size="26" font-weight="400" fill="#162f49" text-anchor="middle">0</text>
+  <rect x="626" y="280" width="52" height="57" rx="4" fill="#f4f6fa" stroke="#fff" stroke-width="1.6"/>
+  <text x="652" y="318.0" font-size="26" font-weight="400" fill="#162f49" text-anchor="middle">0</text>
+  <rect x="680" y="280" width="52" height="57" rx="4" fill="#f4f6fa" stroke="#fff" stroke-width="1.6"/>
+  <text x="706" y="318.0" font-size="26" font-weight="400" fill="#162f49" text-anchor="middle">0</text>
+  <rect x="734" y="280" width="52" height="57" rx="4" fill="#08786f" stroke="#fff" stroke-width="1.6"/>
+  <text x="760" y="318.0" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+  <rect x="788" y="280" width="52" height="57" rx="4" fill="#f4f6fa" stroke="#fff" stroke-width="1.6"/>
+  <text x="814" y="318.0" font-size="26" font-weight="400" fill="#162f49" text-anchor="middle">0</text>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="943" height="541" viewBox="0 0 943 541" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title">
+  <title id="title">Legacy chaincode lifecycle</title>
+  <rect x="0" y="0" width="943" height="541" rx="0" fill="#fff" stroke="none" stroke-width="1.6"/>
+  <rect x="34.5" y="73" width="213" height="76" rx="10" fill="#edf4ff" stroke="#245aa5" stroke-width="1.6"/>
+  <text x="141" y="118.6" font-size="22" font-weight="600" fill="#245aa5" text-anchor="middle">Source</text>
+  <rect x="364.5" y="73" width="213" height="76" rx="10" fill="#e7f7f3" stroke="#08786f" stroke-width="1.6"/>
+  <text x="471" y="118.6" font-size="22" font-weight="600" fill="#08786f" text-anchor="middle">Installed</text>
+  <rect x="694.5" y="73" width="213" height="76" rx="10" fill="#f3f6fa" stroke="#162f49" stroke-width="1.6"/>
+  <text x="801" y="118.6" font-size="22" font-weight="600" fill="#162f49" text-anchor="middle">Running</text>
+  <rect x="34.5" y="355" width="213" height="76" rx="10" fill="#edf4ff" stroke="#245aa5" stroke-width="1.6"/>
+  <text x="141" y="400.6" font-size="22" font-weight="600" fill="#245aa5" text-anchor="middle">Packaged</text>
+  <rect x="364.5" y="355" width="213" height="76" rx="10" fill="#edf4ff" stroke="#245aa5" stroke-width="1.6"/>
+  <text x="471" y="400.6" font-size="22" font-weight="600" fill="#245aa5" text-anchor="middle">Signed package</text>
+  <rect x="694.5" y="355" width="213" height="76" rx="10" fill="#f4f6fa" stroke="#475e76" stroke-width="1.6"/>
+  <text x="801" y="400.6" font-size="22" font-weight="600" fill="#475e76" text-anchor="middle">Stopped</text>
+  <path d="M249 111 L353.6 111" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(363 111) rotate(0.00)" fill="#475e76"/>
+  <text x="306" y="96.2" font-size="18" font-weight="600" fill="#475e76" text-anchor="middle">install</text>
+  <path d="M579 111 L683.6 111" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(693 111) rotate(0.00)" fill="#475e76"/>
+  <text x="636" y="96.2" font-size="18" font-weight="600" fill="#475e76" text-anchor="middle">instantiate</text>
+  <path d="M249 393 L353.6 393" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(363 393) rotate(0.00)" fill="#475e76"/>
+  <text x="306" y="378.2" font-size="18" font-weight="600" fill="#475e76" text-anchor="middle">signpackage</text>
+  <path d="M141 149 L141 345.6" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(141 355) rotate(90.00)" fill="#475e76"/>
+  <text x="163" y="257.9" font-size="20" font-weight="600" fill="#475e76" text-anchor="start">package</text>
+  <path d="M471 355 L471 158.4" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(471 149) rotate(-90.00)" fill="#475e76"/>
+  <text x="491" y="257.9" font-size="20" font-weight="600" fill="#475e76" text-anchor="start">install</text>
+  <path d="M762 355 L762 158.4" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(762 149) rotate(-90.00)" fill="#475e76"/>
+  <path d="M839 149 L839 345.6" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(839 355) rotate(90.00)" fill="#475e76"/>
+  <text x="745" y="245.5" font-size="20" font-weight="600" fill="#475e76" text-anchor="end">invoke</text>
+  <text x="745" y="270.3" font-size="20" font-weight="600" fill="#475e76" text-anchor="end">or query</text>
+  <text x="853" y="257.9" font-size="20" font-weight="600" fill="#475e76" text-anchor="start">idle</text>
+  <path d="M751 73 V43 H851" stroke="#984f0e" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M851 43 L851 63.6" stroke="#984f0e" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(851 73) rotate(90.00)" fill="#984f0e"/>
+  <text x="801" y="27.6" font-size="19" font-weight="600" fill="#984f0e" text-anchor="middle">install + upgrade</text>
+</svg>

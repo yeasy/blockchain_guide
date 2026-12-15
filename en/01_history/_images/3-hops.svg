@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="474" viewBox="0 0 1000 474" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title">
+  <title id="title">Three waves of interest in blockchain technology</title>
+  <rect x="0" y="0" width="1000" height="474" rx="0" fill="#fff" stroke="none" stroke-width="1.6"/>
+  <path d="M56 126 L56 405" stroke="#dce5ee" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 6"/>
+  <text x="56" y="441.6" font-size="22" font-weight="400" fill="#162f49" text-anchor="middle">2009</text>
+  <path d="M475 126 L475 405" stroke="#dce5ee" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 6"/>
+  <text x="475" y="441.6" font-size="22" font-weight="400" fill="#162f49" text-anchor="middle">2014</text>
+  <path d="M640 126 L640 405" stroke="#dce5ee" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 6"/>
+  <text x="640" y="441.6" font-size="22" font-weight="400" fill="#162f49" text-anchor="middle">2016</text>
+  <path d="M790 126 L790 405" stroke="#dce5ee" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 6"/>
+  <text x="790" y="441.6" font-size="22" font-weight="400" fill="#162f49" text-anchor="middle">2018</text>
+  <path d="M944 126 L944 405" stroke="#dce5ee" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 6"/>
+  <text x="944" y="441.6" font-size="22" font-weight="400" fill="#162f49" text-anchor="middle">2020</text>
+  <path d="M43 405 L958.6 405" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(968 405) rotate(0.00)" fill="#475e76"/>
+  <path d="M56 392 C190 388 226 232 333 232 S442 354 499 257 C548 162 566 146 623 146 S687 272 735 207 S831 89 931 89" stroke="#08786f" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="333" cy="232" r="8" fill="#08786f" stroke="none" stroke-width="2"/>
+  <text x="333" y="175.2" font-size="21" font-weight="700" fill="#162f49" text-anchor="middle">Bitcoin and other</text>
+  <text x="333" y="201.3" font-size="21" font-weight="700" fill="#162f49" text-anchor="middle">cryptocurrencies</text>
+  <circle cx="623" cy="146" r="8" fill="#08786f" stroke="none" stroke-width="2"/>
+  <text x="623" y="89.2" font-size="21" font-weight="700" fill="#162f49" text-anchor="middle">Distributed ledgers</text>
+  <text x="623" y="115.3" font-size="21" font-weight="700" fill="#162f49" text-anchor="middle">for business</text>
+  <circle cx="897" cy="91" r="8" fill="#08786f" stroke="none" stroke-width="2"/>
+  <text x="897" y="34.2" font-size="21" font-weight="700" fill="#162f49" text-anchor="middle">Investment and</text>
+  <text x="897" y="60.3" font-size="21" font-weight="700" fill="#162f49" text-anchor="middle">adoption</text>
+  <text x="60" y="64.2" font-size="21" font-weight="400" fill="#475e76" text-anchor="start">Public interest</text>
+</svg>

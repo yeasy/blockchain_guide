@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="896" height="470" viewBox="0 0 896 470" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title">
+  <title id="title">A client application, certificate authority, smart contract, and ledger</title>
+  <rect x="0" y="0" width="896" height="470" rx="0" fill="#fff" stroke="none" stroke-width="1.6"/>
+  <rect x="571" y="54" width="294" height="374" rx="20" fill="#e7f7f3" stroke="#08786f" stroke-width="1.6"/>
+  <text x="718" y="104.6" font-size="22" font-weight="700" fill="#08786f" text-anchor="middle">Blockchain network</text>
+  <rect x="610" y="155" width="216" height="80" rx="10" fill="#e7f7f3" stroke="#08786f" stroke-width="1.6"/>
+  <text x="718" y="202.6" font-size="22" font-weight="600" fill="#08786f" text-anchor="middle">Smart contract</text>
+  <rect x="610" y="307" width="216" height="80" rx="10" fill="#e7f7f3" stroke="#08786f" stroke-width="1.6"/>
+  <text x="718" y="354.6" font-size="22" font-weight="600" fill="#08786f" text-anchor="middle">Ledger</text>
+  <path d="M718 235 L718 297.6" stroke="#08786f" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(718 307) rotate(90.00)" fill="#08786f"/>
+  <rect x="23" y="35" width="286" height="80" rx="10" fill="#edf4ff" stroke="#245aa5" stroke-width="1.6"/>
+  <text x="166" y="82.6" font-size="22" font-weight="600" fill="#245aa5" text-anchor="middle">Certificate authority</text>
+  <rect x="23" y="213.5" width="286" height="95" rx="10" fill="#edf4ff" stroke="#245aa5" stroke-width="1.6"/>
+  <text x="166" y="268.6" font-size="22" font-weight="600" fill="#245aa5" text-anchor="middle">Client application</text>
+  <rect x="77.5" y="376.5" width="177" height="65" rx="10" fill="#f3f6fa" stroke="#162f49" stroke-width="1.6"/>
+  <text x="166" y="416.6" font-size="22" font-weight="600" fill="#162f49" text-anchor="middle">User</text>
+  <path d="M166 115 L166 203.6" stroke="#245aa5" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(166 213) rotate(90.00)" fill="#245aa5"/>
+  <text x="187" y="171.9" font-size="20" font-weight="500" fill="#245aa5" text-anchor="start">Issue certificate</text>
+  <path d="M166 376 L166 318.4" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(166 309) rotate(-90.00)" fill="#475e76"/>
+  <path d="M309 238 L600.7 196.3" stroke="#245aa5" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(610 195) rotate(-8.13)" fill="#245aa5"/>
+  <text x="439" y="187.9" font-size="20" font-weight="600" fill="#245aa5" text-anchor="middle">Invoke contract</text>
+  <path d="M571 283 L318.4 283" stroke="#08786f" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 6"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(309 283) rotate(180.00)" fill="#08786f"/>
+  <text x="439" y="332.9" font-size="20" font-weight="600" fill="#08786f" text-anchor="middle">Ledger update events</text>
+</svg>

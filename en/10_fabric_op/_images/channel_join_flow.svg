@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="589" viewBox="0 0 1100 589" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title">
+  <title id="title">Joining a peer to a channel</title>
+  <rect x="0" y="0" width="1100" height="589" rx="0" fill="#fff" stroke="none" stroke-width="1.6"/>
+  <rect x="16" y="8.5" width="438" height="55" rx="10" fill="#162f49" stroke="#162f49" stroke-width="1.6"/>
+  <text x="235" y="43.9" font-size="23" font-weight="700" fill="#fff" text-anchor="middle">Messages</text>
+  <rect x="16" y="84" width="438" height="242" rx="11" fill="#edf4ff" stroke="none" stroke-width="1.6"/>
+  <rect x="16" y="84" width="5" height="242" rx="2" fill="#245aa5" stroke="none" stroke-width="1.6"/>
+  <text x="37" y="119.6" font-size="22" font-weight="700" fill="#245aa5" text-anchor="start">Client → peer</text>
+  <text x="37" y="181.7" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">ProcessProposal(SignedProposal)</text>
+  <text x="37" y="207.7" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">CONFIG</text>
+  <text x="37" y="233.7" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Chaincode ID: cscc</text>
+  <text x="37" y="259.8" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">JoinChain</text>
+  <text x="37" y="285.8" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Genesis block</text>
+  <path d="M235 329 L235 341.6" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(235 351) rotate(90.00)" fill="#475e76"/>
+  <rect x="16" y="354" width="438" height="216" rx="11" fill="#e7f7f3" stroke="none" stroke-width="1.6"/>
+  <rect x="16" y="354" width="5" height="216" rx="2" fill="#08786f" stroke="none" stroke-width="1.6"/>
+  <text x="37" y="389.6" font-size="22" font-weight="700" fill="#08786f" text-anchor="start">Peer → client</text>
+  <text x="37" y="451.7" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">ProposalResponse</text>
+  <text x="37" y="477.7" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Version: int32 · Timestamp: *Timestamp</text>
+  <text x="37" y="503.8" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Response: *Response · Payload: []byte</text>
+  <text x="37" y="529.8" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Endorsement: *Endorsement</text>
+  <rect x="484" y="8.5" width="600" height="55" rx="10" fill="#162f49" stroke="#162f49" stroke-width="1.6"/>
+  <text x="784" y="43.9" font-size="23" font-weight="700" fill="#fff" text-anchor="middle">Processing</text>
+  <rect x="484" y="84" width="600" height="81" rx="11" fill="#edf4ff" stroke="none" stroke-width="1.6"/>
+  <rect x="484" y="84" width="5" height="81" rx="2" fill="#245aa5" stroke="none" stroke-width="1.6"/>
+  <text x="505" y="119.6" font-size="22" font-weight="700" fill="#245aa5" text-anchor="start">Read the genesis block</text>
+  <text x="505" y="153.2" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Return an error if no block file was supplied.</text>
+  <path d="M784 168 L784 180.6" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(784 190) rotate(90.00)" fill="#475e76"/>
+  <rect x="484" y="193" width="600" height="107" rx="11" fill="#edf4ff" stroke="none" stroke-width="1.6"/>
+  <rect x="484" y="193" width="5" height="107" rx="2" fill="#245aa5" stroke="none" stroke-width="1.6"/>
+  <text x="505" y="228.6" font-size="22" font-weight="700" fill="#245aa5" text-anchor="start">Build a CSCC ChaincodeSpec</text>
+  <text x="505" y="262.2" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Use the GOLANG type. Wrap the spec in a</text>
+  <text x="505" y="288.3" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">ChaincodeInvocationSpec.</text>
+  <path d="M784 303 L784 315.6" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(784 325) rotate(90.00)" fill="#475e76"/>
+  <rect x="484" y="328" width="600" height="107" rx="11" fill="#edf4ff" stroke="none" stroke-width="1.6"/>
+  <rect x="484" y="328" width="5" height="107" rx="2" fill="#245aa5" stroke="none" stroke-width="1.6"/>
+  <text x="505" y="363.6" font-size="22" font-weight="700" fill="#245aa5" text-anchor="start">Create and sign the proposal</text>
+  <text x="505" y="397.2" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Set the header type to CONFIG.</text>
+  <text x="505" y="423.3" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Send the proposal to the target peer.</text>
+  <path d="M784 438 L784 450.6" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(784 460) rotate(90.00)" fill="#475e76"/>
+  <rect x="484" y="463" width="600" height="107" rx="11" fill="#e7f7f3" stroke="none" stroke-width="1.6"/>
+  <rect x="484" y="463" width="5" height="107" rx="2" fill="#08786f" stroke="none" stroke-width="1.6"/>
+  <text x="505" y="498.6" font-size="22" font-weight="700" fill="#08786f" text-anchor="start">Check the response status</text>
+  <text x="505" y="532.2" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Return an error on failure.</text>
+  <text x="505" y="558.3" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Initialize the ledger and join the channel.</text>
+</svg>

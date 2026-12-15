@@ -35,7 +35,7 @@ signpackage | Local operation | Adds a signature to a specified chaincode packag
 
 Run `peer chaincode <subcommand> --help` for instructions on using a specific command.
 
-![Legacy chaincode lifecycle](_images/chaincode_lifecycle.png)
+![Legacy chaincode lifecycle](_images/chaincode_lifecycle.svg)
 
 *Chaincode can be installed directly or packaged and signed first. Instantiation starts the chaincode. An idle container may stop and restart on the next request. A legacy upgrade requires installing the new version first.*
 
@@ -123,7 +123,7 @@ A CIP file contains the following main items.
 
 The central structure is ChaincodeDeploymentSpec (CDS). Its main components are the ChaincodeSpec (CS) data structure, which contains chaincode deployment information, and CodePackage, which contains the chaincode source code and related data. Other chaincode commands, including instantiate and upgrade, also make extensive use of CDS and CS.
 
-![Installing chaincode on a peer](_images/chaincode_install_flow.png)
+![Installing chaincode on a peer](_images/chaincode_install_flow.svg)
 
 *The client reads an existing package or builds one from source, signs an installation proposal, and sends it to the peer. Installation is local to the peer.*
 
@@ -177,7 +177,7 @@ The example below defines two collections in `collection.json`.
 
 The collection named `public` includes Org1 and Org2. The `private` collection includes only Org1. Each `OR` policy determines which organizations receive the private data. Other channel members receive hashes. A collection’s `memberOnlyRead` setting governs whether Fabric also restricts client reads to members. When it is `false`, the chaincode must enforce any required read restrictions.
 
-![Instantiating chaincode on a channel](_images/chaincode_instantiate_flow.png)
+![Instantiating chaincode on a channel](_images/chaincode_instantiate_flow.svg)
 
 *The client sends an instantiation proposal to a peer, uses the endorsement to assemble a signed transaction, and submits it to the ordering service.*
 
@@ -235,7 +235,7 @@ This command passes `'{"Args":["invoke","a","b","10"]}'` to the `Invoke()` metho
 
 The channel determines the active chaincode version. The `invoke` command has no version argument.
 
-![Invoking chaincode and submitting a transaction](_images/chaincode_invoke_flow.png)
+![Invoking chaincode and submitting a transaction](_images/chaincode_invoke_flow.svg)
 
 *The client sends a proposal to the endorsing peer, checks the response, and submits the signed transaction to the orderer.*
 
@@ -330,7 +330,7 @@ To fix vulnerabilities or add functionality, you can upgrade chaincode by deploy
 
 Legacy lifecycle documentation describes installing the new chaincode version on a peer, then using `peer chaincode upgrade` to instantiate it on the channel. The current workflow for Fabric 2.5 LTS and 3.x no longer uses that legacy `upgrade` command, so no ready-to-run example is included here. Repackage and install the chaincode, have each organization approve the new chaincode definition, and increment `--sequence` when running `commit`. If initialization logic needs to run, explicitly use `--init-required` and `--isInit` in the current lifecycle. Design the initialization function carefully to avoid accidentally overwriting existing state during an upgrade.
 
-![Upgrading chaincode under the legacy lifecycle](_images/chaincode_upgrade_flow.png)
+![Upgrading chaincode under the legacy lifecycle](_images/chaincode_upgrade_flow.svg)
 
 *An upgrade follows the same proposal, endorsement, and submission sequence as instantiation. The proposal invokes the LSCC upgrade operation.*
 
@@ -364,7 +364,7 @@ Get instantiated chaincodes on channel businesschannel:
 Name: exp02, Version: 1.0, Path: examples/chaincode/go/chaincode_example02, Escc: escc, Vscc: vscc
 ```
 
-![Listing installed or instantiated chaincode](_images/chaincode_list_flow.png)
+![Listing installed or instantiated chaincode](_images/chaincode_list_flow.svg)
 
 *The client queries LSCC on the target peer. The installed list is local to that peer, while the instantiated list belongs to a particular channel.*
 

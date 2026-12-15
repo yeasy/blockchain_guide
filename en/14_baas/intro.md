@@ -12,7 +12,7 @@ Early commercial offerings appeared in 2016 on platforms such as IBM Bluemix and
 
 The reference architecture separates the controls developers use to work with applications from those administrators use to run the platform.
 
-![A layered BaaS architecture with separate developer and administrator interfaces, shared platform services, and infrastructure drivers](_images/refarch.png)
+![A layered BaaS architecture with separate developer and administrator interfaces, shared platform services, and infrastructure drivers](_images/refarch.svg)
 
 *BaaS reference architecture, from top to bottom.* Developers request resources, invoke blockchain operations, monitor activity, and manage applications. Administrators manage users and resources, monitor the system, and analyze data. The shared services handle orchestration, monitoring, analysis, response, and permissions. Orchestration drivers, data collectors, and monitors connect these services to physical servers, virtual machines, and container platforms.
 

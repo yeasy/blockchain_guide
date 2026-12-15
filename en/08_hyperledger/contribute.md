@@ -202,7 +202,7 @@ $ git branch -d FAB-XXX
 
 ### Complete Workflow
 
-![Code submission workflow](_images/patchset-lifecycle.png)
+![Code submission workflow](_images/patchset-lifecycle.svg)
 
 *Start at the upper left. Claim an issue, clone and fork the repository, create a branch, and commit the change. Open a pull request from your fork. The loop shows how to revise the patch until reviewers approve it for merging.*
 

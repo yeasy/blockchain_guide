@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="487" viewBox="0 0 920 487" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title">
+  <title id="title">Bitcoin sidechain</title>
+  <rect x="0" y="0" width="920" height="487" rx="0" fill="#fff" stroke="none" stroke-width="1.6"/>
+  <circle cx="104" cy="180" r="79" fill="#fff" stroke="#245aa5" stroke-width="2"/>
+  <circle cx="104" cy="180" r="71" fill="#fff" stroke="#245aa5" stroke-width="2"/>
+  <circle cx="347" cy="242" r="172" fill="#fff" stroke="#162f49" stroke-width="2"/>
+  <circle cx="347" cy="242" r="164" fill="#fff" stroke="#162f49" stroke-width="2"/>
+  <text x="347" y="251.0" font-size="26" font-weight="700" fill="#162f49" text-anchor="middle">Main chain</text>
+  <circle cx="649" cy="242" r="119" fill="#fff" stroke="#08786f" stroke-width="2"/>
+  <circle cx="649" cy="242" r="111" fill="#fff" stroke="#08786f" stroke-width="2"/>
+  <text x="649" y="251.0" font-size="26" font-weight="700" fill="#08786f" text-anchor="middle">Sidechain</text>
+  <circle cx="793" cy="89" r="65" fill="#fff" stroke="#984f0e" stroke-width="2"/>
+  <circle cx="793" cy="89" r="57" fill="#fff" stroke="#984f0e" stroke-width="2"/>
+  <circle cx="790" cy="401" r="65" fill="#fff" stroke="#245aa5" stroke-width="2"/>
+  <circle cx="790" cy="401" r="57" fill="#fff" stroke="#245aa5" stroke-width="2"/>
+  <circle cx="180" cy="195" r="22" fill="#fff" stroke="#475e76" stroke-width="2"/>
+  <path d="M166 189 L185 189" stroke="#475e76" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(194 189) rotate(0.00)" fill="#475e76"/>
+  <path d="M194 201 L175 201" stroke="#475e76" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(166 201) rotate(180.00)" fill="#475e76"/>
+  <circle cx="525" cy="242" r="22" fill="#fff" stroke="#475e76" stroke-width="2"/>
+  <path d="M511 236 L530 236" stroke="#475e76" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(539 236) rotate(0.00)" fill="#475e76"/>
+  <path d="M539 248 L520 248" stroke="#475e76" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(511 248) rotate(180.00)" fill="#475e76"/>
+  <circle cx="729" cy="154" r="22" fill="#fff" stroke="#475e76" stroke-width="2"/>
+  <path d="M715 148 L734 148" stroke="#475e76" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(743 148) rotate(0.00)" fill="#475e76"/>
+  <path d="M743 160 L724 160" stroke="#475e76" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(715 160) rotate(180.00)" fill="#475e76"/>
+  <circle cx="727" cy="334" r="22" fill="#fff" stroke="#475e76" stroke-width="2"/>
+  <path d="M713 328 L732 328" stroke="#475e76" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(741 328) rotate(0.00)" fill="#475e76"/>
+  <path d="M741 340 L722 340" stroke="#475e76" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(713 340) rotate(180.00)" fill="#475e76"/>
+  <text x="528" y="54.3" font-size="24" font-weight="700" fill="#162f49" text-anchor="middle">Two-way peg</text>
+  <path d="M528 67 L526.1 204.6" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(526 214) rotate(90.78)" fill="#475e76"/>
+</svg>

@@ -15,9 +15,9 @@ Fabric 2.3 introduced the Channel Participation API for creating application cha
 * **Use chaincode**. Users deploy chaincode to the network through a client. Once the chaincode container starts, users can invoke the chaincode and submit transactions to the channel.
 -->
 
-The original diagram below shows the legacy startup sequence for comparison.
+The diagram below shows the legacy startup sequence for comparison.
 
-![Legacy Fabric network startup with a system channel](_images/network_bootup.png)
+![Legacy Fabric network startup with a system channel](_images/network_bootup.svg)
 
 *The legacy workflow generated a system channel genesis block, channel creation transactions, and anchor peer updates before starting the nodes. For the current workflow, generate each application channel’s genesis block and join the orderers with `osnadmin channel join`. Peers join using the same block.*
 
@@ -25,7 +25,7 @@ The original diagram below shows the legacy startup sequence for comparison.
 
 The example network has three orderers, four peers, and a client. The client generates the startup files and runs administrative commands.
 
-![Three Raft orderers and four peers in two organizations](_images/network_topology.png)
+![Three Raft orderers and four peers in two organizations](_images/network_topology.svg)
 
 *The client at the bottom connects to the ordering service and the peers. Each organization has two peers on `businesschannel`.*
 

@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="984" height="860" viewBox="0 0 984 860" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title">
+  <title id="title">How a two-way sidechain peg works</title>
+  <rect x="0" y="0" width="984" height="860" rx="0" fill="#fff" stroke="none" stroke-width="1.6"/>
+  <text x="227" y="41.6" font-size="25" font-weight="700" fill="#245aa5" text-anchor="middle">Main chain</text>
+  <rect x="189" y="74" width="76" height="36" rx="6" fill="#edf4ff" stroke="#245aa5" stroke-width="1.6"/>
+  <path d="M227 110 L227 137" stroke="#245aa5" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(227 146) rotate(90.00)" fill="#245aa5"/>
+  <rect x="189" y="146" width="76" height="36" rx="6" fill="#edf4ff" stroke="#245aa5" stroke-width="1.6"/>
+  <path d="M227 182 L227 209" stroke="#245aa5" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(227 218) rotate(90.00)" fill="#245aa5"/>
+  <rect x="189" y="218" width="76" height="36" rx="6" fill="#edf4ff" stroke="#245aa5" stroke-width="1.6"/>
+  <path d="M227 254 L227 281" stroke="#245aa5" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(227 290) rotate(90.00)" fill="#245aa5"/>
+  <rect x="189" y="290" width="76" height="36" rx="6" fill="#edf4ff" stroke="#245aa5" stroke-width="1.6"/>
+  <path d="M227 326 L227 353" stroke="#245aa5" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(227 362) rotate(90.00)" fill="#245aa5"/>
+  <rect x="189" y="362" width="76" height="36" rx="6" fill="#edf4ff" stroke="#245aa5" stroke-width="1.6"/>
+  <path d="M227 398 L227 425" stroke="#245aa5" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(227 434) rotate(90.00)" fill="#245aa5"/>
+  <rect x="189" y="434" width="76" height="36" rx="6" fill="#edf4ff" stroke="#245aa5" stroke-width="1.6"/>
+  <path d="M227 470 L227 497" stroke="#245aa5" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 4"/>
+  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(227 506) rotate(90.00)" fill="#245aa5"/>
+  <rect x="189" y="506" width="76" height="36" rx="6" fill="#edf4ff" stroke="#245aa5" stroke-width="1.6"/>
+  <path d="M227 542 L227 569" stroke="#245aa5" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(227 578) rotate(90.00)" fill="#245aa5"/>
+  <rect x="189" y="578" width="76" height="36" rx="6" fill="#edf4ff" stroke="#245aa5" stroke-width="1.6"/>
+  <path d="M227 614 L227 641" stroke="#245aa5" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(227 650) rotate(90.00)" fill="#245aa5"/>
+  <rect x="189" y="650" width="76" height="36" rx="6" fill="#edf4ff" stroke="#245aa5" stroke-width="1.6"/>
+  <path d="M227 686 L227 713" stroke="#245aa5" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(227 722) rotate(90.00)" fill="#245aa5"/>
+  <rect x="189" y="722" width="76" height="36" rx="6" fill="#edf4ff" stroke="#245aa5" stroke-width="1.6"/>
+  <path d="M227 758 L227 785" stroke="#245aa5" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(227 794) rotate(90.00)" fill="#245aa5"/>
+  <rect x="189" y="794" width="76" height="36" rx="6" fill="#edf4ff" stroke="#245aa5" stroke-width="1.6"/>
+  <text x="754" y="41.6" font-size="25" font-weight="700" fill="#08786f" text-anchor="middle">Sidechain</text>
+  <rect x="716" y="74" width="76" height="36" rx="6" fill="#e7f7f3" stroke="#08786f" stroke-width="1.6"/>
+  <path d="M754 110 L754 137" stroke="#08786f" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(754 146) rotate(90.00)" fill="#08786f"/>
+  <rect x="716" y="146" width="76" height="36" rx="6" fill="#e7f7f3" stroke="#08786f" stroke-width="1.6"/>
+  <path d="M754 182 L754 209" stroke="#08786f" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(754 218) rotate(90.00)" fill="#08786f"/>
+  <rect x="716" y="218" width="76" height="36" rx="6" fill="#e7f7f3" stroke="#08786f" stroke-width="1.6"/>
+  <path d="M754 254 L754 281" stroke="#08786f" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(754 290) rotate(90.00)" fill="#08786f"/>
+  <rect x="716" y="290" width="76" height="36" rx="6" fill="#e7f7f3" stroke="#08786f" stroke-width="1.6"/>
+  <path d="M754 326 L754 353" stroke="#08786f" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(754 362) rotate(90.00)" fill="#08786f"/>
+  <rect x="716" y="362" width="76" height="36" rx="6" fill="#e7f7f3" stroke="#08786f" stroke-width="1.6"/>
+  <path d="M754 398 L754 425" stroke="#08786f" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(754 434) rotate(90.00)" fill="#08786f"/>
+  <rect x="716" y="434" width="76" height="36" rx="6" fill="#e7f7f3" stroke="#08786f" stroke-width="1.6"/>
+  <path d="M754 470 L754 497" stroke="#08786f" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 4"/>
+  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(754 506) rotate(90.00)" fill="#08786f"/>
+  <rect x="716" y="506" width="76" height="36" rx="6" fill="#e7f7f3" stroke="#08786f" stroke-width="1.6"/>
+  <path d="M754 542 L754 569" stroke="#08786f" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(754 578) rotate(90.00)" fill="#08786f"/>
+  <rect x="716" y="578" width="76" height="36" rx="6" fill="#e7f7f3" stroke="#08786f" stroke-width="1.6"/>
+  <path d="M754 614 L754 641" stroke="#08786f" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(754 650) rotate(90.00)" fill="#08786f"/>
+  <rect x="716" y="650" width="76" height="36" rx="6" fill="#e7f7f3" stroke="#08786f" stroke-width="1.6"/>
+  <path d="M754 686 L754 713" stroke="#08786f" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(754 722) rotate(90.00)" fill="#08786f"/>
+  <rect x="716" y="722" width="76" height="36" rx="6" fill="#e7f7f3" stroke="#08786f" stroke-width="1.6"/>
+  <path d="M754 758 L754 785" stroke="#08786f" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(754 794) rotate(90.00)" fill="#08786f"/>
+  <rect x="716" y="794" width="76" height="36" rx="6" fill="#e7f7f3" stroke="#08786f" stroke-width="1.6"/>
+  <text x="102" y="86.2" font-size="21" font-weight="500" fill="#162f49" text-anchor="middle">Lock bitcoin</text>
+  <text x="102" y="112.3" font-size="21" font-weight="500" fill="#162f49" text-anchor="middle">in an output.</text>
+  <text x="385" y="188.2" font-size="21" font-weight="500" fill="#162f49" text-anchor="middle">Confirmation</text>
+  <text x="385" y="214.3" font-size="21" font-weight="500" fill="#162f49" text-anchor="middle">period</text>
+  <text x="608" y="373.2" font-size="21" font-weight="500" fill="#162f49" text-anchor="middle">Contest</text>
+  <text x="608" y="399.3" font-size="21" font-weight="500" fill="#162f49" text-anchor="middle">period</text>
+  <text x="870" y="459.2" font-size="21" font-weight="500" fill="#162f49" text-anchor="middle">Release coins.</text>
+  <text x="870" y="496.2" font-size="21" font-weight="500" fill="#162f49" text-anchor="middle">Circulation</text>
+  <text x="870" y="548.2" font-size="21" font-weight="500" fill="#162f49" text-anchor="middle">Lock coins</text>
+  <text x="870" y="574.3" font-size="21" font-weight="500" fill="#162f49" text-anchor="middle">in an output.</text>
+  <text x="608" y="632.2" font-size="21" font-weight="500" fill="#162f49" text-anchor="middle">Confirmation</text>
+  <text x="608" y="658.3" font-size="21" font-weight="500" fill="#162f49" text-anchor="middle">period</text>
+  <text x="385" y="758.2" font-size="21" font-weight="500" fill="#162f49" text-anchor="middle">Contest</text>
+  <text x="385" y="784.3" font-size="21" font-weight="500" fill="#162f49" text-anchor="middle">period</text>
+  <text x="100" y="816.2" font-size="21" font-weight="500" fill="#162f49" text-anchor="middle">Release bitcoin.</text>
+  <rect x="411.5" y="238.5" width="157" height="53" rx="10" fill="#fff4df" stroke="#984f0e" stroke-width="1.6"/>
+  <text x="490" y="272.2" font-size="21" font-weight="600" fill="#984f0e" text-anchor="middle">SPV proof</text>
+  <path d="M268 248 L400.6 248" stroke="#984f0e" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(410 248) rotate(0.00)" fill="#984f0e"/>
+  <path d="M570 282 L702.6 282" stroke="#984f0e" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(712 282) rotate(0.00)" fill="#984f0e"/>
+  <rect x="411.5" y="667.5" width="157" height="53" rx="10" fill="#fff4df" stroke="#984f0e" stroke-width="1.6"/>
+  <text x="490" y="701.2" font-size="21" font-weight="600" fill="#984f0e" text-anchor="middle">SPV proof</text>
+  <path d="M712 677 L579.4 677" stroke="#984f0e" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(570 677) rotate(180.00)" fill="#984f0e"/>
+  <path d="M410 711 L277.4 711" stroke="#984f0e" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(268 711) rotate(180.00)" fill="#984f0e"/>
+  <path d="M285 155 h10 v78 h-10" stroke="#475e76" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M696 340 h-10 v78 h10" stroke="#475e76" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M696 599 h-10 v78 h10" stroke="#475e76" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M285 725 h10 v78 h-10" stroke="#475e76" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

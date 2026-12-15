@@ -19,7 +19,7 @@ Hyperledger/LFDT projects host their code primarily on [GitHub](https://github.c
 * [Besu](https://github.com/besu-eth/besu): An enterprise Ethereum client. Consensys, Hacera, JPM, Red Hat, and others launched and supported the project and formally contributed it to the community in August 2019.
 * [Avalon](https://github.com/hyperledger-archives/avalon) [Archived]: Supported off-chain computing to improve security and scalability. Intel, IEX, IBM, Consensys, and others launched and supported the project and formally contributed it to the community in September 2019. The project is now archived.
 
-![Historical classification of Hyperledger projects](_images/top_projects.png)
+![Historical classification of Hyperledger projects](_images/top_projects.svg)
 
 *From left to right, the columns group projects into frameworks, tools, and libraries. The diagram includes projects that have since been archived.*
 

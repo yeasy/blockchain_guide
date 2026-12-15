@@ -11,7 +11,7 @@ Asymmetric encryption | Uses different keys for encryption and decryption | No n
 
 Encryption algorithms are generally public. Their security depends on protecting the secret keys, sometimes with dedicated hardware. Key generation requires a secure source of randomness. Within a given algorithm, longer keys generally increase resistance to brute-force attacks.
 
-![Basic encryption and decryption process](_images/basic_flow.png)
+![Basic encryption and decryption process](_images/basic_flow.svg)
 
 *The upper arrow shows encryption, which turns plaintext on the left into ciphertext on the right. The lower arrow shows decryption, which recovers the plaintext.*
 
@@ -73,7 +73,7 @@ SSL was the original standard protocol for HTTPS. Netscape first designed and im
 
 Earlier versions of TLS supported RSA key transport (TLS_RSA). The diagram illustrates a simplified HTTPS handshake using that method.
 
-![TLS handshake and negotiation](_images/tls_handshake.png)
+![TLS handshake and negotiation](_images/tls_handshake.svg)
 
 *R1 and R2 are random values sent in the clear. The client encrypts the premaster secret R3 with the server’s public key.*
 

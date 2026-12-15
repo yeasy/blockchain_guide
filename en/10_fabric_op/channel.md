@@ -77,7 +77,7 @@ The subcommand supports the following options:
 
 The client normally reads a channel creation transaction from a file. If no file is supplied, it builds the transaction from `SampleConsortium` and the organization in the local MSP.
 
-![Legacy channel creation using the system channel](_images/channel_create_flow.png)
+![Legacy channel creation using the system channel](_images/channel_create_flow.svg)
 
 *The client submits a configuration update to the orderer. Once the channel exists, the client retrieves its genesis block through the Deliver service.*
 
@@ -110,7 +110,7 @@ The subcommand supports the following option:
 peer channel join -b "/tmp/channel-artifacts/${APP_CHANNEL_BLOCK}"
 ```
 
-![Joining a peer to a channel](_images/channel_join_flow.png)
+![Joining a peer to a channel](_images/channel_join_flow.svg)
 
 *The administrator signs a proposal containing the genesis block. The target peer processes the request through CSCC and initializes its local ledger.*
 
@@ -138,9 +138,9 @@ Channels peers has joined to:
    businesschannel
 ```
 
-![Listing the channels a peer has joined](_images/channel_list_flow.png)
+![Listing the channels a peer has joined](_images/channel_list_flow.svg)
 
-*The client calls `GetChannels` on CSCC and reads the channel list from the peer’s response. Only `JoinChain` needs the genesis block shown in the diagram.*
+*The client calls `GetChannels` on CSCC and reads the channel list from the peer’s response. Only `JoinChain` requires a genesis block.*
 
 * Create a `ChaincodeSpec` for CSCC with `GetChannels` as its sole argument.
 * Wrap the `ChaincodeSpec` in a `ChaincodeInvocationSpec`.
@@ -176,7 +176,7 @@ peer channel fetch newest /tmp/businesschannel-newest.block \
 setEnvs 1 0
 ```
 
-![Requesting a block from the ordering service](_images/channel_fetch_flow.png)
+![Requesting a block from the ordering service](_images/channel_fetch_flow.svg)
 
 *The client sends a signed `SeekInfo` request to the orderer’s Deliver service and saves the returned block. To retrieve the latest configuration block, it first reads the last configuration index from the newest block.*
 
@@ -184,9 +184,9 @@ setEnvs 1 0
 * Sign the `Envelope` containing `SeekInfo` and send it to the ordering service over gRPC with `deliverClient`.
 * Once the client receives the block for the specified channel from the orderer, it writes the block to a local file.
 
-For block retrieval, use the `DELIVER_SEEK_INFO` header type. The original diagrams show `CONFIG_UPDATE`, the type used for configuration updates.
+Block retrieval uses the `DELIVER_SEEK_INFO` header type. Configuration updates use `CONFIG_UPDATE`.
 
-![Block retrieval envelope carrying SeekInfo](_images/channel_fetch_envelope.png)
+![Block retrieval envelope carrying SeekInfo](_images/channel_fetch_envelope.svg)
 
 ### Updating the Channel Configuration
 
@@ -213,9 +213,9 @@ $ peer channel update \
     -f ./update_anchors.tx
 ```
 
-![Legacy illustration of the channel update workflow](_images/channel_update_flow.png)
+![Updating the channel configuration](_images/channel_update_flow.svg)
 
-*For a channel update, the client submits a signed `CONFIG_UPDATE` envelope directly to the ordering service. The chaincode endorsement exchange shown in this older diagram is unnecessary for `peer channel update`.*
+*For a channel update, the client submits a signed `CONFIG_UPDATE` envelope directly to the ordering service. This operation requires no chaincode endorsement.*
 
 * The client reads the specified configuration transaction file and builds a configuration transaction envelope to update the application channel. It verifies that the channel header type is CONFIG_UPDATE and that the channel ID is present and matches the command-line argument.
 * The client signs the update envelope and builds the final signed envelope with the channel header type CONFIG_UPDATE.
@@ -245,9 +245,9 @@ $ peer channel getinfo -c businesschannel
 Blockchain info: {"height":7,"currentBlockHash":"bHlVT/swOzeJ8JaTXyhStu40QL4JBxZBD695FISJf2o=","previousBlockHash":"ViDfGewz/GRg3wDz68dtg4s9NNojtq3ciBB4VcpGBuk="}
 ```
 
-![Retrieving channel ledger information from a peer](_images/channel_getinfo_flow.png)
+![Retrieving channel ledger information from a peer](_images/channel_getinfo_flow.svg)
 
-*For `getinfo`, the client calls `GetChainInfo` on the query system chaincode (QSCC). The `GetChannels` label in the original diagram refers to the separate channel-listing operation.*
+*For `getinfo`, the client calls `GetChainInfo` on the query system chaincode (QSCC). The response includes the ledger height and the hashes of the current and previous blocks.*
 
 * Construct a `ChaincodeSpec` for QSCC with two arguments, `GetChainInfo` and the channel name.
 * Wrap the `ChaincodeSpec` in a `ChaincodeInvocationSpec`.
@@ -256,7 +256,7 @@ Blockchain info: {"height":7,"currentBlockHash":"bHlVT/swOzeJ8JaTXyhStu40QL4JBxZ
 
 The proposal embeds the query name and channel ID in its invocation arguments.
 
-![SignedProposal for a QSCC GetChainInfo request](_images/channel_getinfo_signed_proposal.png)
+![SignedProposal for a QSCC GetChainInfo request](_images/channel_getinfo_signed_proposal.svg)
 
 ### Signing a Channel Configuration Update
 

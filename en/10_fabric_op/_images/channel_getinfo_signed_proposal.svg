@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="754" viewBox="0 0 1040 754" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title">
+  <title id="title">SignedProposal for a QSCC GetChainInfo request</title>
+  <rect x="0" y="0" width="1040" height="754" rx="0" fill="#fff" stroke="none" stroke-width="1.6"/>
+  <rect x="183" y="15.5" width="674" height="63" rx="10" fill="#162f49" stroke="#162f49" stroke-width="1.6"/>
+  <text x="520" y="55.3" font-size="24" font-weight="700" fill="#fff" text-anchor="middle">SignedProposal   ·   ProposalBytes, Signature</text>
+  <path d="M520 79 L520 107.6" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(520 117) rotate(90.00)" fill="#475e76"/>
+  <rect x="190.5" y="117.5" width="659" height="61" rx="10" fill="#edf4ff" stroke="#245aa5" stroke-width="1.6"/>
+  <text x="520" y="155.9" font-size="23" font-weight="600" fill="#245aa5" text-anchor="middle">Proposal   ·   Header, Payload, Extension</text>
+  <path d="M520 179 V203 H263 M520 203 H777" stroke="#475e76" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M263 203 L263 223.6" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(263 233) rotate(90.00)" fill="#475e76"/>
+  <path d="M777 203 L777 223.6" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(777 233) rotate(90.00)" fill="#475e76"/>
+  <rect x="25.5" y="234" width="475" height="62" rx="10" fill="#162f49" stroke="#162f49" stroke-width="1.6"/>
+  <text x="263" y="272.6" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">Header</text>
+  <rect x="539.5" y="234" width="475" height="62" rx="10" fill="#162f49" stroke="#162f49" stroke-width="1.6"/>
+  <text x="777" y="272.6" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">ChaincodeProposalPayload</text>
+  <rect x="25" y="317" width="475" height="157" rx="11" fill="#edf4ff" stroke="none" stroke-width="1.6"/>
+  <rect x="25" y="317" width="5" height="157" rx="2" fill="#245aa5" stroke="none" stroke-width="1.6"/>
+  <text x="46" y="352.6" font-size="22" font-weight="700" fill="#245aa5" text-anchor="start">ChannelHeader</text>
+  <text x="46" y="398.2" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Type: ENDORSER_TRANSACTION</text>
+  <text x="46" y="424.2" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Version, timestamp, channel ID,</text>
+  <text x="46" y="450.3" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">transaction ID, epoch, extension</text>
+  <rect x="25" y="490" width="475" height="108" rx="11" fill="#edf4ff" stroke="none" stroke-width="1.6"/>
+  <rect x="25" y="490" width="5" height="108" rx="2" fill="#245aa5" stroke="none" stroke-width="1.6"/>
+  <text x="46" y="525.6" font-size="22" font-weight="700" fill="#245aa5" text-anchor="start">SignatureHeader</text>
+  <text x="46" y="572.7" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Nonce and serialized creator identity</text>
+  <rect x="25" y="614" width="475" height="112" rx="11" fill="#f4f6fa" stroke="none" stroke-width="1.6"/>
+  <rect x="25" y="614" width="5" height="112" rx="2" fill="#475e76" stroke="none" stroke-width="1.6"/>
+  <text x="46" y="649.6" font-size="22" font-weight="700" fill="#475e76" text-anchor="start">Signing identity</text>
+  <text x="46" y="685.7" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Identity, certificate, public key,</text>
+  <text x="46" y="711.8" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">membership service provider and signer</text>
+  <rect x="539" y="317" width="475" height="94" rx="11" fill="#e7f7f3" stroke="none" stroke-width="1.6"/>
+  <rect x="539" y="317" width="5" height="94" rx="2" fill="#08786f" stroke="none" stroke-width="1.6"/>
+  <text x="560" y="352.6" font-size="22" font-weight="700" fill="#08786f" text-anchor="start">Input</text>
+  <text x="560" y="392.7" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Encoded invocation and transient map</text>
+  <path d="M777 411 L777 431.6" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(777 441) rotate(90.00)" fill="#475e76"/>
+  <rect x="539" y="441" width="475" height="102" rx="11" fill="#e7f7f3" stroke="none" stroke-width="1.6"/>
+  <rect x="539" y="441" width="5" height="102" rx="2" fill="#08786f" stroke="none" stroke-width="1.6"/>
+  <text x="560" y="476.6" font-size="22" font-weight="700" fill="#08786f" text-anchor="start">ChaincodeInvocationSpec</text>
+  <text x="560" y="520.7" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">ID generation algorithm and ChaincodeSpec</text>
+  <path d="M777 543 L777 564.6" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(777 574) rotate(90.00)" fill="#475e76"/>
+  <rect x="539" y="574" width="475" height="152" rx="11" fill="#e7f7f3" stroke="none" stroke-width="1.6"/>
+  <rect x="539" y="574" width="5" height="152" rx="2" fill="#08786f" stroke="none" stroke-width="1.6"/>
+  <text x="560" y="609.6" font-size="22" font-weight="700" fill="#08786f" text-anchor="start">ChaincodeSpec</text>
+  <text x="560" y="652.7" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Type: GOLANG · Name: qscc</text>
+  <text x="560" y="678.7" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Path, version and timeout</text>
+  <text x="560" y="704.8" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Arguments: GetChainInfo, channel ID</text>
+</svg>

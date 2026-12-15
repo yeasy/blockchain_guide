@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="776" viewBox="0 0 1100 776" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title">
+  <title id="title">Legacy channel creation using the system channel</title>
+  <rect x="0" y="0" width="1100" height="776" rx="0" fill="#fff" stroke="none" stroke-width="1.6"/>
+  <rect x="16" y="8.5" width="438" height="55" rx="10" fill="#162f49" stroke="#162f49" stroke-width="1.6"/>
+  <text x="235" y="43.9" font-size="23" font-weight="700" fill="#fff" text-anchor="middle">Messages</text>
+  <rect x="16" y="84" width="438" height="214" rx="11" fill="#edf4ff" stroke="none" stroke-width="1.6"/>
+  <rect x="16" y="84" width="5" height="214" rx="2" fill="#245aa5" stroke="none" stroke-width="1.6"/>
+  <text x="37" y="119.6" font-size="22" font-weight="700" fill="#245aa5" text-anchor="start">Client → orderer</text>
+  <text x="37" y="193.7" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Broadcast(signed Envelope)</text>
+  <text x="37" y="219.7" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">CONFIG_UPDATE</text>
+  <text x="37" y="245.8" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">ConfigUpdateEnvelope</text>
+  <path d="M235 301 L235 313.6" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(235 323) rotate(90.00)" fill="#475e76"/>
+  <rect x="16" y="326" width="438" height="214" rx="11" fill="#edf4ff" stroke="none" stroke-width="1.6"/>
+  <rect x="16" y="326" width="5" height="214" rx="2" fill="#245aa5" stroke="none" stroke-width="1.6"/>
+  <text x="37" y="361.6" font-size="22" font-weight="700" fill="#245aa5" text-anchor="start">Client → orderer</text>
+  <text x="37" y="435.7" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Deliver(signed Envelope)</text>
+  <text x="37" y="461.7" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">DELIVER_SEEK_INFO</text>
+  <text x="37" y="487.8" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">SeekInfo</text>
+  <path d="M235 543 L235 555.6" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(235 565) rotate(90.00)" fill="#475e76"/>
+  <rect x="16" y="568" width="438" height="188" rx="11" fill="#e7f7f3" stroke="none" stroke-width="1.6"/>
+  <rect x="16" y="568" width="5" height="188" rx="2" fill="#08786f" stroke="none" stroke-width="1.6"/>
+  <text x="37" y="603.6" font-size="22" font-weight="700" fill="#08786f" text-anchor="start">Orderer → client</text>
+  <text x="37" y="677.7" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">DeliverResponse</text>
+  <text x="37" y="703.8" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Block: *common.Block</text>
+  <rect x="484" y="8.5" width="600" height="55" rx="10" fill="#162f49" stroke="#162f49" stroke-width="1.6"/>
+  <text x="784" y="43.9" font-size="23" font-weight="700" fill="#fff" text-anchor="middle">Processing</text>
+  <rect x="484" y="84" width="294" height="133" rx="11" fill="#fff4df" stroke="none" stroke-width="1.6"/>
+  <rect x="484" y="84" width="5" height="133" rx="2" fill="#984f0e" stroke="none" stroke-width="1.6"/>
+  <text x="631" y="119.2" font-size="21" font-weight="700" fill="#984f0e" text-anchor="middle">Transaction file</text>
+  <text x="631" y="166.5" font-size="20" font-weight="400" fill="#162f49" text-anchor="middle">Read and decode the</text>
+  <text x="631" y="191.3" font-size="20" font-weight="400" fill="#162f49" text-anchor="middle">channel creation transaction.</text>
+  <rect x="790" y="84" width="294" height="133" rx="11" fill="#fff4df" stroke="none" stroke-width="1.6"/>
+  <rect x="790" y="84" width="5" height="133" rx="2" fill="#984f0e" stroke="none" stroke-width="1.6"/>
+  <text x="937" y="119.2" font-size="21" font-weight="700" fill="#984f0e" text-anchor="middle">Default configuration</text>
+  <text x="937" y="154.1" font-size="20" font-weight="400" fill="#162f49" text-anchor="middle">Build the Application group</text>
+  <text x="937" y="178.9" font-size="20" font-weight="400" fill="#162f49" text-anchor="middle">and compute the changes</text>
+  <text x="937" y="203.7" font-size="20" font-weight="400" fill="#162f49" text-anchor="middle">from the channel template.</text>
+  <path d="M784 220 L784 232.6" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(784 242) rotate(90.00)" fill="#475e76"/>
+  <rect x="484" y="245" width="600" height="107" rx="11" fill="#edf4ff" stroke="none" stroke-width="1.6"/>
+  <rect x="484" y="245" width="5" height="107" rx="2" fill="#245aa5" stroke="none" stroke-width="1.6"/>
+  <text x="505" y="280.6" font-size="22" font-weight="700" fill="#245aa5" text-anchor="start">Create the configuration update</text>
+  <text x="505" y="314.2" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Wrap ConfigUpdate and the configuration signatures</text>
+  <text x="505" y="340.3" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">in a ConfigUpdateEnvelope.</text>
+  <path d="M784 355 L784 367.6" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(784 377) rotate(90.00)" fill="#475e76"/>
+  <rect x="484" y="380" width="600" height="107" rx="11" fill="#edf4ff" stroke="none" stroke-width="1.6"/>
+  <rect x="484" y="380" width="5" height="107" rx="2" fill="#245aa5" stroke="none" stroke-width="1.6"/>
+  <text x="505" y="415.6" font-size="22" font-weight="700" fill="#245aa5" text-anchor="start">Check and sign the envelope</text>
+  <text x="505" y="449.2" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Reject an invalid transaction. Otherwise, sign the</text>
+  <text x="505" y="475.3" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">CONFIG_UPDATE envelope and call Broadcast().</text>
+  <path d="M784 490 L784 502.6" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(784 512) rotate(90.00)" fill="#475e76"/>
+  <rect x="484" y="515" width="600" height="107" rx="11" fill="#edf4ff" stroke="none" stroke-width="1.6"/>
+  <rect x="484" y="515" width="5" height="107" rx="2" fill="#245aa5" stroke="none" stroke-width="1.6"/>
+  <text x="505" y="550.6" font-size="22" font-weight="700" fill="#245aa5" text-anchor="start">Create the application channel</text>
+  <text x="505" y="584.2" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">The orderer verifies the consortium membership</text>
+  <text x="505" y="610.3" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">and creates the channel’s genesis block.</text>
+  <path d="M784 625 L784 637.6" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(784 647) rotate(90.00)" fill="#475e76"/>
+  <rect x="484" y="650" width="600" height="107" rx="11" fill="#e7f7f3" stroke="none" stroke-width="1.6"/>
+  <rect x="484" y="650" width="5" height="107" rx="2" fill="#08786f" stroke="none" stroke-width="1.6"/>
+  <text x="505" y="685.6" font-size="22" font-weight="700" fill="#08786f" text-anchor="start">Retrieve the genesis block</text>
+  <text x="505" y="719.2" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Call Deliver() to request block 0. Save it locally</text>
+  <text x="505" y="745.3" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">for peers joining the channel.</text>
+</svg>

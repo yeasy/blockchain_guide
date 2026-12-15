@@ -8,17 +8,17 @@ Trading partners have long relied on a third party they all trust to keep accura
 
 The simplest design gives every participant unrestricted access to read and write the ledger. Whenever a transaction occurs, a participant appends it. This works as long as everyone is honest. If anyone alters a past entry, the others have no reliable way to tell.
 
-![Design 1. A simple shared ledger](_images/dlt-01.png)
+![Design 1. A simple shared ledger](_images/dlt-01.svg)
 
 The second design borrows a technique from information security. Each time someone appends a transaction, the participants apply a hash function to the entire transaction history. The result is a *digest*, a compact fingerprint of the records at that point. Any participant can later recompute the digest and compare it with the one they saved. A mismatch indicates that the records have changed. Comparing successive digests can help identify the first altered entry.
 
-![Design 2. A distributed ledger with digest verification](_images/dlt-02.png)
+![Design 2. A distributed ledger with digest verification](_images/dlt-02.svg)
 
 This design makes tampering detectable, but it scales poorly. Every new transaction requires another pass over the entire history. As the ledger grows, even a small addition takes longer to process.
 
 The third design exploits a useful property of the previous digest. It already represents the entire history up to that point. To extend the ledger, the participants need only hash the previous digest together with the new transaction. The cost of each update now depends on the size of the new entry, regardless of how long the ledger has been in use.
 
-![Design 3. Incremental digest verification](_images/dlt-03.png)
+![Design 3. Incremental digest verification](_images/dlt-03.svg)
 
 The third design has the structure of a blockchain. **Linking each new record to the previous digest gives participants a simple, efficient way to check the integrity of a shared history.**
 
@@ -30,7 +30,7 @@ The third design has the structure of a blockchain. **Linking each new record to
 
 Bitcoin was the first large-scale application of a blockchain. Three waves of international interest followed its launch.
 
-![Three waves of interest in blockchain technology](_images/3-hops.png)
+![Three waves of interest in blockchain technology](_images/3-hops.svg)
 
 The first wave came around 2013. Bitcoin had attracted little attention for much of its early life. As its price rose and other cryptocurrencies appeared, people began to examine the data structure behind them. By 2014 the term *blockchain* was increasingly common, mainly among people working on cryptocurrencies and related technologies.
 

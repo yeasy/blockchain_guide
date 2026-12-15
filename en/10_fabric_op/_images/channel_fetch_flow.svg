@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="480" viewBox="0 0 1100 480" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title">
+  <title id="title">Requesting a block from the ordering service</title>
+  <rect x="0" y="0" width="1100" height="480" rx="0" fill="#fff" stroke="none" stroke-width="1.6"/>
+  <rect x="16" y="8.5" width="438" height="55" rx="10" fill="#162f49" stroke="#162f49" stroke-width="1.6"/>
+  <text x="235" y="43.9" font-size="23" font-weight="700" fill="#fff" text-anchor="middle">Messages</text>
+  <rect x="16" y="84" width="438" height="187" rx="11" fill="#edf4ff" stroke="none" stroke-width="1.6"/>
+  <rect x="16" y="84" width="5" height="187" rx="2" fill="#245aa5" stroke="none" stroke-width="1.6"/>
+  <text x="37" y="119.6" font-size="22" font-weight="700" fill="#245aa5" text-anchor="start">Client → orderer</text>
+  <text x="37" y="180.2" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Deliver(signed Envelope)</text>
+  <text x="37" y="206.2" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">DELIVER_SEEK_INFO</text>
+  <text x="37" y="232.3" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">SeekInfo</text>
+  <path d="M235 274 L235 286.6" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(235 296) rotate(90.00)" fill="#475e76"/>
+  <rect x="16" y="299" width="438" height="161" rx="11" fill="#e7f7f3" stroke="none" stroke-width="1.6"/>
+  <rect x="16" y="299" width="5" height="161" rx="2" fill="#08786f" stroke="none" stroke-width="1.6"/>
+  <text x="37" y="334.6" font-size="22" font-weight="700" fill="#08786f" text-anchor="start">Orderer → client</text>
+  <text x="37" y="395.2" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">DeliverResponse</text>
+  <text x="37" y="421.3" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Block: *common.Block</text>
+  <rect x="484" y="8.5" width="600" height="55" rx="10" fill="#162f49" stroke="#162f49" stroke-width="1.6"/>
+  <text x="784" y="43.9" font-size="23" font-weight="700" fill="#fff" text-anchor="middle">Processing</text>
+  <rect x="484" y="84" width="294" height="133" rx="11" fill="#fff4df" stroke="none" stroke-width="1.6"/>
+  <rect x="484" y="84" width="5" height="133" rx="2" fill="#984f0e" stroke="none" stroke-width="1.6"/>
+  <text x="631" y="119.2" font-size="21" font-weight="700" fill="#984f0e" text-anchor="middle">Configuration block</text>
+  <text x="631" y="154.1" font-size="20" font-weight="400" fill="#162f49" text-anchor="middle">Fetch the newest block.</text>
+  <text x="631" y="178.9" font-size="20" font-weight="400" fill="#162f49" text-anchor="middle">Read its last configuration</text>
+  <text x="631" y="203.7" font-size="20" font-weight="400" fill="#162f49" text-anchor="middle">index from the metadata.</text>
+  <rect x="790" y="84" width="294" height="133" rx="11" fill="#fff4df" stroke="none" stroke-width="1.6"/>
+  <rect x="790" y="84" width="5" height="133" rx="2" fill="#984f0e" stroke="none" stroke-width="1.6"/>
+  <text x="937" y="119.2" font-size="21" font-weight="700" fill="#984f0e" text-anchor="middle">Other block</text>
+  <text x="937" y="166.5" font-size="20" font-weight="400" fill="#162f49" text-anchor="middle">Use the requested block</text>
+  <text x="937" y="191.3" font-size="20" font-weight="400" fill="#162f49" text-anchor="middle">number or position.</text>
+  <path d="M784 220 L784 232.6" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(784 242) rotate(90.00)" fill="#475e76"/>
+  <rect x="484" y="245" width="600" height="107" rx="11" fill="#edf4ff" stroke="none" stroke-width="1.6"/>
+  <rect x="484" y="245" width="5" height="107" rx="2" fill="#245aa5" stroke="none" stroke-width="1.6"/>
+  <text x="505" y="280.6" font-size="22" font-weight="700" fill="#245aa5" text-anchor="start">Request the selected block</text>
+  <text x="505" y="314.2" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Set the channel and SeekInfo positions.</text>
+  <text x="505" y="340.3" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Sign the request and call Deliver().</text>
+  <path d="M784 355 L784 367.6" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(784 377) rotate(90.00)" fill="#475e76"/>
+  <rect x="484" y="380" width="600" height="81" rx="11" fill="#e7f7f3" stroke="none" stroke-width="1.6"/>
+  <rect x="484" y="380" width="5" height="81" rx="2" fill="#08786f" stroke="none" stroke-width="1.6"/>
+  <text x="505" y="415.6" font-size="22" font-weight="700" fill="#08786f" text-anchor="start">Save the block</text>
+  <text x="505" y="449.2" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Write the returned block to the local file.</text>
+</svg>
