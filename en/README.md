@@ -14,7 +14,7 @@ Learn how distributed ledgers work, from Bitcoin and Ethereum to enterprise appl
 
 This book explains how blockchains work and where they are useful. Readers without a technical background can start with the basic concepts and applications. Developers can go straight to Ethereum or Fabric.
 
-<img src="../_images/open-source-cover.jpg" width="150" alt="Cover of the open-source Blockchain Guide">
+<img src="cover.png" width="150" alt="Cover of the open-source Blockchain Guide">
 
 <a name="zheng-shi-chu-ban"></a>
 <a name="jin-jie-yue-du"></a>
