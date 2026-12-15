@@ -1,0 +1,24 @@
+## Example 1. Notarizing Records
+
+[examples/example01/main.go](https://github.com/yeasy/blockchain_guide/blob/master/11_app_dev/examples/example01/main.go) uses the Go Contract API to implement a minimal key-value ledger:
+
+* `InitLedger` initializes the value of `hello_world`.
+* `Write` creates or updates the value for a specified key.
+* `Read` retrieves the value for a specified key.
+
+The entry point calls `contractapi.NewChaincode` to create the chaincode instance, then `Start` to run it under the peer’s control.
+
+```go
+func main() {
+	chaincode, err := contractapi.NewChaincode(&SmartContract{})
+	if err != nil {
+		fmt.Printf("Error creating chaincode: %s", err)
+		return
+	}
+	if err := chaincode.Start(); err != nil {
+		fmt.Printf("Error starting chaincode: %s", err)
+	}
+}
+```
+
+On Fabric 2.4 and later, use the Gateway API to evaluate `Read` for queries and submit `Write` for updates.

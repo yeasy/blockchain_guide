@@ -1,0 +1,19 @@
+## Overview of Use Cases
+
+Businesses in China and elsewhere are testing where blockchains can improve their operations. A useful starting point is to ask which records several parties need to share and who currently guarantees their accuracy.
+
+When participants cannot agree on a single intermediary, a blockchain can give them a shared, tamper-resistant history of transactions. For example, recording a document’s digest on a blockchain provides evidence that a particular version existed by a given time. Establishing ownership also requires a reliable link between the record, the asset, and its owner.
+
+Smart contracts can make the rules for transferring a registered asset visible to participants and execute those rules automatically. This can make assets easier to trade, particularly when several organizations would otherwise have to reconcile separate records.
+
+The choice of network depends on who needs to verify records and who may update them. A consumer application might use a public blockchain or a network maintained by independent operators. A business consortium might restrict access to members, who can then use smart contracts to enforce shared rules and reduce information gaps.
+
+Several industries illustrate these choices.
+
+* Financial services. Blockchain could lower transaction costs and reduce the risks of transactions across organizations, among other benefits. Financial applications currently attract the most attention, with many banks and financial trading institutions worldwide leading adoption. Some investment firms also use blockchain to reduce management costs and control risk. Potential problems and risks warrant attention as well. For example, The DAO, a 2016 crowdfunding experiment involving an Ethereum-based decentralized autonomous organization, illustrates the need for caution in both business decisions and operations.
+* Credit reporting and ownership management. Large social platforms and insurance companies have long sought to manage credit information and ownership records digitally. Major technical challenges include insufficient data and analytical capacity, a lack of reliable platforms, and inadequate tools for integrating and managing data. Blockchain is seen as a way to facilitate the exchange and transfer of data securely and reliably. The credit reporting industry has high barriers to entry, and progress requires resources from multiple parties.
+* Resource sharing. Sharing economy companies such as Airbnb are likely to welcome decentralized applications that can lower management costs. The field has a relatively narrow focus but offers considerable room for design choices and has attracted substantial investor interest.
+* Trade management. Blockchain can help automate cumbersome procedures and workflows in international trade, logistics, and supply chains. Blockchain-based trade management solutions can greatly simplify work for all participating companies. Numerous startups have also emerged in areas such as digitizing sales and legal contracts, monitoring and inspecting goods, and processing real-time payments.
+* Internet of Things. The Internet of Things (IoT) is a major area of blockchain adoption. Decentralized physical infrastructure networks (DePIN) such as Helium and IoTeX have already validated a business model that combines blockchain and IoT. They use token incentives to deploy large numbers of IoT devices quickly. The limited computing power and network bandwidth of IoT devices remain technical challenges that require ongoing optimization.
+
+Each of these industries relies on intermediaries to establish trust. The practical question is which tasks a shared ledger can perform more efficiently and which still require an independent guarantor. As more projects answer that question, new business models may emerge.

@@ -1,0 +1,18 @@
+## Example 2. Trading Assets
+
+[examples/example02/main.go](https://github.com/yeasy/blockchain_guide/blob/master/11_app_dev/examples/example02/main.go) uses the Go Contract API to transfer whole units between two accounts. The `exp02` contract in the [Fabric 3.1.4 network exercise](../10_fabric_op/chaincode_v2.md) uses the low-level shim and has different transaction functions and arguments. For local tests, use the code in this book’s repository.
+
+### Main Transaction Functions
+
+* `InitAccounts` initializes two accounts and their balances.
+* `Transfer` transfers funds from one account to another.
+* `ReadAccount` reads an account balance.
+* `Delete` deletes an account.
+
+The example uses the current Go Contract API:
+
+```go
+import "github.com/hyperledger/fabric-contract-api-go/v2/contractapi"
+```
+
+`Transfer` checks that the amount is positive, both accounts exist, and the sender has sufficient funds. It rejects transfers to the same account because writing both balances to one key could change the total. Through Gateway, submit `Transfer` to move funds and evaluate `ReadAccount` to check a balance.

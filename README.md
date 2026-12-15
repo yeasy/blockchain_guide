@@ -2,7 +2,7 @@
 
 理解分布式记账，从比特币和以太坊读到企业级 Fabric 应用。
 
-**[在线阅读](https://baohua.ai/books/blockchain_guide/)** · [GitBook 阅读](https://yeasy.gitbook.io/blockchain_guide) · [全书目录](https://github.com/yeasy/blockchain_guide/blob/master/SUMMARY.md) · [下载 PDF](https://github.com/yeasy/blockchain_guide/releases/latest) · [进阶阅读](#jin-jie-yue-du)
+**[在线阅读](https://baohua.ai/books/blockchain_guide/)** · [English edition](https://baohua.ai/books/blockchain_guide/en/) · [GitBook 阅读](https://yeasy.gitbook.io/blockchain_guide) · [全书目录](https://github.com/yeasy/blockchain_guide/blob/master/SUMMARY.md) · [下载 PDF](https://github.com/yeasy/blockchain_guide/releases/latest) · [进阶阅读](#jin-jie-yue-du)
 
 ## 从哪里开始
 
