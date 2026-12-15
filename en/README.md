@@ -2,7 +2,7 @@
 
 Learn how distributed ledgers work, from Bitcoin and Ethereum to enterprise applications on Hyperledger Fabric.
 
-**[Read online](https://baohua.ai/books/blockchain_guide/en/)** · [Chinese edition](https://baohua.ai/books/blockchain_guide/) · [Chinese edition on GitBook](https://yeasy.gitbook.io/blockchain_guide) · [Contents](https://github.com/yeasy/blockchain_guide/blob/master/en/SUMMARY.md) · [Download the Chinese PDF](https://github.com/yeasy/blockchain_guide/releases/latest) · [Further reading](#further-reading)
+**[Read online](https://baohua.ai/books/blockchain_guide/en/)** · [Chinese edition](https://baohua.ai/books/blockchain_guide/) · [Chinese edition on GitBook](https://yeasy.gitbook.io/blockchain_guide) · [Contents](https://github.com/yeasy/blockchain_guide/blob/master/en/SUMMARY.md) · [Download PDF](https://github.com/yeasy/blockchain_guide/releases/download/preview-pdf/blockchain_guide-en.pdf) · [Further reading](#further-reading)
 
 ## Where to Start
 
@@ -68,7 +68,7 @@ brew install --cask yeasy/tap/mdpress-cli
 mdpress-cli serve
 ```
 
-The [draft PDF in Chinese](https://github.com/yeasy/blockchain_guide/releases/download/preview-pdf/blockchain_guide.pdf) tracks the default branch. See the releases page for published editions.
+The [draft PDF](https://github.com/yeasy/blockchain_guide/releases/download/preview-pdf/blockchain_guide-en.pdf) tracks the default branch. See the releases page for published editions.
 
 </details>
 
