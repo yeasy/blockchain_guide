@@ -80,10 +80,10 @@ mdpress-cli serve
 
 | 书名 | 与本书的关系 |
 |------|------------|
-| [《Docker 从入门到实践》](https://yeasy.gitbook.io/docker_practice) | 区块链节点的容器化部署与运维实践 |
-| [《大模型安全权威指南》](https://yeasy.gitbook.io/ai_security_guide) | 密码学、安全攻防与区块链安全共通 |
-| [《智能体 AI 权威指南》](https://yeasy.gitbook.io/agentic_ai_guide) | AI 智能体与区块链结合的前沿探索 |
-| [《零基础学 AI》](https://yeasy.gitbook.io/ai_beginner_guide) | AI 基础入门，理解 AI + Web3 融合趋势 |
+| [《Docker 从入门到实践》](https://baohua.ai/books/docker_practice/) | 区块链节点的容器化部署与运维实践 |
+| [《大模型安全权威指南》](https://baohua.ai/books/ai_security_guide/) | 密码学、安全攻防与区块链安全共通 |
+| [《智能体 AI 权威指南》](https://baohua.ai/books/agentic_ai_guide/) | AI 智能体与区块链结合的前沿探索 |
+| [《零基础学 AI》](https://baohua.ai/books/ai_beginner_guide/) | AI 基础入门，理解 AI + Web3 融合趋势 |
 
 </details>
 

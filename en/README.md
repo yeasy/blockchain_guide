@@ -80,10 +80,10 @@ The [draft PDF](https://github.com/yeasy/blockchain_guide/releases/download/prev
 
 | Book | Topics relevant to this guide |
 |------|-------------------------------|
-| [Docker Practice](https://yeasy.gitbook.io/docker_practice) | Deploying and operating blockchain nodes in containers |
-| [AI Security Guide](https://yeasy.gitbook.io/ai_security_guide) | Cryptography and threats common to AI and blockchain systems |
-| [Agentic AI Guide](https://yeasy.gitbook.io/agentic_ai_guide) | Applications of AI agents on blockchains |
-| [AI for Beginners](https://yeasy.gitbook.io/ai_beginner_guide) | AI fundamentals for readers interested in Web3 |
+| [Docker Practice](https://baohua.ai/books/docker_practice/en/) | Deploying and operating blockchain nodes in containers |
+| [AI Security Guide](https://baohua.ai/books/ai_security_guide/en/) | Cryptography and threats common to AI and blockchain systems |
+| [Agentic AI Guide](https://baohua.ai/books/agentic_ai_guide/en/) | Applications of AI agents on blockchains |
+| [AI for Beginners](https://baohua.ai/books/ai_beginner_guide/en/) | AI fundamentals for readers interested in Web3 |
 
 </details>
 
