@@ -40,7 +40,11 @@ contract HelloWorld {
 5. Click the “Solidity Compiler” icon on the left (it looks like a building block).
 6. Select compiler version `0.8.0` or later.
 7. Click “Compile HelloWorld.sol”.
-8. If there are no errors, you should see a green “Compile” button.
+8. Once compilation succeeds, open [Deploy & Run](https://remix-ide.readthedocs.io/en/latest/run.html). Select **Remix VM** as the environment, choose `HelloWorld`, and click **Deploy**. This exercise runs entirely in your browser.
+9. Expand the deployed instance and click `getMessage`. It should return `Hello, Blockchain!`.
+10. Enter `"Hello, Remix!"` next to `updateMessage` and click the button. Once the transaction completes, call `getMessage` again. It should return `Hello, Remix!`.
+
+You can stop here for the browser exercise. The remaining labs use Hardhat locally.
 
 #### 0.2 Set Up a Local Hardhat Development Environment
 
