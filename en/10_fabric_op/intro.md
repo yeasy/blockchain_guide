@@ -3,7 +3,7 @@
 Four roles support ledger operations in a Fabric network. A single peer can serve more than one role.
 
 * **Endorsing peer**. Checks a transaction proposal, simulates execution, and signs the result, including the read-write set.
-* **Committing peer**. Validates transactions, commits blocks to its local ledger, and applies only valid writes to the world state. All peers serve this role by default.
+* **Committing peer**. Validates transactions, commits blocks to its local ledger, and applies only valid writes to the world state. All peers serve this role.
 * **Orderer**. Receives submitted transactions, establishes their order within a channel, and groups them into blocks for the channel’s peers.
 * **Certificate authority (CA)**. Provides public key infrastructure (PKI) services, including certificate issuance and revocation.
 

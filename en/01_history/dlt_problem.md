@@ -44,7 +44,7 @@ Each wave was closely tied to experiments with blockchains in finance.
 
 Consider what the internet changed. The largest distributed network ever built made it possible to exchange **information** on a global scale. Its original design offered little assurance that the information itself could be trusted, which limited its use for large-scale cooperation.
 
-A distributed ledger can help them exchange **verifiable records**. Participants can check whether they hold the same transaction history and whether anyone has altered it. That shared basis for trust could change how businesses collaborate and how they organize themselves.
+A distributed ledger can help people exchange **verifiable records**. Participants can check whether they hold the same transaction history and whether anyone has altered it. That shared basis for trust could change how businesses collaborate and how they organize themselves.
 
 In his [endorsement](https://penguinrandomhouselibrary.com/book/?isbn=9781101980149) of the book *Blockchain Revolution*, Klaus Schwab, founder of the World Economic Forum, wrote that “Blockchains are at the heart of the fourth industrial revolution.”
 

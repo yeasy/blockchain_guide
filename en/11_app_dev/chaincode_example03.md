@@ -4,9 +4,9 @@
 
 ### Data Structures
 
-* `CenterBank` stores the central bank's name, total currency issued, and available balance.
-* `Bank` stores a commercial bank's ID, name, total amount received, and available balance.
-* `Company` stores a company's ID, name, and balance.
+* `CenterBank` stores the central bank’s name, total currency issued, and available balance.
+* `Bank` stores a commercial bank’s ID, name, total amount received, and available balance.
+* `Company` stores a company’s ID, name, and balance.
 * `Transaction` stores the sender, recipient, amount, and transaction time.
 
 ### Main Transaction Functions

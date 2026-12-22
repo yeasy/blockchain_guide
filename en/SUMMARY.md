@@ -26,7 +26,7 @@
   * [The Internet of Things](03_scenario/iot.md)
   * [Digital Art and NFTs](03_scenario/nft.md)
   * [Digital Government](03_scenario/gov.md)
-  * [Health Care](03_scenario/healthcare.md)
+  * [Healthcare](03_scenario/healthcare.md)
   * [Central Bank Digital Currencies (CBDCs)](03_scenario/cbdc.md)
   * [Lessons from Failed Projects](03_scenario/failure.md)
   * [Other Applications](03_scenario/others.md)

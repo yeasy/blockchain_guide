@@ -6,7 +6,7 @@ When users broadcast transactions, who decides which ones to include in the next
 
 Bitcoin targets an average interval of ten minutes between blocks. The coinbase transaction in each block pays the miner the block subsidy plus the included transaction fees. The miner cannot spend those outputs until another 100 blocks have been added. A block with no other transactions can still earn the subsidy.
 
-The subsidy started at 50 BTC and halves every 210,000 blocks, or roughly every four years. It fell to 25 BTC in 2012, 12.5 in 2016, 6.25 in 2020, and 3.125 in April 2024. The subsidy is rounded down to a whole number of satoshis and reaches zero at the 33rd halving, at block 6,930,000 (around 2140). Under these rules, issuance can total at most 20,999,999.9769 BTC, commonly described as the 21 million cap. After that, transaction fees will be miners' only revenue.
+The subsidy started at 50 BTC and halves every 210,000 blocks, or roughly every four years. It fell to 25 BTC in 2012, 12.5 in 2016, 6.25 in 2020, and 3.125 in April 2024. The subsidy is rounded down to a whole number of satoshis and reaches zero at the 33rd halving, at block 6,930,000 (around 2140). Under these rules, issuance can total at most 20,999,999.9769 BTC, commonly described as the 21 million cap. After that, transaction fees will be miners’ only revenue.
 
 The schedule determines how quickly the supply grows. Changes in purchasing power also depend on demand, so the schedule alone does not make bitcoin deflationary.
 
@@ -22,7 +22,7 @@ new target = old target × actual time for the preceding period ÷ two weeks
 
 An actual time below 3.5 days counts as 3.5 days, and one above 8 weeks counts as 8 weeks. Each adjustment is therefore limited to a factor of four in either direction. Individual block intervals vary widely, from less than ten seconds to more than an hour.
 
-Difficulty is the ratio of the maximum target to the current target. The network's total hash rate cannot be measured directly. It is estimated from the difficulty and the rate at which blocks arrive:
+Difficulty is the ratio of the maximum target to the current target. The network’s total hash rate cannot be measured directly. It is estimated from the difficulty and the rate at which blocks arrive:
 
 ```text
 network hash rate ≈ difficulty × 2^32 ÷ 600 seconds

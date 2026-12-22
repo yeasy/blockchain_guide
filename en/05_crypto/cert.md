@@ -6,7 +6,7 @@ In a digital certificate, a trusted authority attests that a public key belongs 
 
 Digital certificates fall into two categories based on the intended use of the public key. Encryption certificates contain keys used for encryption, and signature certificates contain keys used to verify signatures. Each certificate contains exactly one public key, which may be marked for more than one use.
 
-A certification authority (CA) generally issues and vouches for a certificate. CAs that issue publicly trusted TLS certificates include DigiCert, GlobalSign, Sectigo, and Let's Encrypt. Users can also set up a local CA for use on a private network.
+A certification authority (CA) generally issues and vouches for a certificate. CAs that issue publicly trusted TLS certificates include DigiCert, GlobalSign, Sectigo, and Let’s Encrypt. Users can also set up a local CA for use on a private network.
 
 ### The X.509 Certificate Specification
 
@@ -19,18 +19,18 @@ The most widely used standard today is version 3 of X.509, developed jointly by 
 * Signature Algorithm: The algorithm the CA used to sign the certificate, such as sha256WithRSAEncryption or ecdsa-with-SHA256.
 * Issuer: Information about the organization that issued the certificate, such as “C=CN, ST=Beijing, L=Beijing, O=org.example.com, CN=ca.org.example.com”.
 * Validity: The start and end times (for example, Not Before 2026-04-25-00-00UTC, Not After 2026-10-22-00-00UTC). The [CA/B Forum Baseline Requirements](https://cabforum.org/2025/04/11/ballot-sc081v3-introduce-schedule-of-reducing-validity-and-data-reuse-periods/) limit the validity of publicly trusted TLS server certificates to 200 days starting 2026-03-15, 100 days starting 2027-03-15, and 47 days starting 2029-03-15. Private PKIs can set their own policies.
-* Subject: The certificate holder's distinguished name, such as “C=CN, ST=Beijing, L=Beijing, CN=personA.org.example.com”.
+* Subject: The certificate holder’s distinguished name, such as “C=CN, ST=Beijing, L=Beijing, CN=personA.org.example.com”.
 * Subject Public Key Info:
     * Public Key Algorithm: The algorithm the public key uses.
     * Subject Public Key: The public key itself.
 * Issuer Unique Identifier and Subject Unique Identifier: Optional fields that only versions 2 and 3 support. RFC 5280 does not allow CAs to use them in new certificates.
 * Extensions: Optional fields that only version 3 supports. Common extensions include the following:
-    * Subject Key Identifier: An identifier for the subject's public key that distinguishes among an entity's multiple key pairs.
-    * Authority Key Identifier: An identifier for the issuer's public key.
+    * Subject Key Identifier: An identifier for the subject’s public key that distinguishes among an entity’s multiple key pairs.
+    * Authority Key Identifier: An identifier for the issuer’s public key.
     * Basic Constraints: Indicates whether the certificate is a CA certificate and how many intermediate certificates may appear below it.
-    * Authority Information Access: Addresses of services related to the issuer, such as locations for retrieving the issuer's certificate and querying OCSP.
+    * Authority Information Access: Addresses of services related to the issuer, such as locations for retrieving the issuer’s certificate and querying OCSP.
     * CRL Distribution Points: Locations where certificate revocation lists are published.
-    * Key Usage: The certificate's intended uses, such as Digital Signature or keyCertSign. Only CA certificates can specify `keyCertSign`. TLS server certificates must not specify this usage.
+    * Key Usage: The certificate’s intended uses, such as Digital Signature or keyCertSign. Only CA certificates can specify `keyCertSign`. TLS server certificates must not specify this usage.
     * Subject Alternative Name: One or more identities that the certificate represents, such as *.org.example.com and org.example.com. Browsers check domain names against this field.
 
 The issuer signs these contents with its private key to protect them against tampering.
@@ -95,12 +95,12 @@ Certificate:
 
 ### Certificate Chains of Trust
 
-The two most important items in a certificate are the `certified public key` and the `CA's digital signature`. If the CA's public key verifies the CA's signature on the certificate, you can trust the public key recorded in it.
+The two most important items in a certificate are the `certified public key` and the `CA's digital signature`. If the CA’s public key verifies the CA’s signature on the certificate, you can trust the public key recorded in it.
 
-But how can you trust the CA's public key? Someone could have tampered with it while you were obtaining it.
+But how can you trust the CA’s public key? Someone could have tampered with it while you were obtaining it.
 
-A certificate issued by a higher-level CA can authenticate a CA's public key. At the top, root CAs establish trust by distributing their certificates in advance. Major operating systems and browsers come with certificates from several trusted root CAs. Each root CA signs its certificate with its own private key, and the system simply treats the certificate as trusted. The system then trusts the intermediate CAs certified by those root CAs and any subordinate CAs further down the hierarchy. Together, the root certificate, the intermediate certificates, and the end-entity certificate at the bottom form a complete chain of trust.
+A certificate issued by a higher-level CA can authenticate a CA’s public key. At the top, root CAs establish trust by distributing their certificates in advance. Major operating systems and browsers come with certificates from several trusted root CAs. Each root CA signs its certificate with its own private key, and the system simply treats the certificate as trusted. The system then trusts the intermediate CAs certified by those root CAs and any subordinate CAs further down the hierarchy. Together, the root certificate, the intermediate certificates, and the end-entity certificate at the bottom form a complete chain of trust.
 
-If your browser warns that a website's certificate is not trusted, a common cause is that the system cannot validate the certificate through its chain of trust, so further checks are necessary. If any certificate in the chain is untrustworthy, all downstream certificates that depend on it lose that assurance.
+If your browser warns that a website’s certificate is not trusted, a common cause is that the system cannot validate the certificate through its chain of trust, so further checks are necessary. If any certificate in the chain is untrustworthy, all downstream certificates that depend on it lose that assurance.
 
 Certificates form the basis for trusting public keys, so their generation, issuance, and revocation all need secure management. The next section introduces PKI, a framework that covers all of these steps.

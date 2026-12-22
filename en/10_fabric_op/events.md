@@ -12,16 +12,16 @@ The Gateway API supports the following common use cases.
 * Subscribe to chaincode events emitted by valid, committed transactions. Each transaction can carry at most one chaincode event.
 * Subscribe to block events or filtered block events to process new blocks added to the ledger.
 
-A subscription can specify a starting block, so an application can resume where it left off after an interruption. The Gateway API uses the peer's channel event service internally. The application only needs to connect to the target peer's gRPC service endpoint, for example, `peer0.org1.example.com:7051`.
+A subscription can specify a starting block, so an application can resume where it left off after an interruption. The Gateway API uses the peer’s channel event service internally. The application only needs to connect to the target peer’s gRPC service endpoint, for example, `peer0.org1.example.com:7051`.
 
 ### Underlying Peer Event Service
 
-To access the underlying event stream directly, use the peer's channel event service. The service authorizes access and delivers events on a per-channel basis. By default, the channel's Readers policy controls access.
+To access the underlying event stream directly, use the peer’s channel event service. The service authorizes access and delivers events on a per-channel basis. By default, the channel’s Readers policy controls access.
 
 Fabric 2.5 LTS and Fabric 3.x provide three Deliver services.
 
 * `Deliver` returns complete blocks, including transaction and chaincode event information.
-* `DeliverWithPrivateData` returns complete blocks along with the private data that the client's organization is authorized to access.
+* `DeliverWithPrivateData` returns complete blocks along with the private data that the client’s organization is authorized to access.
 * `DeliverFiltered` returns filtered blocks containing only the channel ID, block number, transaction IDs, transaction types, validation codes, and chaincode events without their payloads.
 
 When registering for events, the client sends the peer a signed envelope containing `SeekInfo`, which specifies the starting and ending block positions. To listen continuously, clients typically set the ending position to the maximum integer value. If the peer has mutual TLS enabled, the channel header of the event request must also include the TLS certificate hash.

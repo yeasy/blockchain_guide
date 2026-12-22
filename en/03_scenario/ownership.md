@@ -27,5 +27,5 @@ In education, [Blockcerts](https://www.blockcerts.org/), launched by the MIT Med
 Other related projects include the following:
 
 * Tierion anchors data fingerprints to a public blockchain and generates timestamp proofs for document preservation and audit trails.
-* Chronicled began by attaching electronic tags to genuine sneakers and recording them on a blockchain. It later turned to the pharmaceutical supply chain and runs the MediLedger network (see “[Health Care](healthcare.md)”).
+* Chronicled began by attaching electronic tags to genuine sneakers and recording them on a blockchain. It later turned to the pharmaceutical supply chain and runs the MediLedger network (see “[Healthcare](healthcare.md)”).
 * Mediachain used a metadata protocol to link works to their creators. Spotify acquired it in 2017 and absorbed its team.

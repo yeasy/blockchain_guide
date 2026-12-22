@@ -4,7 +4,7 @@ Running Fabric in production requires coordination across nodes and organization
 
 ### Differences Among Node Roles
 
-Nodes in a Fabric network can serve different roles. Each role handles a different part of the network's workload and has distinct processing requirements. In production, deploy peers, orderers, and CAs on separate physical or virtual machines.
+Nodes in a Fabric network can serve different roles. Each role handles a different part of the network’s workload and has distinct processing requirements. In production, deploy peers, orderers, and CAs on separate physical or virtual machines.
 
 The ordering service sequences transactions separately for each channel. Each orderer stores the blockchain for the channels it has joined, generating substantial disk traffic. Provision adequate storage and memory, allow at least 1 Gbps of network bandwidth, and deploy a cluster for reliability.
 
@@ -44,7 +44,7 @@ An organization can have multiple member identities. For high availability, depl
 
 Use `cryptogen` only to generate credentials for development and test networks. In production, each organization should use Fabric CA or an external PKI that meets its security requirements. These services handle identity registration, certificate issuance, rotation, and revocation for peers, orderers, administrators, and clients.
 
-An attacker who compromises a CA can issue certificates for any identity. Keep the CA off public networks and restrict access to a small number of authorized users. The root CA’s private key is usually kept offline, and intermediate CAs issue certificates to individual entities. Never use a root certificate directly as an organization administrator's identity certificate.
+An attacker who compromises a CA can issue certificates for any identity. Keep the CA off public networks and restrict access to a small number of authorized users. The root CA’s private key is usually kept offline, and intermediate CAs issue certificates to individual entities. Never use a root certificate directly as an organization administrator’s identity certificate.
 
 Expired certificates stop peers, orderers, and clients from working. Set up expiration alerts and rotate certificates in advance.
 
@@ -63,7 +63,7 @@ Starting with Fabric 2.3, [peer ledger snapshots](https://hyperledger-fabric.rea
 
 Fabric 2.5 and later can also purge private data. This does not prune the public ledger either.
 
-A full backup should capture the peer's file system, state database (such as CouchDB), private data, MSP, TLS material, and configuration files within a window that ensures consistency across all components. Run recovery drills to verify that the peer can rejoin the network, synchronize blocks, query the ledger, and process chaincode invocations.
+A full backup should capture the peer’s file system, state database (such as CouchDB), private data, MSP, TLS material, and configuration files within a window that ensures consistency across all components. Run recovery drills to verify that the peer can rejoin the network, synchronize blocks, query the ledger, and process chaincode invocations.
 
 ### System Tuning
 

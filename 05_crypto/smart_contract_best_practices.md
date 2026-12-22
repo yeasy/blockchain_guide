@@ -180,7 +180,7 @@ contract GuardedVault is ReentrancyGuard {
 }
 ```
 
-重入锁只保护加了修饰符的函数，漏掉 `transfer` 这类共享余额的函数，攻击者仍可能在回调中利用。它也不保护 view 函数，其他协议在回调期间读取 `balances`，可能得到尚未更新完的状态（只读重入）。标记为 `nonReentrant` 的函数之间不能互相调用。在支持瞬态存储（EIP-1153）的链上，可改用 `ReentrancyGuardTransient`，OpenZeppelin 计划在 v6 中以它取代 `ReentrancyGuard`。
+重入锁只保护加了修饰符的函数，漏掉 `transfer` 这类共享余额的函数，攻击者仍可能在回调中利用。它也不保护 view 函数：如果合约在状态更新完之前就发起外部调用，其他协议在回调期间读取，可能得到中间状态（只读重入）。上例先更新余额再转账，读取 `balances` 不受影响。标记为 `nonReentrant` 的函数之间不能互相调用。在支持瞬态存储（EIP-1153）的链上，可改用 `ReentrancyGuardTransient`，OpenZeppelin 计划在 v6 中以它取代 `ReentrancyGuard`。
 
 #### 2.3 显式处理低级调用的返回值
 

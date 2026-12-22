@@ -16,9 +16,9 @@ MACs require a key shared in advance. Anyone who holds the key can produce the s
 
 ### Digital Signatures
 
-Just as a handwritten signature on a paper contract confirms its contents and establishes the signer's identity, a digital signature can establish both the integrity of digital content and its origin. The signer cannot easily deny having signed, a property called nonrepudiation.
+Just as a handwritten signature on a paper contract confirms its contents and establishes the signer’s identity, a digital signature can establish both the integrity of digital content and its origin. The signer cannot easily deny having signed, a property called nonrepudiation.
 
-Suppose Alice sends Bob a file. How can Bob tell whether the file he received is the original version? Alice can first compute a digest of the file's contents, then use her private key to generate a signature. She sends Bob both the file and the signature. Bob verifies the signature using Alice's public key and the file he received. If verification succeeds, the holder of Alice's private key signed the file, and its contents have not changed. Signing and verification do not amount to “encrypting with a private key and decrypting with a public key.” Signature algorithms such as ECDSA and EdDSA have no decryption step at all.
+Suppose Alice sends Bob a file. How can Bob tell whether the file he received is the original version? Alice can first compute a digest of the file’s contents, then use her private key to generate a signature. She sends Bob both the file and the signature. Bob verifies the signature using Alice’s public key and the file he received. If verification succeeds, the holder of Alice’s private key signed the file, and its contents have not changed. Signing and verification do not amount to “encrypting with a private key and decrypting with a public key.” Signature algorithms such as ECDSA and EdDSA have no decryption step at all.
 
 In practice, use standardized digital signature algorithms with secure parameters. Common choices include RSA-PSS, ECDSA (Elliptic Curve Digital Signature Algorithm), and EdDSA. [NIST FIPS 186-5](https://csrc.nist.gov/pubs/fips/186-5/final) no longer approves traditional DSA for generating signatures and allows it only for verifying existing ones.
 
@@ -46,7 +46,7 @@ A group manager sets up the group. In a dispute, the manager can “open” a si
 
 Cryptographers Rivest, Shamir, and Tauman proposed ring signatures in 2001. A ring signature can be seen as a simplified group signature without a manager.
 
-The signer selects a set of possible signers that includes the signer. Using their own private key and the public keys of the others, the signer can generate a signature without anyone else's help. The other members may be unaware that they were included. Monero uses ring signatures to hide the real input of a transaction among a set of other inputs.
+The signer selects a set of possible signers that includes the signer. Using their own private key and the public keys of the others, the signer can generate a signature without anyone else’s help. The other members may be unaware that they were included. Monero uses ring signatures to hide the real input of a transaction among a set of other inputs.
 
 ### Security
 
@@ -54,4 +54,4 @@ The security of digital signature algorithms rests on hard mathematical problems
 
 For example, each ECDSA signature requires a random number k that must stay secret and never repeat. If k leaks, or if two signatures use the same k, an attacker can recover the private key.
 
-In December 2010, at the 27th Chaos Communication Congress (27C3), the security team fail0verflow disclosed that Sony's PS3 used the same k for every ECDSA signature, so any two signatures sufficed to recover the private key. Deterministic ECDSA ([RFC 6979](https://www.rfc-editor.org/info/rfc6979/)), which derives k from the private key and the message, avoids this problem, as does EdDSA.
+In December 2010, at the 27th Chaos Communication Congress (27C3), the security team fail0verflow disclosed that Sony’s PS3 used the same k for every ECDSA signature, so any two signatures sufficed to recover the private key. Deterministic ECDSA ([RFC 6979](https://www.rfc-editor.org/info/rfc6979/)), which derives k from the private key and the message, avoids this problem, as does EdDSA.

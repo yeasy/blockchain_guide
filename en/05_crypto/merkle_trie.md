@@ -19,7 +19,7 @@ The following are common applications of Merkle trees.
 
 In the figure, suppose a prover wants to show that D0 belongs to the set represented by Root. The prover discloses only D0 and the hashes of the sibling nodes along its path, N1 and N5. The verifier recomputes the hashes level by level. If the result matches a Root the verifier already trusts, D0 is in the set. The proof grows only with the height of the tree, however large the set, and the full set stays undisclosed. Bitcoin light clients use this method to confirm from block headers that a block includes a transaction.
 
-This kind of membership proof is not a zero-knowledge proof. It discloses the leaf in question, the path length, and the sibling hashes, and many implementations also reveal the leaf's position. A zero-knowledge proof requires that the verifier learn nothing beyond the fact that the statement is true.
+This kind of membership proof is not a zero-knowledge proof. It discloses the leaf in question, the path length, and the sibling hashes, and many implementations also reveal the leaf’s position. A zero-knowledge proof requires that the verifier learn nothing beyond the fact that the statement is true.
 
 To prove that an element is absent, use a sparse Merkle tree. Each possible key, such as the hash of an element, has a fixed leaf position, and the positions of absent elements hold null values. Proving that a position is null proves that the element is not in the set.
 

@@ -21,7 +21,7 @@ Fiat-backed stablecoins are supported by reserves such as cash, deposits, and sh
 Tokenized Treasury products differ widely in eligible investors and legal structure:
 
 * **BlackRock BUIDL**: Launched with Securitize in 2024, with its first share class on Ethereum. [Digital asset security tokens represent the fund shares](https://www.sec.gov/Archives/edgar/data/2094496/000121390026042685/ea026411904ex10-9.htm). It is open only to US qualified purchasers and has [about $2.3 billion in assets and about 100 holders](https://app.rwa.xyz/assets/BUIDL).
-* **Ondo OUSG**: Available to qualified investors who have completed onboarding. It [invests in funds from BlackRock, Franklin Templeton, and other managers](https://docs.ondo.finance/qualified-access-products/ousg/overview) and holds bank deposits and USDC for liquidity.
+* **Ondo OUSG**: Available to eligible investors who have completed onboarding. It [invests in funds from BlackRock, Franklin Templeton, and other managers](https://docs.ondo.finance/qualified-access-products/ousg/overview) and holds bank deposits and USDC for liquidity.
 * **Ondo USDY**: A [tokenized note](https://docs.ondo.finance/general-access-products/usdy/overview) issued by a British Virgin Islands company, secured by short-term US Treasuries and bank deposits, and offered only to eligible investors outside the United States.
 
 #### 2. Private Credit

@@ -30,7 +30,7 @@ Could a digital currency preserve the convenience of existing payment methods wh
 | Anonymity | Bitcoin uses pseudonyms to conceal identities, but its ledger is public. Neither form of currency can prevent determined efforts to trace transactions. | Tie |
 | Transactions | A cash payment transfers possession of a physical note. Digital records can be copied, so the network must prevent double spending. Electronic transfers can also lower costs. | Tie |
 | Resource use | Banknotes typically cost far less to produce than their face value. Calculating the resources digital currency consumes is much more complicated. In Bitcoin, for example, PoW consumes energy because miners across the network compete for block subsidies and transaction fees. Expected revenue, difficulty, electricity prices, and hardware efficiency generally determine how much miners invest. It is too simplistic to say that “each coin consumes electricity worth nearly its face value.” | Paper money |
-| Issuance | Issuing paper money requires third-party institutions. Bitcoin follows a distributed issuance protocol. Poorly managed issuance can cause inflation or deflation. Bitcoin's fixed schedule has yet to be tested at the scale of a national currency. | Tie |
+| Issuance | Issuing paper money requires third-party institutions. Bitcoin follows a distributed issuance protocol. Poorly managed issuance can cause inflation or deflation. Bitcoin’s fixed schedule has yet to be tested at the scale of a national currency. | Tie |
 | Management | A single institution typically issues banknotes and withdraws them from circulation, making oversight and auditing easier. Digital currency still lacks sufficient support for these functions and has yet to prove itself in this area. | Paper money |
 
 The comparison depends on the setting. Bitcoin and other digital currencies have found practical uses, but none can fully replace existing forms of money. Central banks are exploring digital currencies of their own.
@@ -45,14 +45,14 @@ Every monetary system must answer three basic questions. How is money issued? Ho
 
 The banknotes people use every day are readily transferable, making it relatively easy to transfer value. Digital content is easy to copy, however, so a holder of digital currency can try to send the same funds to multiple recipients. This is known as a double-spend attack.
 
-Money in banks is already digital, since banks record customers' assets as numbers in electronic accounts. Some call this model “digital currency 1.0.” It assumes that a secure, reliable third party maintains the ledger, provides guarantees, and completes each transaction.
+Money in banks is already digital, since banks record customers’ assets as numbers in electronic accounts. Some call this model “digital currency 1.0.” It assumes that a secure, reliable third party maintains the ledger, provides guarantees, and completes each transaction.
 
 With such a third party, digital currency is relatively easy to implement. Sometimes, however, a suitable one is hard to find:
 
 * Two trading parties lack foreign exchange reserves, or exchange rate changes lead them to disagree over a contract.
 * Two anonymous parties trade directly online without using an e-commerce platform.
 * Two institutions that distrust each other cannot find a guarantor both accept.
-* The third party's system is unreachable, fails, or is tampered with in an attack.
+* The third party’s system is unreachable, fails, or is tampered with in an attack.
 
 These cases call for a digital currency system that is decentralized or has multiple centers of control. Such a system must address several challenges:
 

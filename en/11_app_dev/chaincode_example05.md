@@ -4,7 +4,7 @@
 
 ### Data Structures
 
-* `Home` stores a household's address, electricity available for sale, account balance, trading status, and simulated keys.
+* `Home` stores a household’s address, electricity available for sale, account balance, trading status, and simulated keys.
 * `EnergyTransaction` stores the buyer, seller, quantity of electricity traded, payment amount, and transaction time.
 
 ### Main Transaction Functions

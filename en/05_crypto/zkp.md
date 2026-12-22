@@ -27,7 +27,7 @@ Over 20 rounds, an Alice who does not know the password has only a 1/2^20 chance
 
 The cave example is an interactive proof because it takes several rounds of communication. Even if Bob records the whole process, the recording will not convince anyone else, since the two could have colluded.
 
-On a blockchain, anyone must be able to verify a proof independently at any time. Blockchains therefore use non-interactive zero-knowledge proofs (NIZKs), in which the prover sends a single proof. In 1988, Blum, Feldman, and Micali showed that a common reference string shared by both parties can replace the interaction. Another common method is the Fiat–Shamir transform, which replaces the verifier's random questions with the output of a hash function.
+On a blockchain, anyone must be able to verify a proof independently at any time. Blockchains therefore use non-interactive zero-knowledge proofs (NIZKs), in which the prover sends a single proof. In 1988, Blum, Feldman, and Micali showed that a common reference string shared by both parties can replace the interaction. Another common method is the Fiat–Shamir transform, which replaces the verifier’s random questions with the output of a hash function.
 
 In 2012, Bitansky, Canetti, Chiesa, and Tromer introduced the concept of a SNARK in a [paper](https://eprint.iacr.org/2011/443). Several practical schemes followed, and Zcash was the first to use them at scale.
 
@@ -79,7 +79,7 @@ For example, the Polygon zkEVM Mainnet Beta sequencer [shut down on July 3, 2026
 
 #### 3. Cross-Chain Bridge Security
 
-Traditional cross-chain bridges rely on multisignature schemes or committees, which can create single points of failure. ZKP-based bridges can prove that events occurred on the source chain without trusting a set of witnesses. They still depend on the security of the source chain's consensus, the contract code, and upgrade permissions.
+Traditional cross-chain bridges rely on multisignature schemes or committees, which can create single points of failure. ZKP-based bridges can prove that events occurred on the source chain without trusting a set of witnesses. They still depend on the security of the source chain’s consensus, the contract code, and upgrade permissions.
 
 ### Challenges
 

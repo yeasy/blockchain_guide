@@ -4,9 +4,9 @@
 
 ### Data Structures
 
-* `User` stores a user's name, location, address, contact information, balance, and simulated keys.
-* `Express` stores a logistics company's name, address, contact information, balance, and list of service locations.
-* `ExpressPoint` stores a service location's name, address, contact information, and parent logistics company.
+* `User` stores a user’s name, location, address, contact information, balance, and simulated keys.
+* `Express` stores a logistics company’s name, address, contact information, balance, and list of service locations.
+* `ExpressPoint` stores a service location’s name, address, contact information, and parent logistics company.
 * `ExpressOrder` stores the shipping order, sender and recipient, shipping fee, service locations along the route, and delivery confirmation status.
 
 ### Main Transaction Functions
@@ -16,7 +16,7 @@
 * `CreateExpressPoint` creates a service location.
 * `AddExpressPoint` adds a service location to a logistics company.
 * `CreateExpressOrder` creates a shipping order.
-* `UpdateExpressOrder` appends a service location to the order's route.
+* `UpdateExpressOrder` appends a service location to the order’s route.
 * `FinishExpressOrder` lets the recipient confirm delivery and complete payment.
 * `GetExpressOrderByID`, `GetExpress`, `GetUserByAddress`, and `GetExpressPointByAddress` read state.
 

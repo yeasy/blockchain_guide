@@ -6,7 +6,7 @@ Before Fabric 1.2, operators collected this information manually. Static configu
 
 Fabric 1.2 introduced a discovery service on peers. The `discover` command-line client (source in `cmd/discover` and `discovery/cmd`) queries a peer for network information. A peer appears in the results only if `peer.gossip.externalEndpoint` is configured.
 
-This section covers the standalone discovery tool. The sample output illustrates the structure of the queries. The signing material, paths, and network addresses come from the original example environment. In [this book's Raft lab](../09_fabric_deploy/start_docker.md), first use the [channel and chaincode commands](node.md) to check membership and deployment status. For applications, Fabric Gateway calls the discovery service on the server side, so clients do not need to run `discover` separately.
+This section covers the standalone discovery tool. The sample output illustrates the structure of the queries. The signing material, paths, and network addresses come from the original example environment. In [this book’s Raft lab](../09_fabric_deploy/start_docker.md), first use the [channel and chaincode commands](node.md) to check membership and deployment status. For applications, Fabric Gateway calls the discovery service on the server side, so clients do not need to run `discover` separately.
 
 ### Main Features
 
@@ -89,7 +89,7 @@ The results list four peers, two each from Org1MSP and Org2MSP.
 
 #### The config Subcommand
 
-Displays channel configuration information, including each organization's MSP information and the addresses of the orderers.
+Displays channel configuration information, including each organization’s MSP information and the addresses of the orderers.
 
 The command syntax is `config [<options>]`. The following options are available.
 

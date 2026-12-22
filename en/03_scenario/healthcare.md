@@ -1,4 +1,4 @@
-## Health Care
+## Healthcare
 
 Healthcare organizations need to share medical records, drug information, and trial data while protecting patient privacy. Blockchain can keep a verifiable record of how such data are authorized and transferred, but most applications are still at the research or pilot stage.
 

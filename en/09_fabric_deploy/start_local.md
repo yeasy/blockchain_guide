@@ -42,7 +42,7 @@ Channel configuration update envelope | Clients | Current channel configuration 
 
 Consortium members maintain the network jointly. Each organization provisions its nodes and clients with credentials for authentication and access control.
 
-Fabric CA, an enterprise public key infrastructure (PKI), or OpenSSL can generate certificates and private keys. For a test network, Fabric’s `cryptogen` utility uses Go’s standard cryptography libraries and a local `crypto-config.yaml` file to generate credentials in advance. In production, use Fabric CA or an enterprise PKI for registration, certificate issuance, and rotation.
+Fabric CA, an enterprise public key infrastructure (PKI), or OpenSSL can generate certificates and private keys. For a test network, Fabric’s `cryptogen` utility uses Go’s standard cryptography libraries and a local `crypto-config.yaml` file to generate credentials in advance. `cryptogen` is not suitable for production, where you should use Fabric CA or an enterprise PKI for registration, certificate issuance, and rotation.
 
 `crypto-config.yaml` groups organizations under `OrdererOrgs` and `PeerOrgs`. List individual nodes under `Specs` or generate them from a `Template`. The `Users` field specifies how many additional user identities to generate.
 

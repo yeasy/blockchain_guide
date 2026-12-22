@@ -8,7 +8,7 @@ A blockchain lets multiple institutions share one record of transactions, reduci
 
 In the conventional monetary system, central banks provide the ultimate credit backing, while commercial banks take deposits, make loans, and process payments. The system invests heavily in security procedures, hardware, and software, yet attacks and fraud still occur.
 
-After Bitcoin and other cryptocurrencies appeared, central banks began studying digital forms of legal tender, known as central bank digital currencies (CBDCs). The People’s Bank of China began its research in 2014 and is piloting the digital yuan (e-CNY) in multiple regions. For CBDC architectures and progress around the world, see “[Central Bank Digital Currencies](cbdc.md).”
+After Bitcoin and other cryptocurrencies appeared, central banks began studying digital forms of legal tender, known as central bank digital currencies (CBDCs). The People’s Bank of China began its research in 2014 and is piloting the digital renminbi (e-CNY) in multiple regions. For CBDC architectures and progress around the world, see “[Central Bank Digital Currencies](cbdc.md).”
 
 ### Payment Clearing and Settlement
 
@@ -26,7 +26,7 @@ In 2018, IBM launched World Wire, a cross-border payment network that used the S
 
 In international trade, buyers and sellers often use letters of credit to make up for a lack of mutual trust, but preparing, checking, and mailing the documents takes time.
 
-In September 2016, Barclays and the startup Wave used a blockchain to transfer the documents for a letter-of-credit transaction. The exporter was the Irish dairy company Ornua, the importer was a trading company in Seychelles, and the goods were cheese and butter worth just under $100,000. The documents were processed in under four hours, compared with the usual 7 to 10 days. The letter of credit itself was still issued through SWIFT, and [funds were released in the traditional way](https://www.gtreview.com/news/global/first-live-blockchain-trade-transaction-conducted/). The blockchain shortened only the document process.
+In September 2016, Barclays and the startup Wave used a blockchain to transfer the documents for a letter-of-credit transaction. The exporter was the Irish dairy company Ornua, the importer was a trading company in Seychelles, and the goods were cheese and butter worth less than $100,000. The documents were processed in under four hours, compared with the usual 7 to 10 days. The letter of credit itself was still issued through SWIFT, and [funds were released in the traditional way](https://www.gtreview.com/news/global/first-live-blockchain-trade-transaction-conducted/). The blockchain shortened only the document process.
 
 #### Banking Applications in China
 

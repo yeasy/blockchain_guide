@@ -10,7 +10,7 @@ To spend an output, the payer must satisfy the conditions in its locking script,
 
 The total input value must equal or exceed the total output value. The difference is the fee earned by the miner who includes the transaction in a block. The protocol sets no fixed fee. Nodes decide whether to relay a transaction based on local policy, the state of their mempool, and the fee rate, usually expressed in sat/vB or BTC/kvB. Wallets estimate fee rates based on the desired confirmation time. In 2025, Bitcoin Core lowered its default minimum relay fee rate from 1 sat/vB to 0.1 sat/vB. Fees reward miners and discourage floods of low-cost transactions.
 
-The smallest unit is the *satoshi*, one hundred millionth (10⁻⁸) of a bitcoin. The protocol represents amounts as 64-bit integers in satoshis. The full supply is about 2.1×10¹⁵ satoshis. Because this is below 2⁵³, JavaScript's Number type can also represent it exactly.
+The smallest unit is the *satoshi*, one hundred millionth (10⁻⁸) of a bitcoin. The protocol represents amounts as 64-bit integers in satoshis. The full supply is about 2.1×10¹⁵ satoshis. Because this is below 2⁵³, JavaScript’s Number type can also represent it exactly.
 
 The table shows simple payments. A transaction can also involve several payers and recipients.
 
@@ -49,7 +49,7 @@ When a node receives a transaction, it performs the following checks:
 * Do the previous outputs referenced by the inputs exist and remain unspent? Does the unlocking data satisfy the corresponding locking scripts?
 * Is the sum of the inputs at least as large as the sum of the outputs?
 
-If the transaction passes these checks and meets the node's relay policy, the node adds it to its mempool and relays it to its peers.
+If the transaction passes these checks and meets the node’s relay policy, the node adds it to its mempool and relays it to its peers.
 
 Block explorers such as [blockchain.com](https://www.blockchain.com/explorer) display transaction details. The figure shows a 2017 transaction with two inputs and two outputs.
 
@@ -105,7 +105,7 @@ Since SegWit activated, the consensus rules have limited *block weight* to 4,000
 The block header contains the following fields:
 
 * Version number: 4 bytes.
-* Hash of the previous block header: Links to the previous valid block. Computed by applying SHA256 twice to that block's header. 32 bytes.
+* Hash of the previous block header: Links to the previous valid block. Computed by applying SHA256 twice to that block’s header. 32 bytes.
 * Merkle root of all transactions in this block: Computed level by level with double SHA256. 32 bytes.
 * Timestamp: 4 bytes.
 * Difficulty target: 4 bytes.

@@ -16,7 +16,7 @@ When one party closes the channel unilaterally, it must wait before spending its
 
 ### HTLC
 
-An HTLC is a transfer with a deadline. The payer locks up funds and specifies a hash H. The recipient can claim the funds by supplying a preimage R that satisfies Hash(R) = H, along with the recipient's own signature, before the deadline. Otherwise, the payer recovers the funds.
+An HTLC is a transfer with a deadline. The payer locks up funds and specifies a hash H. The recipient can claim the funds by supplying a preimage R that satisfies Hash(R) = H, along with the recipient’s own signature, before the deadline. Otherwise, the payer recovers the funds.
 
 HTLCs let two parties pay each other without sharing a channel. Suppose A pays C through B.
 

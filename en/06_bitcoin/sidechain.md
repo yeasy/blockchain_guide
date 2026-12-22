@@ -2,7 +2,7 @@
 
 A sidechain protocol allows assets to move between the Bitcoin blockchain and other blockchains. Adam Back, Matt Corallo, and seven coauthors proposed the design in October 2014 in the white paper [*Enabling Blockchain Innovations with Pegged Sidechains*](https://blockstream.com/sidechains.pdf). Several of the authors were cofounders of Blockstream.
 
-At the time, the proliferation of altcoins was fragmenting the digital currency market, and projects such as Ethereum were competing with Bitcoin. Some Bitcoin developers hoped to use sidechains to try out new features without changing Bitcoin's underlying protocol.
+At the time, the proliferation of altcoins was fragmenting the digital currency market, and projects such as Ethereum were competing with Bitcoin. Some Bitcoin developers hoped to use sidechains to try out new features without changing Bitcoin’s underlying protocol.
 
 A two-way peg links Bitcoin, the parent chain, to a sidechain. The peg locks bitcoin on the parent chain while an equivalent asset circulates on the sidechain. Returning the asset releases the original bitcoin.
 
@@ -47,6 +47,6 @@ Blockstream announced the Liquid prototype in October 2015. In December 2016, it
 
 Liquid does not use proof of work. Some members of the Liquid Federation operate nodes called functionaries, which take turns proposing blocks, each of which needs signatures from at least two-thirds of the block signers. The locked BTC sits in an [11-of-15 multisignature wallet](https://help.blockstream.com/liquid-network/faqs/how-does-liquid-bitcoin-lbtc-work). Liquid produces a block every minute and supports asset issuance, but users must trust that the signing thresholds, hardware security modules, and member governance will operate as prescribed.
 
-[Rootstock](https://dev.rootstock.io/concepts/foundations/powpeg/) launched in 2018. It is compatible with the Ethereum Virtual Machine and reuses Bitcoin's hash rate through merged mining. Its peg, PowPeg, relies on keys held in dedicated hardware by federation members, so it is not an SPV peg verified by the parent chain either.
+[Rootstock](https://dev.rootstock.io/concepts/foundations/powpeg/) launched in 2018. It is compatible with the Ethereum Virtual Machine and reuses Bitcoin’s hash rate through merged mining. Its peg, PowPeg, relies on keys held in dedicated hardware by federation members, so it is not an SPV peg verified by the parent chain either.
 
 Lisk, which originally pursued a sidechain architecture with the Lisk SDK, moved in 2024 to an Ethereum Layer 2 built on the OP Stack. That chain [closed](https://lisk.com/blog/posts/lisk-chain-has-closed) on November 2, 2026.

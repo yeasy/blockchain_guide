@@ -19,7 +19,7 @@ Soft forks ease coordination, but a change that permits previously invalid block
 
 ### Transaction Malleability
 
-Transaction malleability is a flaw in Bitcoin's original design. A transaction ID (txid) can change even after the sender has signed the transaction.
+Transaction malleability is a flaw in Bitcoin’s original design. A transaction ID (txid) can change even after the sender has signed the transaction.
 
 Here is a legacy (non-SegWit) transaction.
 
@@ -56,7 +56,7 @@ Here is a legacy (non-SegWit) transaction.
 
 The txid of a legacy transaction is a hash of all its serialized data, including the scriptSig field in each input (vin). A signature cannot cover the scriptSig that contains it. Changing scriptSig can therefore change the txid while the transaction remains valid. For example, replacing the S value of an ECDSA signature with N − S, where N is the order of the curve, leaves the signature valid. Since version 0.11.1 in 2015, Bitcoin Core has declined to relay transactions with high S values, but this is relay policy and not a consensus rule. A signer can also sign again and obtain a different txid.
 
-A malleability attack cannot change which outputs a transaction spends or where the money goes, so an attacker cannot directly steal bitcoin this way. Before confirmation, however, a copy with a different txid can mislead the parties about the transaction's status. A later transaction may also refer to an unconfirmed transaction by its txid, as presigned refund transactions do. If the txid changes, the later transaction becomes invalid. The Lightning Network and similar designs depend on presigned transactions of this kind.
+A malleability attack cannot change which outputs a transaction spends or where the money goes, so an attacker cannot directly steal bitcoin this way. Before confirmation, however, a copy with a different txid can mislead the parties about the transaction’s status. A later transaction may also refer to an unconfirmed transaction by its txid, as presigned refund transactions do. If the txid changes, the later transaction becomes invalid. The Lightning Network and similar designs depend on presigned transactions of this kind, so malleability held them back.
 
 SegWit excludes signatures and other witness data from the txid, which resolved the main form of third-party malleability. The fix applies only to transactions that spend SegWit outputs. Transactions that spend legacy outputs can still be affected.
 
@@ -72,7 +72,7 @@ Segregated Witness (SegWit) is a soft fork that activated at block 481,824 on Au
 
 Taproot, also a soft fork, activated at block 709,632 on November 14, 2021. It introduced **Schnorr signatures** and **Merkelized Abstract Syntax Trees (MAST)**.
 
-* **Schnorr signatures** let several parties aggregate their public keys and jointly produce one signature. On-chain, it looks the same as an individual's signature, which saves space and improves privacy.
+* **Schnorr signatures** let several parties aggregate their public keys and jointly produce one signature. On-chain, it looks the same as an individual’s signature, which saves space and improves privacy.
 * **MAST** arranges spending conditions in a Merkle tree. The spender reveals only the branch used.
 
 ### Inscriptions and Runes
@@ -82,7 +82,7 @@ After Taproot activated, new protocols appeared for issuing assets on the Bitcoi
 * **Ordinals and inscriptions**: In 2022, Casey Rodarmor proposed ordinal theory, which assigns a number to each satoshi. Inscriptions, launched in January 2023, store data in the witness of a Taproot script and associate it with a particular satoshi. They can be used to issue NFTs.
 * **Runes**: Rodarmor argued that the BRC-20 protocol, which appeared in 2023, caused UTXOs to proliferate. He [designed Runes](https://rodarmor.com/blog/runes/), a fungible token protocol that stores its messages in OP_RETURN outputs. Runes launched with the fourth halving on April 20, 2024.
 
-These protocols drove up transaction fees for short periods. On the day Runes launched, fees across the network totaled about 1,258 BTC, more than that day's block subsidies. Activity has since subsided. In 2026, fees have made up less than 1% of miners' revenue.
+These protocols drove up transaction fees for short periods. On the day Runes launched, fees across the network totaled about 1,258 BTC, more than that day’s block subsidies. Activity has since subsided. In 2026, fees have made up less than 1% of miners’ revenue.
 
 The community also disagrees over whether to restrict data that is unrelated to payments. Bitcoin Core 30.0, released in October 2025, raised the default `-datacarriersize` from 83 to 100,000, which effectively removed the relay size limit on OP_RETURN data. Opponents proposed [BIP 110](https://github.com/bitcoin/bips/blob/master/bip-0110.mediawiki), a temporary soft fork that would limit the data in transactions. Its mandatory signaling period began on August 8, 2026, with little support from miners. Nodes enforcing the new rules split onto a separate chain, which soon stopped producing blocks, and the proposal was closed.
 

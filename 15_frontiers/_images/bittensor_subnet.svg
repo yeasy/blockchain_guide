@@ -60,6 +60,7 @@
   <rect class="n" x="485" y="298" width="170" height="48" rx="5"/>
   <text class="c s" x="570" y="317.5">验证者及其质押者</text>
   <text class="c t" x="570" y="336.5">41%</text>
+  <text class="c g" x="350" y="268">默认比例</text>
   <path class="e" d="M546 244L546 270Q546 276 540 276L156 276Q150 276 150 282L150 297" marker-end="url(#bittensor_subnet-a)"/>
   <path class="e" d="M546 244L546 270Q546 276 540 276L366 276Q360 276 360 282L360 297" marker-end="url(#bittensor_subnet-a)"/>
   <path class="e" d="M546 244L546 270Q546 276 552 276L564 276Q570 276 570 282L570 297" marker-end="url(#bittensor_subnet-a)"/>

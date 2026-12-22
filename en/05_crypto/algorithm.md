@@ -29,7 +29,7 @@ Common **block ciphers** include the following.
 * 3DES applies DES three times in sequence, encrypt --> decrypt --> encrypt. It is stronger than DES but slow, and its blocks are short. Since 2024, the U.S. National Institute of Standards and Technology (NIST) has [no longer allowed](https://csrc.nist.gov/news/2023/nist-to-withdraw-sp-800-67-rev-2) its use for encrypting new data.
 * AES (Advanced Encryption Standard) replaced DES. From 1997 to 2000, NIST evaluated 15 candidates and selected Rijndael, invented by Belgian cryptographers Joan Daemen and Vincent Rijmen. The standard is FIPS 197. AES has a fixed block size of 128 bits and supports key lengths of 128, 192, and 256 bits, known as AES-128, AES-192, and AES-256, respectively. It is fast, and no practical method of breaking it is known.
 * IDEA (International Data Encryption Algorithm) was proposed in 1991 by cryptographers Xuejia Lai and James Massey as a replacement for DES. It has a 64-bit block size and a 128-bit key and is now rarely used.
-* SM4 is the block cipher in China's commercial cryptography standards (GB/T 32907-2016). Its block and key lengths are both 128 bits.
+* SM4 is the block cipher in China’s commercial cryptography standards (GB/T 32907-2016). Its block and key lengths are both 128 bits.
 
 **Stream ciphers** combine plaintext with a pseudorandom keystream. The underlying idea resembles the one-time pad, which uses a fresh, uniformly random key as long as the message. In 1949, Claude Shannon proved that the one-time pad provides perfect secrecy. Stream ciphers generate a keystream from a much shorter key and lack that guarantee. ChaCha20 is a common choice today. The once popular RC4 turned out to have serious biases and has been [prohibited in TLS](https://datatracker.ietf.org/doc/rfc7465/) since 2015.
 
@@ -48,9 +48,9 @@ The security of asymmetric algorithms rests on hard mathematical problems such a
 * RSA was published in 1978 by Ron Rivest, Adi Shamir, and Leonard Adleman, who received the 2002 Turing Award for this work. RSA relies on the difficulty of factoring large integers. However, no proof has established that breaking RSA is as hard as factoring. An as-yet-unknown algorithm might enable decryption without factoring large integers.
 * ElGamal, designed by Taher ElGamal, relies on the difficulty of computing discrete logarithms in modular arithmetic. It is used in security tools such as PGP.
 * Elliptic curve cryptography (ECC), proposed independently by Neal Koblitz and Victor Miller in 1985, relies on the discrete logarithm problem on elliptic curves. It achieves high security with relatively short keys and is covered by standards such as NIST FIPS 186-5 and ISO/IEC 14888-3. Cryptographer Daniel J. Bernstein introduced Curve25519 in 2006. The X25519 key exchange algorithm built on it and the Ed25519 signature algorithm introduced in 2011 are widely used because of their public designs and high performance.
-* SM2 is an elliptic curve algorithm that China's State Cryptography Administration published on December 17, 2010. It covers digital signatures, key exchange, and public-key encryption. The national standard is GB/T 32918.
+* SM2 is an elliptic curve algorithm that China’s State Cryptography Administration published on December 17, 2010. It covers digital signatures, key exchange, and public-key encryption. The national standard is GB/T 32918.
 
-Key lengths cannot be compared directly across algorithms. By [NIST's estimate](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57pt1r5.pdf), 2,048-bit RSA is roughly as strong as a 112-bit symmetric key, while 3,072-bit RSA and 256-bit elliptic curve algorithms are close to 128 bits. RSA keys for commercial use should be at least 2,048 bits.
+Key lengths cannot be compared directly across algorithms. By [NIST’s estimate](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57pt1r5.pdf), 2,048-bit RSA is roughly as strong as a 112-bit symmetric key, while 3,072-bit RSA and 256-bit elliptic curve algorithms are close to 128 bits. RSA keys for commercial use should be at least 2,048 bits.
 
 Asymmetric algorithms are well suited to signatures and key agreement but inefficient for bulk encryption. The relative cost of signing and verification varies. RSA uses a small public exponent, so verification is one to two orders of magnitude faster than signing. With ECDSA, Ed25519, and SM2, signing is usually faster than verification.
 
@@ -94,7 +94,7 @@ The TLS 1.2 suite `TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384` illustrates how thes
 * The key exchange algorithm is ECDHE (Elliptic Curve Diffie–Hellman Ephemeral). Each session uses a fresh ephemeral key to provide forward secrecy.
 * The authentication algorithm is ECDSA (Elliptic Curve Digital Signature Algorithm). The server uses it to sign the key exchange parameters.
 * The data encryption algorithm is AES-256-GCM. The key is 256 bits long, while the block size remains 128 bits. GCM provides both confidentiality and an authentication tag.
-* SHA384 is the suite's hash algorithm. The pseudorandom function uses it to derive keys and check the integrity of the handshake.
+* SHA384 is the suite’s hash algorithm. The pseudorandom function uses it to derive keys and check the integrity of the handshake.
 
 New systems should prefer TLS 1.3 and enable TLS 1.2 only to support older clients. The first three recommended suites below apply to TLS 1.3, and the remaining three apply to TLS 1.2.
 
@@ -133,7 +133,7 @@ Choose publicly documented algorithms and implementations that have withstood ex
 
 ### Post-Quantum Cryptography
 
-Shor's algorithm shows that a sufficiently powerful quantum computer could solve integer factorization and discrete logarithms in polynomial time, breaking both RSA and ECC. Most blockchain transaction signatures rely on ECC, so blockchains must plan ahead to migrate to post-quantum cryptography (PQC).
+Shor’s algorithm shows that a sufficiently powerful quantum computer could solve integer factorization and discrete logarithms in polynomial time, breaking both RSA and ECC. Most blockchain transaction signatures rely on ECC, so blockchains must plan ahead to migrate to post-quantum cryptography (PQC).
 
 In August 2024, NIST published its first post-quantum cryptography standards, FIPS 203, 204, and 205. Under the [transition guidance](https://csrc.nist.gov/pubs/ir/8547/final) that NIST issued in October 2026, algorithms such as RSA, ECDSA, and EdDSA will be deprecated after 2030 and disallowed after 2035.
 
@@ -144,4 +144,4 @@ The main approaches to post-quantum cryptography include the following.
 *   **Code-based cryptography** includes the McEliece algorithm, which has never been broken in its long history. However, its public keys (hundreds of KB to more than 1 MB) limit its use. In 2025, NIST selected [HQC](https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption), another code-based algorithm, as a backup for ML-KEM and planned to complete the standard in 2027.
 *   **Multivariate cryptography** produces short signatures quickly but requires large public keys. Rainbow, once a NIST finalist, was [broken in 2022](https://eprint.iacr.org/2022/214). Others, such as UOV, are still under evaluation.
 
-A [standard](https://datatracker.ietf.org/doc/rfc10024/) for TLS 1.3 combines ML-KEM with elliptic curve algorithms, keeping session keys secure as long as either one remains unbroken. Migration is harder for blockchains because every node must verify the signatures stored on chain. A secp256k1 signature takes about 64 bytes, compared with 2,420 bytes for ML-DSA-44 and at least 7,856 bytes for SLH-DSA at the 128-bit security level. Ethereum's [roadmap](https://ethereum.org/roadmap/security/quantum-resistance/) starts with account abstraction, which will let wallets choose new signature types, and then upgrades validator signatures.
+A [standard](https://datatracker.ietf.org/doc/rfc10024/) for TLS 1.3 combines ML-KEM with elliptic curve algorithms, keeping session keys secure as long as either one remains unbroken. Migration is harder for blockchains because every node must verify the signatures stored on chain. A secp256k1 signature takes about 64 bytes, compared with 2,420 bytes for ML-DSA-44 and at least 7,856 bytes for SLH-DSA at the 128-bit security level. Ethereum’s [roadmap](https://ethereum.org/roadmap/security/quantum-resistance/) starts with account abstraction, which will let wallets choose new signature types, and then upgrades validator signatures.

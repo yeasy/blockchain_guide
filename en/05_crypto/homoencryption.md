@@ -20,7 +20,7 @@ Homomorphic encryption schemes are classified by the operations they support:
 
 Ron Rivest, Leonard Adleman, and Michael L. Dertouzos first posed the problem of homomorphic encryption in 1978. The first fully homomorphic scheme did not appear until 2009, when Craig Gentry presented it in his paper “Fully Homomorphic Encryption Using Ideal Lattices.”
 
-Ciphertexts in fully homomorphic schemes contain noise, which accumulates with each operation. Too much noise makes correct decryption impossible. Gentry's bootstrapping technique refreshes a ciphertext to reduce its noise so that computation can continue, but the cost was high. In [Gentry and Halevi's 2011 implementation](https://eprint.iacr.org/2010/520), the largest setting used a public key of about 2.3 GB and took about 30 minutes for one bootstrapping operation.
+Ciphertexts in fully homomorphic schemes contain noise, which accumulates with each operation. Too much noise makes correct decryption impossible. Gentry’s bootstrapping technique refreshes a ciphertext to reduce its noise so that computation can continue, but the cost was high. In [Gentry and Halevi’s 2011 implementation](https://eprint.iacr.org/2010/520), the largest setting used a public key of about 2.3 GB and took about 30 minutes for one bootstrapping operation.
 
 Later research turned to [Learning With Errors (LWE)](https://eprint.iacr.org/2011/344) and its ring variants, which greatly improved efficiency. The main schemes today include the following:
 

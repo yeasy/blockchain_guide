@@ -128,9 +128,9 @@ The central structure is ChaincodeDeploymentSpec (CDS). Its main components are 
     * Parse the command-line arguments to determine whether to read the ChaincodeDeploymentSpec (CDS) directly from a supplied package file or construct it from local source files.
     * When building from source, first construct a ChaincodeSpec (CS) from the path, name, and other information supplied on the command line. Combine it with the chaincode package data to create a ChaincodeDeploymentSpec, and pass that to the local `install()` method.
     * The install method constructs a ChaincodeSpec for invoking the LSCC. It sets Type to ChaincodeSpec_GOLANG, ChaincodeId.Name to “lscc”, and Input to “install” + ChaincodeDeploymentSpec. It then wraps the ChaincodeSpec in a ChaincodeInvocationSpec (CIS).
-    * Add a header to the ChaincodeInvocationSpec to create a Proposal. In the channel header, set the type to ENDORSER_TRANSACTION, leave the channel ID empty, and set TxID to the hash of a nonce concatenated with the signer's identity.
+    * Add a header to the ChaincodeInvocationSpec to create a Proposal. In the channel header, set the type to ENDORSER_TRANSACTION, leave the channel ID empty, and set TxID to the hash of a nonce concatenated with the signer’s identity.
     * Sign the Proposal to produce a SignedProposal message.
-* Use EndorserClient to send the signed proposal over gRPC to the peer's `ProcessProposal()` method.
+* Use EndorserClient to send the signed proposal over gRPC to the peer’s `ProcessProposal()` method.
 * The peer runs the LSCC installation logic and checks the format, signature, and permissions. If the checks pass, the peer saves the package to its local file system.
 
 The installation request carries a `SignedProposal`. Most chaincode commands use the same structure and differ only in the blue parts of the figure. In each frame, bold text names the structure and gray text names the field that holds it.
@@ -221,7 +221,7 @@ type ProposalResponse struct {
 
 ### Invoking Chaincode
 
-Use the invoke command to call a method in running chaincode. The command passes the function name and arguments specified by `-c` to the chaincode's Invoke() method. Invoking chaincode requires interaction with both a peer and an orderer.
+Use the invoke command to call a method in running chaincode. The command passes the function name and arguments specified by `-c` to the chaincode’s Invoke() method. Invoking chaincode requires interaction with both a peer and an orderer.
 
 For example, run the following command in the peer0 container to transfer 10 yuan from `a` to `b`. On success, the log shows `Chaincode invoke successful. result: status:200`.
 
@@ -241,7 +241,7 @@ The current chaincode definition on the channel determines which version runs. T
 
 *The client sends a proposal to the endorsing peer, checks the response, and submits the signed transaction to the orderer. The `peer chaincode invoke` and `query` commands in Fabric 2.x and 3.x follow the same flow.*
 
-* First, create a SignedProposal message. Construct a ChaincodeSpec from the supplied arguments, setting Input to the invocation arguments, and wrap it in a ChaincodeInvocationSpec. Combine this with the channel ID and the signer's identity to create a Proposal with the channel header type set to ENDORSER_TRANSACTION, and sign it.
+* First, create a SignedProposal message. Construct a ChaincodeSpec from the supplied arguments, setting Input to the invocation arguments, and wrap it in a ChaincodeInvocationSpec. Combine this with the channel ID and the signer’s identity to create a Proposal with the channel header type set to ENDORSER_TRANSACTION, and sign it.
 * Use EndorserClient to send the signed Proposal to the `ProcessProposal()` method of the specified peer (the endorser). The peer simulates the invocation and, on success, returns a ProposalResponse message with the endorsement signature. When several peers are specified, the client checks that their response payloads match.
 * Use the ProposalResponse message from the peer to create a SignedTX (a signed transaction in an Envelope structure).
 * Submit the transaction over gRPC with `BroadcastClient`. The ordering service sequences it within the channel. Peers retrieve the resulting block, validate its transactions, and commit it.
@@ -336,7 +336,7 @@ You can also pass the package file directly to install, as shown below.
 $ peer chaincode install ccpack.out
 ```
 
-The signpackage command signs a package file by adding the current MSP's signature to the list of signatures.
+The signpackage command signs a package file by adding the current MSP’s signature to the list of signatures.
 
 ```bash
 $ peer chaincode signpackage ccpack.out signedccpack.out
@@ -346,7 +346,7 @@ With the `-s` flag, the package file contains three main components.
 
 * The ChaincodeDeploymentSpec structure.
 * The instantiation policy.
-* A list of owners' signatures.
+* A list of owners’ signatures.
 
 The overall implementation proceeds as follows.
 

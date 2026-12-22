@@ -2,9 +2,9 @@
 
 The Bitcoin network is completely open, and anyone can join anonymously. The stability of its consensus protocol and its resistance to attack are therefore critical.
 
-The Bitcoin blockchain uses proof of work (PoW) to reach consensus. Cynthia Dwork and Moni Naor first proposed the core idea in their 1993 paper “Pricing via Processing or Combatting Junk Mail.” In 1997, Adam Back presented a concrete implementation based on SHA-1 in [Hashcash](http://www.hashcash.org/). In 1998, Wei Dai's [B-money](http://www.weidai.com/bmoney.txt) proposed creating money by solving computational problems.
+The Bitcoin blockchain uses proof of work (PoW) to reach consensus. Cynthia Dwork and Moni Naor first proposed the core idea in their 1993 paper “Pricing via Processing or Combatting Junk Mail.” In 1997, Adam Back presented a concrete implementation based on SHA-1 in [Hashcash](http://www.hashcash.org/). In 1998, Wei Dai’s [B-money](http://www.weidai.com/bmoney.txt) proposed creating money by solving computational problems.
 
-Other common mechanisms include PoS and DPoS. All of them rely on economic incentives to influence participants' behavior. For a comparison, see [Consensus Algorithms](../04_distributed_system/algorithms.md).
+Other common mechanisms include PoS and DPoS. All of them rely on economic incentives to influence participants’ behavior. For a comparison, see [Consensus Algorithms](../04_distributed_system/algorithms.md).
 
 ### Proof of Work
 

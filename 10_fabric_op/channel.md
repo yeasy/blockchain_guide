@@ -221,8 +221,8 @@ cd raft/channel-artifacts
 APP_CHANNEL=businesschannel
 
 # 解码并修改配置
-configtxlator proto_decode --input config_block.pb --type common.Block |
-  jq '.data.data[0].payload.data.config' > config.json
+configtxlator proto_decode --input config_block.pb --type common.Block --output config_block.json
+jq '.data.data[0].payload.data.config' config_block.json > config.json
 jq '.channel_group.groups.Application.groups.Org1MSP.values.AnchorPeers.value.anchor_peers
     += [{"host": "peer1.org1.example.com", "port": 7051}]' config.json > modified_config.json
 
@@ -231,9 +231,9 @@ configtxlator proto_encode --input config.json --type common.Config --output con
 configtxlator proto_encode --input modified_config.json --type common.Config --output modified_config.pb
 configtxlator compute_update --channel_id "$APP_CHANNEL" \
   --original config.pb --updated modified_config.pb --output config_update.pb
-configtxlator proto_decode --input config_update.pb --type common.ConfigUpdate |
-  jq --arg ch "$APP_CHANNEL" '{payload: {header: {channel_header: {channel_id: $ch, type: 2}},
-      data: {config_update: .}}}' |
+configtxlator proto_decode --input config_update.pb --type common.ConfigUpdate --output config_update.json
+jq --arg ch "$APP_CHANNEL" '{payload: {header: {channel_header: {channel_id: $ch, type: 2}},
+    data: {config_update: .}}}' config_update.json |
   configtxlator proto_encode --type common.Envelope --output config_update_in_envelope.pb
 ```
 

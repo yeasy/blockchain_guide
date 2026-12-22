@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="290" viewBox="0 0 720 290" id="zkml_pipeline" role="img" aria-labelledby="zkml_pipeline-title zkml_pipeline-desc">
   <title id="zkml_pipeline-title">ZKML: inference and proving off-chain, verification on-chain</title>
-  <desc id="zkml_pipeline-desc">Off-chain, the prover quantizes the model and input, compiles them to a circuit, runs inference, and generates a proof. The prover submits the output and proof on-chain. The contract verifies only the proof and does not rerun the model. If the proof is valid the result is used, and otherwise it is rejected.</desc>
+  <desc id="zkml_pipeline-desc">Off-chain, the prover quantizes the model and input, converts them to provable constraints, runs inference, and generates a proof. The prover submits the output and proof on-chain. The contract verifies only the proof and does not rerun the model. If the proof is valid the result is used, and otherwise it is rejected.</desc>
   <style>
     #zkml_pipeline { max-width: 100%; height: auto }
     #zkml_pipeline text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
@@ -31,7 +31,7 @@
   <rect class="n" x="35" y="51" width="150" height="54" rx="5"/>
   <text class="c" x="110" y="83">Model and input</text>
   <rect class="n" x="247" y="51" width="190" height="54" rx="5"/>
-  <text class="c" x="342" y="73.5">Compile to a circuit</text>
+  <text class="c" x="342" y="73.5">Convert to constraints</text>
   <text class="c g" x="342" y="92.5">floats become field operations</text>
   <rect class="n" x="488" y="51" width="200" height="54" rx="5"/>
   <text class="c" x="588" y="73.5">Run inference and prove</text>

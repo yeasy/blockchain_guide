@@ -21,7 +21,7 @@
 代币化国债产品的投资者范围和法律结构差别很大：
 
 * **BlackRock BUIDL**：2024 年与 Securitize 合作推出，首个份额类别部署在以太坊，[以数字资产证券代币表示基金份额](https://www.sec.gov/Archives/edgar/data/2094496/000121390026042685/ea026411904ex10-9.htm)。它只面向美国合格购买者，[规模约 23 亿美元，持有人约 100 个](https://app.rwa.xyz/assets/BUIDL)。
-* **Ondo OUSG**：面向完成准入审查的合格投资者，[投资于贝莱德、富兰克林邓普顿等机构的基金](https://docs.ondo.finance/qualified-access-products/ousg/overview)，另持有银行存款和 USDC 以满足流动性需要。
+* **Ondo OUSG**：面向符合其准入条件并完成审查的投资者，[投资于贝莱德、富兰克林邓普顿等机构的基金](https://docs.ondo.finance/qualified-access-products/ousg/overview)，另持有银行存款和 USDC 以满足流动性需要。
 * **Ondo USDY**：由英属维尔京群岛公司发行的[代币化票据](https://docs.ondo.finance/general-access-products/usdy/overview)，以短期美国国债和银行存款作担保，只向美国境外符合条件的投资者提供。
 
 #### 2. 私募信贷

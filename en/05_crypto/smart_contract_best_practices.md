@@ -180,7 +180,7 @@ contract GuardedVault is ReentrancyGuard {
 }
 ```
 
-A reentrancy guard protects only the functions that carry the modifier. If a function that shares the balances, such as `transfer`, is left out, an attacker may still exploit it during a callback. It does not protect view functions either: another protocol that reads `balances` during a callback may see a partly updated state (read-only reentrancy). Functions marked `nonReentrant` cannot call one another. On chains that support transient storage (EIP-1153), `ReentrancyGuardTransient` can be used instead. OpenZeppelin plans to replace `ReentrancyGuard` with it in v6.
+A reentrancy guard protects only the functions that carry the modifier. If a function that shares the balances, such as `transfer`, is left out, an attacker may still exploit it during a callback. It does not protect view functions either. If a contract makes an external call before it finishes updating its state, another protocol that reads that state during the callback may see an intermediate value (read-only reentrancy). The example above updates `balances` before sending funds, so reading `balances` is not affected. Functions marked `nonReentrant` cannot call one another. On chains that support transient storage (EIP-1153), `ReentrancyGuardTransient` can be used instead. OpenZeppelin plans to replace `ReentrancyGuard` with it in v6.
 
 #### 2.3 Explicitly Handle Return Values from Low-Level Calls
 

@@ -10,7 +10,7 @@
 * **Lightning Network.** Frequent payments move into off-chain channels and touch the blockchain only when channels open and settle. Whether a payment succeeds depends on routing and liquidity.
 * **Sidechains.** Assets can move to chains with different rules. The sidechains now in operation rely on a federation to manage the peg, which requires additional trust.
 * **Current topics.** The community upgrades the protocol through soft forks while weighing block capacity, decentralization, and the use of block space for data.
-* **Tools.** Full clients verify the ledger independently. A wallet's security depends on who holds the private keys and whether they are kept online.
+* **Tools.** Full clients verify the ledger independently. A wallet’s security depends on who holds the private keys and whether they are kept online.
 
 ---
 > 📝 **Found an error or have a suggestion?** Open an [issue](https://github.com/yeasy/blockchain_guide/issues) or submit a [PR](https://github.com/yeasy/blockchain_guide/pulls).
