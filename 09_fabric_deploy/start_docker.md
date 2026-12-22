@@ -14,7 +14,7 @@ docker-compose version
 
 确认 `docker version` 的 `Server` 部分显示 `OS/Arch: linux/arm64`。
 
-本实验使用公开的演示身份和固定容器名。请使用独立的测试环境，确保没有占用相同端口和名称的 Fabric 容器。配置会把发布端口限制在本机回环地址。排序节点的管理 API 通过本机 HTTP 调用，节点间的交易连接使用 TLS。Peer 容器挂载 Docker 套接字，这套配置只适合受控实验环境。
+本实验使用公开的演示身份和固定容器名。请使用独立的测试环境，确保没有占用相同端口和名称的 Fabric 容器。配置会把发布端口限制在本机回环地址，并让每个 Peer 直接从排序服务接收区块。排序节点的管理 API 通过本机 HTTP 调用，节点间的交易连接使用 TLS。Peer 容器挂载 Docker 套接字，这套配置只适合受控实验环境。
 
 ### 启动节点
 
@@ -51,6 +51,7 @@ done
 
 ```bash
 make -j1 channel_test
+sleep 5   # 等待排序节点选出 Raft leader
 make -j1 update_anchors
 make -j1 test_channel_list test_channel_getinfo
 ```

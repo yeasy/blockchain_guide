@@ -14,7 +14,7 @@ docker-compose version
 
 Verify that the `Server` section of `docker version` shows `OS/Arch: linux/arm64`.
 
-This exercise uses publicly available demo identities and fixed container names. Use an isolated test environment and make sure no other Fabric containers use the same ports or names. The configuration binds published ports to the host’s loopback address. Calls to the orderers’ administration APIs use HTTP on the local host. Connections between nodes use TLS for transaction traffic. The peer containers mount the Docker socket, so this configuration is suitable only for a controlled test environment.
+This exercise uses publicly available demo identities and fixed container names. Use an isolated test environment and make sure no other Fabric containers use the same ports or names. The configuration binds published ports to the host’s loopback address. It also has every peer receive blocks directly from the ordering service. Calls to the orderers’ administration APIs use HTTP on the local host. Connections between nodes use TLS for transaction traffic. The peer containers mount the Docker socket, so this configuration is suitable only for a controlled test environment.
 
 ### Starting the Nodes
 
@@ -51,6 +51,7 @@ Once all three endpoints return a successful response, run the following command
 
 ```bash
 make -j1 channel_test
+sleep 5   # Wait for the orderers to elect a Raft leader
 make -j1 update_anchors
 make -j1 test_channel_list test_channel_getinfo
 ```

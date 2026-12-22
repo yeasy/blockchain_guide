@@ -214,7 +214,7 @@ peer channel fetch config /tmp/channel-artifacts/config_block.pb \
   -c "$APP_CHANNEL" -o "$ORDERER0_URL" --tls --cafile "$ORDERER0_TLS_ROOTCERT"
 ```
 
-然后在主机的实验目录下，用 Fabric 发布包中的 `configtxlator` 和 `jq` 修改配置并计算更新：
+然后在主机的实验目录下，用 `jq` 和 [Fabric 发布包](../09_fabric_deploy/install_local.md)中的 `configtxlator` 修改配置并计算更新：
 
 ```bash
 cd raft/channel-artifacts

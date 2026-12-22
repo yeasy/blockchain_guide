@@ -1,4 +1,4 @@
-# Keep the Fabric demo ports on this host.
+# Keep the Fabric demo ports on this host, and let every peer pull blocks from the orderers.
 services:
   orderer0.example.com:
     ports: !override ["127.0.0.1:7050:7050", "127.0.0.1:9443:9443"]
@@ -8,9 +8,21 @@ services:
     ports: !override ["127.0.0.1:9050:7050", "127.0.0.1:11443:9443"]
   peer0.org1.example.com:
     ports: !override ["127.0.0.1:7051:7051"]
+    environment:
+      CORE_PEER_GOSSIP_USELEADERELECTION: "false"
+      CORE_PEER_GOSSIP_ORGLEADER: "true"
   peer1.org1.example.com:
     ports: !override ["127.0.0.1:8051:7051"]
+    environment:
+      CORE_PEER_GOSSIP_USELEADERELECTION: "false"
+      CORE_PEER_GOSSIP_ORGLEADER: "true"
   peer0.org2.example.com:
     ports: !override ["127.0.0.1:9051:7051"]
+    environment:
+      CORE_PEER_GOSSIP_USELEADERELECTION: "false"
+      CORE_PEER_GOSSIP_ORGLEADER: "true"
   peer1.org2.example.com:
     ports: !override ["127.0.0.1:10051:7051"]
+    environment:
+      CORE_PEER_GOSSIP_USELEADERELECTION: "false"
+      CORE_PEER_GOSSIP_ORGLEADER: "true"
