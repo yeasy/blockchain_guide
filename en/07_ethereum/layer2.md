@@ -1,4 +1,4 @@
-## Layer 2 and Scaling Solutions
+## Layer 2 and Scaling
 
 Ethereum’s base layer (Layer 1) typically processes about 15–30 transactions per second. When demand rises, fees can make small transactions prohibitively expensive. Layer 2 networks were proposed to ease this problem.
 

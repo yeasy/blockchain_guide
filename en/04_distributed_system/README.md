@@ -1,4 +1,4 @@
-# Core Technologies for Distributed Systems
+# Distributed Systems
 
 **All phenomena are empty, yet cause and effect endure.**
 

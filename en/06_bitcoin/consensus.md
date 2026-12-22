@@ -1,4 +1,4 @@
-## Consensus Mechanisms
+## Consensus
 
 The Bitcoin network is completely open, and anyone can join anonymously. The stability of its consensus protocol and its resistance to attack are therefore critical.
 

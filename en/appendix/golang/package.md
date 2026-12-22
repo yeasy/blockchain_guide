@@ -1,4 +1,4 @@
-### Dependency Management with Go Modules
+### Managing Dependencies with Go Modules
 
 Early versions of Go had no standard way to manage dependencies, and the community produced tools such as `glide`, `govendor`, and `dep`. Go 1.11 introduced **Go modules**, and Go 1.16 enabled module mode by default. Modules have replaced the older tools.
 

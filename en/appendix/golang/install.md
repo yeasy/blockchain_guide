@@ -1,4 +1,4 @@
-### Installing and Configuring Go
+### Setting Up Go
 
 You can install Go with a package manager or download it from the official website. Package managers may lag behind, so download it yourself if you need the latest version.
 
@@ -59,4 +59,4 @@ cd my-project
 go mod init example.com/my-project
 ```
 
-To add and clean up dependencies, see [Dependency Management with Go Modules](package.md). For more on installation, see the [official documentation](https://go.dev/doc/install).
+To add and clean up dependencies, see [Managing Dependencies with Go Modules](package.md). For more on installation, see the [official documentation](https://go.dev/doc/install).

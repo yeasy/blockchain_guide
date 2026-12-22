@@ -1,4 +1,4 @@
-## Chapter Summary
+## Summary
 
 **Blockchain suits independent institutions that maintain records together. Whether a project lasts depends more on the participants’ interests, regulation, and what happens off-chain than on the technology itself.**
 

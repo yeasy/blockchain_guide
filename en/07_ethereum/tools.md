@@ -1,4 +1,4 @@
-## Tools and Resources
+## Tools
 
 ### Clients and Development Libraries
 

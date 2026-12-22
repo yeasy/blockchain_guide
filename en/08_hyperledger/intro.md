@@ -1,4 +1,4 @@
-## Introduction to Hyperledger
+## The Hyperledger Project
 
 ![Hyperledger project](_images/hyperledger_logo.png)
 

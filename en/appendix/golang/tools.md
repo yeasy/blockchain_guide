@@ -1,4 +1,4 @@
-### Tools for Efficient Development
+### Development Tools
 
 Go comes with commands for reading documentation, compiling, testing, checking, and profiling code. This section covers the most common ones, along with two tools that you install separately, golangci-lint and goimports.
 

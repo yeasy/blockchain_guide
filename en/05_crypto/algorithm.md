@@ -1,4 +1,4 @@
-## Encryption and Decryption Algorithms
+## Encryption and Decryption
 
 Encryption schemes fall into two broad categories, depending on whether encryption and decryption use the same key.
 

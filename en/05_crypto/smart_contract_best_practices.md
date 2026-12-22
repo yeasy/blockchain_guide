@@ -1,4 +1,4 @@
-## Best Practices for Secure Smart Contract Development
+## Writing Secure Smart Contracts
 
 Smart contracts are hard to modify once deployed and often control substantial funds, so they require higher security standards than ordinary software. This section covers common practices in five stages: design, coding, testing, auditing, and postdeployment. The code examples use OpenZeppelin Contracts v5 and Hardhat 3.
 
@@ -369,7 +369,7 @@ describe("SafeAuction", function () {
 });
 ```
 
-For a reentrancy test, see [Smart Contract Security Audit Tools](security_tools.md).
+For a reentrancy test, see [Smart Contract Auditing Tools](security_tools.md).
 
 #### 3.2 Coverage Targets
 
@@ -405,7 +405,7 @@ For a reentrancy test, see [Smart Contract Security Audit Tools](security_tools.
 
 #### 4.2 Automated Auditing
 
-For the commands and uses of tools such as Slither, Mythril, and Echidna, see [Smart Contract Security Audit Tools](security_tools.md).
+For the commands and uses of tools such as Slither, Mythril, and Echidna, see [Smart Contract Auditing Tools](security_tools.md).
 
 ### 5. Postdeployment Best Practices
 
@@ -496,7 +496,7 @@ When deploying the proxy, call `initialize` in the same transaction so that no o
 **References**:
 - [OpenZeppelin Contracts](https://docs.openzeppelin.com/contracts/5.x/): An audited contract library and its documentation
 - [Solidity Security Considerations](https://docs.soliditylang.org/en/latest/security-considerations.html): Security guidance in the official documentation
-- Classification and acceptance standards from OWASP, the EEA, and others: See [Smart Contract Security Audit Tools](security_tools.md)
+- Classification and acceptance standards from OWASP, the EEA, and others: See [Smart Contract Auditing Tools](security_tools.md)
 
 **Tools**:
 - Hardhat: A JavaScript/TypeScript development and testing framework

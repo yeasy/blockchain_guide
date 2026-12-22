@@ -1,4 +1,4 @@
-## Current Issues
+## Current Debates
 
 ### Design Trade-Offs
 

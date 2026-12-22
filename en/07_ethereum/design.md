@@ -1,4 +1,4 @@
-## Key Design Decisions
+## Design
 
 Ethereum adapts Bitcoin’s design to support general-purpose smart contracts. The main differences concern how contracts run, how the network records state, and how nodes reach consensus.
 
@@ -64,4 +64,4 @@ Ethereum’s scaling roadmap has shifted from its early focus on execution shard
 
 The mainnet itself is also scaling. Fusaka raised the clients’ default block gas limit to 60 million. Glamsterdam will introduce block-level access lists, which help nodes verify transactions in parallel. The longer-term goal is full Danksharding.
 
-For details on how rollups work and the status of these upgrades, see [Layer 2 and Scaling Solutions](layer2.md).
+For details on how rollups work and the status of these upgrades, see [Layer 2 and Scaling](layer2.md).

@@ -1,4 +1,4 @@
-## Introduction to Ethereum
+## The Ethereum Project
 
 ![The Ethereum project](_images/ethereum_logo.png)
 
@@ -42,7 +42,7 @@ On May 7, 2025, the Pectra upgrade introduced EIP-7702, which lets externally ow
 
 On December 3, 2025, the Fusaka upgrade activated PeerDAS (Peer Data Availability Sampling), so nodes no longer need to download all blob data.
 
-The next upgrade, Glamsterdam, is scheduled for mainnet on January 26, 2027. See [Layer 2 and Scaling Solutions](layer2.md) for details.
+The next upgrade, Glamsterdam, is scheduled for mainnet on January 26, 2027. See [Layer 2 and Scaling](layer2.md) for details.
 
 ### Key Features
 

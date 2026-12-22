@@ -27,7 +27,7 @@ Figure 10-1. Chaincode deployment in Fabric 2.x and later.
 
 ### Deploying exp02 on the Test Network
 
-First, complete [Starting a Fabric Network with Containers](../09_fabric_deploy/start_docker.md) to join the orderers and peers to `businesschannel` and configure the anchor peers. Run the following commands from the `hyperledger_fabric/v3.1.4` directory in the same sample repository. This lab uses the `exp02` chaincode, with definition version `1.0` and an initial sequence number of `1`.
+First, complete [Running a Fabric Network in Containers](../09_fabric_deploy/start_docker.md) to join the orderers and peers to `businesschannel` and configure the anchor peers. Run the following commands from the `hyperledger_fabric/v3.1.4` directory in the same sample repository. This lab uses the `exp02` chaincode, with definition version `1.0` and an initial sequence number of `1`.
 
 #### 1. Package the Chaincode, Start the Service, and Install the Package
 

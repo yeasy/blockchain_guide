@@ -1,76 +1,59 @@
-## The Convergence of AI and Web3
+## AI and Web3
 
-Artificial intelligence (AI) and Web3 are widely regarded as two key drivers of the Fourth Industrial Revolution. AI can raise productivity. Web3 can change who controls the resources used in production and how participants share the proceeds. Combining the two (Crypto x AI) has led to new business models and system architectures.
+Artificial intelligence (AI) and blockchain are being combined in two main ways. AI agents use on-chain accounts to hold assets, make payments, and call contracts. On-chain incentives and cryptographic proofs help organize and verify off-chain AI computation. This section surveys the uses and the main projects. The next two sections cover mechanisms and case studies.
 
 ### Key Areas of Convergence
 
 #### 1. The Agent Economy
 
-Hundreds of millions of AI agents may eventually interact with people and one another online.
+An AI agent can call tools and complete multistep tasks to reach a goal. When a task involves payment, a blockchain can provide two capabilities:
 
-* **Payments and value settlement**: AI agents cannot open traditional bank accounts, but they can readily own crypto wallets, such as smart contract wallets based on ERC-4337. Blockchain gives agents a native network for payments and value settlement, allowing them to hire and pay one another.
-* **Autonomous interaction and decision-making**: Agents can use predefined smart contracts to exchange resources without having to trust one another. For example, they can purchase API keys, data, or computing power and complete complex business processes autonomously. One example is **Gnosis Safe**, which allows AI agents to operate multisignature wallets and manage funds.
+* **Payment and settlement**: A program can control an on-chain account directly and pay in stablecoins, so each agent does not need its own bank account. A smart contract account based on ERC-4337 can also limit spending and callable contracts on-chain.
+* **Coordination through contracts**: Parties can use an escrow contract to set payment conditions. For example, [Safe’s guides for agents](https://docs.safe.global/home/ai-overview) let an agent propose transactions from a multisignature account for a person to approve, or spend on its own within a limit.
 
 #### 2. Decentralizing Computing and Data
 
-Training and running foundation models requires vast amounts of computing power and data. Decentralized networks can help break the monopolies of large centralized providers.
-* **Decentralized computing (DePIN x AI)**: Networks such as **Render**, **Akash Network**, **io.net**, and **Aethir** pool idle consumer GPUs and even data center resources worldwide. They provide distributed training or inference for large language models (LLMs) at significantly lower costs than leading cloud providers.
-* **Decentralized data networks (Data DAOs)**: Users own the data they generate and earn revenue by licensing it for AI training. This approach addresses privacy and copyright disputes arising from large AI companies scraping internet users’ data for training without compensation. One example is the data marketplace built by **Ocean Protocol**.
+* **Decentralized computing (DePIN x AI)**: Networks such as **Render**, **Akash Network**, **io.net**, and **Aethir** pool GPUs from data centers and individuals, mainly for rendering, inference, and fine-tuning. Training large models requires fast connections between nodes, so nodes scattered across the public internet cannot easily replace a centralized cluster. See [DePIN](depin.md) for cost, reliability, and hardware verification.
+* **Decentralized data networks (Data DAOs)**: Data providers manage data collectively, license it for AI training, and share the revenue. **Ocean Protocol** provides tools for trading data. On-chain records can state the license terms, but they cannot prevent copying or resolve copyright and privacy issues by themselves.
 
 #### 3. ZKML (Zero-Knowledge Machine Learning)
 
-ZKML is one of the most advanced ways to connect AI with blockchain smart contracts. It uses zero-knowledge proofs to establish that a particular AI model produced a given output from a specific input, without rerunning the computation on-chain or disclosing private data.
-* **Use cases and prospects**: Complex AI inference is ordinarily too expensive to run in smart contracts. With ZKML, inference can run off-chain, and only the result and a succinct proof need to be submitted on-chain. Tools such as EZKL and DeepProve support this approach.
-* **Privacy**: Models can run inference on encrypted, proprietary medical or financial data without revealing the underlying details.
+ZKML uses zero-knowledge proofs to show that a particular model produced a given output from a specific input. The verifier does not need to rerun the inference.
+* **On-chain verification**: Complex inference is impractical to run in a smart contract. It can run off-chain, with only the result and a succinct proof submitted on-chain.
+* **Privacy**: The prover can keep model parameters or inputs, such as medical or financial data, hidden from the verifier. The party running the inference still sees them in plaintext. Keeping data hidden from that party requires homomorphic encryption, secure multiparty computation, or a trusted execution environment.
 * **Main limitations**:
     * **High proving cost**: Generating a proof for a neural network takes far more computation than running inference directly, which makes real-time use difficult.
-    * **Limited model size**: [Published research](https://arxiv.org/abs/2404.16109) has produced proofs for a 13-billion-parameter model, but this required GPU acceleration and at least several minutes.
+    * **Limited model size**: [Published research](https://arxiv.org/abs/2404.16109) has produced a proof for a 13-billion-parameter model in under 15 minutes, but this required GPU acceleration.
     * **Curve security**: Some tools depend on the BN254 curve, which the [Ethereum Foundation now considers insecure](https://blog.ethereum.org/2026/12/06/bn254-security-warning). Check which curve a proof system uses before choosing it.
     * **Costs and benefits**: A proof may cost more than its result is worth, so assess each use case.
 
 #### 4. Content Authenticity and Provenance
 
-Generative AI (GenAI) has made convincing forgeries, known as deepfakes, commonplace.
-
-* Blockchain timestamps, digital signatures, and traceable records can contribute to content authentication. Creators can record hashes of original digital content on-chain and use them alongside C2PA, platform reviews, and a legally documented chain of custody to establish ownership and counter malicious AI-generated forgeries. Blockchain alone cannot solve the deepfake problem.
+Creators can sign content and record its hash on a blockchain to prove that it existed before a certain time. A hash does not prove that the content is true or that the person who uploaded it is the author. In practice, it needs to be combined with provenance standards such as [C2PA](https://c2pa.org/), platform reviews, and legal evidence. Blockchain alone cannot solve the deepfake problem.
 
 #### 5. DeFAI: Combining Decentralized Finance and AI
 
-**DeFAI (Decentralized Finance + AI)** is a major application of AI and blockchain. It integrates AI capabilities into decentralized finance protocols to automate tasks such as intelligent trading, risk assessment, and liquidity management. For example, AI models can optimize the parameters of on-chain automated market makers (AMMs) or automatically identify DeFi risks and trigger measures to avoid them. DeFAI can improve the efficiency of DeFi protocols while creating on-chain economic incentives for AI projects. These projects have become a prominent area of development in AI x Crypto.
+DeFAI refers to using AI to assist with or execute DeFi operations, such as converting natural language into transactions, adjusting liquidity ranges, and monitoring risk. Because model output is uncertain, deterministic code and contracts should limit what the model can do. See [DeFAI and smart contract security](ai_agents_blockchain.md) for the execution process and security requirements.
 
 #### 6. M2M Micropayments and Financial Infrastructure for Agents
 
-The rapid growth of the agent economy has exposed structural shortcomings in existing payment networks. Traditional credit card networks charge a percentage of the transaction amount plus a fixed fee (for example, $0.30 per transaction). This pricing model cannot accommodate frequent settlements of tiny amounts (less than one cent) between autonomous software systems.
+Card networks usually charge a percentage plus a fixed fee per transaction, which does not suit machine-to-machine (M2M) payments of less than a cent. Stablecoins can lower the cost of each payment, but on-chain fees and settlement delays still count.
 
-Blockchain infrastructure that uses stablecoins is a leading candidate for handling agent payments. Industry reports vary widely in how they measure the volume of on-chain agent payments and annual stablecoin settlements. Treat these figures as estimates tied to specific samples and dates, not as statistics compiled under a uniform regulatory standard. Representative infrastructure projects include:
-
-* **Nevermined**: Payment infrastructure designed for AI agents. It supports instant settlement in cryptocurrency and fiat currency, with native support for protocols such as A2A and MCP. It provides neutral, tamper-resistant usage metering. Each usage record is cryptographically signed at creation, enabling zero-trust reconciliation.
-* **Coinbase Agentic Wallets**: Decentralized wallet infrastructure for autonomous agents with native support for the x402 protocol. It allows agents to manage funds, hold identity information, and conduct on-chain transactions without human intervention.
-* **Skyfire**: A near-instant USDC payment network designed for developers who need to integrate payments quickly.
-
-In more advanced financial applications, payment orchestration platforms let a human user approve an overall budget once. The underlying network of agents then autonomously allocates micropayments across hundreds of data providers or tool APIs. Emerging applications include extending Net-7 or Net-30 trade credit to creditworthy agents backed by on-chain settlement guarantees, as well as automating commercial negotiations entirely through AI agents.
+Protocols such as x402 and MPP build payment into HTTP requests. Providers such as [Nevermined](https://nevermined.ai/) offer payment and billing tools for agents. Measurements of agent payments must separate real purchases from self-dealing, and different firms’ figures vary widely. See [the x402 protocol](ai_agents_blockchain.md) for the payment flow and adjusted data.
 
 #### 7. Decentralized Agent Identity and Discovery
 
-Isolated agents cannot form a true agent economy. The industry is exploring an agent identity layer based on W3C Decentralized Identifiers (DIDs) to give each agent end-to-end encrypted communications, persistent proof of identity, and a way to attribute actions to that agent. On top of this layer, agents publish their core capabilities and service endpoints in machine-readable form at well-known locations, enabling dynamic discovery across the network. These “digital institutions” take the form of protocols embedded in the environment where agents interact. They cover registration, recordkeeping for agent behavior, and dispute resolution frameworks based on cryptographic signatures.
+Agents need to tell others who they are, what they can do, and how to reach them. A common approach is to identify an agent with a decentralized identifier (DID) or an on-chain token and publish a machine-readable description of its capabilities and service endpoints at a fixed location. ERC-8004 uses this structure and adds registries for reputation and validation. Publishers fill in the registration data themselves, so it does not replace checking the service.
 
-### Major Projects and Ecosystems
+### Representative Projects
 
-Rapid growth in this field has given rise to many prominent projects and ecosystems focused on Crypto x AI:
-* **Bittensor (TAO)**: A decentralized machine intelligence network in which each subnet defines its own tasks. Validators score miners, and Yuma Consensus distributes rewards based on those scores and stake.
-* **ASI Alliance**: In 2024, three established crypto AI projects—Fetch.ai, SingularityNET, and Ocean Protocol—formed the Artificial Superintelligence Alliance to build open source artificial general intelligence (AGI) infrastructure capable of competing with the small group of technology companies that control closed-source systems. The Ocean Protocol Foundation subsequently withdrew from the alliance. Its current members are Fetch.ai, SingularityNET, and CUDOS.
-* **Worldcoin**: Led by OpenAI founder Sam Altman, Worldcoin uses a local hardware device called the Orb to scan irises for forgery-proof biometric identification. It aims to answer the question “How can we distinguish humans from AI at low cost worldwide?”
+* **Bittensor (TAO)**: Each subnet defines its own tasks. Validators score miners, and Yuma Consensus distributes rewards based on those scores and stake.
+* **ASI Alliance**: Fetch.ai, SingularityNET, and Ocean Protocol formed the Artificial Superintelligence Alliance in 2024 to share a token and infrastructure. CUDOS later joined, and the Ocean Protocol Foundation withdrew.
+* **World** (formerly Worldcoin): Co-founded by Sam Altman, World uses a device called the Orb to capture images of the iris and issues a [World ID](https://world.org/world-id) to people who pass verification. The credential shows that its holder is a unique human. It cannot stop someone from handing the credential to another person or an AI, and collecting biometric data is subject to local privacy law.
 
 ---
 
 ### Further Reading
 
-The preceding sections surveyed the convergence of AI and Web3 and highlighted major projects and ecosystems. For a closer look at:
-
-* **Technical details of AI-native execution layers** (Ritual, Movement, COTI confidential computing)
-* **On-chain agent identity and payment infrastructure** (ERC-6551 TBA, ERC-8004, x402, ACP, and MPP)
-* **A comprehensive comparison of decentralized AI network ecosystems** (ASI Alliance, Morpheus, Olas, opML, Allora)
-* **DeFAI applications and smart contract security** (AI auditing benchmarks, Forta Network, Web3 agent protection)
-* **Emergent behavior and emerging risks** (model backdoors, agent service marketplaces, DAO governance)
-
-See the advanced section in this chapter, “Integrating Agentic AI and Blockchain: Infrastructure, Autonomous Economies, and Systemic Implications.”
+* [“AI and Web3 Integration: In-Depth Case Studies and Practical Analysis”](ai_web3_deep_cases.md): Bittensor’s incentives, ZKML proof scales, AI market making, and Gensyn’s verification of computation.
+* [“Integrating Agentic AI and Blockchain: Infrastructure, Autonomous Economies, and Systemic Effects”](ai_agents_blockchain.md): Execution layers, identity and payment protocols, agent networks, and the design of permissions and security.

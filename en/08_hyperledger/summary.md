@@ -1,4 +1,4 @@
-## Chapter Summary
+## Summary
 
 **Hyperledger has grown from a single collaborative project in 2015 into a set of independent projects under LFDT. Check a project’s lifecycle state before adopting it.**
 

@@ -1,54 +1,69 @@
-## RWA: Tokenizing Real-World Assets
+## Tokenizing Real-World Assets
 
-Real-world asset (RWA) tokenization uses compliant issuance structures and blockchain smart contracts to represent traditional financial and physical assets, such as government bonds, real estate, gold, stocks, and private credit agreements, or real-world usage rights as transferable tokens that can be used for settlement. Whether a token represents full ownership, a right to income, or a restricted certificate depends on the underlying legal documents, custody arrangements, and regulations in the jurisdiction of issuance.
+Real-world asset (RWA) tokenization uses legal documents and smart contracts to represent off-chain assets, such as government bonds, fund shares, stocks, private credit, gold, and real estate interests, as tokens that can be transferred and settled on-chain. Whether a token represents ownership, a right to income, or a claim against the issuer depends on the offering documents, custody arrangements, and local law, not on the token’s name.
 
-RWAs are often seen as a link between traditional finance (TradFi) and crypto finance. The scale they can reach still depends on securities issuance, custody, investor suitability, taxation, and cross-border enforcement. BCG and other organizations have projected that the value of tokenized illiquid assets worldwide could reach roughly $16 trillion by 2030. This figure is a scenario projection, not a regulatory estimate or a measure of the market’s actual size.
+According to [RWA.xyz](https://app.rwa.xyz/) in late December 2026, tokenized assets that can move between wallets were worth about $41.4 billion, excluding stablecoins. US Treasury products accounted for about $15.2 billion, credit for $7.7 billion, commodities for $7.2 billion, and stocks for $3.7 billion. The site separately counts [tokens that cannot leave the issuing platform](https://docs.rwa.xyz/frameworks/tokenization-type) as “represented” assets, worth about $272.4 billion; there, the blockchain serves mainly for recordkeeping and reconciliation. Any market size figure should state whether it includes these assets and stablecoins.
+
+In 2022, [Boston Consulting Group and ADDX](https://www.ledgerinsights.com/bcg-addx-estimate-asset-tokenization-to-reach-16-trillion-by-2030/) estimated that the tokenization of illiquid assets could reach about $16 trillion by 2030. That is a scenario projection and far above the actual figures here.
 
 ### Why Tokenize Assets? The Core Value Proposition
 
-* **Unlocking capital and improving liquidity**: Dividing illiquid assets such as commercial real estate, art, and private equity into smaller shares under a compliant structure, a process known as fractionalization, may lower barriers to entry for some qualified investors. Whether a secondary market can operate around the clock still depends on issuance restrictions, trading venues, and investor suitability rules.
-* **Redesigning settlement workflows and improving transparency**: On May 28, 2024, the U.S. securities market shortened its settlement cycle from T+2 to T+1. Other markets are also moving toward shorter cycles. The value of RWAs goes beyond shorter settlement cycles. The goal is to make as much of the process as possible programmable, including issuance, transfers, custody, the cash leg of each transaction, and compliance checks. This can reduce delays caused by manual reconciliation and multiple layers of intermediaries. Whether settlement can occur in real time or atomically still depends on legal finality, payment networks, and custody arrangements.
-* **Limited composability with DeFi protocols**: Tokenized government bonds and money market funds can give on-chain finance a yield benchmark closer to that of traditional short-duration assets. They generally come with know-your-customer (KYC) requirements, transfer allowlists, redemption windows, and jurisdictional restrictions. They should not be treated as equivalent to freely transferable assets such as USDC and DAI.
+* **Smaller minimum holdings**: Assets such as commercial real estate and private equity can be divided into smaller shares, reducing the amount needed for one investment. Whether an active secondary market develops still depends on transfer restrictions, trading venues, and the number of buyers. Tokenization does not create liquidity by itself.
+* **Simpler settlement and reconciliation**: The US securities market [moved from T+2 to T+1](https://www.sec.gov/files/rules/final/2023/34-96930.pdf) on May 28, 2024. Tokenization can settle securities and cash in the same process and reduce reconciliation between parties. Whether settlement is truly real-time depends on the payment method, custody arrangements, and legal settlement finality.
+* **Use in on-chain finance**: Tokenized Treasuries and money market funds can serve as collateral or hold idle cash. They usually come with identity checks, transfer allowlists, and redemption windows, so they do not circulate as freely as USDC or DAI.
 
-### Major RWA Segments and Industry Examples
+### Main RWA Segments and Examples
 
-After several years of protocol development, early RWA applications have emerged in stablecoins, tokenized government bonds, private credit, gold, and real estate interests. Their maturity varies widely. Proofs of concept, private offerings, and publicly traded assets are distinct categories.
+#### 1. Stablecoins and Tokenized Treasuries
 
-#### 1. Stablecoins and Tokenized Sovereign Debt
+Fiat-backed stablecoins are supported by reserves such as cash, deposits, and short-term government debt. They are RWAs in a broad sense but are usually counted separately. The [GENIUS Act section](genius_act.md) covers the regulatory requirements.
 
-Stablecoins, tokenized government bonds, and money market funds are among the more mature RWA applications. U.S. Treasuries are generally considered highly liquid assets with low credit risk, but they still carry interest rate, custody, redemption, and regulatory enforcement risks.
-* **Fiat-backed stablecoins**: Stablecoins such as USDT and USDC typically hold reserves in cash, bank deposits, short-term government securities, repurchase agreements, or money market funds. Consult the issuer’s latest reports and applicable regulatory requirements for details on reserve quality, custody arrangements, and disclosure frequency.
-* **Native on-chain U.S. Treasury protocols**:
-    * **BlackRock**: In 2024, BlackRock partnered with Securitize to launch the BlackRock USD Institutional Digital Liquidity Fund (BUIDL). SEC filings indicate that digital asset security tokens can represent shares in the fund and that the first share class was deployed on Ethereum. Fund documents and securities regulations still govern investor eligibility, redemptions, and transfers.
-    * **Ondo Finance and other DeFi-native pioneers**: These projects give non-U.S. users access to U.S. fixed-income products through structures designed to comply with applicable laws and regulations. Examples of yield-bearing crypto products include USDY, which provides exposure to short-term government bonds, and OUSG, which provides exposure to an institutional-grade BlackRock ETF.
+Tokenized Treasury products differ widely in eligible investors and legal structure:
 
-#### 2. Cross-Border Private Credit
+* **BlackRock BUIDL**: Launched with Securitize in 2024, with its first share class on Ethereum. [Digital asset security tokens represent the fund shares](https://www.sec.gov/Archives/edgar/data/2094496/000121390026042685/ea026411904ex10-9.htm). It is open only to US qualified purchasers and has [about $2.3 billion in assets and about 100 holders](https://app.rwa.xyz/assets/BUIDL).
+* **Ondo OUSG**: Available to qualified investors who have completed onboarding. It [invests in funds from BlackRock, Franklin Templeton, and other managers](https://docs.ondo.finance/qualified-access-products/ousg/overview) and holds bank deposits and USDC for liquidity.
+* **Ondo USDY**: A [tokenized note](https://docs.ondo.finance/general-access-products/usdy/overview) issued by a British Virgin Islands company, secured by short-term US Treasuries and bank deposits, and offered only to eligible investors outside the United States.
 
-These protocols seek to channel on-chain stablecoin capital to small and midsize merchants, businesses along supply chains, or borrowers in emerging markets to fund operations or supplement existing credit. Their sustainability depends on actual borrowing demand, default resolution, due diligence capabilities, and cross-border compliance.
-* **Centrifuge**: One of the first platforms to explore financing through pools of RWA collateral. It bundles trade invoices with deferred payment terms and real estate mortgages into separate lending pools, using NFTs as valuation references to attract crypto liquidity.
-* **Goldfinch and Maple Finance**: Goldfinch seeks to provide cross-border business credit to lending startups through a distinctive crypto-based credit assessment network that does not require full collateralization with digital assets. Maple Finance focuses on building an efficient capital market where institutions and large lending groups can find and execute lending transactions.
+#### 2. Private Credit
 
-#### 3. Fractionalizing Hard Assets and Physical Real Estate
+On-chain credit protocols pool stablecoins and lend them to companies or institutions. The main risks are off-chain: whether borrowers repay and whether collateral can be sold.
 
-* **Gold-backed tokens**: Issuers of tokens such as **PAX Gold (PAXG)** and **Tether Gold (XAUT)** claim that each token corresponds to a specified quantity of physical gold held in London vaults. Readers should look beyond claims such as “1 Token = 1 ounce of gold” and examine redemption minimums, custodians, audit or attestation frequency, KYC requirements, and issuer credit risk.
-* **Compliant structures for fractional real estate ownership**: The challenges for real estate RWAs include title registration, rental income distribution, taxation, investor eligibility, and enforcement across state or national borders. Projects such as **RealT** typically hold property through a project company or LLC and issue tokens representing economic interests or rights to income. The offering documents and local law determine which rights token holders acquire.
+* **Centrifuge**: It began with pools of assets such as invoices and mortgages. It now mainly issues tokenized funds for asset managers, such as [JAAA, a fund that invests in AAA-rated collateralized loan obligations](https://app.rwa.xyz/assets/JAAA).
+* **Maple Finance**: Its lending arm underwrites loans to [crypto institutions that post digital assets as collateral](https://docs.maple.finance/syrupusdc-usdt-usdg-for-lenders/introduction).
+* **Goldfinch**: It made about $100 million in loans without requiring full digital asset collateral. Several borrower pools later ran into serious repayment problems. A [June 2026 governance proposal](https://gov.goldfinch.finance/t/gip-87-maintenance-mode-of-goldfinch-operations-and-wind-down-goldfinch-prime/2202) called for a maintenance mode limited to collecting on existing loans, and its newer product, Goldfinch Prime, has since [stopped accepting deposits](https://www.goldfinch.finance/).
 
-### Barriers to Adoption and How to Address Them
+#### 3. Securities Market Infrastructure
 
-Putting RWAs into practice depends on both on-chain code and the ability to secure legal recognition, custody, and enforcement of off-chain rights:
-1. **Jurisdiction, recognition of ownership, and cross-border enforcement and liquidation**: A blockchain is a recordkeeping and settlement tool. It cannot replace real estate registries, securities registries, custody agreements, or court enforcement. In cases of default, fraud, or bankruptcy involving an underlying physical asset or off-chain financial instrument, the ability of an on-chain address holder to assert a claim depends on the offering documents, local law, segregation of assets in custody, and cross-border enforcement mechanisms.
+After receiving a no-action letter from SEC staff, the US securities depository DTC [launched a tokenization service](https://www.dtcc.com/press-releases/2026/dtcc-tokenization-service-goes-live) on October 28, 2026. It covers [Russell 1000 stocks, ETFs tracking major indices, and US Treasuries](https://www.marketsmedia.com/dtcc-tokenization-service-goes-live/). Such a service creates on-chain records for securities already in custody. It differs from third-party tokens that only track a stock’s price.
 
-    **Key regulatory frameworks (illustrative, not exhaustive, as of May 2026)**:
-    * **United States**: Regulation D (private offerings), Regulation S (offshore investors), federal securities laws (the Securities Act of 1933 and the Securities Exchange Act of 1934), and state blue sky laws.
-    * **European Union**: The Markets in Financial Instruments Directive (MiFID II), the Markets in Crypto-Assets Regulation (MiCA), anti-money laundering rules, and member states’ securities and fund regulations.
-    * **United Kingdom**: Financial Conduct Authority (FCA) guidance on tokenized assets and Prudential Regulation Authority (PRA) prudential standards.
-    * **Asia**: Singapore’s Payment Services Act, administered by the Monetary Authority of Singapore (MAS), securities regulation by Hong Kong’s Securities and Futures Commission (SFC), and guidance on tokenized assets from Japan’s Financial Services Agency (FSA).
+#### 4. Gold and Real Estate
 
-    **Key requirements**: Compliant issuance and public distribution of RWAs typically require KYC and anti-money laundering (AML) checks, qualified custody, periodic disclosures, investor suitability assessments, and transfer restrictions. These requirements increase costs but are also prerequisites for making on-chain claims legally enforceable.
-2. **The need for oracle data feeds and audits that trace underlying assets**: On-chain protocols have no inherent way to determine whether off-chain collateral, custody accounts, or rental cash flows actually exist. They therefore rely on audit reports, custody attestations, proof of reserves (PoR), or oracle networks to reduce information asymmetry. PoR improves verifiability but cannot replace legally established custody arrangements, bankruptcy remoteness, or ongoing audits.
+* **Gold tokens**: Each [PAXG](https://www.paxos.com/assets/paxg) or XAUT token corresponds to one troy ounce of London Good Delivery gold. Paxos holds the gold for PAXG, while XAUT bars are stored in Switzerland. Physical delivery has minimums; for XAUT it is [430 tokens](https://app.rwa.xyz/assets/XAUT). Check the custodian, proof of reserves, redemption fees, and issuer credit.
+* **Real estate tokens**: Projects usually hold property through a limited liability company (LLC) and issue tokens representing interests in it. RealT shows how much depends on off-chain management. In July 2025, Detroit sued over housing violations at hundreds of its properties, and [a court restricted its rent collection](https://detroitmi.gov/news/city-scores-major-win-tenants-living-troubled-real-token-properties-are-subject-sweeping-lawsuit). In April 2026, about 700 properties [were placed under a court-approved fiduciary](https://www.michiganpublic.org/economy/2026-05-02/crypto-real-estate-company-cedes-control-of-portfolio-to-third-party). The tokens can still be transferred on-chain, but a contract cannot collect the rent or repair the houses.
+
+### Main Obstacles and Responses
+
+#### 1. Recognition of Rights and Cross-Border Enforcement
+
+A blockchain can record who holds a token, but it cannot replace property registries, securities registries, custody agreements, or court enforcement. If the underlying asset defaults or the issuer goes bankrupt, token holders’ rights depend on the offering documents, asset segregation, and local law.
+
+Most major jurisdictions apply existing law according to a token’s economic substance:
+
+* **United States**: A tokenized security is still a security, subject to the Securities Act of 1933, the Securities Exchange Act of 1934, and state securities laws. Issuers often rely on the Regulation D exemption for private offerings or the Regulation S exemption for offshore offerings. A January 2026 [SEC staff statement](https://www.cooley.com/news/insight/2026/2026-02-04-statement-on-tokenized-securities) distinguishes tokens sponsored by the issuer from those sponsored by third parties; holders of the latter also bear the third party’s credit risk.
+* **European Union**: Tokens that qualify as financial instruments fall under securities rules such as MiFID II, not MiCA.
+* **United Kingdom**: The Financial Services and Markets Act 2000 and Financial Conduct Authority rules apply.
+* **Singapore**: Tokens that are capital markets products fall under the Securities and Futures Act, as set out in the Monetary Authority of Singapore’s [tokenization guide](https://www.mas.gov.sg/regulation/guidelines/guide-on-tokenisation-of-cmps).
+* **Hong Kong, China**: The Securities and Futures Ordinance applies. In April 2026, the Securities and Futures Commission [allowed secondary trading of tokenized authorized funds](https://www.sfc.hk/en/Welcome-to-the-Fintech-Contact-Point/Important-links), and the first products began trading in October.
+* **Japan**: Security tokens fall under the Financial Instruments and Exchange Act.
+* **Mainland China**: A February 2026 [notice from eight agencies](https://www.pbc.gov.cn/tiaofasi/144941/3581332/2026020619591971323/index.html) prohibits RWA tokenization and related intermediary and IT services within mainland China, except for approved activity on designated financial infrastructure. Overseas tokenization based on domestic assets requires approval from, or filing with, the relevant authorities.
+
+#### 2. Verifying Off-Chain Assets
+
+A smart contract cannot tell whether collateral, a custody account, or rental income actually exists. It relies on audit reports, custody attestations, proof of reserve (PoR), and oracles for data. Proof of reserve makes assets easier to verify, but does not replace asset segregation, legal custody, or ongoing audits.
 
 ### References
 
-- [SEC Final Rule on the T+1 Settlement Cycle](https://www.sec.gov/files/rules/final/2023/34-96930.pdf)
-- [SEC Filing on BlackRock BUIDL](https://www.sec.gov/Archives/edgar/data/2094496/000121390026042685/ea026411904ex10-9.htm)
-- [Text of the EU MiCA Regulation](https://eur-lex.europa.eu/eli/reg/2023/1114/oj)
+- [RWA.xyz classification and methodology](https://docs.rwa.xyz/frameworks/tokenization-type)
+- [SEC final rule on the T+1 settlement cycle](https://www.sec.gov/files/rules/final/2023/34-96930.pdf)
+- [DTCC announcement of its tokenization service](https://www.dtcc.com/press-releases/2026/dtcc-tokenization-service-goes-live)
+- [Monetary Authority of Singapore tokenization guide](https://www.mas.gov.sg/regulation/guidelines/guide-on-tokenisation-of-cmps)

@@ -1,4 +1,4 @@
-## Chapter Summary
+## Summary
 
 **Cryptography lets blockchain participants verify transactions and records without trusting one another. Whether the system is secure also depends on its keys, protocols, code, and people.**
 

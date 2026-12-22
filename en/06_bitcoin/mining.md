@@ -1,4 +1,4 @@
-## The Mining Process
+## Mining
 
 ### Basic Principles
 

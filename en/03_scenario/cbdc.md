@@ -1,4 +1,4 @@
-## Central Bank Digital Currency (CBDC)
+## Central Bank Digital Currencies (CBDCs)
 
 Central bank digital currencies (CBDCs) generally fall into two categories. **Retail CBDCs** serve the public’s everyday payment needs, while **wholesale CBDCs** support clearing and settlement among financial institutions. Whether a CBDC serves as a digital form of cash (M0) depends on each central bank’s design.
 

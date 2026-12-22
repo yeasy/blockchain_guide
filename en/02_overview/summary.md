@@ -1,4 +1,4 @@
-## Chapter Summary
+## Summary
 
 **A blockchain keeps a verifiable transaction history in a chain of blocks and uses consensus to let parties that do not trust one another accept the same ledger.**
 

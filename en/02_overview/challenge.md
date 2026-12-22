@@ -1,4 +1,4 @@
-## Key Issues and Challenges
+## Technical Challenges
 
 Blockchain technology draws on many fields, including distributed systems, cryptography, psychology, economics, game theory, control theory, and network protocols. This breadth creates many engineering challenges. The following technical issues are among those receiving the most attention in the industry today.
 

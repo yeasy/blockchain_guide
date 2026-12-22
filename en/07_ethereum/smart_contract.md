@@ -1,4 +1,4 @@
-## Working with Smart Contracts
+## Using Smart Contracts
 
 This section uses Hardhat’s local simulated network to demonstrate how to write, compile, deploy, and call a contract. The same project can later target a testnet such as Sepolia. Since the Merge, Geth has required a consensus client to run, so older tutorials that mine and deploy contracts from the Geth console no longer apply.
 

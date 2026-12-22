@@ -1,4 +1,4 @@
-## Chapter Summary
+## Summary
 
 **Bitcoin combines cryptography, proof of work, and economic incentives so that participants who do not trust one another can maintain a single public ledger without a third party.**
 

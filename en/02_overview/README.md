@@ -1,4 +1,4 @@
-# Overview of Core Technologies
+# How Blockchains Work
 
 **An ingenious design can rival nature’s own work.**
 

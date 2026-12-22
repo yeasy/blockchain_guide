@@ -1,4 +1,4 @@
-## The Consistency Problem
+## Consistency
 
 When a single server can no longer handle the workload or meet reliability requirements, a cluster can distribute the work across many machines. Google Search, for example, handles [more than 5 trillion searches a year](https://blog.google/products/ads-commerce/ai-personalization-and-the-future-of-shopping/), or over 10 billion a day on average.
 

@@ -1,4 +1,4 @@
-# Ethereum: Beyond Cryptocurrency
+# Ethereum Beyond Cryptocurrency
 
 **The exemplary person seeks harmony without conformity.**
 

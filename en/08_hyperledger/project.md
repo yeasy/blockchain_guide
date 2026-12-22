@@ -1,4 +1,4 @@
-## Overview of Top-Level Projects
+## Major Projects
 
 Hyperledger projects host their code primarily in the [hyperledger organization on GitHub](https://github.com/hyperledger/) and in related LFDT organizations. The [LFDT project directory](https://www.lfdecentralizedtrust.org/projects) has the full list. The following table lists the projects covered in this chapter in the order they joined the community, along with their current status.
 

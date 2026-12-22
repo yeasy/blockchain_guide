@@ -1,4 +1,4 @@
-# Common Use Cases
+# Blockchain Applications
 
 Whether a technology catches on depends on whether it solves problems in real business. Blockchain suits situations in which independent institutions maintain records together, but a system that works technically may still fail commercially.
 

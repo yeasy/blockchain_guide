@@ -1,4 +1,4 @@
-## Chapter Summary
+## Summary
 
 **No consensus algorithm suits every setting. What an algorithm can guarantee depends on its assumptions about failures, delays, and participants.**
 

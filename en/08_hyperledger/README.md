@@ -1,4 +1,4 @@
-# Hyperledger — Distributed Ledgers for the Enterprise
+# Hyperledger and Enterprise Ledgers
 
 **Uneasy lies the head that wears a crown.**
 

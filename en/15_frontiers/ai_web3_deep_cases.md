@@ -1,6 +1,6 @@
-## AI and Web3 Integration: In-Depth Case Studies and Practical Analysis
+## AI and Web3 in Practice
 
-Building on “AI and Web3 Integration,” this section uses four cases to show how work can be divided between on-chain and off-chain systems. Bittensor uses token incentives for off-chain model services. ZKML verifies off-chain inference on-chain. AI agents manage liquidity positions on decentralized exchanges (DEXs). Gensyn verifies outsourced machine learning computation. Prices, market capitalizations, and yields change quickly and say little about whether a mechanism works, so they are omitted here. All worked examples are hypothetical and include formulas you can apply to your own data.
+Building on [“The Convergence of AI and Web3,”](ai_web3.md) this section uses four cases to show how work can be divided between on-chain and off-chain systems. Bittensor uses token incentives for off-chain model services. ZKML verifies off-chain inference on-chain. AI agents manage liquidity positions on decentralized exchanges (DEXs). Gensyn verifies outsourced machine learning computation. Prices, market capitalizations, and yields change quickly and say little about whether a mechanism works, so they are omitted here. All worked examples are hypothetical and include formulas you can apply to your own data.
 
 ---
 
@@ -70,7 +70,7 @@ Stake concentration also affects the outcome. An [empirical study of 64 subnets]
 
 #### 2.1 Introduction to ZKML and Its Technical Challenges
 
-Zero-knowledge machine learning (ZKML) converts model inference into an arithmetic circuit. A prover performs the computation and generates a proof off-chain, and a contract verifies only the proof.
+Zero-knowledge machine learning (ZKML) converts model inference into constraints that can be proved, such as an arithmetic circuit. A prover performs the computation and generates a proof off-chain, and a contract verifies only the proof.
 
 ```mermaid
 graph LR
@@ -170,7 +170,7 @@ This process requires honest nodes to produce bitwise-identical results. For thi
 
 #### 4.3 Current Status and Cost Limits
 
-The developer tools currently maintained in the [Gensyn documentation](https://docs.gensyn.ai/) include the Reproducible Execution Environment (REE), the AXL peer-to-peer communication layer, and tools for the Delphi information markets. RL Swarm from the earlier testnet has been archived, and no official swarms are running. Gensyn is therefore useful today for reproducible inference and verification research, but it is not a decentralized training cluster available for rent on demand.
+The developer tools currently maintained in the [Gensyn documentation](https://docs.gensyn.ai/) include the Reproducible Execution Environment (REE), the AXL peer-to-peer communication layer, and a software kit for Delphi, an information markets platform. Delphi is live on mainnet and is the project’s current focus. [RL Swarm, the collaborative training program on the earlier testnet, has been paused](https://docs.gensyn.ai/testnet), and no official swarms are running. Gensyn is therefore useful today for reproducible inference and verification research, but it is not a decentralized training cluster available for rent on demand.
 
 An REE [receipt](https://docs.gensyn.ai/tech/ree/receipts) records hashes of the model, prompt, configuration, and output. It can show that a computation is reproducible. It cannot show that the prompt is factual or the model’s answer is correct.
 

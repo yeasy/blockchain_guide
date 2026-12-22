@@ -2,7 +2,7 @@
 
 ### 概述
 
-《AI 与 Web3 的融合》和《AI+Web3 深度融合案例》介绍了整体生态和典型机制。本节讨论 AI 智能体直接使用区块链时需要的基础设施：在哪里执行推理，如何标识身份，怎样付款，怎样限制资产权限。文中的协议多处于草案或早期阶段，使用前应查看其当前状态。
+[《AI 与 Web3 的融合》](ai_web3.md)和[《AI+Web3 深度融合案例与实战分析》](ai_web3_deep_cases.md)介绍了整体生态和典型机制。本节讨论 AI 智能体直接使用区块链时需要的基础设施：在哪里执行推理，如何标识身份，怎样付款，怎样限制资产权限。文中的协议多处于草案或早期阶段，使用前应查看其当前状态。
 
 ---
 
@@ -52,11 +52,11 @@ graph LR
 | 声誉（Reputation） | 记录客户反馈，供链上或链下系统汇总评分 |
 | 验证（Validation） | 请求并记录独立验证结果，例如重新执行、ZKML 证明或 TEE 证明 |
 
-协议公开了评价信号，但不保证评价真实。攻击者可以创建大量账户刷分，注册文件声明的能力也可能不可用或含有恶意。读取声誉时应筛选可信的评价者；涉及较大金额时，还应要求独立验证。
+协议公开了评价信号，但不保证评价真实。一项[实证研究](https://arxiv.org/abs/2606.26028)分析了它从 2026 年 1 月上线到 5 月中旬在以太坊、BNB 智能链和 Base 上的数据：登记的智能体超过 17 万个，但多数只是占位，注册文件有效且至少有一个可用端点的分别只占 3%、4% 和 15%；参与评价的账户中，分别有 73.5%、59.2% 和 90.6% 表现出协同刷评行为；验证注册表当时还没有确认的主网部署。因此，读取声誉时应筛选可信的评价者；涉及较大金额时，还应要求独立验证。
 
 #### 2.3 x402 协议：Web 原生支付标准
 
-[x402](https://github.com/x402-foundation/x402) 利用 HTTP 状态码 `402 Payment Required`，让客户端在请求 API 时完成链上付款，无需事先注册账户。
+[x402](https://github.com/x402-foundation/x402) 利用 HTTP 状态码 `402 Payment Required`，让客户端在请求 API 时完成链上付款，无需事先注册账户。协议由 Coinbase 发起，后移交 Linux 基金会，由 2026 年 7 月正式运作的 [x402 基金会](https://www.linuxfoundation.org/press/linux-foundation-announces-operational-launch-of-x402-foundation-to-standardize-internet-native-payments-for-ai-agents-and-applications)管理。
 
 ```mermaid
 sequenceDiagram
@@ -74,13 +74,15 @@ sequenceDiagram
     S-->>C: 200，资源与 PAYMENT-RESPONSE
 ```
 
-三个头部都携带 Base64 编码的结构化数据。支付协助方（facilitator）代替服务器验证签名并提交链上交易，服务器也可以自行完成这些步骤。`exact` 方案按固定金额付款，`upto` 方案允许按实际用量在上限内结算。
+三个头部都携带 Base64 编码的结构化数据。支付协助方（facilitator）代替服务器验证签名并提交链上交易，服务器也可以自行完成这些步骤。`exact` 方案按固定金额付款，`upto` 方案允许按实际用量在上限内结算，EVM 链上的 `batch-settlement` 方案可以把多笔小额付款合并结算。
 
 客户端不能看到 402 就自动付款。签名前应检查收款地址、网络、资产和金额，并限制单次与累计支出；重试时要避免重复付款。
 
+引用 x402 的交易规模时要说明口径。2026 年 3 月的[一篇分析](https://a16zfrontier.com/posts/article/ai-agent-payments-honest-number/)比较了同一个 30 天的三种统计：x402.org 显示约 2400 万美元，Allium 的链上数据约为 300 万美元，Artemis 剔除自买自卖和资金回流后约为 160 万美元。
+
 #### 2.4 Stripe 的 ACP 与 MPP：结账和按次付费
 
-Stripe 同时支持两种用途不同的协议。[代理商务协议](https://docs.stripe.com/agentic-commerce/protocols/acp)（Agentic Commerce Protocol，ACP）处理购物结账，[机器支付协议](https://docs.stripe.com/payments/machine/mpp)（Machine Payments Protocol，MPP）处理程序对 API 和服务的付款。
+Stripe 参与制定了两种用途不同的协议。[代理商务协议](https://docs.stripe.com/agentic-commerce/protocols/acp)（Agentic Commerce Protocol，ACP）处理购物结账，[机器支付协议](https://docs.stripe.com/payments/machine/mpp)（Machine Payments Protocol，MPP）处理程序对 API 和服务的付款。
 
 | 维度 | ACP | MPP |
 |------|-----|-----|
@@ -93,7 +95,7 @@ Stripe 同时支持两种用途不同的协议。[代理商务协议](https://do
 
 在 ACP 中，商户仍是交易的责任主体，负责履约、退款和客户服务。MPP 则把付款放进 HTTP 认证流程：服务器用 `WWW-Authenticate: Payment` 说明价格和支付方式，客户端用 `Authorization: Payment` 提交凭证，服务器再用 `Payment-Receipt` 返回收据。
 
-MPP 与 x402 都使用 HTTP 402，区别在支付范围：[x402 面向已注册的区块链支付方案，MPP 的框架不限定支付方式](https://mpp.dev/mpp-vs-x402)。同一服务可以同时支持两者。Virtuals 的“ACP”是 Agent Commerce Protocol 的缩写，与这里的 ACP 无关，见 5.2。
+MPP 与 x402 都使用 HTTP 402，区别在支付范围：[x402 的现有方案通过区块链网络结算，MPP 的框架不限定支付方式](https://mpp.dev/mpp-vs-x402)。同一服务可以同时支持两者。Virtuals 的“ACP”是 Agent Commerce Protocol 的缩写，与这里的 ACP 无关，见 5.2。
 
 ---
 
@@ -301,6 +303,7 @@ graph LR
 * ERC-8004：https://eips.ethereum.org/EIPS/eip-8004
 * ERC-7641：https://eips.ethereum.org/EIPS/eip-7641
 * x402：https://github.com/x402-foundation/x402
+* ERC-8004 实证研究：https://arxiv.org/abs/2606.26028
 * Stripe ACP：https://docs.stripe.com/agentic-commerce/protocols/acp
 * Stripe MPP：https://docs.stripe.com/payments/machine/mpp
 * ASI 联盟文档：https://docs.superintelligence.io/

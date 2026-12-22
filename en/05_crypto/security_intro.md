@@ -1,4 +1,4 @@
-## Overview of Blockchain Security
+## Blockchain Security
 
 Blockchain security rests on cryptography, consensus mechanisms, and network protocols. Smart contracts and the applications built on them add new attack surfaces.
 

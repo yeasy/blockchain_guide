@@ -1,386 +1,159 @@
 ## Cross-Chain Protocols and Interoperability
 
-Fragmentation is a growing problem in the blockchain ecosystem. Public blockchains such as Ethereum, Solana, Polkadot, and Cosmos operate independently, creating information silos. Users and assets cannot move freely between chains, severely limiting the value of blockchain technology. Cross-chain protocols emerged to connect heterogeneous blockchains and enable them to exchange assets and information.
+Ethereum, Solana, Polkadot, and Cosmos each have their own ledgers, consensus, and execution environments. A contract on one chain cannot directly read the state of another. Cross-chain protocols prove to one chain that an event took place on another, so that assets can be transferred or contracts called.
 
 ### 1. Core Challenges of Cross-Chain Interoperability
 
 #### 1.1 Three Key Dimensions
 
-Cross-chain interoperability requires solving three fundamental problems.
+**(1) Asset Transfer**
 
-**(1) Asset Transfers**
+Assets usually reach the destination chain in one of three ways:
 
-How can users move assets from chain A to chain B? There are two approaches.
+- **Lock and mint**: The original asset is locked on the source chain, and an equal amount of a wrapped asset is minted on the destination chain. The wrapped asset is only as good as the locked collateral and may lose its backing if the bridge is compromised.
+- **Burn and mint**: The issuer issues the same asset natively on several chains. A transfer burns it on the source chain and mints it on the destination chain, as in [CCTP](https://developers.circle.com/cctp) for USDC. No wrapped asset is created, but users must trust the issuer.
+- **Liquidity pools**: The protocol keeps assets on each chain in advance. Users deposit on the source chain and withdraw from a pool on the destination chain. Transfers are fast but limited by the balance of the destination pool.
 
-- **Lock-and-Mint**: Lock native assets on chain A and mint an equivalent amount of wrapped tokens on chain B. This approach preserves the liquidity of the original assets but adds complexity.
-
-  ```text
-  User: Holds 1 WETH on Ethereum
-  Step 1: Transfer 1 WETH to the bridge contract on Ethereum, where the funds are locked
-  Step 2: The cross-chain protocol detects the lock event
-  Step 3: Mint 1 bridged WETH on Arbitrum
-  Step 4: The user receives the bridged asset on Arbitrum and can use it in DeFi
-  Result: The WETH on the source chain remains locked until the bridged asset is burned and redeemed
-  ```
-
-- **Native Issuance**: An asset has native versions on multiple chains, so users can transfer it between chains without locking it. This approach is more convenient for new projects, such as cross-chain DEX tokens, but requires liquidity and consensus on the asset across all participating chains.
-
-**(2) Messaging**
-
-Asset transfers alone are insufficient. DApps also need to communicate with one another. A cross-chain swap, for example, requires the following steps.
+Lock and mint works as follows:
 
 ```text
-Step 1: The user calls CrossSwapRouter.swap() on Ethereum
-Step 2: The router executes the inverse operation in its contract on Arbitrum
-Step 3: The result on Arbitrum must return to Ethereum for confirmation
+Step 1: The user sends 1 WETH to the bridge contract on Ethereum, which locks it
+Step 2: The protocol confirms that the lock transaction has reached the required finality
+Step 3: The destination contract verifies the message and mints 1 wrapped WETH
+Step 4: To redeem, the user burns the wrapped WETH first, then unlocks WETH on Ethereum
 ```
 
-This process raises complex issues, including trustworthy cross-chain message delivery, ordering guarantees, and atomicity.
+**(2) Message Passing**
+
+Cross-chain applications also need to send arbitrary messages, such as voting on one chain and executing the result on another. The two chains share no transaction, so execution on the destination chain may be delayed or fail even after the source transaction succeeds. The application must handle timeouts, retries, refunds, and duplicate delivery itself.
 
 **(3) State Verification**
 
-How can chain A verify that a message from chain B is authentic and has not been altered?
+The security of a protocol depends on how the destination chain knows that an event really happened on the source chain. There are three common approaches:
 
-The most direct approach is **full validation**. Chain A maintains chain B's full state tree and consensus rules and revalidates every transaction. The computational demands make this approach impractical.
+| Method | How it works | Main trust assumption |
+|--------|--------------|------------------------|
+| External validators | A group of off-chain nodes observes the source chain and signs | A threshold of nodes will not collude or be compromised together |
+| Light client | The destination chain verifies the source chain’s block headers, consensus signatures, and state proofs | The source chain’s consensus is secure and the light client is implemented correctly |
+| Local verification | Each party checks the state of the other chain, as with hashed timelocks | Both parties are online within the time limit and both chains confirm transactions in time |
 
-A more practical approach is **light client validation**. Chain A verifies only chain B's consensus, for example by checking block headers and digital signatures, without validating individual transactions. This substantially reduces computational costs.
+A light client does not re-execute source chain transactions, so it cannot detect an invalid state approved by the source chain’s own validators.
 
 ### 2. Types of Cross-Chain Solutions
 
 #### 2.1 Bridges
 
-A bridge is the simplest and most direct cross-chain solution. The basic idea is to deploy a smart contract on each of two chains to act as a tollbooth.
-
-**How a decentralized bridge works**:
+A bridge deploys contracts on two chains. Relayers carry messages between them, and validators or a proof system decide whether a message is genuine. With external validators, the process is:
 
 ```text
-Chain A <--> Relayer/oracle network <--> Chain B
-
-Steps:
-1. A user deposits assets (e.g., 1 ETH) into the bridge contract on chain A
-2. The bridge contract records a deposit event
-3. Decentralized relayers (typically 3 or more) observe the event
-4. Multiple relayers independently report the event to chain B
-5. The contract on chain B collects signatures from multiple relayers
-6. Once the M-of-N multisignature threshold (e.g., 2-of-3) is met, the contract authorizes minting wrapped assets
-7. The user receives the wrapped assets on chain B
+1. The user deposits an asset on the source chain, and the bridge contract records an event
+2. Each validator observes the source chain and signs after finality
+3. A relayer collects the signatures and submits them to the destination chain
+4. The destination contract checks the signers, threshold, target address, and whether the message was already executed
+5. If the checks pass, the contract mints or releases the asset
 ```
 
-**Representative projects**:
+**Typical projects**:
 
-- **Wormhole** (multichain): Connects 20+ chains, including Ethereum, Solana, and Polygon. It uses a multisignature scheme with 19 validators and requires 13 signatures.
+- **Wormhole**: [19 Guardian nodes](https://wormhole.com/docs/protocol/infrastructure/guardians/) observe the connected chains, and each message needs 13 of their signatures.
+- **LayerZero V2**: Each chain has an Endpoint contract. Applications [choose their own decentralized verifier networks (DVNs) and thresholds](https://docs.layerzero.network/v2/concepts/modular-security/security-stack-dvns), and an Executor delivers messages on the destination chain. Security depends on the application’s configuration.
+- **Stargate**: A [liquidity protocol](https://docs.layerzero.network/v2/concepts/applications/stargate-finance) built on LayerZero V2. It shares liquidity pools across chains to transfer assets such as USDC, USDT, and ETH.
+- **Chainlink CCIP**: Oracle networks verify and execute cross-chain messages, and token issuers can set [rate limits](https://docs.chain.link/ccip/evm/concepts/cross-chain-token/rate-limits/overview) for each lane.
 
-- **Stargate** (cross-rollup): Specializes in connecting Layer 2 networks such as Arbitrum, Optimism, and Polygon. It offers unified liquidity pools and supports confirmation within 1 second.
-
-- **Synapse Protocol**: A cross-chain DEX and asset bridge. It uses the cross-chain stablecoin nUSD and stableswap AMM liquidity pools on individual chains to swap native assets across chains.
-
-**Bridge risks**:
-
-Bridge contracts are often high-value targets. Bridge failures account for many of the largest hacks on record.
-
-- **Ronin Bridge (2022)**: $620 million — Attackers obtained the private keys of 5 of the 9 validators (4 from Sky Mavis and 1 from Axie DAO), exactly meeting the 5-of-9 multisignature threshold.
-- **Wormhole (2022)**: $320 million — Attackers exploited a signature verification vulnerability in the Solana contract to forge a verification message.
-- **Poly Network (2021)**: $610 million — Attackers exploited flaws in cross-chain message validation and access control to replace keeper permissions and forge cross-chain calls.
-
-#### Cross-Chain Security Risk Analysis and Hypothetical Scenarios, 2025–2026
-
-**Important**: The following hypothetical security scenarios illustrate the types of attacks cross-chain protocols may face. **They are not real incidents.** All amounts and specific details are illustrative and intended solely for education and risk analysis.
-
-*Note: The following hypothetical scenarios draw on industry trends to illustrate potential cross-chain security risks. They do not describe actual incidents.*
-
-**Hypothetical Scenario 1: Cross-Chain Price Manipulation**
-
-- **Assets affected**: A cross-chain stablecoin transfer pool experiences an attack that amplifies slippage during a period of high volatility.
-- **Attack mechanism**:
-  - The attacker uses flash loans on the source chain to increase trading volume briefly.
-  - The attacker moves the stablecoin's price in a decentralized trading pool, exploiting a brief delay in cross-chain quotes or settlement data.
-  - Users receive assets worth less than expected on the destination chain.
-  - Actual losses depend on pool depth, the duration of the delay, trade size, and protection parameters.
-- **Root cause**: Updates to the prices, liquidity data, or message confirmation status used for cross-chain settlement arrive too slowly.
-- **Lesson**: Multisignature schemes can reduce the risk of abuse of authority but cannot prevent market manipulation on their own. Cross-chain protocols also need price limits, safeguards against delays, detection of abnormal price spreads, and more robust data synchronization.
-
-**Hypothetical Scenario 2: Cross-Chain Token Standard Compatibility Vulnerability**
-
-- **Scope**: Multiple projects that use a particular cross-chain token standard.
-- **Technical vulnerability**:
-  - An integer overflow in the token adapter layer occurs when the cross-chain transfer amount exceeds 2^248.
-  - A specially crafted transaction can cause the recipient to receive an incorrect number of tokens.
-- **Losses**: Approximately $18 million in cumulative virtual liquidity losses (locked up by arbitrageurs).
-- **Fix**: The protocol team releases an emergency patch and requires all integrated projects to upgrade.
-- **Lesson**: Cross-chain standardization carries risks. A vulnerability in a single standard can spread widely.
-
-**Hypothetical Scenario 3: Cross-Chain Validator Collusion**
-
-- **Nature of the incident**: Under political pressure, some nodes in a cross-chain validation network attempt to censor specific transactions.
-- **Detection**: Community monitoring nodes discover that a validator is deliberately delaying cross-chain transactions from specific users.
-- **Outcome**:
-  - The community votes to remove the validator through governance.
-  - The incident highlights the risk of validator centralization.
-  - If the validator set is too small or the threshold too low, a few colluding parties may be able to censor or forge cross-chain messages.
-- **Lesson**: Cross-chain security requires both cryptographic safeguards and sufficient decentralization of the validator set.
-
-**Hypothetical Scenario 4: Cascading Liquidations Caused by Cross-Chain Message Delays**
-
-- **Hypothetical situation**: Network congestion delays Hyperlane's Optimism-Arbitrum relay by 12 minutes.
-- **Chain reaction**:
-  - A DeFi lending protocol relies on Hyperlane messages for cross-chain liquidations.
-  - The 12-minute delay leaves positions that should have been liquidated exposed on Optimism, resulting in bad debt.
-  - Hypothetical losses: Approximately $22 million.
-- **Root cause**: Cross-chain messaging offers limited guarantees of **finality and latency**.
-- **Lesson**: Cross-chain DeFi applications cannot assume that messages arrive instantly. They need timeouts and rollback safeguards.
-
-#### Key Cross-Chain Security Weaknesses and Mitigations
-
-The preceding risk analysis identifies several underlying problems in cross-chain security today.
-
-| Weakness | How It Manifests | Corresponding Hypothetical Scenario | Mitigation |
-|-------|--------|----------------|--------|
-| **Oracle latency** | Off-chain oracle update interval <5 seconds | Hypothetical Scenario 1 | Increase the oracle update frequency to once every 100 ms and use voting across multiple oracle sources |
-| **Standardization risk** | Cross-chain token standards (OFT/ERC-20B) share common vulnerabilities | Hypothetical Scenario 2 | Have >5 security firms audit the standard and roll out new standards in stages |
-| **Validator centralization** | The validator set is too small or validators are affiliated | Hypothetical Scenario 3 | Increase the validator count to 100+ and implement random validator sampling |
-| **Unbounded message delays** | No explicit guarantee of maximum message latency | Hypothetical Scenario 4 | Introduce a timeout oracle that triggers a fallback mechanism if a message takes >T seconds to arrive |
-| **Nonatomic state synchronization** | Cross-chain transactions cannot be rolled back on intermediate chains | N/A (has not yet occurred) | Use protocols such as IBC that define packet, acknowledgement, and timeout semantics, and implement refund, rollback, or compensation logic at the application layer |
-
-#### Cross-Chain Security Best Practices for 2026
-
-For projects integrating DeFi across chains:
-
-1. **Avoid making price-sensitive operations** (liquidations and automatic rebalancing) depend on cross-chain messages.
-2. **Combine insurance with a collateral buffer**:
-   - Purchase third-party insurance for cross-chain positions (e.g., Nexus Mutual).
-   - Maintain an overcollateralization buffer of >10% on the receiving end to prevent liquidations caused by message delays.
-3. **Validator security**:
-   - Choose proven projects with >50 validators (Chainlink and LayerZero have undergone large-scale testing).
-   - Avoid the cross-chain layers of new projects unless they are forks of established solutions.
-4. **Increase risk exposure gradually**:
-   - Initially limit the size of individual cross-chain transfers (e.g., <$1M).
-   - Monitor for unusual patterns during the first 3 months.
-   - Gradually increase transfer limits and the number of supported trading pairs.
-
-**Safeguards**:
-
-```solidity
-// Multisignature threshold design
-contract SecureBridge {
-    uint8 public constant TOTAL_VALIDATORS = 19;
-    uint8 public constant SIGNATURE_THRESHOLD = 13; // 13-of-19 multisignature
-
-    mapping(bytes32 => mapping(address => bool)) public validatorSignatures;
-    mapping(bytes32 => uint8) public signatureCount;
-
-    function relayMessage(
-        bytes memory message,
-        bytes[] memory signatures,
-        address[] memory validators
-    ) external {
-        require(signatures.length >= SIGNATURE_THRESHOLD, "Insufficient signatures");
-
-        bytes32 messageHash = keccak256(message);
-
-        // Verify each signature and reject duplicates
-        for (uint i = 0; i < signatures.length; i++) {
-            address signer = recoverSigner(messageHash, signatures[i]);
-            require(isValidator(signer), "Invalid validator");
-            require(!validatorSignatures[messageHash][signer], "Duplicate signature");
-
-            validatorSignatures[messageHash][signer] = true;
-            signatureCount[messageHash]++;
-        }
-
-        require(signatureCount[messageHash] >= SIGNATURE_THRESHOLD, "Below threshold");
-        executeMessage(message);
-    }
-
-    // Rotate validators periodically without disclosing the new validators' private keys
-    function rotateValidators(address[] memory newValidators) external onlyGovernance {
-        require(newValidators.length == TOTAL_VALIDATORS, "Invalid count");
-        // Implement validator rotation
-    }
-}
-```
+The official bridges between rollups and Ethereum are a separate category. A contract on Ethereum confirms withdrawals using fraud or validity proofs, without independent bridge validators.
 
 #### 2.2 Relay Chains
 
-A central relay chain coordinates all other chains in place of point-to-point bridges.
+Validators of the Polkadot Relay Chain check the blocks of each parachain. Parachains therefore share one security system and do not need to recruit their own validators.
 
-**Polkadot architecture** (the most representative relay chain design):
-
-```text
-                         Parachain 1 - Acala (DeFi)
-                       /
-    Validator set ← Relay chain (Polkadot) ← Parachain 2 - Moonbeam (EVM-compatible)
-                       \
-                         Parachain 3 - Astar (WASM)
-
-Key features:
-- The relay chain handles consensus and finality
-- Parachains can execute smart contracts in parallel
-- Communication between parachains passes through the relay chain
-- All parachains share the relay chain's security
+```mermaid
+flowchart LR
+    V[Relay Chain validators] --> R["Relay Chain: finality and shared security"]
+    R --- A[Parachain A]
+    R --- B[Parachain B]
+    A -- "XCM message" --> B
 ```
 
-**Advantages**:
+XCM is a message format with instructions such as “transfer assets,” “pay fees,” and “execute a call.” [The messages travel in three ways](https://developers.polkadot.com/wiki/learn/learn-xcm-transport/):
 
-- A unified security model: All parachains inherit the relay chain's security.
-- Cross-chain messages have atomicity and ordering guarantees.
-- Parachains can focus on business logic without maintaining their own consensus mechanisms.
+- **VMP** carries messages between the Relay Chain and a parachain.
+- **XCMP** carries messages directly between parachains, with only metadata such as message hashes stored on the Relay Chain. It is still under development.
+- **HRMP** stands in until XCMP is complete. It has the same interface but stores full messages on the Relay Chain, which uses more resources.
 
-**Disadvantages**:
-
-- The relay chain is a potential performance bottleneck.
-- Parachains must conform to Polkadot's XCMP standard.
-- Cross-chain interactions have relatively high latency because they must wait for block confirmation on the relay chain.
-
-**Cross-Chain Message Passing (XCMP)**:
-
-```text
-Parachain A → Relay chain (temporarily stores messages) → Parachain B
-
-Message structure:
-{
-  "sender": "para_1",
-  "recipient": "para_2",
-  "payload": "0x...",  // Encoded call instructions
-  "gas_limit": 1000000,
-  "proof": "merkle_proof"  // Merkle proof from the relay chain
-}
-
-Execution flow:
-1. Parachain A submits a message to the relay chain
-2. The relay chain includes the message in a block
-3. Parachain B reads the relay chain's message queue
-4. Parachain B verifies the message's Merkle proof
-5. Parachain B executes the message and updates its own state
-```
+XCM messages are asynchronous. The sending chain does not wait for execution on the destination chain, and there is no cross-chain rollback. Applications handle failures through notifications, trapped assets, or compensating actions. Shared security covers only parachains under the same Relay Chain; connecting to outside networks such as Ethereum still requires a bridge.
 
 #### 2.3 State Channels and Sidechains
 
-**State Channels**:
-
-Two participants interact off-chain over multiple rounds and settle on-chain only at the end.
+**State channels** let a fixed group of participants exchange signed states off-chain and use the chain only to open or close the channel or to settle a dispute. They increase transaction capacity on one chain and do not by themselves connect different chains.
 
 ```text
-Scenario: Alice and Bob make multiple payments
-
-Step 1: Alice and Bob each deposit 100 ETH into a contract (200 ETH total)
-        State: Alice: 100, Bob: 100
-
-Step 2 (off-chain): Alice pays Bob 10 ETH
-        New state: Alice: 90, Bob: 110
-        Both parties sign to confirm the state without posting it on-chain
-
-Step 3 (off-chain): Bob pays Alice 5 ETH
-        New state: Alice: 95, Bob: 105
-        Both parties sign again to confirm the state
-
-Step 4 (off-chain): ... Repeat several times
-
-Step N (on-chain): Both parties agree and submit the final state to the contract
-        The contract verifies both signatures and automatically distributes the funds
-        Alice receives 95 ETH, Bob receives 105 ETH
-
-Advantage: Of N transactions, only 2 occur on-chain (opening and closing), substantially reducing costs and latency
-Disadvantage: Participants must remain online, and the approach is unsuitable for broadcast-style contract interactions
+Step 1: Alice and Bob each deposit 100 ETH; the state is 100/100
+Step 2: Alice pays Bob 10 ETH off-chain; both sign the new state, 90/110
+Step 3: Bob pays Alice 5 ETH off-chain; both sign the new state, 95/105
+Step 4: Either party submits the latest state; during the dispute period, the other can respond with a newer one
+Step 5: The contract distributes the funds according to the final state
 ```
 
-**Representative projects**:
+Bitcoin’s Lightning Network links payment channels with hashed timelocks, so two parties can pay each other without a direct channel. Funds must be locked in advance, and participants must monitor the chain or pay someone else to do so.
 
-- **Lightning Network** (Bitcoin): State channels optimized for payments. Payments typically confirm in under a second, depending on the number of routing hops and network conditions.
-- **Raiden Network** (Ethereum): A general-purpose implementation of state channels that supports arbitrary smart contracts.
-
-**Sidechains**:
-
-A sidechain is a relatively independent blockchain connected to the main chain through a two-way bridge.
-
-```text
-Characteristics:
-- Has its own validator set and consensus mechanism
-- Can trade some security for a high-throughput consensus mechanism such as PoA
-- Assets can move freely between the sidechain and the main chain
-
-Representative projects:
-- Polygon PoS: Ethereum's most popular sidechain, which uses PoS consensus
-- Gnosis Chain: A stable DeFi sidechain known for low transaction fees
-```
+**Sidechains** have their own validators and connect to a main chain through a two-way bridge. The main chain does not guarantee their security. Polygon PoS blocks are confirmed by its [proof-of-stake validators](https://docs.polygon.technology/pos/overview), which periodically submit checkpoints to Ethereum. [Gnosis Chain](https://docs.gnosis.io/about/) is an EVM network with its own staking token.
 
 #### 2.4 Hashed Timelock Contracts (HTLCs)
 
-HTLCs use cryptographic commitments for payment channels and atomic swaps.
+An HTLC locks assets on two chains with the same hash. If Alice wants to trade BTC for Bob’s ETH:
 
 ```text
-Principle: Use a hash and a timelock to guarantee transaction atomicity
-
-Alice wants to exchange her BTC for Bob's ETH:
-
-Step 1: Alice generates a random number r and computes its hash: h = SHA256(r)
-
-Step 2: Alice creates a locking script on Bitcoin:
-        IF hash(preimage) == h THEN send BTC to Bob
-        ELSE (after 24 hours) send BTC back to Alice
-
-Step 3: Bob sees Alice's locking conditions and creates a corresponding lock on Ethereum:
-        IF hash(preimage) == h THEN send ETH to Alice
-        ELSE (after 12 hours) send ETH back to Bob
-
-Step 4: Alice uses r to claim the ETH (this reveals r in a public transaction)
-        Alice on Ethereum: preimage = r → hash(r) == h ✓ → Receives ETH
-
-Step 5: Bob sees the public transaction, obtains r, and uses it to claim the BTC on Bitcoin
-        Bob on Bitcoin: preimage = r → hash(r) == h ✓ → Receives BTC
-
-Result: Either both parties complete the swap or both receive refunds. There is no intermediate outcome.
-Security guarantee: Even if a malicious party withdraws midway, the honest party can recover the funds through the timelock.
+Step 1: Alice generates a 32-byte random number r and computes h = SHA256(r)
+Step 2: Alice locks BTC on Bitcoin: Bob can claim it with r; Alice can recover it after 24 hours
+Step 3: After confirming this, Bob locks ETH on Ethereum: Alice can claim it with r; Bob can recover it after 12 hours
+Step 4: Alice claims the ETH with r, which makes r public
+Step 5: Bob uses r to claim the BTC
 ```
 
-Code example (for instructional purposes, omitting cross-chain monitoring and the Bitcoin locking script):
+Alice knows r and claims first, so Bob’s side must have the shorter time limit, leaving him time to claim the BTC. If both act in time and both chains confirm transactions normally, neither party ends up with both assets. If Bob does not claim in time after r becomes public, Alice can still recover her BTC, and Bob takes the loss. Alice may also choose not to complete the swap, leaving Bob’s funds locked until the timeout. Real systems therefore often require a deposit or use shorter time limits.
+
+The following contract shows the lock on the Ethereum side, for teaching only:
 
 ```solidity
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
 contract AtomicSwap {
-    bytes32 public hashlock;
-    uint256 public timelock;
-    address payable public seller;
-    address payable public buyer;
-    uint256 public amount;
-    enum State { Empty, Open, Redeemed, Refunded }
-    State public state;
+    bytes32 public immutable hashlock;
+    uint256 public immutable timelock;
+    address payable public immutable sender;
+    address payable public immutable recipient;
+    bool public settled;
 
-    function initiate(bytes32 _hash, uint256 _time, address payable _buyer) external payable {
-        require(state == State.Empty, "Swap already initialized");
+    event Redeemed(bytes32 preimage);
+
+    constructor(bytes32 _hashlock, uint256 _timelock, address payable _recipient) payable {
         require(msg.value > 0, "No value locked");
-        require(_time > block.timestamp, "Timelock must be future");
-        hashlock = _hash;
-        timelock = _time;
-        seller = payable(msg.sender);
-        buyer = _buyer;
-        amount = msg.value;
-        state = State.Open;
+        require(_timelock > block.timestamp, "Timelock must be future");
+        hashlock = _hashlock;
+        timelock = _timelock;
+        sender = payable(msg.sender);
+        recipient = _recipient;
     }
 
-    // The buyer uses the preimage to claim the funds
-    function redeem(bytes calldata _preimage) external {
-        require(state == State.Open, "Swap is not open");
-        require(msg.sender == buyer, "Only buyer");
+    // The recipient claims with the preimage before expiry. bytes32 fixes the
+    // preimage length; the Bitcoin script must also check for 32 bytes
+    function redeem(bytes32 preimage) external {
+        require(!settled, "Already settled");
         require(block.timestamp < timelock, "Swap expired");
-        require(sha256(_preimage) == hashlock, "Wrong preimage");
-        state = State.Redeemed;
-        uint256 payout = amount;
-        amount = 0;
-        (bool ok, ) = buyer.call{value: payout}("");
+        require(sha256(abi.encodePacked(preimage)) == hashlock, "Wrong preimage");
+        settled = true;
+        emit Redeemed(preimage);
+        (bool ok, ) = recipient.call{value: address(this).balance}("");
         require(ok, "Transfer failed");
     }
 
-    // The seller can claim a refund after the timeout
+    // After expiry, funds return to the party that locked them
     function refund() external {
-        require(state == State.Open, "Swap is not open");
-        require(msg.sender == seller, "Only seller");
+        require(!settled, "Already settled");
         require(block.timestamp >= timelock, "Too early");
-        state = State.Refunded;
-        uint256 payout = amount;
-        amount = 0;
-        (bool ok, ) = seller.call{value: payout}("");
+        settled = true;
+        (bool ok, ) = sender.call{value: address(this).balance}("");
         require(ok, "Transfer failed");
     }
 }
@@ -388,281 +161,129 @@ contract AtomicSwap {
 
 ### 3. Comparison of Major Cross-Chain Projects
 
-| Project | Type | Chains Connected | Core Mechanism | Distinguishing Features | Risks |
-|------|------|--------|--------|------|------|
-| **Polkadot** | Relay chain | 100+ | Shared consensus + XCMP | Strong security and scalability | Relay chain latency, need to conform to standards |
-| **Cosmos** | IBC | 50+ | Light client validation | Flexible and highly modular | Requires validator participation, high costs |
-| **Wormhole** | Bridge | 20+ | Multisignature relay | Fast, supports many chains | High-value target, previously hacked |
-| **Stargate** | Bridge | 8 | Unified liquidity | 1-second confirmation, ample liquidity | Dependence on liquidity, relatively high fees |
-| **LayerZero** | Omnichain messaging | 50+ | Endpoint + DVN + Executor | Flexible and programmable, applications can configure verification networks | DVN/Executor configuration and application integration risks |
-| **Polygon zkEVM** | ZK Rollup | 2 | ZK proofs | EVM-compatible, now primarily a historical example or migration case study | Mainnet Beta shut down in July 2026 (the sequencer stopped producing blocks), making it unsuitable as a primary recommendation for new projects |
+| Project | Type | Message verification | Typical use | Main risks |
+|---------|------|----------------------|-------------|------------|
+| **Polkadot XCM** | Relay chain | Shared security from Relay Chain validators | Messages and asset transfers between parachains | Limited to one Relay Chain; applications must handle asynchronous failures |
+| **Cosmos IBC** | Light client protocol | Light client on the destination chain | Cosmos networks; [IBC v2](https://ibcprotocol.dev/) also reaches Ethereum | Expired or faulty light clients, compromised source chain consensus |
+| **Wormhole** | Message bridge | Signatures from 13 of 19 Guardians | Different types of chains, such as Ethereum and Solana | Guardian keys and contract vulnerabilities |
+| **LayerZero V2** | Messaging protocol | DVNs chosen by the application | Omnichain tokens and cross-chain applications | Poorly configured or related DVNs |
+| **Chainlink CCIP** | Messaging and token protocol | Oracle networks | Token transfers and institutional applications | Reliance on oracle networks and token pool permissions |
+| **Stargate** | Liquidity protocol | LayerZero V2 | Transfers of native stablecoins and ETH | Low pool balances; inherits the risks of the underlying messages |
 
 ### 4. Cross-Chain Security Incidents and Lessons
 
-#### 4.1 Ronin Bridge Case Study (2022, $620 Million)
+Bridge contracts hold large amounts of assets or have the right to mint them, so one failure in verification can lose everything. These incidents each failed at a different point:
 
-```text
-Vulnerability: Attackers compromised the AWS account of Sky Mavis (the Ronin operator) and obtained the private keys of the following validators:
-  - 4 validator nodes owned by Sky Mavis
-  - 1 validator node owned by Axie DAO
-  A total of 5 of the 9 validators (exactly meeting the 5-of-9 multisignature threshold)
+| Incident | Amount | Direct cause |
+|----------|--------|--------------|
+| Poly Network (2021) | About $610 million, most later returned | A cross-chain call could reach the management contract, and the attacker [used it to replace the validators’ public key](https://dedaub.com/blog/poly-chain-hack-postmortem) |
+| Wormhole (2022) | About $320 million | The Solana contract [did not check the address of the instructions sysvar account](https://kudelskisecurity.com/research/quick-analysis-of-the-wormhole-attack), so the attacker used a fake account to bypass signature checks |
+| Ronin (2022) | About $620 million | The attacker could sign for five of nine validators |
+| KelpDAO (2026) | About $292 million | Only one DVN was configured, and its data sources were tampered with |
 
-Attack sequence:
-1. The attackers used 5 private keys to forge a multisignature message claiming that 173,600 ETH + 25.5 million USD Coin had been transferred
-2. The contract verified the signatures (5 of 9 passed) and processed the fraudulent transfer
-3. The funds went to a mixer, making them difficult to trace
+#### 4.1 The Ronin Bridge
 
-Root causes:
-- Poor management of validator private keys (stored on cloud servers)
-- A multisignature threshold set too low (5 of 9, just over 50%)
-- No anomaly detection (large transfers went through unchecked)
-- No withdrawal delay mechanism
+The attackers used a [fake job offer](https://www.theblock.co/news/regulation/2022-07-06-how-a-fake-job-offer-took-down-the-worlds-most-popular-crypto-game-156038) to get a Sky Mavis engineer to open a file containing spyware. They entered the company’s internal systems and took control of its four validators. In November 2021, Axie DAO had authorized Sky Mavis to sign on its behalf. The arrangement ended in December, but the authorization was not revoked. This gave the attackers a fifth signature, enough for the 5-of-9 threshold, and they took 173,600 ETH and 25.5 million USDC. The project did not monitor large outflows and discovered the theft days later.
 
-Remedies:
-✓ Store private keys in hardware wallets or cold wallets
-✓ Raise the multisignature threshold to 2/3 (6 of 9)
-✓ Add a timelock requiring a 7-day cooling-off period for large withdrawals
-✓ Monitor in real time and issue immediate alerts for suspicious patterns
-```
+The main failures were in key and permission management. There were nominally nine validators, but one company could obtain enough signatures. Ronin later added validators and [completed its migration to Chainlink CCIP](https://blog.roninchain.com/p/the-ronin-bridge-chainlink-ccip-migration) in April 2025.
 
-#### 4.2 Cross-Chain Security Best Practices
+#### 4.2 KelpDAO
+
+On April 18, 2026, attackers took 116,500 rsETH from KelpDAO’s cross-chain bridge, which used LayerZero. According to [LayerZero’s statement](https://layerzero.network/blog/kelpdao-incident-statement), the attackers tampered with two RPC nodes used by the LayerZero Labs DVN and launched a denial-of-service attack on the others. The DVN then relied on the compromised nodes and signed a message for which there was no source transaction. KelpDAO required confirmation only from this DVN, so no second verifier could catch the error.
+
+The two sides disagree about responsibility. LayerZero says it had recommended using several DVNs. [KelpDAO blames](https://cointelegraph.com/news/kelp-dao-to-migrate-rseth-to-chainlink-as-it-continues-to-blame-layerzero-infrastructure-failure) LayerZero’s infrastructure and announced a move to Chainlink CCIP. Developers should check how many verifiers are actually in effect and where they get their data, rather than rely on a protocol’s name. The stolen rsETH was then used as collateral in a lending protocol, showing how the risk of a bridged asset spreads to other protocols.
+
+#### 4.3 Design Points and Example
+
+- **Verification**: Require more than two thirds of all validators, and make sure they use different operators, cloud services, and RPC sources.
+- **Message binding**: Sign the source chain, destination chain, destination contract, and a unique sequence number, so a message cannot be replayed or used on another chain.
+- **Finality**: Sign only after the source transaction is sufficiently final, in case a reorganization invalidates it.
+- **Limits and pauses**: Set rate limits per asset, delay large transfers, and check that locked and minted amounts match.
+- **Permissions**: Separate the rights to upgrade, change validators, and mint. Revoke unused authorizations at once.
+- **Application design**: Do not make time-sensitive operations such as liquidations or oracle updates depend on timely cross-chain messages. Provide retry and refund procedures for failed messages.
+
+The following contract shows the basic checks for message verification. It uses OpenZeppelin 5.x and omits validator rotation, limits, and pausing, so it is not ready for production:
 
 ```solidity
-// Example of a cross-chain contract designed for high security
-
+// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-import "@openzeppelin/contracts/utils/cryptography/ECDSA.sol";
-import "@openzeppelin/contracts/utils/cryptography/EIP712.sol";
+import {ECDSA} from "@openzeppelin/contracts/utils/cryptography/ECDSA.sol";
+import {EIP712} from "@openzeppelin/contracts/utils/cryptography/EIP712.sol";
 
-contract SecureCrossChainBridge is EIP712 {
-    // 1. Strict validator management
-    struct Validator {
-        address addr;
-        uint256 stake;
-        uint256 joinTime;
-        bool isActive;
-    }
+interface IMessageHandler {
+    function handleMessage(uint256 srcChainId, bytes32 srcSender, bytes calldata payload) external;
+}
 
-    Validator[] public validators;
-    uint8 public constant REQUIRED_SIGNATURES = 7; // ceil(2n/3)
-    uint8 public constant TOTAL_VALIDATORS = 10;
-    address public governance;
-
-    bytes32 private constant MESSAGE_TYPEHASH = keccak256(
-        "CrossChainMessage(bytes32 messageId,uint256 sourceChainId,uint256 destinationChainId,address target,uint256 nonce,uint256 deadline,bytes32 payloadHash)"
-    );
-
-    struct CrossChainMessage {
-        bytes32 messageId;
-        uint256 sourceChainId;
-        uint256 destinationChainId;
-        address target;
+contract MessageReceiver is EIP712 {
+    struct Message {
+        uint256 srcChainId;
+        bytes32 srcSender;
         uint256 nonce;
-        uint256 deadline;
         bytes payload;
     }
 
-    mapping(bytes32 => bool) public processedMessages;
+    bytes32 private constant MESSAGE_TYPEHASH =
+        keccak256("Message(uint256 srcChainId,bytes32 srcSender,uint256 nonce,bytes payload)");
 
-    modifier onlyGovernance() {
-        require(msg.sender == governance, "Only governance");
-        _;
-    }
+    IMessageHandler public immutable handler;
+    uint256 public immutable threshold;
+    mapping(address => bool) public isValidator;
+    mapping(bytes32 => bool) public processed;
 
-    constructor(address _governance) EIP712("SecureCrossChainBridge", "1") {
-        require(_governance != address(0), "Invalid governance");
-        governance = _governance;
-    }
-
-    // 2. Event logging (to help detect anomalies)
-    event LargeWithdrawal(address indexed recipient, uint256 amount);
-    event ValidatorRotation(address[] newValidators);
-    event AnomalousPattern(string reason);
-
-    // 3. Rate limiting
-    struct RateLimit {
-        uint256 dailyLimit;
-        uint256 dailyWithdrawn;
-        uint256 lastResetTime;
-    }
-    mapping(address => RateLimit) public limits;
-
-    // 4. Delayed withdrawals (a key feature)
-    struct PendingWithdrawal {
-        address recipient;
-        uint256 amount;
-        uint256 initiatedAt;
-        bool executed;
-    }
-    mapping(uint256 => PendingWithdrawal) public pendingWithdrawals;
-    uint256 public nextWithdrawalId;
-    uint256 public constant WITHDRAWAL_DELAY = 7 days;
-
-    // 5. Cross-chain message verification
-    function relayMessage(
-        CrossChainMessage calldata message,
-        bytes[] calldata signatures
-    ) external {
-        require(signatures.length >= REQUIRED_SIGNATURES, "Insufficient signatures");
-        require(block.timestamp <= message.deadline, "Message expired");
-        require(message.destinationChainId == block.chainid, "Wrong destination chain");
-        require(message.target == address(this), "Wrong target contract");
-        require(!processedMessages[message.messageId], "Message already processed");
-
-        bytes32 msgHash = _hashMessage(message);
-        address[] memory signers = new address[](signatures.length);
-
-        // Recover signer addresses and reject duplicates
-        for (uint i = 0; i < signatures.length; i++) {
-            // OpenZeppelin ECDSA checks signature length and enforces low-s and other malleability safeguards
-            address signer = ECDSA.recover(msgHash, signatures[i]);
-            require(isValidator(signer), "Invalid signer");
-
-            // Check for duplicate signatures
-            for (uint j = 0; j < i; j++) {
-                require(signers[j] != signer, "Duplicate signature");
-            }
-            signers[i] = signer;
+    constructor(IMessageHandler _handler, address[] memory validators, uint256 _threshold)
+        EIP712("MessageReceiver", "1")
+    {
+        require(_threshold * 3 > validators.length * 2, "Threshold too low");
+        require(_threshold <= validators.length, "Threshold too high");
+        for (uint256 i = 0; i < validators.length; i++) {
+            require(validators[i] != address(0) && !isValidator[validators[i]], "Bad validator");
+            isValidator[validators[i]] = true;
         }
-
-        processedMessages[message.messageId] = true;
-
-        // Process the message
-        _processMessage(message.payload);
+        handler = _handler;
+        threshold = _threshold;
     }
 
-    // 6. Secure withdrawal function
-    function requestWithdrawal(uint256 amount) external {
-        require(amount > 0, "Amount must be positive");
-
-        // Check the rate limit
-        RateLimit storage limit = limits[msg.sender];
-        if (block.timestamp >= limit.lastResetTime + 1 days) {
-            limit.dailyWithdrawn = 0;
-            limit.lastResetTime = block.timestamp;
-        }
-
-        require(
-            limit.dailyWithdrawn + amount <= limit.dailyLimit,
-            "Daily limit exceeded"
+    // Signatures are sorted by signer address so duplicates are easy to reject
+    function deliver(Message calldata m, bytes[] calldata signatures) external {
+        // The EIP-712 domain includes this chain's chainId and this contract's address,
+        // so signatures cannot be reused on another chain or contract
+        bytes32 digest = _hashTypedDataV4(
+            keccak256(
+                abi.encode(MESSAGE_TYPEHASH, m.srcChainId, m.srcSender, m.nonce, keccak256(m.payload))
+            )
         );
+        require(!processed[digest], "Already processed");
+        require(signatures.length >= threshold, "Not enough signatures");
 
-        // Alert on large transfers
-        if (amount > 1000 ether) {
-            emit LargeWithdrawal(msg.sender, amount);
+        address last = address(0);
+        for (uint256 i = 0; i < signatures.length; i++) {
+            address signer = ECDSA.recover(digest, signatures[i]);
+            require(signer > last && isValidator[signer], "Bad signer");
+            last = signer;
         }
 
-        // Create a delayed withdrawal request
-        uint256 id = nextWithdrawalId++;
-        pendingWithdrawals[id] = PendingWithdrawal({
-            recipient: msg.sender,
-            amount: amount,
-            initiatedAt: block.timestamp,
-            executed: false
-        });
-
-        limit.dailyWithdrawn += amount;
+        processed[digest] = true; // Record first, then call the external contract
+        handler.handleMessage(m.srcChainId, m.srcSender, m.payload);
     }
-
-    // 7. Execute a delayed withdrawal
-    function executeWithdrawal(uint256 id) external {
-        PendingWithdrawal storage pending = pendingWithdrawals[id];
-        require(!pending.executed, "Already executed");
-        require(
-            block.timestamp >= pending.initiatedAt + WITHDRAWAL_DELAY,
-            "Withdrawal delay not met"
-        );
-
-        pending.executed = true;
-        payable(pending.recipient).transfer(pending.amount);
-    }
-
-    // 8. Periodic validator rotation
-    function rotateValidators(address[] memory newValidators) external onlyGovernance {
-        require(newValidators.length == TOTAL_VALIDATORS, "Invalid count");
-
-        // Ensure that new validators differ from old validators (to avoid a single point of failure)
-        for (uint i = 0; i < newValidators.length; i++) {
-            for (uint j = i + 1; j < newValidators.length; j++) {
-                require(newValidators[i] != newValidators[j], "Duplicate validator");
-            }
-        }
-
-        // Remove old validators
-        delete validators;
-
-        // Add new validators
-        for (uint i = 0; i < newValidators.length; i++) {
-            validators.push(Validator({
-                addr: newValidators[i],
-                stake: 0,
-                joinTime: block.timestamp,
-                isActive: true
-            }));
-        }
-
-        emit ValidatorRotation(newValidators);
-    }
-
-    // Internal helper functions
-    function _hashMessage(
-        CrossChainMessage calldata message
-    ) internal view returns (bytes32) {
-        return _hashTypedDataV4(keccak256(abi.encode(
-            MESSAGE_TYPEHASH,
-            message.messageId,
-            message.sourceChainId,
-            message.destinationChainId,
-            message.target,
-            message.nonce,
-            message.deadline,
-            keccak256(message.payload)
-        )));
-    }
-
-    function isValidator(address addr) internal view returns (bool) {
-        for (uint i = 0; i < validators.length; i++) {
-            if (validators[i].addr == addr && validators[i].isActive) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    function _processMessage(bytes memory message) internal {
-        // Process the message according to its type
-    }
-
 }
 ```
 
+The handler contract must also check that the caller is `MessageReceiver` and that `srcChainId` and `srcSender` belong to a trusted source contract. The destination contract is fixed at deployment and not chosen by the message. This prevents an attacker from using the bridge’s identity to call arbitrary contracts, as happened with Poly Network.
+
 ### 5. Future Directions for Cross-Chain Technology
 
-**Advances in Light Client Technology**:
+**Zero-knowledge light clients**: Verifying another chain’s many consensus signatures directly on Ethereum is expensive. A zero-knowledge proof can compress the verification into one small proof, and [IBC v2 uses this approach](https://cosmos.network/blog/ibc-eureka-technical-walkthrough) to connect to Ethereum. It reduces reliance on external signers, but the circuits, light clients, and contract upgrade permissions still need to be audited.
 
-As zk-SNARKs mature, cross-chain verification can become more lightweight. Descriptions of LayerZero V2, however, should focus on the Endpoint, Decentralized Verifier Networks (DVNs), and Executors. DVNs verify messages, and Executors handle execution on the destination chain. Describing LayerZero V2 as a ZK block header verification scheme oversimplifies its design. ZK light clients are an important direction for cross-chain verification, but they are not the default mechanism for all major cross-chain messaging protocols.
+**Intents and solvers**: The user signs a statement of what they want on the destination chain. A solver pays first and later recovers the funds from the source chain. The user is paid sooner, and the solver bears the risk of waiting for finality. [ERC-7683](https://eips.ethereum.org/EIPS/eip-7683), still a draft, defines a common interface for such protocols.
 
-```text
-Traditional light client: Validator signatures, multiple signatures required → Hundreds of bytes
-ZK proof scheme: A single zero-knowledge proof → A few hundred bytes, with constant verification cost
-```
-
-**Trustless Cross-Chain Swaps**:
-
-HTLCs and atomic swaps enable fully trustless cross-chain transactions.
-
-**Cross-Chain MEV**:
-
-Cross-chain contracts also face MEV risks. Malicious nodes can profit by reordering messages from different chains. Proposed solutions include proposer-builder separation (PBS) and Flashbots MEV Burn.
+**Cross-chain MEV**: Operators involved in ordering transactions on several chains can profit from price differences and message delays. Applications can set minimum outputs, price limits, and expiry times, and avoid exposing large orders.
 
 ### Summary
 
-Cross-chain interoperability is essential to widespread blockchain adoption. Each approach, from simple bridges to complex relay chains and light client validation, involves trade-offs. When choosing a cross-chain solution, consider the following factors carefully.
+When choosing a cross-chain solution, first establish who proves events on the source chain, then who bears the loss when something fails. The main points to compare are:
 
-- **Security**: The strength of the verification mechanism and risk management practices
-- **Degree of decentralization**: The number of validators and the risk of centralization
-- **Cost**: Cross-chain messaging fees and transaction latency
-- **Flexibility**: The ability to accommodate heterogeneous chains
-
-As the technology advances, the cross-chain ecosystem will gradually become more standardized and interconnected, ultimately realizing the vision of true “internet money.”
+- **Security**: the verification method, threshold, validator independence, and upgrade permissions;
+- **Asset form**: native assets, wrapped assets, or assets from a liquidity pool;
+- **Delay and cost**: source chain finality, proof costs, and execution fees on the destination chain;
+- **Failure handling**: whether timeouts, retries, refunds, and limits are clearly defined.

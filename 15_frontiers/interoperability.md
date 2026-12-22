@@ -1,386 +1,159 @@
 ## 跨链协议与互操作性
 
-区块链生态的碎片化问题日益凸显。以太坊、Solana、Polkadot、Cosmos 等公链各自为政，形成了信息孤岛。用户和资产无法在不同链之间自由流动，严重制约了区块链的价值。跨链协议应运而生，致力于连接异构链，实现资产和信息的互联互通。
+以太坊、Solana、Polkadot、Cosmos 等网络各有账本、共识和执行环境，一条链上的合约无法直接读取另一条链的状态。跨链协议负责把一条链上的事件证明给另一条链，再据此转移资产或调用合约。
 
 ### 1. 跨链的核心问题
 
 #### 1.1 三个关键维度
 
-跨链本质上需要解决三个问题：
+**（1）资产转移**
 
-**（1）资产转移问题**
+资产通常以三种方式到达目标链：
 
-用户在 A 链上的资产如何到达 B 链？有两种思路：
+- **锁定和铸造（Lock-and-Mint）**：在源链锁定原资产，在目标链铸造等额的包装资产。包装资产的价值取决于锁定资产是否安全，桥被攻破后可能失去支持。
+- **销毁和铸造（Burn-and-Mint）**：发行人在多条链上原生发行同一资产，转移时在源链销毁、在目标链铸造，例如 USDC 使用的 [CCTP](https://developers.circle.com/cctp)。它不产生包装资产，但要信任发行人。
+- **流动性池**：协议在各链预先存放资产，用户在源链存入，从目标链的池中取出。到账较快，但受目标链池子余量限制。
 
-- **锁定和铸造（Lock-and-Mint）**：在 A 链上锁定原生资产，在 B 链上铸造等额的包装资产（Wrapped Token）。这种方式保持了原资产的流动性，但增加了复杂性。
-
-  ```text
-  用户: 在 Ethereum 上有 1 WETH
-  步骤 1: 将 1 WETH 转入跨链桥在 Ethereum 上的合约，资金被锁定
-  步骤 2: 跨链协议监听到锁定事件
-  步骤 3: 在 Arbitrum 上铸造 1 桥接版 WETH
-  步骤 4: 用户在 Arbitrum 上获得该桥接资产，可参与 DeFi
-  结果: 源链上的 WETH 保持锁定，直到桥接资产被销毁并赎回
-  ```
-
-- **原生发行（Native Issuance）**：某种资产在多条链上都有原生版本，跨链只需要在链间转移，无需锁定。这对于新生项目（如跨链 DEX Token）更方便，但要求资产在多链上均有流动性和共识。
-
-**（2）消息传递问题**
-
-仅仅转移资产不够，DApp 之间也需要相互通信。例如一个跨链 swap 需要这样的流程：
+锁定和铸造的流程如下：
 
 ```text
-步骤 1: 用户在 Ethereum 上调用 CrossSwapRouter.swap()
-步骤 2: 路由器在 Arbitrum 上的合约中执行相反操作
-步骤 3: Arbitrum 上的结果需要返回 Ethereum 进行确认
+步骤 1: 用户把 1 WETH 转入以太坊上的桥合约，资产被锁定
+步骤 2: 跨链协议确认锁定交易已达到要求的最终性
+步骤 3: 目标链上的合约验证消息，铸造 1 个包装 WETH
+步骤 4: 用户赎回时，先在目标链销毁包装 WETH，再在以太坊解锁
 ```
 
-这涉及跨链消息的可信传递、顺序保证、原子性等复杂问题。
+**（2）消息传递**
 
-**（3）状态验证问题**
+跨链应用还需要传递任意消息，例如在一条链上投票、在另一条链上执行。两条链之间没有共同的事务，源链交易成功后，目标链的执行仍可能延迟或失败。应用必须自行处理超时、重试、退款和重复投递。
 
-链 A 如何相信链 B 发出的消息是真实的、未被篡改的？
+**（3）状态验证**
 
-最直接的方案是**完全验证（Full Validation）**：维护 B 链的完整状态树和共识规则，在 A 链上重新验证所有交易。但这对计算资源要求极高，不现实。
+目标链如何相信源链的事件确实发生过，决定了协议的安全性。常见方式有三类：
 
-更可行的方案是**轻客户端验证（Light Client Validation）**：只验证 B 链的共识（如验证区块头和数字签名），不验证具体交易。这样计算成本大幅降低。
+| 验证方式 | 做法 | 主要信任假设 |
+|----------|------|--------------|
+| 外部验证者 | 一组链外节点观察源链并签名 | 达到门槛数量的节点不会串通或同时失守 |
+| 轻客户端 | 目标链验证源链的区块头、共识签名和状态证明 | 源链共识安全，且轻客户端实现正确 |
+| 本地验证 | 交易双方各自核对对方链上的状态，如哈希时间锁 | 双方在时限内在线，且两条链能及时确认交易 |
+
+轻客户端不重新执行源链交易，因此不能发现源链验证者共同确认的无效状态。
 
 ### 2. 跨链方案分类
 
 #### 2.1 桥接方案（Bridge）
 
-最简单直接的跨链方案。核心原理是在两条链上各部署一个智能合约，充当“收费站”角色。
-
-**去中心化桥的基本流程**：
+桥在两条链上部署合约，由中继者传递消息，由验证者或证明系统判断消息真伪。采用外部验证者时，流程如下：
 
 ```text
-A 链 <--> 中继/预言机网络 <--> B 链
-
-步骤：
-1. 用户在 A 链上向桥合约存入资产（如 1 ETH）
-2. 桥合约记录存入事件
-3. 去中心化的中继节点（通常 3 个或以上）观察到该事件
-4. 多个中继节点分别向 B 链报告此事件
-5. B 链上的合约收集来自多个中继的签名
-6. 当达到 M-of-N 多签门槛（如 2-of-3）时，授权铸造包装资产
-7. 用户在 B 链上接收包装资产
+1. 用户在源链存入资产，桥合约记录事件
+2. 验证者各自观察源链，等待最终性后签名
+3. 中继者收集签名，提交到目标链
+4. 目标链合约检查签名人、门槛、目标地址和是否已经执行
+5. 检查通过后，铸造或释放资产
 ```
 
 **典型项目**：
 
-- **Wormhole**（多链）：连接 Ethereum、Solana、Polygon 等 20+ 条链，采用 19 个验证者的多签方案（需要 13 个签名）。
+- **Wormhole**：由 [19 个守护者节点](https://wormhole.com/docs/protocol/infrastructure/guardians/)观察各链，消息须有其中 13 个签名。
+- **LayerZero V2**：每条链部署端点（Endpoint）合约，应用[自行选择去中心化验证网络（DVN）及其门槛](https://docs.layerzero.network/v2/concepts/modular-security/security-stack-dvns)，由执行器（Executor）在目标链投递消息。安全性取决于应用的配置。
+- **Stargate**：建在 LayerZero V2 上的[流动性协议](https://docs.layerzero.network/v2/concepts/applications/stargate-finance)，在多条链上共用流动性池，转移 USDC、USDT 和 ETH 等资产。
+- **Chainlink CCIP**：由预言机网络验证和执行跨链消息，代币发行方可以为每条通道设置[速率限制](https://docs.chain.link/ccip/evm/concepts/cross-chain-token/rate-limits/overview)。
 
-- **Stargate**（跨 Rollup）：专门连接 Layer 2 网络（Arbitrum、Optimism、Polygon 等），提供统一的流动性池，支持 1 秒内确认。
-
-- **Synapse Protocol**：跨链 DEX 和资产桥接，基于跨链稳定币 nUSD 与各链上的 stableswap AMM 流动性池，实现原生资产的跨链兑换。
-
-**桥的风险**：
-
-桥合约往往成为高价值攻击目标。历史上最大的黑客事件很多都是桥的故障：
-
-- **Ronin Bridge (2022)**：6.2 亿美元 - 攻击者总共获得了 9 个验证者中 5 个的私钥（Sky Mavis 的 4 个 + Axie DAO 的 1 个），恰好达到 5/9 多签门槛
-- **Wormhole (2022)**：3.2 亿美元 - 利用其 Solana 合约中签名验证的漏洞伪造验证消息
-- **Poly Network (2021)**：6.1 亿美元 - 利用跨链消息校验与访问控制缺陷替换 keeper 权限并伪造跨链调用
-
-#### 2025-2026 年跨链安全风险分析与假想场景
-
-**重要声明**：以下为假设性安全风险场景（Hypothetical Scenarios），用于说明跨链协议可能面临的攻击类型，**并非已发生的真实事件**。相关数字金额和具体细节均为示例性构造，仅供教育和风险分析之用。
-
-*注：以下案例为基于行业趋势构建的假想场景（Hypothetical Scenarios），旨在说明跨链安全的潜在风险向量，并非已发生的真实事件。*
-
-**假想场景一：跨链价格操纵攻击**
-
-- **受影响资产**：某稳定币跨链转账池在高波动时段遭受滑点放大攻击
-- **攻击机制**：
-  - 攻击者在源链通过闪电贷放大短时交易量
-  - 在去中心化交易池冲击稳定币价格，利用跨链报价或结算数据的短暂延迟
-  - 用户在目标链收到低于预期价值的资产
-  - 实际损失取决于池子深度、延迟窗口、交易规模和保护参数
-- **根本原因**：跨链结算依赖的价格、流动性或消息确认状态更新不够及时
-- **启示**：多签只能降低权限滥用风险，不能单独防范市场操纵；跨链协议还需要限价、延迟保护、异常价差检测和更稳健的数据同步机制
-
-**假想场景二：跨链代币标准兼容性漏洞**
-
-- **受影响范围**：使用某跨链代币标准的多个项目
-- **技术漏洞**：
-  - 代币适配层中存在整数溢出漏洞，当跨链转账额度>2^248 时触发
-  - 攻击者可通过特殊构造交易导致接收端收到错误的代币数量
-- **损失**：累计约$1800 万虚拟流动性损失（被套利者锁定）
-- **修复**：协议团队发布紧急补丁，要求所有接入项目升级
-- **启示**：跨链标准化有风险，单个标准的漏洞会大范围传播
-
-**假想场景三：跨链验证者共谋风险**
-
-- **事件性质**：某跨链验证网络中，部分节点尝试审查特定交易（政治压力）
-- **检测机制**：社区监控节点发现某验证者故意延迟特定用户的跨链交易
-- **处理结果**：
-  - 社区通过治理投票罢免该验证者
-  - 但凸显了验证者集中化风险
-  - 若验证者集合过小或门限过低，少数共谋方就可能审查或伪造跨链消息
-- **启示**：跨链安全不仅需要密码学保障，还需要充分的验证者去中心化
-
-**假想场景四：跨链消息延迟导致的级联清算**
-
-- **假想情形**：Hyperlane 的 Optimism-Arbitrum 中继在网络拥塞时延迟 12 分钟
-- **连锁反应**：
-  - 某 DeFi 借贷协议的跨链清算机制依赖 Hyperlane 消息
-  - 12 分钟的延迟导致应该被清算的头寸在 Optimism 端暴露，造成坏账
-  - 假设损失：约 2200 万美元
-- **根本原因**：跨链消息传递的**最终性（Finality）和延迟**难以保证
-- **启示**：在跨链 DeFi 应用中不能假设消息“即时”到达，需要引入超时机制和回滚保障
-
-#### 跨链安全的关键脆弱点与缓解方案
-
-基于上述风险分析，当前跨链安全存在以下深层问题：
-
-| 脆弱点 | 具体表现 | 对应假想场景 | 缓解方案 |
-|-------|--------|----------------|--------|
-| **预言机延迟** | 链下预言机更新速度<5 秒 | 假想场景一 | 增加预言机更新频率至 100ms；使用多源预言机投票 |
-| **标准化风险** | 跨链代币标准（OFT/ERC-20B）存在通用漏洞 | 假想场景二 | 对标准的安全审计需>5 个安全公司；分阶段推出新标准 |
-| **验证者中心化** | 验证者集合过小或相关联 | 假想场景三 | 增加验证者数量至 100+；实现随机验证者采样 |
-| **消息延迟无界** | 没有明确的消息最大延迟承诺 | 假想场景四 | 引入“超时预言机”(Timeout Oracle)，若消息>T 秒未到达则触发备用机制 |
-| **状态同步不原子** | 跨链交易在中间链上无法回滚 | N/A（尚未发生） | 使用 IBC 等具备 packet、acknowledgement、timeout 语义的协议，并在应用层设计退款、回滚或补偿逻辑 |
-
-#### 2026 年跨链安全最佳实践
-
-对于想要跨链集成 DeFi 的项目：
-
-1. **避免价格敏感操作**（清算、自动再平衡）依赖跨链消息
-2. **采用保险 + 缓冲策略**：
-   - 为跨链头寸购买第三方保险（Nexus Mutual 等）
-   - 在接收端留有>10%的过度抵押缓冲，防止消息延迟导致被清算
-3. **验证者安全**：
-   - 选择验证者数量>50 且经过证明的项目（Chainlink、LayerZero 经过大规模测试）
-   - 避免新项目的跨链层（除非基于成熟方案 fork）
-4. **渐进式风险承压**：
-   - 初期限制单笔跨链转账额度（如<$1M）
-   - 监控前 3 个月的异常模式
-   - 逐步扩大额度和支持的交易对数量
-
-**防护措施**：
-
-```solidity
-// 多签阈值设计
-contract SecureBridge {
-    uint8 public constant TOTAL_VALIDATORS = 19;
-    uint8 public constant SIGNATURE_THRESHOLD = 13; // 13/19 多签
-
-    mapping(bytes32 => mapping(address => bool)) public validatorSignatures;
-    mapping(bytes32 => uint8) public signatureCount;
-
-    function relayMessage(
-        bytes memory message,
-        bytes[] memory signatures,
-        address[] memory validators
-    ) external {
-        require(signatures.length >= SIGNATURE_THRESHOLD, "Insufficient signatures");
-
-        bytes32 messageHash = keccak256(message);
-
-        // 验证每个签名，同时防止重复签名
-        for (uint i = 0; i < signatures.length; i++) {
-            address signer = recoverSigner(messageHash, signatures[i]);
-            require(isValidator(signer), "Invalid validator");
-            require(!validatorSignatures[messageHash][signer], "Duplicate signature");
-
-            validatorSignatures[messageHash][signer] = true;
-            signatureCount[messageHash]++;
-        }
-
-        require(signatureCount[messageHash] >= SIGNATURE_THRESHOLD, "Below threshold");
-        executeMessage(message);
-    }
-
-    // 定期轮换验证者（不透露新验证者私钥）
-    function rotateValidators(address[] memory newValidators) external onlyGovernance {
-        require(newValidators.length == TOTAL_VALIDATORS, "Invalid count");
-        // 实现验证者轮换
-    }
-}
-```
+Rollup 与以太坊之间的官方桥属于另一类：提款由主链合约根据欺诈证明或有效性证明确认，不依赖独立的桥验证者。
 
 #### 2.2 中继链方案（Relay Chain）
 
-而不是点对点的桥接，采用中心化的“中继链”来协调所有其他链。
+Polkadot 的中继链验证者检查各平行链的区块，使平行链共享同一套安全保障，不必各自组织验证者。
 
-**Polkadot 架构**（最典型的中继链设计）：
-
-```text
-                    平行链 1 - Acala (DeFi)
-                  /
-    验证者集合 ← 中继链 (Polkadot) ← 平行链 2 - Moonbeam (EVM 兼容)
-                  \
-                    平行链 3 - Astar (WASM)
-
-关键特性：
-- 中继链负责共识和确定性
-- 平行链可并行执行智能合约
-- 跨平行链通信通过中继链中转
-- 所有平行链共享中继链的安全性
+```mermaid
+flowchart LR
+    V[中继链验证者] --> R[中继链：最终性与共享安全]
+    R --- A[平行链 A]
+    R --- B[平行链 B]
+    A -- "XCM 消息" --> B
 ```
 
-**优势**：
+XCM 是消息格式，描述“转移资产”“支付费用”“执行调用”等指令，[消息由下列方式传输](https://developers.polkadot.com/wiki/learn/learn-xcm-transport/)：
 
-- 统一的安全模型：所有平行链继承中继链的安全
-- 跨链消息保证原子性和顺序性
-- 平行链可聚焦业务逻辑，不需维护共识
+- **VMP**：在中继链和平行链之间传递。
+- **XCMP**：在平行链之间直接传递，中继链只保存消息的哈希等元数据，仍在开发中。
+- **HRMP**：XCMP 完成前的替代方案，接口相同，但完整消息存放在中继链，资源消耗较大。
 
-**劣势**：
-
-- 中继链成为潜在的性能瓶颈
-- 平行链必须适应 Polkadot 的 XCMP 标准
-- 跨链交互延迟相对较高（需要等待中继链的区块确认）
-
-**跨链消息协议（XCMP）**：
-
-```text
-平行链 A → 中继链 (临时存储消息) → 平行链 B
-
-消息结构：
-{
-  "sender": "para_1",
-  "recipient": "para_2",
-  "payload": "0x...",  // 编码的调用指令
-  "gas_limit": 1000000,
-  "proof": "merkle_proof"  // 中继链的 Merkle 证明
-}
-
-执行流程：
-1. 平行链 A 提交消息到中继链
-2. 中继链在其区块中包含该消息
-3. 平行链 B 读取中继链的消息队列
-4. 平行链 B 验证消息的 Merkle 证明
-5. 平行链 B 执行消息，更新自己的状态
-```
+XCM 消息是异步的，发送链不会等待目标链执行，也没有跨链回滚。应用要用通知、资产暂存或补偿操作处理失败。共享安全只覆盖同一中继链下的平行链，与以太坊等外部网络互通仍需要桥。
 
 #### 2.3 状态通道和侧链
 
-**状态通道（State Channels）**：
-
-两个参与者在链下进行多轮互动，仅在最后一次在链上进行清算。
+**状态通道（State Channels）** 让固定的参与者在链下交换签名状态，只在开启、关闭或发生争议时上链。它扩展的是同一条链的交易能力，本身不负责跨链。
 
 ```text
-场景: Alice 和 Bob 进行多次支付
-
-步骤 1: Alice 和 Bob 各向合约存入 100 ETH（总计 200 ETH）
-        状态: Alice: 100, Bob: 100
-
-步骤 2 (链下): Alice 支付 10 ETH 给 Bob
-        新状态: Alice: 90, Bob: 110
-        双方签名确认，但不上链
-
-步骤 3 (链下): Bob 支付 5 ETH 给 Alice
-        新状态: Alice: 95, Bob: 105
-        双方再次签名确认
-
-步骤 4 (链下): ... 重复若干次
-
-步骤 N (上链): 双方达成一致，提交最终状态到合约
-        合约验证双方签名，自动分配资金
-        Alice 取回 95 ETH, Bob 取回 105 ETH
-
-优势: N 次交易中，仅 2 次上链（开启和关闭），大幅降低成本和延迟
-缺点: 需要参与者保持在线，不适合广播型的合约交互
+步骤 1: Alice 和 Bob 各存入 100 ETH，状态为 100/100
+步骤 2: 链下支付 10 ETH 给 Bob，双方签名确认新状态 90/110
+步骤 3: 链下支付 5 ETH 给 Alice，双方签名确认新状态 95/105
+步骤 4: 任一方提交最新状态；争议期内，对方可以用更新的状态反驳
+步骤 5: 合约按最终状态分配资金
 ```
 
-**典型项目**：
+比特币的闪电网络用哈希时间锁把多个支付通道连接起来，使没有直接通道的双方也能付款。通道的限制是资金须预先锁定，参与者还要在线监控，或委托他人监控。
 
-- **Lightning Network**（比特币）：专为支付优化的状态通道，通常可实现亚秒级的支付确认（实际取决于路由跳数与网络状况）
-- **Raiden Network**（以太坊）：通用的状态通道实现，支持任意智能合约
-
-**侧链（Sidechains）**：
-
-一条相对独立的区块链，通过双向桥与主链相连。
-
-```text
-特点：
-- 有自己的验证者集合和共识机制
-- 可以选择高吞吐量的共识（如 PoA）换取安全性
-- 资产可在侧链和主链间自由转移
-
-典型项目：
-- Polygon PoS：以太坊上最受欢迎的侧链，采用 PoS 共识
-- Gnosis Chain：稳定的 DeFi 侧链，以低交易费著称
-```
+**侧链（Sidechains）** 有自己的验证者集合，通过双向桥与主链相连，安全性不由主链保证。Polygon PoS 由[权益证明验证者](https://docs.polygon.technology/pos/overview)确认区块，并定期向以太坊提交检查点；[Gnosis Chain](https://docs.gnosis.io/about/) 则是有独立质押代币的 EVM 网络。
 
 #### 2.4 哈希时间锁协议（HTLC）
 
-用于支付通道和原子交换，基于密码学承诺。
+HTLC 用同一个哈希值锁定两条链上的资产。Alice 用 BTC 换取 Bob 的 ETH，流程如下：
 
 ```text
-原理：使用 Hash 和时间锁保证交易原子性
-
-Alice 想用 BTC 换取 Bob 的 ETH：
-
-步骤 1: Alice 生成随机数 r，计算其 hash: h = SHA256(r)
-
-步骤 2: Alice 在 Bitcoin 链上创建锁定脚本：
-        IF hash(preimage) == h THEN send BTC to Bob
-        ELSE (after 24 hours) send BTC back to Alice
-
-步骤 3: Bob 看到 Alice 的锁定条件，在 Ethereum 上创建对称的锁定：
-        IF hash(preimage) == h THEN send ETH to Alice
-        ELSE (after 12 hours) send ETH back to Bob
-
-步骤 4: Alice 使用 r 领取 ETH（此操作在公开的交易中暴露 r）
-        Alice 在 Ethereum 上: preimage = r → hash(r) == h ✓ → 获得 ETH
-
-步骤 5: Bob 看到公开的交易，获得 r，用它在 Bitcoin 上领取 BTC
-        Bob 在 Bitcoin 上: preimage = r → hash(r) == h ✓ → 获得 BTC
-
-结果：要么双方都成功交换，要么都失败退款，不存在中间状态。
-安全性来自于：即使恶意一方中途退出，诚实方也能通过时间锁收回资金。
+步骤 1: Alice 生成 32 字节随机数 r，计算 h = SHA256(r)
+步骤 2: Alice 在比特币上锁定 BTC：Bob 出示 r 可领取，24 小时后可退回 Alice
+步骤 3: Bob 确认后，在以太坊上锁定 ETH：Alice 出示 r 可领取，12 小时后可退回 Bob
+步骤 4: Alice 用 r 领取 ETH，r 随交易公开
+步骤 5: Bob 用公开的 r 领取 BTC
 ```
 
-代码示例（教学用，省略跨链监听和 Bitcoin 锁定脚本）：
+知道 r 的 Alice 先领取，所以 Bob 一侧的期限必须更短，给 Bob 留出领取 BTC 的时间。只要双方及时操作，且两条链都能正常确认交易，就不会出现一方得到两份资产的情况。如果 Bob 在 r 公开后没有及时领取，Alice 仍可取回 BTC，Bob 会遭受损失。Alice 也可以选择不完成交易，使 Bob 的资金被占用到超时，因此实际系统常要求押金或采用较短的时限。
+
+以下合约演示以太坊一侧的锁定，仅供教学：
 
 ```solidity
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
 contract AtomicSwap {
-    bytes32 public hashlock;
-    uint256 public timelock;
-    address payable public seller;
-    address payable public buyer;
-    uint256 public amount;
-    enum State { Empty, Open, Redeemed, Refunded }
-    State public state;
+    bytes32 public immutable hashlock;
+    uint256 public immutable timelock;
+    address payable public immutable sender;
+    address payable public immutable recipient;
+    bool public settled;
 
-    function initiate(bytes32 _hash, uint256 _time, address payable _buyer) external payable {
-        require(state == State.Empty, "Swap already initialized");
+    event Redeemed(bytes32 preimage);
+
+    constructor(bytes32 _hashlock, uint256 _timelock, address payable _recipient) payable {
         require(msg.value > 0, "No value locked");
-        require(_time > block.timestamp, "Timelock must be future");
-        hashlock = _hash;
-        timelock = _time;
-        seller = payable(msg.sender);
-        buyer = _buyer;
-        amount = msg.value;
-        state = State.Open;
+        require(_timelock > block.timestamp, "Timelock must be future");
+        hashlock = _hashlock;
+        timelock = _timelock;
+        sender = payable(msg.sender);
+        recipient = _recipient;
     }
 
-    // 买家使用原像来领取
-    function redeem(bytes calldata _preimage) external {
-        require(state == State.Open, "Swap is not open");
-        require(msg.sender == buyer, "Only buyer");
+    // 接收方在到期前用原像领取；bytes32 固定了原像长度，
+    // 比特币一侧的脚本也要检查长度为 32 字节
+    function redeem(bytes32 preimage) external {
+        require(!settled, "Already settled");
         require(block.timestamp < timelock, "Swap expired");
-        require(sha256(_preimage) == hashlock, "Wrong preimage");
-        state = State.Redeemed;
-        uint256 payout = amount;
-        amount = 0;
-        (bool ok, ) = buyer.call{value: payout}("");
+        require(sha256(abi.encodePacked(preimage)) == hashlock, "Wrong preimage");
+        settled = true;
+        emit Redeemed(preimage);
+        (bool ok, ) = recipient.call{value: address(this).balance}("");
         require(ok, "Transfer failed");
     }
 
-    // 卖家可在超时后退款
+    // 到期后退回给锁定资金的一方
     function refund() external {
-        require(state == State.Open, "Swap is not open");
-        require(msg.sender == seller, "Only seller");
+        require(!settled, "Already settled");
         require(block.timestamp >= timelock, "Too early");
-        state = State.Refunded;
-        uint256 payout = amount;
-        amount = 0;
-        (bool ok, ) = seller.call{value: payout}("");
+        settled = true;
+        (bool ok, ) = sender.call{value: address(this).balance}("");
         require(ok, "Transfer failed");
     }
 }
@@ -388,281 +161,128 @@ contract AtomicSwap {
 
 ### 3. 主流跨链项目对比
 
-| 项目 | 类型 | 连接链数 | 核心机制 | 特点 | 风险 |
-|------|------|--------|--------|------|------|
-| **Polkadot** | 中继链 | 100+ | 共识共享 + XCMP | 安全性高，扩展性好 | 中继链延迟，需适配标准 |
-| **Cosmos** | IBC | 50+ | 轻客户端验证 | 灵活，模块化强 | 验证者需要参与，成本高 |
-| **Wormhole** | 桥接 | 20+ | 多签中继 | 快速，支持链多 | 高价值目标，曾被黑 |
-| **Stargate** | 桥接 | 8 | 统一流动性 | 1 秒确认，流动性好 | 流动性依赖，费用较高 |
-| **LayerZero** | 全链消息传递 | 50+ | Endpoint + DVN + Executor | 灵活可编程，应用可配置验证网络 | DVN/Executor 配置和应用集成风险 |
-| **Polygon zkEVM** | ZK Rollup | 2 | zk 证明 | EVM 兼容，现阶段主要作为历史/迁移案例 | Mainnet Beta 已于 2026 年 7 月 sunset（sequencer 停止出块），不宜作为新项目主推选项 |
+| 项目 | 类型 | 消息验证 | 适用场景 | 主要风险 |
+|------|------|----------|----------|----------|
+| **Polkadot XCM** | 中继链 | 中继链验证者提供共享安全 | 平行链之间的消息和资产转移 | 范围限于同一中继链，异步失败须自行处理 |
+| **Cosmos IBC** | 轻客户端协议 | 目标链上的轻客户端 | Cosmos 生态，[IBC v2](https://ibcprotocol.dev/) 已扩展到以太坊 | 轻客户端过期或实现错误，源链共识失守 |
+| **Wormhole** | 消息桥 | 19 个守护者中的 13 个签名 | 以太坊、Solana 等异构链 | 守护者密钥和合约漏洞 |
+| **LayerZero V2** | 消息协议 | 应用选择的 DVN 组合 | 全链代币和跨链应用 | DVN 配置不当或相互关联 |
+| **Chainlink CCIP** | 消息与代币协议 | 预言机网络 | 代币跨链和机构应用 | 依赖预言机网络和代币池权限 |
+| **Stargate** | 流动性协议 | LayerZero V2 | 原生稳定币和 ETH 转移 | 池子余量不足，继承底层消息风险 |
 
 ### 4. 跨链安全事件及教训
 
-#### 4.1 Ronin Bridge 案例分析（2022 年，6.2 亿美元）
+桥合约集中保管资产，或拥有铸币权限，一次验证失败就可能损失全部资金。以下事件的失误环节各不相同：
 
-```text
-漏洞：Sky Mavis（Ronin 运营商）的 AWS 账户被入侵，攻击者获得了以下验证者的私钥：
-  - Sky Mavis 拥有的 4 个验证者节点
-  - Axie DAO 拥有的 1 个验证者节点
-  共 9 个验证者中的 5 个（恰好达到 5/9 多签门槛）
+| 事件 | 金额 | 直接原因 |
+|------|------|----------|
+| Poly Network（2021 年） | 约 6.1 亿美元，大部分后来归还 | 跨链调用可触及管理合约，攻击者[借此替换了验证者公钥](https://dedaub.com/blog/poly-chain-hack-postmortem) |
+| Wormhole（2022 年） | 约 3.2 亿美元 | Solana 合约[没有核对指令系统账户的地址](https://kudelskisecurity.com/research/quick-analysis-of-the-wormhole-attack)，攻击者用假账户绕过签名检查 |
+| Ronin（2022 年） | 约 6.2 亿美元 | 9 个验证者中 5 个的签名能力被攻击者掌握 |
+| KelpDAO（2026 年） | 约 2.92 亿美元 | 只配置一个 DVN，且其数据源被篡改 |
 
-攻击步骤：
-1. 使用 5 个私钥伪造多签消息，声称 173,600 ETH + 2,550 万 USD Coin 已被转账
-2. 合约验证多签（5/9 通过了），处理了虚假的转账
-3. 资金被转入混币器，难以追踪
+#### 4.1 Ronin Bridge 案例分析
 
-根本原因：
-- 验证者私钥管理不当（储存在云服务器）
-- 多签门槛设置过低（5/9，刚过 50%）
-- 缺乏异常检测（大额转账未被拦截）
-- 没有延迟提款机制
+攻击者以[虚假的工作机会](https://www.theblock.co/news/regulation/2022-07-06-how-a-fake-job-offer-took-down-the-worlds-most-popular-crypto-game-156038)诱使 Sky Mavis 的一名工程师打开带有间谍软件的文件，进入内部系统，控制了该公司的 4 个验证者。Axie DAO 曾在 2021 年 11 月授权 Sky Mavis 代为签名，当年 12 月停用后没有撤销授权，攻击者由此取得第 5 个签名，达到 5/9 的门槛，转走 173,600 ETH 和 2,550 万 USDC。项目方没有监控大额流出，数天后才发现。
 
-修复方案：
-✓ 私钥存储在硬件钱包/冷钱包
-✓ 提高多签阈值到 2/3（6/9）
-✓ 添加时间锁：大额提款需要 7 天冷却期
-✓ 实时监控：可疑模式立即告警
-```
+问题主要在密钥和权限管理：名义上有 9 个验证者，实际上一家公司就能取得足够的签名。事后 Ronin 增加了验证者，并在 2025 年 4 月[完成向 Chainlink CCIP 的迁移](https://blog.roninchain.com/p/the-ronin-bridge-chainlink-ccip-migration)。
 
-#### 4.2 跨链安全最佳实践
+#### 4.2 KelpDAO 案例分析
+
+2026 年 4 月 18 日，KelpDAO 使用 LayerZero 的跨链桥被转走 116,500 枚 rsETH。按 [LayerZero 的说明](https://layerzero.network/blog/kelpdao-incident-statement)，攻击者篡改了 LayerZero Labs DVN 所用的两个 RPC 节点，又对其余节点发动拒绝服务攻击，使 DVN 转而依赖被篡改的节点，为一条并不存在的源链消息签名。KelpDAO 只要求这一个 DVN 确认，没有第二个验证方可以发现错误。
+
+双方对责任有分歧：LayerZero 称曾建议采用多个 DVN，[KelpDAO 则认为](https://cointelegraph.com/news/kelp-dao-to-migrate-rseth-to-chainlink-as-it-continues-to-blame-layerzero-infrastructure-failure)问题出在 LayerZero 的基础设施，随后宣布改用 Chainlink CCIP。对应用开发者来说，应当核对实际生效的验证者数量和它们的数据来源，不能只看协议名称。被盗的 rsETH 又被存入借贷协议作抵押，说明包装资产的风险会传到其他协议。
+
+#### 4.3 设计要点与示例
+
+- **验证**：门槛应超过验证者总数的三分之二，验证者在运营者、云服务和 RPC 来源上相互独立。
+- **消息绑定**：签名应包含源链、目标链、目标合约和唯一序号，防止跨链或重复使用。
+- **最终性**：等源链交易达到足够的最终性后再签名，防止区块重组使源链交易失效。
+- **限额与暂停**：按资产设置速率限制，对大额转账增加延迟，监控锁定量与铸造量是否一致。
+- **权限**：升级、换验证者和铸币权限分开管理，停用的授权立即撤销。
+- **应用设计**：清算、预言机更新等有时限的操作不要依赖跨链消息及时到达，并为失败消息准备重试和退款流程。
+
+以下合约演示消息验证的基本检查，依赖 OpenZeppelin 5.x，未包含验证者轮换、限额和暂停，不能直接用于生产：
 
 ```solidity
-// 高安全性跨链合约设计示例
-
+// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-import "@openzeppelin/contracts/utils/cryptography/ECDSA.sol";
-import "@openzeppelin/contracts/utils/cryptography/EIP712.sol";
+import {ECDSA} from "@openzeppelin/contracts/utils/cryptography/ECDSA.sol";
+import {EIP712} from "@openzeppelin/contracts/utils/cryptography/EIP712.sol";
 
-contract SecureCrossChainBridge is EIP712 {
-    // 1. 严格的验证者管理
-    struct Validator {
-        address addr;
-        uint256 stake;
-        uint256 joinTime;
-        bool isActive;
-    }
+interface IMessageHandler {
+    function handleMessage(uint256 srcChainId, bytes32 srcSender, bytes calldata payload) external;
+}
 
-    Validator[] public validators;
-    uint8 public constant REQUIRED_SIGNATURES = 7; // ceil(2n/3)
-    uint8 public constant TOTAL_VALIDATORS = 10;
-    address public governance;
-
-    bytes32 private constant MESSAGE_TYPEHASH = keccak256(
-        "CrossChainMessage(bytes32 messageId,uint256 sourceChainId,uint256 destinationChainId,address target,uint256 nonce,uint256 deadline,bytes32 payloadHash)"
-    );
-
-    struct CrossChainMessage {
-        bytes32 messageId;
-        uint256 sourceChainId;
-        uint256 destinationChainId;
-        address target;
+contract MessageReceiver is EIP712 {
+    struct Message {
+        uint256 srcChainId;
+        bytes32 srcSender;
         uint256 nonce;
-        uint256 deadline;
         bytes payload;
     }
 
-    mapping(bytes32 => bool) public processedMessages;
+    bytes32 private constant MESSAGE_TYPEHASH =
+        keccak256("Message(uint256 srcChainId,bytes32 srcSender,uint256 nonce,bytes payload)");
 
-    modifier onlyGovernance() {
-        require(msg.sender == governance, "Only governance");
-        _;
-    }
+    IMessageHandler public immutable handler;
+    uint256 public immutable threshold;
+    mapping(address => bool) public isValidator;
+    mapping(bytes32 => bool) public processed;
 
-    constructor(address _governance) EIP712("SecureCrossChainBridge", "1") {
-        require(_governance != address(0), "Invalid governance");
-        governance = _governance;
-    }
-
-    // 2. 事件日志（便于监测异常）
-    event LargeWithdrawal(address indexed recipient, uint256 amount);
-    event ValidatorRotation(address[] newValidators);
-    event AnomalousPattern(string reason);
-
-    // 3. 速率限制
-    struct RateLimit {
-        uint256 dailyLimit;
-        uint256 dailyWithdrawn;
-        uint256 lastResetTime;
-    }
-    mapping(address => RateLimit) public limits;
-
-    // 4. 延迟提款（关键特性）
-    struct PendingWithdrawal {
-        address recipient;
-        uint256 amount;
-        uint256 initiatedAt;
-        bool executed;
-    }
-    mapping(uint256 => PendingWithdrawal) public pendingWithdrawals;
-    uint256 public nextWithdrawalId;
-    uint256 public constant WITHDRAWAL_DELAY = 7 days;
-
-    // 5. 跨链消息验证
-    function relayMessage(
-        CrossChainMessage calldata message,
-        bytes[] calldata signatures
-    ) external {
-        require(signatures.length >= REQUIRED_SIGNATURES, "Insufficient signatures");
-        require(block.timestamp <= message.deadline, "Message expired");
-        require(message.destinationChainId == block.chainid, "Wrong destination chain");
-        require(message.target == address(this), "Wrong target contract");
-        require(!processedMessages[message.messageId], "Message already processed");
-
-        bytes32 msgHash = _hashMessage(message);
-        address[] memory signers = new address[](signatures.length);
-
-        // 恢复签名者并去重
-        for (uint i = 0; i < signatures.length; i++) {
-            // OpenZeppelin ECDSA 会处理签名长度和 low-s 等可锻性校验
-            address signer = ECDSA.recover(msgHash, signatures[i]);
-            require(isValidator(signer), "Invalid signer");
-
-            // 检查重复签名
-            for (uint j = 0; j < i; j++) {
-                require(signers[j] != signer, "Duplicate signature");
-            }
-            signers[i] = signer;
+    constructor(IMessageHandler _handler, address[] memory validators, uint256 _threshold)
+        EIP712("MessageReceiver", "1")
+    {
+        require(_threshold * 3 > validators.length * 2, "Threshold too low");
+        require(_threshold <= validators.length, "Threshold too high");
+        for (uint256 i = 0; i < validators.length; i++) {
+            require(validators[i] != address(0) && !isValidator[validators[i]], "Bad validator");
+            isValidator[validators[i]] = true;
         }
-
-        processedMessages[message.messageId] = true;
-
-        // 处理消息
-        _processMessage(message.payload);
+        handler = _handler;
+        threshold = _threshold;
     }
 
-    // 6. 安全的提款函数
-    function requestWithdrawal(uint256 amount) external {
-        require(amount > 0, "Amount must be positive");
-
-        // 速率限制检查
-        RateLimit storage limit = limits[msg.sender];
-        if (block.timestamp >= limit.lastResetTime + 1 days) {
-            limit.dailyWithdrawn = 0;
-            limit.lastResetTime = block.timestamp;
-        }
-
-        require(
-            limit.dailyWithdrawn + amount <= limit.dailyLimit,
-            "Daily limit exceeded"
+    // 签名按签名人地址升序排列，便于排除重复签名
+    function deliver(Message calldata m, bytes[] calldata signatures) external {
+        // EIP-712 域包含本链 chainId 和本合约地址，签名不能用于其他链或合约
+        bytes32 digest = _hashTypedDataV4(
+            keccak256(
+                abi.encode(MESSAGE_TYPEHASH, m.srcChainId, m.srcSender, m.nonce, keccak256(m.payload))
+            )
         );
+        require(!processed[digest], "Already processed");
+        require(signatures.length >= threshold, "Not enough signatures");
 
-        // 大额转账告警
-        if (amount > 1000 ether) {
-            emit LargeWithdrawal(msg.sender, amount);
+        address last = address(0);
+        for (uint256 i = 0; i < signatures.length; i++) {
+            address signer = ECDSA.recover(digest, signatures[i]);
+            require(signer > last && isValidator[signer], "Bad signer");
+            last = signer;
         }
 
-        // 创建延迟提款请求
-        uint256 id = nextWithdrawalId++;
-        pendingWithdrawals[id] = PendingWithdrawal({
-            recipient: msg.sender,
-            amount: amount,
-            initiatedAt: block.timestamp,
-            executed: false
-        });
-
-        limit.dailyWithdrawn += amount;
+        processed[digest] = true; // 先记录，再调用外部合约
+        handler.handleMessage(m.srcChainId, m.srcSender, m.payload);
     }
-
-    // 7. 执行延迟提款
-    function executeWithdrawal(uint256 id) external {
-        PendingWithdrawal storage pending = pendingWithdrawals[id];
-        require(!pending.executed, "Already executed");
-        require(
-            block.timestamp >= pending.initiatedAt + WITHDRAWAL_DELAY,
-            "Withdrawal delay not met"
-        );
-
-        pending.executed = true;
-        payable(pending.recipient).transfer(pending.amount);
-    }
-
-    // 8. 定期验证者轮换
-    function rotateValidators(address[] memory newValidators) external onlyGovernance {
-        require(newValidators.length == TOTAL_VALIDATORS, "Invalid count");
-
-        // 确保新验证者不同于旧验证者（避免单点故障）
-        for (uint i = 0; i < newValidators.length; i++) {
-            for (uint j = i + 1; j < newValidators.length; j++) {
-                require(newValidators[i] != newValidators[j], "Duplicate validator");
-            }
-        }
-
-        // 清除旧验证者
-        delete validators;
-
-        // 添加新验证者
-        for (uint i = 0; i < newValidators.length; i++) {
-            validators.push(Validator({
-                addr: newValidators[i],
-                stake: 0,
-                joinTime: block.timestamp,
-                isActive: true
-            }));
-        }
-
-        emit ValidatorRotation(newValidators);
-    }
-
-    // 内部辅助函数
-    function _hashMessage(
-        CrossChainMessage calldata message
-    ) internal view returns (bytes32) {
-        return _hashTypedDataV4(keccak256(abi.encode(
-            MESSAGE_TYPEHASH,
-            message.messageId,
-            message.sourceChainId,
-            message.destinationChainId,
-            message.target,
-            message.nonce,
-            message.deadline,
-            keccak256(message.payload)
-        )));
-    }
-
-    function isValidator(address addr) internal view returns (bool) {
-        for (uint i = 0; i < validators.length; i++) {
-            if (validators[i].addr == addr && validators[i].isActive) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    function _processMessage(bytes memory message) internal {
-        // 根据消息类型进行处理
-    }
-
 }
 ```
 
+处理合约还要核对调用者是 `MessageReceiver`，并确认 `srcChainId` 和 `srcSender` 属于可信的源链合约。目标合约在部署时固定，不由消息指定，可以避免攻击者借桥的身份调用任意合约，Poly Network 事件正是这种情况。
+
 ### 5. 跨链的未来方向
 
-**轻客户端技术演进**：
+**零知识轻客户端**：在以太坊上直接验证另一条链的大量共识签名，费用很高。零知识证明可以把验证过程压缩成一个较小的证明，IBC v2 与以太坊的连接就[采用这种方式](https://cosmos.network/blog/ibc-eureka-technical-walkthrough)。它减少了对外部签名者的依赖，但电路、轻客户端和合约升级权限仍需要审计。
 
-随着 zk-SNARK 的成熟，跨链验证可以更轻量化。但 LayerZero V2 的核心表述应围绕 Endpoint、Decentralized Verifier Networks（DVNs）和 Executors：DVN 负责验证消息，Executor 负责目标链执行。不要把 LayerZero V2 简化为 ZK 区块头验证方案；ZK 轻客户端是跨链验证的一条重要方向，但不是所有主流跨链消息协议的默认机制。
+**意图与求解者**：用户签名说明想在目标链得到什么，由求解者先行垫付，再从源链取回资金。用户到账更快，等待最终性的风险由求解者承担。[ERC-7683](https://eips.ethereum.org/EIPS/eip-7683) 正在为这类协议定义通用接口，目前仍是草案。
 
-```text
-传统轻客户端：验证者签名，需要多个签名 → 数百字节
-zk 证明方案：一个零知识证明 → 几百字节，且验证成本恒定
-```
-
-**无需信任的跨链交换（Trustless Swaps）**：
-
-利用 HTLC 和原子交换，实现完全无需信任的跨链交易。
-
-**跨链 MEV 问题**：
-
-跨链合约同样面临 MEV 问题。恶意节点可以重排来自不同链的消息，以此获利。解决方案包括 PBS（提议者-构建者分离）和 Flashbots MEV Burn。
+**跨链 MEV**：同时参与多条链排序的机构可以利用链间价差和消息延迟获利。应用可以设置最低成交量、价格上限和有效期，并避免公开暴露大额订单。
 
 ### 总结
 
-跨链互操作性是区块链大规模应用的关键。从简单的桥接到复杂的中继链和轻客户端验证，各种方案各有权衡。在选择跨链方案时，需要充分考虑：
+选择跨链方案时，先弄清谁来证明源链事件，再看失败时损失由谁承担。需要重点比较：
 
-- **安全性**：验证机制的强度和风险管理
-- **去中心化程度**：验证者数量和中心化风险
-- **成本**：跨链消息费用和交易延迟
-- **灵活性**：对异构链的适配能力
-
-随着技术的发展，跨链生态将逐步走向标准化和互联互通，最终实现真正的“互联网货币”愿景。
+- **安全性**：验证方式、门槛、验证者的独立性和升级权限；
+- **资产形式**：原生资产、包装资产还是流动性池中的资产；
+- **延迟与成本**：源链最终性、证明费用和目标链执行费用；
+- **失败处理**：超时、重试、退款和限额是否明确。

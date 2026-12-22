@@ -1,8 +1,8 @@
-## Integrating Agentic AI and Blockchain: Infrastructure, Autonomous Economies, and Systemic Effects
+## AI Agents and Blockchains, from Infrastructure to Autonomous Economies and Systemic Effects
 
 ### Overview
 
-“AI and Web3 Integration” and “AI and Web3 Integration: In-Depth Case Studies and Practical Analysis” introduced the ecosystem and its main mechanisms. This section examines the infrastructure AI agents need to use a blockchain directly: where inference runs, how agents are identified, how they pay, and how their access to assets is limited. Many of the protocols discussed are drafts or at an early stage, so check their current status before using them.
+[“The Convergence of AI and Web3”](ai_web3.md) and [“AI and Web3 Integration: In-Depth Case Studies and Practical Analysis”](ai_web3_deep_cases.md) introduced the ecosystem and its main mechanisms. This section examines the infrastructure AI agents need to use a blockchain directly: where inference runs, how agents are identified, how they pay, and how their access to assets is limited. Many of the protocols discussed are drafts or at an early stage, so check their current status before using them.
 
 ---
 
@@ -52,11 +52,11 @@ Guard against two problems:
 | Reputation | Records client feedback for on-chain or off-chain systems to aggregate |
 | Validation | Requests and records independent checks, such as re-execution, ZKML proofs, or TEE attestations |
 
-The protocol makes evaluation signals public but does not guarantee that they are genuine. An attacker can create many accounts to inflate a score. Capabilities listed in a registration file may not work or may be malicious. Filter reputation data by trusted reviewers, and require independent validation when larger amounts are involved.
+The protocol makes evaluation signals public but does not guarantee that they are genuine. An [empirical study](https://arxiv.org/abs/2606.26028) examined data from Ethereum, BNB Smart Chain, and Base between the protocol’s launch in January 2026 and mid-May. More than 170,000 agents had been registered, but most were placeholders. Only 3%, 4%, and 15%, respectively, had a valid registration file with at least one live endpoint. Of the accounts that left reviews, 73.5%, 59.2%, and 90.6% showed coordinated Sybil behavior. The Validation Registry had no confirmed mainnet deployment at the time. Filter reputation data by trusted reviewers, and require independent validation when larger amounts are involved.
 
 #### 2.3 The x402 Protocol: A Web-Native Payment Standard
 
-[x402](https://github.com/x402-foundation/x402) uses the HTTP status code `402 Payment Required` to let a client make an on-chain payment while requesting an API. The client does not need to register an account first.
+[x402](https://github.com/x402-foundation/x402) uses the HTTP status code `402 Payment Required` to let a client make an on-chain payment while requesting an API. The client does not need to register an account first. Coinbase created the protocol and contributed it to the Linux Foundation, where the [x402 Foundation](https://www.linuxfoundation.org/press/linux-foundation-announces-operational-launch-of-x402-foundation-to-standardize-internet-native-payments-for-ai-agents-and-applications) has governed it since beginning operations in July 2026.
 
 ```mermaid
 sequenceDiagram
@@ -74,13 +74,15 @@ sequenceDiagram
     S-->>C: 200, resource and PAYMENT-RESPONSE
 ```
 
-All three headers carry Base64-encoded structured data. The facilitator verifies signatures and submits on-chain transactions for the server, although the server can perform these steps itself. The `exact` scheme pays a fixed amount. The `upto` scheme settles actual usage within a limit.
+All three headers carry Base64-encoded structured data. The facilitator verifies signatures and submits on-chain transactions for the server, although the server can perform these steps itself. The `exact` scheme pays a fixed amount. The `upto` scheme settles actual usage within a limit. On EVM chains, the `batch-settlement` scheme combines many small payments into one settlement.
 
 A client must not pay automatically just because it receives a 402 response. Before signing, it should check the recipient, network, asset, and amount, and enforce limits on individual and cumulative spending. Retries must not cause duplicate payments.
 
+State the method behind any figure for x402 volume. A [March 2026 analysis](https://a16zfrontier.com/posts/article/ai-agent-payments-honest-number/) compared three measurements of the same 30-day period. x402.org showed about $24 million, and Allium’s on-chain data showed about $3 million. Artemis put the figure at about $1.6 million after removing wallets that paid themselves or cycled funds between addresses.
+
 #### 2.4 Stripe’s ACP and MPP: Checkout and Pay-per-Use
 
-Stripe supports two protocols with different purposes. The [Agentic Commerce Protocol](https://docs.stripe.com/agentic-commerce/protocols/acp) (ACP) handles shopping checkout. The [Machine Payments Protocol](https://docs.stripe.com/payments/machine/mpp) (MPP) handles payments by programs for APIs and services.
+Stripe helped create two protocols with different purposes. The [Agentic Commerce Protocol](https://docs.stripe.com/agentic-commerce/protocols/acp) (ACP) handles shopping checkout. The [Machine Payments Protocol](https://docs.stripe.com/payments/machine/mpp) (MPP) handles payments by programs for APIs and services.
 
 | Aspect | ACP | MPP |
 |------|-----|-----|
@@ -93,7 +95,7 @@ Stripe supports two protocols with different purposes. The [Agentic Commerce Pro
 
 In ACP, the merchant remains the merchant of record and is responsible for fulfillment, refunds, and customer service. MPP places payment within the HTTP authentication flow. The server uses `WWW-Authenticate: Payment` to state the price and payment methods, the client submits a credential with `Authorization: Payment`, and the server returns a receipt in `Payment-Receipt`.
 
-MPP and x402 both use HTTP 402 but differ in the payments they cover. [x402 is designed for registered blockchain payment schemes, while MPP’s framework is not tied to a payment method](https://mpp.dev/mpp-vs-x402). One service can support both. The “ACP” used by Virtuals stands for Agent Commerce Protocol and is unrelated to the ACP described here. See Section 5.2.
+MPP and x402 both use HTTP 402 but differ in the payments they cover. [x402’s current schemes settle on blockchain networks, while MPP’s framework is not tied to a payment method](https://mpp.dev/mpp-vs-x402). One service can support both. The “ACP” used by Virtuals stands for Agent Commerce Protocol and is unrelated to the ACP described here. See Section 5.2.
 
 ---
 
@@ -301,6 +303,7 @@ Start with read-only analysis, then allow small, reversible operations, and cons
 * ERC-8004: https://eips.ethereum.org/EIPS/eip-8004
 * ERC-7641: https://eips.ethereum.org/EIPS/eip-7641
 * x402: https://github.com/x402-foundation/x402
+* Empirical study of ERC-8004: https://arxiv.org/abs/2606.26028
 * Stripe ACP: https://docs.stripe.com/agentic-commerce/protocols/acp
 * Stripe MPP: https://docs.stripe.com/payments/machine/mpp
 * ASI Alliance documentation: https://docs.superintelligence.io/

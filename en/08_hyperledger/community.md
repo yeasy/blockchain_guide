@@ -1,4 +1,4 @@
-## Community Structure
+## Community Governance
 
 Hyperledger’s governance evolved as its projects grew. In 2024, they came under the governance of LF Decentralized Trust (LFDT).
 

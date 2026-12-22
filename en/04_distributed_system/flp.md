@@ -1,4 +1,4 @@
-## The FLP Impossibility Theorem
+## The FLP Impossibility Result
 
 ### Definition
 

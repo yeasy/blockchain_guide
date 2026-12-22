@@ -1,4 +1,4 @@
-## Evolution and Classification of Blockchain Technology
+## How Blockchain Designs Have Evolved
 
 Since its first large-scale use in the Bitcoin network, blockchain technology has found its way into a growing range of distributed ledger applications.
 

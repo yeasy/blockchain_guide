@@ -65,7 +65,7 @@ Subsequent examples that call `peer` directly use this CLI environment. For a ne
 
 To create an application channel, first use `configtxgen -outputBlock` to generate its genesis block. Then use `osnadmin channel join` to join each orderer to the channel. The `peer channel create` and `configtxgen -outputCreateChannelTx` commands depend on a system channel. They are marked as deprecated in Fabric 3.x and are relevant only to legacy networks.
 
-For the steps to create and join the channel in this exercise, see [Starting a Fabric Network with Containers](../09_fabric_deploy/start_docker.md). To generate your own genesis block and administrator certificates, see the [Manual Deployment Reference](../09_fabric_deploy/start_local.md).
+For the steps to create and join the channel in this exercise, see [Running a Fabric Network in Containers](../09_fabric_deploy/start_docker.md). To generate your own genesis block and administrator certificates, see the [Manual Deployment Reference](../09_fabric_deploy/start_local.md).
 
 #### Creating a Channel on a Legacy Network with a System Channel
 

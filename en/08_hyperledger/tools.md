@@ -1,4 +1,4 @@
-## Essential Development Tools
+## Development Tools
 
 Hyperledger contributors use GitHub to track issues and review code, Discord for real-time discussions, and mailing lists for longer exchanges. The Jira and Rocket.Chat screenshots in this section document earlier workflows; both tools have been retired.
 

@@ -1,4 +1,4 @@
-## Bitcoin Tools
+## Tools
 
 Bitcoin tools include clients, wallets, and mining hardware.
 

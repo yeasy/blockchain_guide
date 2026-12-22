@@ -1,4 +1,4 @@
-## Introduction to the Bitcoin Project
+## The Bitcoin Project
 
 ![Bitcoin project](_images/bitcoin_logo.png)
 

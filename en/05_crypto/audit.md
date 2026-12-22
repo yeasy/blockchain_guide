@@ -14,7 +14,7 @@ A security audit typically includes the following stages:
 
 ### Common Tools
 
-Automated scanning commonly relies on Slither for static analysis and Mythril for symbolic execution. Echidna and Foundry are common choices for fuzzing. For usage, limitations, and maintenance status, as well as standards for classifying vulnerabilities and setting acceptance criteria, see [Smart Contract Security Audit Tools](security_tools.md).
+Automated scanning commonly relies on Slither for static analysis and Mythril for symbolic execution. Echidna and Foundry are common choices for fuzzing. For usage, limitations, and maintenance status, as well as standards for classifying vulnerabilities and setting acceptance criteria, see [Smart Contract Auditing Tools](security_tools.md).
 
 ### Key Audit Questions
 

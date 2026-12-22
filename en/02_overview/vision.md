@@ -1,4 +1,4 @@
-## Trends and Outlook
+## Trends and Prospects
 
 Debate over the future of blockchain technology has continued since its inception. The history of modern computing may offer some clues.
 

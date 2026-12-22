@@ -1,4 +1,4 @@
-## ProtoBuf and gRPC
+## Protocol Buffers and gRPC
 
 [Protocol Buffers](https://protobuf.dev/) (ProtoBuf) is an open-source mechanism from Google for serializing structured data. You define data structures in a `.proto` file using its [interface definition language (IDL)](https://en.wikipedia.org/wiki/Interface_description_language), then use the [protoc](https://github.com/protocolbuffers/protobuf) compiler to generate code in languages such as C++, Java, Python, C#, and Go. Apache [Thrift](https://thrift.apache.org/) is similar.
 

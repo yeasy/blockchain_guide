@@ -1,4 +1,4 @@
-## Smart Contract Development Lab Guide
+## Smart Contract Development Labs
 
 These labs cover writing, deploying, and calling smart contracts on a local test chain. The exercises use no real ether. The optional public testnet exercise at the end of Lab 5 requires an internet connection and test tokens.
 
@@ -646,4 +646,4 @@ describe("Gas optimization", function () {
 
 These labs covered setting up a development environment, writing and compiling contracts, unit testing, deploying locally and to a testnet, interacting with contracts, and comparing gas usage. At each step, verify your results against test assertions, transaction receipts, and values read from the contracts.
 
-As a next step, study Solidity features such as inheritance, interfaces, and libraries, and read contract code from established projects. Practice auditing code with [Smart Contract Vulnerabilities](../05_crypto/smart_contract_vulns.md) and [Smart Contract Best Practices](../05_crypto/smart_contract_best_practices.md).
+As a next step, study Solidity features such as inheritance, interfaces, and libraries, and read contract code from established projects. Practice auditing code with [Smart Contract Vulnerabilities](../05_crypto/smart_contract_vulns.md) and [Writing Secure Smart Contracts](../05_crypto/smart_contract_best_practices.md).

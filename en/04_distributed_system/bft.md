@@ -1,4 +1,4 @@
-## The Byzantine Generals Problem and Its Algorithms
+## Byzantine Fault Tolerance
 
 The Byzantine problem, also known as the Byzantine generals problem, asks how to reach consensus when a minority of nodes may act maliciously, for example by forging messages. Consensus algorithms that can handle this are called Byzantine fault-tolerant (BFT) algorithms.
 

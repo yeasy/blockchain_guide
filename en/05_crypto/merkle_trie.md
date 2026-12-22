@@ -1,4 +1,4 @@
-## Merkle Tree Structure
+## Merkle Trees
 
 A [Merkle tree](https://en.wikipedia.org/wiki/Merkle_tree), also called a hash tree, was proposed by Ralph Merkle in 1979 and is widely used in file systems, peer-to-peer (P2P) systems, and blockchains. It is typically a binary tree with a root node, a set of intermediate nodes, and a set of leaf nodes. The figure shows a Merkle tree built from data blocks D0 through D3.
 

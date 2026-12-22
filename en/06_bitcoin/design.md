@@ -1,4 +1,4 @@
-## Basic Principles and Design
+## How Bitcoin Works
 
 Bitcoin is a peer-to-peer network. Miners group transactions into blocks, and full nodes verify the blocks independently. The public ledger records transactions. A wallet calculates its balance by adding up the outputs it can spend.
 

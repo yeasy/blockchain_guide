@@ -1,4 +1,4 @@
-## Availability Metrics
+## Measuring Availability
 
 Availability measures how often a system can successfully provide service when needed. It is commonly expressed as a percentage of time or as a request success rate. Reliability is a system’s ability to operate correctly under specified conditions for a specified period. High reliability generally improves availability, but the two concepts are distinct.
 

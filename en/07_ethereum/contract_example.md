@@ -1,4 +1,4 @@
-## Smart Contract Example: Voting
+## A Voting Contract
 
 This section introduces a voting contract written in Solidity. The code is adapted from an example in the [official Solidity documentation](https://docs.soliditylang.org/en/latest/solidity-by-example.html#voting).
 
@@ -135,7 +135,7 @@ The `Ballot` contract in this example declares two struct types, `Voter` and `Pr
 * `struct Voter` represents a voter. Its fields are `uint weight` (the voter’s voting weight), `bool voted` (whether the voter has voted), `address delegate` (the delegate’s account address if the voter has delegated the vote), and `uint vote` (the index of the proposal the voter chose).
 * `struct Proposal` represents a proposal. Its fields are `bytes32 name` (the proposal’s name) and `uint voteCount` (the number of votes it has received).
 
-The `address` type holds a 20-byte Ethereum address. Use `<address>.balance` to read its balance in wei. Only `address payable` has the `transfer` and `send` members for transferring ether. A plain `address` has neither. The official documentation marks both as deprecated and slated for removal. It recommends using `call{value: ...}("")` instead, as shown in [Smart Contract Best Practices](../05_crypto/smart_contract_best_practices.md).
+The `address` type holds a 20-byte Ethereum address. Use `<address>.balance` to read its balance in wei. Only `address payable` has the `transfer` and `send` members for transferring ether. A plain `address` has neither. The official documentation marks both as deprecated and slated for removal. It recommends using `call{value: ...}("")` instead, as shown in [Writing Secure Smart Contracts](../05_crypto/smart_contract_best_practices.md).
 
 #### State Variables
 

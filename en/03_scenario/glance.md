@@ -1,4 +1,4 @@
-## Overview of Use Cases
+## Overview
 
 To judge whether blockchain suits a use case, first ask whether the case can take advantage of three features:
 
@@ -16,7 +16,7 @@ This chapter covers the following main areas:
 * **Credit reporting, ownership, and provenance**: Blockchain can store authorization records, prove the integrity of documents, and trace goods. Credit reporting is tightly regulated, and the legal force of ownership records still depends on registries.
 * **Resource sharing**: Projects in short-term rentals, energy, and e-commerce tried to bypass intermediary platforms. Most never reached scale.
 * **Logistics and supply chains**: Blockchain can help trading partners share documents and track goods. The hard part is getting competitors to use the same platform.
-* **The Internet of Things**: Blockchain can give large numbers of devices common authorization and payment records. Recent growth has come mainly from decentralized physical infrastructure networks (DePIN). See “[DePIN: Decentralized Physical Infrastructure](../15_frontiers/depin.md).”
+* **The Internet of Things**: Blockchain can give large numbers of devices common authorization and payment records. Recent growth has come mainly from decentralized physical infrastructure networks (DePIN). See “[Decentralized Physical Infrastructure Networks (DePIN)](../15_frontiers/depin.md).”
 * **Digital art, government, healthcare, and other fields**: These include NFTs, electronic evidence, authorization of medical records, and voting, and their maturity varies widely.
 * **Central bank digital currencies**: These are digital forms of legal tender issued by central banks. They do not necessarily use blockchain.
 

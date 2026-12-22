@@ -181,7 +181,7 @@ ETH 下跌 20%，至 $1,600:
 
 ##### 5.5 监管风险（Regulatory Risk）
 
-监管对协议的影响因司法辖区而异。以美国为例，[GENIUS Act](https://www.govinfo.gov/content/pkg/PLAW-119publ27/html/PLAW-119publ27.htm) 于 2025-07-18 签署成为法律（Public Law 119-27），建立支付稳定币监管框架，并规定持牌发行人发行的支付稳定币不属于证券，详见[前沿章节](../15_frontiers/genius_act.md)。各司法辖区对稳定币、质押、前端访问、KYC/AML、证券属性和税务申报的要求不同，具体影响取决于协议结构、用户所在地和资产类型。
+监管对协议的影响因司法辖区而异。以美国为例，[GENIUS Act](https://www.govinfo.gov/content/pkg/PLAW-119publ27/html/PLAW-119publ27.htm) 于 2025-07-18 签署成为法律（Public Law 119-27），建立支付型稳定币监管框架，并规定持牌发行人发行的支付稳定币不属于证券，详见[前沿章节](../15_frontiers/genius_act.md)。各司法辖区对稳定币、质押、前端访问、KYC/AML、证券属性和税务申报的要求不同，具体影响取决于协议结构、用户所在地和资产类型。
 
 **应对策略**：
 - 阅读协议服务条款、地区限制和风险披露。

@@ -1,4 +1,4 @@
-## Smart Contract Security Audit Tools
+## Smart Contract Auditing Tools
 
 Smart contract security tools use static analysis, symbolic execution, fuzzing, and other techniques to help developers find vulnerabilities before deployment. This section explains how to use the common tools, where each fits, and whether it is still maintained.
 

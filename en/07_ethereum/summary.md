@@ -1,4 +1,4 @@
-## Chapter Summary
+## Summary
 
 Ethereum extended the use of blockchains beyond digital currency by providing a shared environment for general-purpose programs. Its account model gives smart contracts persistent state, gas limits the work each transaction can perform, and proof of stake provides consensus. Layer 2 networks execute many transactions off the mainnet and settle them there.
 

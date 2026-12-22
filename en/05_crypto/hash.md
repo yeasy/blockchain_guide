@@ -1,4 +1,4 @@
-## Hash Algorithms and Digital Digests
+## Hash Functions and Message Digests
 
 ### Definition
 
