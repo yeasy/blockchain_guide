@@ -22,4 +22,4 @@ The Blockchain Insurance Industry Initiative (B3i) was established in the second
 
 The trust that distributed ledgers can provide has the potential to change how the insurance industry operates.
 
-B3i is a historical example. The initiative later established B3i Services AG, which won the backing of several insurers and reinsurers. In 2022, however, the company ceased operations and filed for bankruptcy/liquidation after failing to secure sufficient follow-on funding. It can no longer be described as an active industry consortium with a large membership.
+B3i is a historical example. The initiative later established B3i Services AG, which won the backing of several insurers and reinsurers. In 2022, however, the company ceased operations and filed for bankruptcy/liquidation after failing to secure sufficient follow-on funding.

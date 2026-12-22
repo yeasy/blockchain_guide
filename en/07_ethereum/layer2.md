@@ -15,7 +15,7 @@ Rollups execute transactions in batches on Layer 2 and publish compressed data t
 *   **How they work**: Optimistic rollups assume by default that data submitted to Layer 1 is correct. If the data is incorrect, network validators can submit a fraud proof during a challenge period, typically 7 days. If no one challenges the transactions during that period, they are considered final.
 *   **Advantages**: EVM compatibility allows existing DApps to migrate with few changes.
 *   **Disadvantages**: Withdrawals to Layer 1 must wait through a challenge period of several days.
-*   **Notable projects**: **Arbitrum**, **Base** (launched by Coinbase and built on the OP Stack), and **Optimism**. Layer 2 networks’ shares of total value locked (TVL) and transaction volume change rapidly. Consult live dashboards such as L2BEAT and DefiLlama for current figures. A single day’s market share should not be treated as a long-term fact.
+*   **Notable projects**: **Arbitrum**, **Base** (launched by Coinbase and built on the OP Stack), and **Optimism**. Layer 2 networks’ shares of total value locked (TVL) and transaction volume change rapidly. Consult live dashboards such as L2BEAT and DefiLlama for current figures.
 
 #### ZK Rollups
 

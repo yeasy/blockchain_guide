@@ -15,7 +15,7 @@ Rollups（汇总）的核心思想是将数百笔交易在 Layer 2 上执行和�
 *   **原理**：默认假设提交到 Layer 1 的数据是正确的（乐观态度）。如果不正确，网络中的验证者可以在“挑战期”（通常为 7 天）内发起欺诈证明（Fraud Proof）。如果没有人在挑战期内提出异议，交易即被视为最终确认。
 *   **优点**：兼容性好，由于兼容以太坊虚拟机（EVM），现有的 DApp 可以几乎无缝迁移。
 *   **缺点**：提款到 Layer 1 需要等待数天的挑战期。
-*   **代表项目**：**Arbitrum**、**Base**（Coinbase 推出，基于 OP Stack）、**Optimism**。L2 的 TVL 和交易份额变化很快，应以 L2BEAT、DefiLlama 等实时仪表盘为准，不宜把某一日的占比写成长期事实。
+*   **代表项目**：**Arbitrum**、**Base**（Coinbase 推出，基于 OP Stack）、**Optimism**。L2 的 TVL 和交易份额变化很快，可查看 L2BEAT、DefiLlama 等实时仪表盘。
 
 #### ZK Rollups（零知识汇总）
 

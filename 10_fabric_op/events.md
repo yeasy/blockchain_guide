@@ -30,4 +30,4 @@ Fabric 2.5 LTS 和 Fabric 3.x 主要提供三类 Deliver 服务：
 
 Fabric 早期版本曾提供 Peer 级别的 EventHub，并常用 `eventsclient` 示例工具连接 `7053` 端口监听事件。这是旧事件模型：事件按 Peer 而非通道注册，访问控制和断点恢复能力都有限。
 
-Fabric 1.1 起事件模型改为通道级 Deliver 服务；Fabric 2.5 LTS 和 Fabric 3.x 文档中不应再把 `eventsclient`、`eventHub` 或 `localhost:7053` 作为推荐做法。历史网络或旧 SDK 维护时，可以把这些内容作为迁移背景；新应用应使用 Gateway 事件 API，或直接实现 Deliver/DeliverFiltered 客户端。
+Fabric 1.1 起事件模型改为通道级 Deliver 服务；`eventsclient`、`eventHub` 和 `localhost:7053` 只在维护旧网络或旧 SDK 时才会遇到。Fabric 2.5 LTS 和 3.x 的应用应使用 Gateway 事件 API，或直接实现 Deliver/DeliverFiltered 客户端。

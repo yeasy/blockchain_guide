@@ -20,14 +20,13 @@ Training and running foundation models requires vast amounts of computing power 
 #### 3. ZKML (Zero-Knowledge Machine Learning)
 
 ZKML is one of the most advanced ways to connect AI with blockchain smart contracts. It uses zero-knowledge proofs to establish that a particular AI model produced a given output from a specific input, without rerunning the computation on-chain or disclosing private data.
-* **Use cases and prospects**: Complex AI inference is ordinarily too expensive to run in smart contracts. With ZKML, inference can run off-chain, and only the result and a succinct proof need to be submitted on-chain. Infrastructure projects such as Modulus and Giza support this approach.
+* **Use cases and prospects**: Complex AI inference is ordinarily too expensive to run in smart contracts. With ZKML, inference can run off-chain, and only the result and a succinct proof need to be submitted on-chain. Tools such as EZKL and DeepProve support this approach.
 * **Privacy**: Models can run inference on encrypted, proprietary medical or financial data without revealing the underlying details.
-* **Key limitations and practical challenges (as of 2025)**:
-    * **Proof generation remains expensive**: Despite continued optimization that has cut generation times from several minutes to a few seconds, generating zero-knowledge proofs for deep neural networks still requires far more computation than inference alone. This poses a challenge for real-time applications.
-    * **Model size limits**: ZKML is currently practical for models with millions to hundreds of millions of parameters. For modern LLMs with billions to hundreds of billions of parameters, generating a zero-knowledge proof for an entire inference run remains infeasible. Practical approaches do exist for proving computations in submodels or specific layers.
-    * **Hardware requirements**: Efficient proof generation requires specialized GPU or FPGA acceleration, which increases deployment costs.
-    * **Transition from research to early adoption**: Projects such as Modulus and Giza have released usable development frameworks, but large-scale production deployments remain limited.
-    * **Costs and benefits**: In many scenarios, generating a proof may cost more than the economic value of solving the problem itself. Feasibility must be assessed for each use case.
+* **Main limitations**:
+    * **High proving cost**: Generating a proof for a neural network takes far more computation than running inference directly, which makes real-time use difficult.
+    * **Limited model size**: [Published research](https://arxiv.org/abs/2404.16109) has produced proofs for a 13-billion-parameter model, but this required GPU acceleration and at least several minutes.
+    * **Curve security**: Some tools depend on the BN254 curve, which the [Ethereum Foundation now considers insecure](https://blog.ethereum.org/2026/12/06/bn254-security-warning). Check which curve a proof system uses before choosing it.
+    * **Costs and benefits**: A proof may cost more than its result is worth, so assess each use case.
 
 #### 4. Content Authenticity and Provenance
 
@@ -58,7 +57,7 @@ Isolated agents cannot form a true agent economy. The industry is exploring an a
 ### Major Projects and Ecosystems
 
 Rapid growth in this field has given rise to many prominent projects and ecosystems focused on Crypto x AI:
-* **Bittensor (TAO)**: A decentralized machine intelligence network with a distinctive consensus mechanism called Proof of Intelligence. Competition among subnets encourages AI models in different specialties to learn from one another and assess quality.
+* **Bittensor (TAO)**: A decentralized machine intelligence network in which each subnet defines its own tasks. Validators score miners, and Yuma Consensus distributes rewards based on those scores and stake.
 * **ASI Alliance**: In 2024, three established crypto AI projects—Fetch.ai, SingularityNET, and Ocean Protocol—formed the Artificial Superintelligence Alliance to build open source artificial general intelligence (AGI) infrastructure capable of competing with the small group of technology companies that control closed-source systems. The Ocean Protocol Foundation subsequently withdrew from the alliance. Its current members are Fetch.ai, SingularityNET, and CUDOS.
 * **Worldcoin**: Led by OpenAI founder Sam Altman, Worldcoin uses a local hardware device called the Orb to scan irises for forgery-proof biometric identification. It aims to answer the question “How can we distinguish humans from AI at low cost worldwide?”
 
@@ -68,10 +67,10 @@ Rapid growth in this field has given rise to many prominent projects and ecosyst
 
 The preceding sections surveyed the convergence of AI and Web3 and highlighted major projects and ecosystems. For a closer look at:
 
-* **Technical details of AI-native execution layers** (Ritual Infernet, Movement MoveVM, COTI confidential computing)
-* **On-chain agent identity and payment infrastructure** (ERC-6551 TBA, ERC-8004, the x402 protocol)
-* **A comprehensive comparison of decentralized AI network ecosystems** (ASI Alliance, Morpheus, Autonolas, Ora, Allora)
+* **Technical details of AI-native execution layers** (Ritual, Movement, COTI confidential computing)
+* **On-chain agent identity and payment infrastructure** (ERC-6551 TBA, ERC-8004, x402, ACP, and MPP)
+* **A comprehensive comparison of decentralized AI network ecosystems** (ASI Alliance, Morpheus, Olas, opML, Allora)
 * **DeFAI applications and smart contract security** (AI auditing benchmarks, Forta Network, Web3 agent protection)
-* **Emergent behavior and emerging risks** (Terminal of Truths, lessons from Sleeper Agent, DAO governance)
+* **Emergent behavior and emerging risks** (model backdoors, agent service marketplaces, DAO governance)
 
 See the advanced section in this chapter, “Integrating Agentic AI and Blockchain: Infrastructure, Autonomous Economies, and Systemic Implications.”

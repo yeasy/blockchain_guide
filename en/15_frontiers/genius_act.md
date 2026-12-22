@@ -131,7 +131,7 @@ For example, if 100 million USDC tokens circulate at $1 each, the issuer must ho
 
 ##### 1.2 Eligible Reserve Assets
 
-The GENIUS Act defines eligible reserve assets more precisely than “cash and Treasury securities maturing within one year.” A more accurate summary includes:
+The GENIUS Act defines eligible reserve assets more precisely than “cash and Treasury securities maturing within one year.” They mainly include:
 
 - **Cash and balances at the Federal Reserve**
 - **Demand deposits**
@@ -203,7 +203,7 @@ Each category is subject to its applicable regulatory framework. The statute doe
 
 - Regulators will provide further details on capital, liquidity, and risk management requirements.
 - Specific standards should reflect the issuer’s size and risk profile.
-- It would therefore be inaccurate to present any fixed minimum capital figure as a uniform statutory threshold already in effect.
+- There is therefore no uniform statutory minimum capital figure at present.
 
 ##### 3.3 Key Disqualification Criteria
 
@@ -253,7 +253,7 @@ USDT has faced controversy over reserve transparency and the jurisdiction of its
 
 ##### Current Issues:
 
-- The reserve structure and custody arrangements still need more rigorous independent verification. Tether has publicly stated that it reduced its commercial paper holdings to zero in 2022. Gradually reducing commercial paper holdings should therefore no longer appear as an outstanding task for 2026 and beyond.
+- The reserve structure and custody arrangements still need more rigorous independent verification. Tether has publicly stated that it reduced its commercial paper holdings to zero in 2022.
 - Limited transparency: Despite monthly reports, Tether publishes audit reports less frequently.
 - Cross-chain risk: Issuance on multiple blockchains makes consistent management difficult.
 
@@ -283,7 +283,7 @@ USDC already has relatively comprehensive reserve disclosures and compliance pro
 
 New stablecoin projects seeking to enter the U.S. market include Ethena’s USDe and Paxos-related stablecoins such as USDG / PYUSD:
 
-> Note: BUSD is no longer an appropriate example of a new entrant to the U.S. market. In 2023-02, Paxos announced that it would stop minting new Paxos-issued BUSD. BUSD is now more useful as a historical case study in stablecoin regulation and project exits.
+> Note: In 2023-02, Paxos announced that it would stop minting new Paxos-issued BUSD. BUSD is a historical case of stablecoin regulation and project exit.
 
 ##### Opportunities:
 
@@ -516,7 +516,7 @@ The GENIUS Act framework puts small stablecoin issuers at a substantial disadvan
 - **Compliance staffing**: Small and midsize issuers will face ongoing staffing and procedural demands.
 - **System development costs**: Reserve disclosures, audit interfaces, and risk management systems will all raise barriers to entry.
 
-The more defensible conclusion is that strict implementation of the GENIUS Act **will significantly raise compliance barriers and make it much harder for small and midsize issuers to remain in business**. Actual costs depend on the final rules and the scale of issuance. A fixed dollar range would be misleading.
+Strict implementation of the GENIUS Act **will significantly raise compliance barriers and make it much harder for small and midsize issuers to remain in business**. Actual costs depend on the final rules and the scale of issuance.
 
 ---
 

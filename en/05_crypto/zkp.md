@@ -58,11 +58,11 @@ As the technology has evolved, universal SNARKs have become mainstream. They sup
 
 ZK rollups use zero-knowledge proofs to process batches of transactions off-chain and then submit a succinct validity proof to Layer 1. Layer 1 only needs to verify the proof. It can skip reexecuting every transaction, substantially increasing throughput and reducing costs.
 
-Which projects are representative can change as mainnet status, governance, and ecosystem migrations evolve. Consult each project’s official documentation and announcements. In audits and technology evaluations, avoid presenting dynamic metrics such as TPS, TVL, and proof latency in static tables intended for long-term reference.
+Which projects are representative can change as mainnet status, governance, and ecosystem migrations evolve. Consult each project’s official documentation and announcements. TPS, TVL, and proof latency change quickly, so consult current data when choosing a platform.
 
 ##### Checking the Status of zkEVM and ZK Rollup Projects
 
-Several ZK rollup and zkEVM implementations are available, each with its own trade-offs. Check the following dimensions against current information to avoid relying on rankings that quickly become outdated:
+Several ZK rollup and zkEVM implementations are available, each with its own trade-offs. When choosing one, check the following dimensions:
 
 | Dimension | Questions to Verify |
 |---------|-------------|
@@ -72,7 +72,7 @@ Several ZK rollup and zkEVM implementations are available, each with its own tra
 | Sequencer/prover | Is control over sequencing, proving, and upgrades centralized? Is there a forced exit mechanism? |
 | Metric sources | Do TPS, TVL, fees, and proof latency reflect the latest data from official dashboards or block explorers? |
 
-**Polygon zkEVM status**: The Polygon zkEVM Mainnet Beta sequencer stopped producing blocks on July 1, 2026. The network has processed no transactions since then. Polygon provides an official portal for claiming assets held in wallets. Funds locked in DeFi protocols cannot migrate automatically. Assets that remain unclaimed after December 31, 2027, will be considered abandoned. Teams choosing a platform for a new project should no longer treat Polygon zkEVM as a long-term development option on par with active general-purpose zkEVMs.
+**Polygon zkEVM status**: The Polygon zkEVM Mainnet Beta sequencer stopped producing blocks on July 1, 2026. The network has processed no transactions since then. Polygon provides an official portal for claiming assets held in wallets. Funds locked in DeFi protocols cannot migrate automatically. Assets that remain unclaimed after December 31, 2027, will be considered abandoned. New projects should no longer choose it.
 
 **Performance and security trade-offs**:
 
@@ -99,6 +99,7 @@ Traditional cross-chain bridges rely on multisignature schemes or committees, wh
 
 *   **Computational overhead**: Generating zero-knowledge proofs requires substantial computing resources. Verification is fast, but proof generation remains a bottleneck. Hardware acceleration using FPGAs, GPUs, and ASICs is a major area of research.
 *   **Development complexity**: Writing ZK circuits requires specialized knowledge. ZK-specific languages such as **Circom**, **Noir**, and **Cairo** are making development more accessible.
+*   **Curve security**: Many SNARKs depend on elliptic curves for their security. The Ethereum Foundation has [warned that BN254 should be treated as insecure](https://blog.ethereum.org/2026/12/06/bn254-security-warning), including against non-quantum attackers. Rollups, bridges, and applications that use BN254 proofs should reexamine their defense in depth. Ethereum L1 and ordinary wallets are not affected. When choosing a proof system, also check which curve the final on-chain proof uses.
 *   **Standardization**: Different ZK schemes lack interoperability, and industry standards are still taking shape.
 
 Zero-knowledge proofs are widely regarded as the most important technological breakthrough in blockchain since smart contracts. As the technology matures, it will play an increasingly important role in privacy, scalability, and verifiable computation.

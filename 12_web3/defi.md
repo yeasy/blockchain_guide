@@ -2,15 +2,15 @@
 
 去中心化金融（Decentralized Finance，简称 **DeFi**）是 Web3 领域最重要的应用赛道之一。它利用智能合约重建交易、借贷、稳定币、衍生品、保险等金融服务，让用户在链上直接与协议交互。需要注意的是，DeFi 并不等于“没有中介”：前端、预言机、跨链桥、清算机器人、治理多签和中心化基础设施仍可能影响协议安全与可用性。
 
-> **数据口径说明（2026-04-27）**：TVL、交易量、APY 和稳定币供应量会随资产价格、链上迁移和统计口径快速变化。本节只保留少量带日期的快照和分类信息；实时数据应查看 [DefiLlama 协议排行](https://defillama.com/protocols)、[DEX 交易量](https://defillama.com/dexs)、[收益池](https://defillama.com/yields) 和 [稳定币](https://defillama.com/stablecoins) 仪表盘。协议分类以项目官方文档和数据平台分类交叉核对，例如 [Aave 官方说明](https://aave.com/help/aave-101) 将 Aave Protocol 定义为去中心化、非托管的流动性协议，不应归入 DEX 或收益聚合器。
+> **数据说明（2026-04-27）**：TVL、交易量、APY 和稳定币供应量会随资产价格、链上迁移和统计口径快速变化。本节只保留少量带日期的快照和分类信息；实时数据应查看 [DefiLlama 协议排行](https://defillama.com/protocols)、[DEX 交易量](https://defillama.com/dexs)、[收益池](https://defillama.com/yields) 和 [稳定币](https://defillama.com/stablecoins) 仪表盘。协议分类可参考项目官方文档，例如 [Aave 官方说明](https://aave.com/help/aave-101) 将 Aave Protocol 定义为去中心化、非托管的流动性协议，它不属于 DEX 或收益聚合器。
 
 ### 1. 去中心化交易所 （DEX）
 
 DEX 是 DeFi 的基石，它允许用户在不托管资金给中心化交易所（如 Binance）的情况下，直接在链上进行代币兑换。
 
-#### DEX 代表协议与数据口径
+#### DEX 代表协议
 
-DEX 排名通常按 24h/7d 交易量、TVL、手续费或链来统计，结果会频繁变化。教材中不适合固化交易量排名；读者应以 [DefiLlama DEX Volume](https://defillama.com/dexs) 等实时仪表盘为准。
+DEX 排名通常按 24h/7d 交易量、TVL、手续费或链来统计，结果会频繁变化。各链和各交易所的当前数据可查看 [DefiLlama DEX Volume](https://defillama.com/dexs)。
 
 | 协议/类别 | 核心定位 | 备注 |
 |----------|---------|------|
@@ -53,7 +53,7 @@ DEX 排名通常按 24h/7d 交易量、TVL、手续费或链来统计，结果�
 
 在区块链交易中存在 **MEV (Maximal Extractable Value / Miner Extractable Value)** 现象。区块打包者（矿工或验证者）可以通过观察未确认的交易（内存池中的待处理交易），以不同的排序方式打包交易或插入自己的交易，从而获取额外价值。
 
-MEV 的度量口径差异很大：有的统计搜索者利润，有的统计验证者收入，有的只覆盖特定链或特定中继。教材中不固化金额表，读者可查看 Flashbots、EigenPhi、Dune 等按口径说明更新的仪表盘。
+MEV 的度量口径差异很大：有的统计搜索者利润，有的统计验证者收入，有的只覆盖特定链或特定中继。比较 Flashbots、EigenPhi、Dune 等仪表盘的数据时，应先核对各自的统计范围。
 
 *   **前置交易（Front-running）**：打包者识别到有利可图的用户交易（如大额 Uniswap 兑换会推高价格），先插入自己的购买订单获利。
 *   **三明治攻击（Sandwich Attack）**：攻击者在目标交易前后各插入一笔交易。例如，在用户的交换前买入，之后卖出，强行拉高用户的交易滑点（Slippage）。
@@ -82,7 +82,7 @@ MEV 的度量口径差异很大：有的统计搜索者利润，有的统计验�
 
 面对市场上众多的流动性挖矿机会，**Yearn.finance** 等协议通过智能合约自动在不同协议间转移资金，按预设策略寻找收益机会并自动复利。这被称为机枪池（Vaults）。
 
-APY 会随区块奖励、交易费、借贷利用率、代币价格和策略容量变化，不适合在教材中固化“平均 APY”。阅读收益聚合器时，应先区分协议类型：
+APY 会随区块奖励、交易费、借贷利用率、代币价格和策略容量变化。收益来源取决于协议类型：
 
 | 协议/类别 | 分类 | 说明 |
 |----------|------|------|
@@ -185,7 +185,7 @@ Day 90: 代币价格继续暴跌至$0.01
 
 ##### 5.5 监管风险（Regulatory Risk）
 
-监管影响应避免写成确定结论。以美国为例，[GENIUS Act](https://www.congress.gov/bill/119th-congress/senate-bill/1582/all-info) 于 2025-07-18 成为 Public Law No. 119-27，建立支付稳定币监管框架；SEC 也在 2025-2026 年通过 [Crypto@SEC](https://www.sec.gov/featured-topics/crypto-task-force/cryptosec) 持续发布加密资产相关员工声明和材料。不同司法辖区对稳定币、质押、前端访问、KYC/AML、证券属性和税务申报的要求可能不同，具体影响取决于协议结构、用户所在地和资产类型。
+监管对协议的影响因司法辖区而异。以美国为例，[GENIUS Act](https://www.congress.gov/bill/119th-congress/senate-bill/1582/all-info) 于 2025-07-18 成为 Public Law No. 119-27，建立支付稳定币监管框架；SEC 也在 2025-2026 年通过 [Crypto@SEC](https://www.sec.gov/featured-topics/crypto-task-force/cryptosec) 持续发布加密资产相关员工声明和材料。不同司法辖区对稳定币、质押、前端访问、KYC/AML、证券属性和税务申报的要求可能不同，具体影响取决于协议结构、用户所在地和资产类型。
 
 **应对策略**：
 - 阅读协议服务条款、地区限制和风险披露。
