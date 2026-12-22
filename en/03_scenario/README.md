@@ -1,9 +1,7 @@
 # Common Use Cases
 
-**Innovation takes hold when it finds a practical use.**
+Whether a technology catches on depends on whether it solves problems in real business. Blockchain suits situations in which independent institutions maintain records together, but a system that works technically may still fail commercially.
 
-Bitcoin has processed payments worldwide for years without a central operator. Its example raises a broader question. How much of the work of coordinating transactions between businesses could a shared network handle?
+TradeLens, the trade platform created by Maersk and IBM, is one example. It connected most of the largest shipping lines and processed billions of shipping events. Yet it never achieved industry-wide collaboration and shut down in 2023.
 
-Consider a network that records signed agreements, lets participants verify transactions, and automatically transfers funds when agreed conditions are met. Trading partners could spend less time reconciling records and enforcing contracts. Some expect such networks to change business as profoundly as the internet did.
-
-This chapter examines applications in finance, ownership records, resource sharing, logistics and supply chains, credit reporting, and the Internet of Things.
+This chapter first explains how to judge whether a use case suits blockchain. It then covers finance, credit reporting, ownership and provenance, resource sharing, logistics, the Internet of Things, NFTs, government, healthcare, and central bank digital currencies, distinguishing projects that are still running from those that stalled at the pilot stage or have ended. Next, it analyzes two failed projects, and it closes with a brief look at other applications.

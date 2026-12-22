@@ -1,199 +1,163 @@
 ## 顶级项目介绍
 
-Hyperledger/LFDT 项目代码主要托管在 [GitHub](https://github.com/hyperledger/) 和相关 LFDT 组织下。当前项目清单请以 [LFDT Projects](https://www.lfdecentralizedtrust.org/projects) 和项目矩阵为准；下面按贡献时间列出本章涉及的代表项目和历史项目。
+超级账本项目的代码主要托管在 [GitHub 的 hyperledger 组织](https://github.com/hyperledger/)和相关 LFDT 组织下，完整清单见 [LFDT 项目目录](https://www.lfdecentralizedtrust.org/projects)。下表按进入社区的时间列出本章介绍的项目及其现状。
 
-* [Fabric](https://github.com/hyperledger/fabric)：LFDT/Hyperledger 已毕业项目，包括 [Fabric](https://github.com/hyperledger/fabric)、[Fabric CA](https://github.com/hyperledger/fabric-ca)、Fabric Gateway、多语言客户端库等，目标是区块链的基础核心平台，支持权限管理和可插拔架构，最早由 IBM 和 DAH 于 2015 年底发起；当前长期支持版本线为 2.5.x，3.x 版本线已发布并引入 BFT 排序服务等能力；
-* [Sawtooth](https://github.com/hyperledger-archives/sawtooth-core) [Archived]：包括 arcade、[core](https://github.com/hyperledger-archives/sawtooth-core)、dev-tools、[validator](https://github.com/hyperledger-archives/sawtooth-validator)、mktplace 等。是 Intel 主要发起和贡献的区块链平台，支持基于硬件芯片的共识机制 Proof of Elapsed Time（PoET），2016 年 4 月贡献到社区；该项目已归档，并于 2024 年 2 月应维护者请求停止在 Hyperledger 社区内继续活跃维护，后续维护说明指向 Splinter 社区；
-* [Blockchain Explorer](https://github.com/hyperledger-labs/blockchain-explorer) [Labs/Archived]：曾提供 Web 操作界面，通过界面快速查看查询绑定区块链的状态（区块个数、交易历史）信息等，由 DTCC、IBM、Intel 等开发支持，2016 年 8 月贡献到社区；当前仓库已迁移到 hyperledger-labs 并处于归档只读状态；
-* [Iroha](https://github.com/hyperledger-iroha/iroha)：账本平台项目，基于 C++ 实现，带有不少面向 Web 和 Mobile 的特性，主要由 Soramitsu 于 2016 年 10 月发起和贡献；
-* [Cello](https://github.com/hyperledger-cello/cello)：提供区块链平台的部署和运行时管理功能。使用 Cello，管理员可以轻松部署和管理多条区块链；应用开发者可以无需关心如何搭建和维护区块链，由 IBM 团队于 2017 年 1 月贡献到社区；当前仓库已从 `hyperledger/cello` 重定向到 `hyperledger-cello/cello`；
-* [Indy](https://github.com/hyperledger-indy/indy)：提供基于分布式账本技术的数字身份管理机制，由 Sovrin 基金会发起，2017 年 3 月底正式贡献到社区；
-* [Composer](https://github.com/hyperledger/composer)：[Archived] 曾提供面向链码开发的高级语言支持，自动生成链码代码等，由 IBM 团队发起并维护，2017 年 3 月底贡献到社区。目前已经停止维护；
-* [Burrow](https://github.com/hyperledger-archives/burrow) [Archived]：提供以太坊虚拟机的支持，实现支持高效交易的带权限的区块链平台，由 Monax 公司发起支持，2017 年 4 月贡献到社区。该项目已被归档，代码已移至归档库；
-* [Quilt](https://github.com/hyperledger-archives/quilt) [Archived]：对 W3C 支持的跨账本协议 Interledger 的 Java 实现。2017 年 10 月正式贡献到社区，现已归档（仓库迁至 hyperledger-archives）；
-* [Caliper](https://github.com/hyperledger-caliper/caliper)：提供对区块链平台性能的测试工具，由华为公司发起支持，2018 年 3 月正式贡献到社区。
-* [Ursa](https://github.com/hyperledger-archives/ursa)：[Archived] 曾提供一套密码学相关组件，初始贡献者包括来自 Fujitsu、Sovrin、Intel、DFINITY、State Street、IBM、Bitwise IO 等企业的开发者，2018 年 11 月正式被接收到社区，2023 年 4 月停止维护；
-* [Grid](https://github.com/hyperledger-archives/grid) [Archived]：提供帮助快速构建供应链应用的框架，由 Cargill、Intel 和 Bitwise IO 公司发起支持，2018 年 12 月正式贡献到社区，现已归档；
-* [Transact](https://github.com/hyperledger-archives/transact) [Archived]：提供运行交易的引擎和框架，由 Bitwise IO、Cargill、Intel、IBM、HACERA 等公司发起支持，2019 年 5 月正式贡献到社区，现已归档；
-* [Aries](https://www.lfdecentralizedtrust.org/projects/aries) [Archived]：曾为客户端提供共享的密码学钱包、可复用代理框架和链下交互消息支持，由 Sovrin、C3I 和 Evernym 等公司发起支持，2019 年 5 月正式贡献到社区；该项目官方页面已标记为归档，核心组件迁移到 ACA-Py、OpenWallet Foundation、DIF Aries RFCs 和 LFDT Labs 等位置；
-* [Besu](https://github.com/besu-eth/besu)：作为企业级的以太坊客户端支持，由 Consensys、Hacera、JPM 和 Redhat 等公司发起支持，2019 年 8 月正式贡献到社区；
-* [Avalon](https://github.com/hyperledger-archives/avalon) [Archived]：提供链下计算支持，增强安全性和可扩展性，由 Intel、IEX、IBM 和 Consensys 等公司发起支持，2019 年 9 月正式贡献到社区，现已归档。
+| 项目 | 定位 | 进入社区 | 现状 |
+|---|---|---|---|
+| [Fabric](https://github.com/hyperledger/fabric) | 许可型分布式账本平台 | 2016 年 3 月 | 已毕业 |
+| [Sawtooth](https://github.com/hyperledger-archives/sawtooth-core) | 分布式账本平台 | 2016 年 4 月 | 已归档 |
+| [Explorer](https://github.com/hyperledger-labs/blockchain-explorer) | 区块链浏览器 | 2016 年 8 月 | 转入 Labs 后仓库已归档 |
+| [Iroha](https://github.com/hyperledger-iroha/iroha) | 分布式账本平台 | 2016 年 10 月 | 已毕业 |
+| [Cello](https://github.com/hyperledger-cello/cello) | 区块链网络部署与管理 | 2017 年 1 月 | 2025 年 5 月转入 Labs |
+| [Indy](https://github.com/hyperledger-indy/indy) | 去中心化身份账本 | 2017 年 3 月 | 已毕业 |
+| [Composer](https://github.com/hyperledger/composer) | Fabric 应用开发框架 | 2017 年 3 月 | 已归档 |
+| [Burrow](https://github.com/hyperledger-archives/burrow) | 支持以太坊虚拟机的许可链 | 2017 年 4 月 | 已归档 |
+| [Quilt](https://github.com/hyperledger-archives/quilt) | Interledger 协议的 Java 实现 | 2017 年 10 月 | 已归档 |
+| [Caliper](https://github.com/hyperledger-caliper/caliper) | 性能测试工具 | 2018 年 3 月 | 已转入 Labs |
+| [Ursa](https://github.com/hyperledger-archives/ursa) | 密码学组件库 | 2018 年 11 月 | 已归档 |
+| [Grid](https://github.com/hyperledger-archives/grid) | 供应链应用框架 | 2018 年 12 月 | 已归档 |
+| [Transact](https://github.com/hyperledger-archives/transact) | 交易执行引擎 | 2019 年 5 月 | 已归档 |
+| [Aries](https://www.lfdecentralizedtrust.org/projects/aries) | 数字身份客户端组件 | 2019 年 5 月 | 已归档 |
+| [Besu](https://github.com/besu-eth/besu) | 以太坊客户端 | 2019 年 8 月 | 已毕业 |
+| [Avalon](https://github.com/hyperledger-archives/avalon) | 链下可信计算 | 2019 年 9 月 | 已归档 |
 
-这些项目在不同历史阶段分别从平台、工具和类库三个层次支撑 Hyperledger / LFDT 生态；其中活跃项目、孵化项目、休眠项目和归档项目的当前状态应以 LFDT Projects 与年度 TAC 评审为准。
+下图是早期的分类方式，把项目分为平台框架、工具和类库三类，其中多数项目现已归档。
 
-![Hyperledger 顶级项目](_images/top_projects.png)
+![Hyperledger 项目的早期分类](_images/top_projects.png)
 
-LFDT 当前治理文件中，项目正式生命周期包括孵化（Incubation）、毕业（Graduated）、休眠（Dormant）和归档（Archived）四种状态。提案（Proposal）是进入生命周期前的入口流程；被接受的项目从孵化状态开始。早期资料中的“活跃/退出/终结”称谓不再作为当前分类使用。
+LFDT 的[项目生命周期](https://lf-decentralized-trust.github.io/governance/governing-documents/project-lifecycle/)包括四种状态：
 
-任何希望加入到 LFDT/Hyperledger 社区中的项目，都需要由发起人公开说明项目目的、范围、参与者、维护者和开发计划等信息，并提交给 LFDT Technical Advisory Council（TAC）评审。评审通过后，项目进入孵化状态；满足孵化退出条件后可以申请毕业。TAC 会在年度评审和必要的季度更新中评估项目是否维持、升级或降级生命周期状态；休眠或归档项目如需恢复开发，需要重新提交提案并从孵化状态进入生命周期。
+* 孵化（Incubation）：新项目向 LFDT 技术咨询委员会（Technical Advisory Council，TAC）提交提案，说明目的、范围、维护者和开发计划，评审通过后进入孵化；
+* 毕业（Graduated）：满足孵化退出条件后，可以申请毕业；
+* 休眠（Dormant）：正常开发暂停、放缓，或项目准备弃用。休眠满 6 个月自动归档，恢复开发则重新进入孵化；
+* 归档（Archived）：不再开发。如需恢复，须重新提交提案，并从孵化开始。
+
+TAC 在年度评审中决定项目维持、升级还是降级；如果项目难以满足当前状态的要求，年中更新时也会重新评估。LFDT Labs 用于承载实验性项目，不在上述四种状态之内。
 
 ### Fabric 项目
 
 ![Hyperledger Fabric 项目](_images/fabric.png)
 
-作为最早加入到超级账本项目中的顶级项目，[Fabric](https://github.com/hyperledger/fabric) 由 IBM、DAH 等企业于 2015 年底联合贡献到社区。
+[Fabric](https://github.com/hyperledger/fabric) 的初始代码主要来自 IBM 和 Digital Asset，2016 年 3 月底获准进入孵化，是最早加入超级账本的项目。
 
-该项目的定位是面向企业的分布式账本平台，其创新地引入了权限管理支持，设计上支持可插拔、可扩展，是首个面向联盟链场景的开源项目。
+Fabric 是较早面向联盟链的开源平台，使用 Go 语言实现。它采用可插拔、可扩展的架构，参与组织可以通过权限管理控制对共享账本的访问。项目还包括 [Fabric CA](https://github.com/hyperledger/fabric-ca)、[Fabric Gateway](https://github.com/hyperledger/fabric-gateway) 和多语言客户端库等子项目。
 
-Fabric 项目基于 Go 语言实现，贡献者超过 200 人，总提交次数已经超过 15000 次，核心代码数超过 15 万行。
-
-Fabric 是 LFDT/Hyperledger 已毕业项目。官方文档将 Fabric 2.5.x 标记为当前长期支持版本线；Fabric 3.x 是当前主要功能版本线，3.0 引入了拜占庭容错（BFT）排序服务并移除了系统通道等 2.x 中已弃用的机制。两条线都在持续发布维护版本；生产网络应以官方发布说明和升级文档为准选择版本。项目同时包括 Fabric CA、Fabric Gateway、多语言客户端库等子项目。
-
-项目的邮件列表地址为 fabric@lists.hyperledger.org。
+Fabric 2.5.x 是长期支持版本线；3.x 是主要的功能版本线，其中 3.0 引入拜占庭容错（BFT）排序服务，并移除了系统通道等在 2.x 中已弃用的机制。两条线都在发布维护版本，生产网络应根据官方发布说明和升级文档选择。
 
 ### Sawtooth 项目
 
 ![Hyperledger Sawtooth 项目](_images/sawtooth.png)
 
-[Sawtooth](https://github.com/hyperledger-archives/sawtooth-core) 项目由 Intel 等企业于 2016 年 4 月提交到社区，包括 sawtooth-core、sawtooth-supply-chain、sawtooth-marketplace、sawtooth-seth、sawtooth-next-directory、sawtooth-explorer 等数十个子项目。
+[Sawtooth](https://github.com/hyperledger-archives/sawtooth-core) 由 Intel 等企业于 2016 年 4 月提交到社区，是以 Python 为主实现的分布式账本平台。
 
-该项目的定位也是分布式账本平台，基于 Python 语言实现。项目已归档，停止在 Hyperledger 社区内继续活跃维护，历史核心项目的贡献者超过 70 人，提交次数超过 8000 次。
+它支持多种共识算法，其中时间流逝证明（Proof of Elapsed Time，PoET）利用 Intel 芯片的可信执行环境，以较低能耗选出出块节点。开发者可以用交易族（Transaction Family）定义应用逻辑。
 
-Sawtooth 项目利用 Intel 芯片的专属功能，实现了低功耗的 Proof of Elapsed Time（PoET）共识机制，并支持交易族（Transaction Family），方便用户使用它来快速开发应用。
-
-项目的邮件列表地址为 sawtooth@lists.hyperledger.org。
+应维护者请求，Sawtooth 于 2024 年 2 月归档，后续维护转到 [Splinter 社区](https://github.com/splintercommunity/sawtooth-core/)。
 
 ### Iroha 项目
 
 ![Hyperledger Iroha 项目](_images/iroha.png)
 
-[Iroha](https://github.com/hyperledger-iroha/iroha) 项目由 Soramitsu 等企业于 2016 年 10 月提交到社区，包括 iroha、iroha-android、iroha-ios、iroha-python、iroha-javascript 等子项目。
+[Iroha](https://github.com/hyperledger-iroha/iroha) 由 Soramitsu 等企业于 2016 年 10 月提交到社区，是面向许可链和联盟链的账本平台，提供账户与资产管理、链上权限和智能合约。
 
-该项目的定位是分布式账本平台框架，基于 C++ 语言实现。LFDT 项目目录将 Iroha 标记为已毕业项目，贡献者超过 50 人，提交次数已经超过 7000 次。
+第一代 Iroha 1 使用 C++ 实现，主仓库现已改用 Rust。同一套代码支持两种部署：Iroha 2 用于自建的许可链或联盟链，Iroha 3 面向 SORA Nexus 网络。仓库同时提供 Swift 和 Android SDK，延续了对移动端的支持。
 
-Iroha 项目在设计上类似 Fabric，同时提供了基于 C++ 的区块链开发环境，并考虑了移动端和 Web 端的一些需求。
-
-项目的邮件列表地址为 iroha@lists.hyperledger.org。
-
-###  Explorer 项目
+### Explorer 项目
 
 ![Hyperledger Explorer 项目](_images/explorer.png)
 
-Explorer 项目由 Intel、DTCC、IBM 等企业于 2016 年 8 月提交到社区。原仓库现已重定向到 [Blockchain Explorer 归档库](https://github.com/hyperledger-labs/blockchain-explorer)，仅供只读访问。
+Explorer 由 Intel、DTCC、IBM 等企业于 2016 年 8 月提交到社区，是基于 Node.js 的区块链浏览器。用户可以在 Web 界面查看底层区块链的区块个数、交易情况和网络状况。
 
-该项目的定位是区块链平台的浏览器，基于 Node.js 语言实现，提供 Web 操作界面。用户可以使用它来快速查看底层区块链平台的运行信息，如区块个数、交易情况、网络状况等。
-
-项目的邮件列表地址为 explorer@lists.hyperledger.org。
+项目后来转入 LFDT Labs，[代码仓库](https://github.com/hyperledger-labs/blockchain-explorer)已于 2026 年 2 月归档，仅供只读访问。
 
 ### Cello 项目
 
 ![Hyperledger Cello 项目](_images/cello.png)
 
-[Cello](https://github.com/hyperledger-cello/cello) 项目由笔者领导的技术团队于 2017 年 1 月贡献到社区。历史数据分析仓库已重定向到 [cello-analytics](https://github.com/hyperledger-cello/cello-analytics)，现已归档，只供查阅。
+[Cello](https://github.com/hyperledger-cello/cello) 由笔者领导的 IBM 技术团队于 2017 年 1 月贡献到社区，定位为区块链网络的操作系统，用于自动化部署和运行时管理。应用开发者无需自行搭建和维护底层平台，已有企业基于它构建了区块链即服务（Blockchain-as-a-Service，BaaS）平台。
 
-该项目的定位为区块链网络的操作系统，实现区块链网络自动化部署，以及对区块链网络的运行时管理。使用 Cello，可以让区块链应用人员专注到应用开发，而无需关心底层平台的管理和维护。已有一些企业基于 Cello 项目代码构建了区块链即服务（Blockchain-as-a-Service）平台。
-
-Cello 的主要开发语言为 Python 和 JavaScript 等，底层支持包括裸机、虚拟机、容器云（包括 Swarm、Kubernetes）等多种基础架构。目前贡献者超过 40 人，提交次数超过 1000 次。
-
-项目的邮件列表地址为 cello@lists.hyperledger.org。
+Cello 主要使用 Python 和 JavaScript 开发，支持裸机、虚拟机、容器云（包括 Swarm、Kubernetes）等基础设施。2025 年 5 月，TAC 投票决定将 Cello 转入 LFDT Labs；早期的数据分析仓库 [cello-analytics](https://github.com/hyperledger-cello/cello-analytics) 已归档。
 
 ### Indy 项目
 
 ![Hyperledger Indy 项目](_images/indy.png)
 
-Indy 项目由 Sovrin 基金会牵头进行开发，致力于打造一个基于区块链和分布式账本技术的数字身份管理平台。该平台支持去中心化，支持跨区块链和跨应用的操作，实现全球化的身份管理。Indy 项目于 2017 年 3 月底正式加入到超级账本项目。目前包括 indy-node、indy-sdk、indy-plenum、indy-hipe、indy-crypto、indy-agent 等项目。
+[Indy](https://github.com/hyperledger-indy/indy) 由 Sovrin 基金会发起，2017 年 3 月底加入超级账本。它是为去中心化身份设计的分布式账本，用于登记去中心化标识符（DID），并支持保护隐私的可验证凭证。
 
-该项目主要由 Python 语言开发，包括服务节点、客户端和通用库等。LFDT 项目目录将 Indy 标记为已毕业项目，贡献者超过 60 人，已有超过 5000 次提交。
-
-项目的邮件列表地址为 indy@lists.hyperledger.org。
+项目主要使用 Python 开发，核心仓库包括账本节点 indy-node、共识实现 indy-plenum 和账本访问库 indy-vdr。早期的 indy-sdk、indy-crypto 和 indy-agent 已归档。
 
 ### Composer 项目
 
 ![Hyperledger Composer 项目](_images/composer.png)
 
-Composer 项目由 IBM 团队于 2017 年 3 月底贡献到社区，试图提供一个 Hyperledger Fabric 的开发辅助框架。使用 Composer，开发人员可以使用 JavaScript 语言定义应用逻辑，再加上资源、参与者、交易等模型和访问规则，生成 Hyperledger Fabric 支持的链码。
+[Composer](https://github.com/hyperledger/composer) 由 IBM 团队于 2017 年 3 月底贡献到社区，用于辅助开发 Fabric 应用。开发者使用 JavaScript 定义应用逻辑，再加上资源、参与者、交易等模型和访问规则，即可生成 Fabric 链码。
 
-该项目主要由 Node.js 语言开发，贡献者超过 80 人，已有超过 5000 次提交。该项目已经停止维护。
-
-项目的邮件列表地址为 composer@lists.hyperledger.org。
+项目主要使用 Node.js 开发，2019 年 8 月起不再开发新功能，仓库后来归档。
 
 ### Burrow 项目 [Archived]
 
 ![Hyperledger Burrow 项目](_images/burrow.png)
 
-Burrow 项目由 Monax、Intel 等企业于 2017 年 4 月提交到社区。项目已归档，原地址已重定向至 [Burrow 归档库](https://github.com/hyperledger-archives/burrow)。
+[Burrow](https://github.com/hyperledger-archives/burrow) 由 Monax、Intel 等企业于 2017 年 4 月提交到社区，前身为 eris-db，使用 Go 语言实现，现已归档。
 
-该项目的前身为 eris-db，基于 Go 语言实现的以太坊虚拟机，目前贡献者超过 20 人，提交次数已经超过 2000 次。
-
-Burrow 项目提供了支持以太坊虚拟机的智能合约区块链平台，并支持 Proof-of-Stake 共识机制（Tendermint）和权限管理，可以提供快速的区块链交易。
-
-项目的邮件列表地址为 burrow@lists.hyperledger.org。
+Burrow 是支持以太坊虚拟机的许可型智能合约平台，采用 Tendermint 共识，并提供权限管理。
 
 ### Quilt 项目
 
 ![Hyperledger Quilt 项目](_images/quilt.png)
 
-[Quilt](https://github.com/hyperledger-archives/quilt) 项目由 NTT、Ripple 等企业于 2017 年 10 月提交到社区。
-
-Quilt 项目前身为 W3C 支持的 Interledger 协议的 Java 实现，主要试图为转账服务提供跨多个区块链平台的支持。项目已归档（仓库迁至 hyperledger-archives，2022 年后停止更新），历史贡献者超过 10 人，提交次数超过 100 次。
-
-项目的邮件列表地址为 quilt@lists.hyperledger.org。
+[Quilt](https://github.com/hyperledger-archives/quilt) 由 NTT、Ripple 等企业于 2017 年 10 月提交到社区。它是 Interledger 协议的 Java 实现，用于在不同账本之间转账。项目已于 2022 年归档。
 
 ### Caliper 项目
 
 ![Hyperledger Caliper 项目](_images/caliper.png)
 
-[Caliper](https://github.com/hyperledger-caliper/caliper) 项目由华为于 2018 年 3 月提交到社区。
+[Caliper](https://github.com/hyperledger-caliper/caliper) 由华为于 2018 年 3 月提交到社区，是基于 Node.js 的区块链性能测试工具，可以测量吞吐量、延迟、成功率和资源使用率。
 
-Caliper 项目希望能为评测区块链的性能（包括吞吐、延迟、资源使用率等）提供统一的工具套装，主要基于 Node.js 语言实现，支持对 Fabric、Sawtooth、Burrow 等项目进行性能测试。目前贡献者超过 20 人，提交次数超过 400 次。
-
-项目的邮件列表地址为 caliper@lists.hyperledger.org。
+Caliper 早期支持 Fabric、Sawtooth、Burrow 等多个平台，当前版本仅列出对 Fabric 2.x 的支持。TAC 在 2026 年 1 月的会议纪要中记录，项目已转入 LFDT Labs。
 
 ### Ursa 项目
 
 ![Hyperledger Ursa 项目](_images/ursa.png)
 
-[Ursa](https://github.com/hyperledger-archives/ursa) 项目前身为加密实现库项目，由 Fujitsu、Sovrin、Intel、DFINITY、State Street、IBM、Bitwise IO 等企业的开发者于 2018 年 11 月正式贡献到社区。
+[Ursa](https://github.com/hyperledger-archives/ursa) 是由 Fujitsu、Sovrin、Intel、DFINITY、State Street、IBM、Bitwise IO 等机构的开发者共同发起的密码学软件库，2018 年 11 月加入社区。它主要使用 Rust 开发，包括密码学原语库 Libursa 和零知识证明库 Libzmix。
 
-Ursa 项目曾经提供一套方便、安全的密码学软件库（包括加解密、零知识证明等），为实现区块链平台实现提供便利。主要基于 Rust 语言实现，包括两个子组件（基础密码实现库 Base Crypto 和零知识证明库 Z-Mix）。参与贡献者超过 10 人，提交次数超过 400 次。项目已于 2023 年 4 月停止维护。
-
-项目的邮件列表地址为 ursa@lists.hyperledger.org。
+项目于 2023 年 4 月终止，仍在使用的组件转入其他项目：CL 签名转到 AnonCreds，BBS+ 签名转到 Aries，BLS 签名转到 Indy。
 
 ### Grid 项目
 
 ![Hyperledger Grid 项目](_images/grid.png)
 
-[Grid](https://github.com/hyperledger-archives/grid) 项目由 Cargill、Intel 和 Bitwise IO 公司于 2018 年 12 月提交到社区。
+[Grid](https://github.com/hyperledger-archives/grid) 由 Cargill、Intel 和 Bitwise IO 于 2018 年 12 月提交到社区，为供应链应用提供智能合约、数据模型、领域模型和样例应用。
 
-Grid 项目为开发基于区块链的供应链场景应用提供框架支持和参考实现，包括智能合约、数据模型、领域模型、样例应用等。
-主要基于 Rust 语言实现，并使用 Sabre（基于 WebAssembly/WASM 的智能合约引擎）来运行智能合约。项目已归档（仓库迁至 hyperledger-archives），历史贡献者超过 40 人，提交次数超过 5000 次。
-
-项目的邮件列表地址为 grid@lists.hyperledger.org。
+项目主要使用 Rust 开发，通过基于 WebAssembly（WASM）的智能合约引擎 Sabre 运行合约。项目现已归档，代码转到 Splinter 社区。
 
 ### Transact 项目
 
 ![Hyperledger Transact 项目](_images/transact.png)
 
-[Transact](https://github.com/hyperledger-archives/transact) 项目由 Bitwise IO、Cargill、Intel、IBM、HACERA 等公司于 2019 年 5 月提交到社区。
+[Transact](https://github.com/hyperledger-archives/transact) 由 Bitwise IO、Cargill、Intel、IBM、HACERA 等企业于 2019 年 5 月提交到社区，是独立于具体平台的交易执行库。其他账本框架可以用它管理交易的执行过程和状态，并运行 EVM、WebAssembly 等类型的合约。
 
-Transact 项目为区块链提供交易执行的平台和代码库，其他的框架性项目可以基于 Transact 来管理交易的执行过程和状态。Transact 项目试图打造一个通用的智能合约引擎来支持包括 EVM、WebAssembly 等合约的运行。目前包括 transact、transact-rfcs、transact-contrib 等子项目。
-
-项目的邮件列表地址为 transact@lists.hyperledger.org。
+项目现已归档，后续由 [Splinter 社区](https://github.com/splintercommunity/transact)维护。
 
 ### Aries 项目
 
 ![Hyperledger Aries 项目](_images/aries.png)
 
-[Aries](https://www.lfdecentralizedtrust.org/projects/aries) 项目由 Sovrin、C3I 和 Evernym 等公司于 2019 年 5 月提交到社区。
+[Aries](https://www.lfdecentralizedtrust.org/projects/aries) 由 Sovrin、C3I 和 Evernym 等机构于 2019 年 5 月提交到社区，为数字身份客户端提供共享的密码学钱包、可复用代理框架和链下消息协议。
 
-Aries 项目已归档。官方页面说明，原 Aries 生态的核心组件已经迁移到 ACA-Py、Bifold Wallet、Credo-TS、VCX、DIF Aries RFCs、Aries Agent Test Harness 以及若干 LFDT Labs 仓库中，使用者应直接跟踪这些新位置。
-
-项目的邮件列表地址为 aries@lists.hyperledger.org。
+项目现已归档。官方页面说明，核心组件已迁移到 ACA-Py、Bifold Wallet、Credo-TS、VCX、DIF Aries RFCs、Aries Agent Test Harness 和若干 LFDT Labs 仓库，使用者应直接跟踪这些新位置。
 
 ### Besu 项目
 
 ![Hyperledger Besu 项目](_images/besu.png)
 
-* [Besu](https://github.com/besu-eth/besu) 项目由 Consensys、Hacera、JPM 和 Redhat 等公司于 2019 年 8 月正式贡献到社区。
+[Besu](https://github.com/besu-eth/besu) 由 Consensys、HACERA、J.P. Morgan 和 Red Hat 等企业于 2019 年 8 月贡献到社区，是使用 Java 实现的以太坊客户端。
 
-Besu 提供对以太坊协议的支持，由 Java 实现。
-
-项目的邮件列表地址为 besu@lists.hyperledger.org。
+Besu 可以作为以太坊主网的执行客户端，此时需要与共识客户端配合运行；也可以搭建许可型私有网络，采用 QBFT 或 IBFT 2.0 共识。
 
 ### Avalon 项目
 
 ![Hyperledger Avalon 项目](_images/avalon.png)
 
-* [Avalon](https://github.com/hyperledger-archives/avalon) 项目由 Intel、IEX、IBM 和 Consensys 等公司于 2019 年 9 月正式贡献到社区。主要提供链下的安全计算支持，重点考虑了安全性和可扩展性。
-
-项目的邮件列表地址为 avalon@lists.hyperledger.org。
+[Avalon](https://github.com/hyperledger-archives/avalon) 由 Intel、IEX、IBM 和 Consensys 等企业于 2019 年 9 月贡献到社区。它把计算密集或涉及隐私的处理移到链下可信环境，再由区块链执行策略并留存审计记录。项目现已归档。

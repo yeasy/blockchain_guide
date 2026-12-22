@@ -1,44 +1,46 @@
 ## Availability Metrics
 
-Availability measures how often a system can successfully provide service when needed. It is commonly expressed as a percentage of time or as a request success rate. Reliability focuses on a system’s ability to operate correctly under specified conditions for a specified period. High reliability generally improves availability, but the two concepts are distinct. Highly available distributed systems often require a range of complex mechanisms to maintain availability.
+Availability measures how often a system can successfully provide service when needed. It is commonly expressed as a percentage of time or as a request success rate. Reliability is a system’s ability to operate correctly under specified conditions for a specified period. High reliability generally improves availability, but the two concepts are distinct.
 
-Service availability is typically assessed using service-level agreements (SLAs), service-level indicators (SLIs), and service-level objectives (SLOs).
+Three [related concepts](https://sre.google/sre-book/service-level-objectives/) are used to describe the quality of a service:
+
+* Service-level indicator (SLI): A measured value, such as the request success rate or response latency.
+* Service-level objective (SLO): A target for an SLI, such as a request success rate of at least 99.9%.
+* Service-level agreement (SLA): An agreement with users that specifies the consequences of missing the target, such as a refund.
 
 ### Measuring Availability in Nines
 
-Perfect availability does not exist. Many industries measure high availability in terms of the number of “nines.”
+Availability is often expressed as a number of “nines.” The following table shows the downtime allowed at each level, based on a 365-day year.
 
-The number of nines gives a rough estimate of the probability that a system can provide service. The concept originated in telecommunications.
+| Nines   | Availability | Allowable Annual Downtime |
+|--------|-----------:|-------------------:|
+| One nine |        90% |           36.5 days |
+| Two nines |        99% |           3.65 days |
+| Three nines |      99.9% |          8.76 hours |
+| Four nines |     99.99% |        52.6 minutes |
+| Five nines |    99.999% |        5.26 minutes |
+| Six nines |   99.9999% |        31.5 seconds |
+| Seven nines |  99.99999% |        3.15 seconds |
 
-The following table shows the approximate annual downtime allowed at each availability level.
-
-| Nines   | Availability | Allowable Annual Downtime | Typical Use Case |
-|--------|-----------:|-------------------:|----------|
-| One nine |        90% |           1.2 months | Basic testing |
-| Two nines |        99% |             3.6 days | Standard single-server system |
-| Three nines |      99.9% |           8.7 hours | Standard cluster |
-| Four nines |     99.99% |          52.5 minutes | High availability |
-| Five nines |    99.999% |             5 minutes | Carrier-grade systems |
-| Six nines |   99.9999% |              31 seconds | Exceptionally stringent requirements |
-| Seven nines |  99.99999% |               3 seconds | N/A      |
-
-In general, a single-server system should achieve at least two nines of availability, and a typical enterprise information system should achieve three. Products from a few leading companies, such as Amazon and Oracle, can achieve four nines or more. Large financial and telecommunications systems target five nines, allowing at most about five minutes of service outages per year. Systems that exceed five nines are rare because achieving that level of availability is usually extremely expensive.
+Cloud services give a sense of scale. The [Amazon EC2 SLA](https://aws.amazon.com/compute/sla/) promises monthly availability of 99.5% for a single instance and 99.99% for deployments across multiple availability zones. Each additional nine cuts the allowed downtime to one-tenth and raises the cost. Five nines leaves only about five minutes of downtime a year, which is hard to achieve if people must handle every failure manually.
 
 ### Two Key Time Metrics
 
-Two basic metrics describe how often a system is likely to fail and how quickly it can recover from a failure.
+Two metrics describe how often a system fails and how quickly it recovers:
 
-* MTBF (Mean Time Between Failures) is the expected length of time a system can operate without a failure.
-* MTTR (Mean Time to Repair) is the expected time it takes a system to resume normal operation after a failure.
+* MTBF (Mean Time Between Failures) is the average time from one failure to the next, including both normal operation and repair.
+* MTTR (Mean Time to Repair) is the average time from a failure to the return to normal operation.
 
-MTBF measures how frequently a system fails. A short MTBF often indicates low availability. MTTR reflects the system’s ability to restore service after a failure. A long MTTR means that once the system fails, it takes a long time to restore service.
+Together they determine availability:
 
-A highly available system should have the longest possible MTBF and the shortest possible MTTR.
+Availability = (MTBF - MTTR) / MTBF
+
+For example, with an MTBF of 1,000 hours and an MTTR of 1 hour, availability is 99.9%. Doubling the MTBF or halving the MTTR raises it to 99.95%.
 
 ### Improving Availability
 
-How can we improve availability? There are two basic approaches. One is to make each component more reliable to increase MTBF. The other is to eliminate single points of failure and automate recovery to reduce MTTR.
+There are two basic ways to improve availability. One is to use more reliable hardware and software so that individual components fail less often, which increases MTBF. The other is to eliminate single points of failure and automate detection and failover, which reduces MTTR.
 
-Most IT professionals have seen how an ordinary laptop may need a reboot every so often, while a dedicated Linux or Unix server may run for months or even years without a problem. Similarly, a typical home router is more prone to failure than a production-grade router. These examples illustrate differences in the reliability of individual components. Simply upgrading the hardware or software at a single point of failure can improve reliability.
+A single component can be only so reliable. Going further requires primary-replica, active-active, or similar configurations in which several nodes share the work a single node once performed. Suppose each node is available 99% of the time, failures are independent, and failover time is negligible. With three nodes, if any one of them can provide the service, overall availability reaches 99.9999%. If the system uses majority consensus and needs at least two nodes, overall availability is about 99.97%.
 
-There is a limit, however, to the availability a single node can provide. Further gains require eliminating single points of failure. In primary-replica or active-active configurations, for example, multiple nodes share the work a single node once performed. This can increase the overall probability that the service will be available to users. Improving availability is one of the main reasons to use distributed systems.
+In real systems, a power outage in one data center or a shared software bug can take down several nodes at once, so availability is often lower than these estimates. Replicas should therefore be spread across separate failure domains.

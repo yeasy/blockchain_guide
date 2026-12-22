@@ -1,111 +1,100 @@
 ## The Byzantine Generals Problem and Its Algorithms
 
-The Byzantine problem, also known as the Byzantine generals problem, asks how to reach consensus when a minority of nodes may act maliciously and messages may be forged. Byzantine fault tolerance (BFT) concerns consensus algorithms that tolerate Byzantine faults.
+The Byzantine problem, also known as the Byzantine generals problem, asks how to reach consensus when a minority of nodes may act maliciously, for example by forging messages. Consensus algorithms that can handle this are called Byzantine fault-tolerant (BFT) algorithms.
 
 ### The Two Generals Problem
 
-Researchers began discussing the two generals problem as early as 1975, before the Byzantine generals problem appeared, in “Some Constraints and Tradeoffs in the Design of Network Communications.” Two generals must use messengers to agree on whether to attack or retreat, but messengers may get lost or be intercepted by the enemy, causing messages to be lost. How can the generals reach agreement? This is a classic model of how unreliable communication prevents two parties from acquiring common knowledge. Like the FLP impossibility result, it concerns the limits of consensus. The formal FLP result, however, applies to deterministic consensus in a fully asynchronous system with reliable messaging in which one process may crash.
+Researchers had noticed the difficulties caused by unreliable communication before the Byzantine generals problem appeared. The 1975 paper “Some Constraints and Tradeoffs in the Design of Network Communications” discussed a similar situation, which Jim Gray recast in 1978 as a problem about two generals. The generals win only if they attack at the same time. They can communicate only through messengers, who may get lost on the way. How can they be sure to act together?
+
+They cannot. Suppose workable protocols exist, and take the one with the fewest messages. If its last message is lost, the generals must still act together, so that message is unnecessary. This contradicts the assumption that the protocol uses the fewest messages.
+
+The difficulty here comes from lost messages. The FLP impossibility theorem has different premises. It assumes that messages are delivered reliably but that the system is fully asynchronous and one process may crash.
 
 ### The Byzantine Generals Problem
 
-Leslie Lamport and colleagues first formally presented the Byzantine generals problem in their 1982 paper “The Byzantine Generals Problem.” It uses a fictional scenario to illustrate the consensus problem in asynchronous systems. Byzantium was the capital of the ancient Eastern Roman Empire. Given the empire’s vast territory, suppose several generals guarding its borders (the nodes in a system) must exchange messages through messengers to agree on a course of action. Some generals, however, may be traitors (faulty nodes). These traitors send different messages to different generals to disrupt consensus.
+Leslie Lamport, Robert Shostak, and Marshall Pease introduced the problem in their 1982 paper [“The Byzantine Generals Problem.”](https://lamport.azurewebsites.net/pubs/byz.pdf) Several generals of the Byzantine army are camped with their troops around an enemy city and can agree on a common battle plan only by messenger. Some of them may be traitors, who send different messages to different generals to keep the others from agreeing. The generals represent the nodes in a system, and the traitors represent Byzantine nodes.
 
-The Byzantine generals problem asks how loyal generals can agree on a course of action under these conditions.
+The paper reduces the problem to one in which a commander sends an order to the other generals, who act as lieutenants. Two conditions must hold. All loyal lieutenants must obey the same order, and if the commander is loyal, every loyal lieutenant must obey the order the commander sends. The paper also assumes that the absence of a message can be detected, so it deals with synchronous systems.
 
-Most distributed systems rarely require Byzantine fault tolerance, but it can be important in certain settings. Examples include systems that people can easily join anonymously, such as Bitcoin, and systems where fraud can cause substantial losses, such as financial systems.
+When a single organization runs all the nodes, Byzantine faults can usually be ignored. They must be guarded against in systems that anyone can join anonymously, such as Bitcoin, and where fraud can cause substantial losses, as in financial systems.
 
 ### Solving the Problem
 
-The paper states that, given N nodes in total and F faulty nodes, a BFT algorithm can guarantee a solution to the Byzantine generals problem only when N >= 3F + 1.
+Let N be the total number of nodes and F the number of traitors. If messages carry no signatures (the paper calls them “oral messages”), the problem can be solved only when N >= 3F + 1. The three authors had already proved this bound in their 1980 paper “Reaching Agreement in the Presence of Faults.”
 
-Consider the case where N = 3 and F = 1.
+First, consider why no solution exists for N = 3 and F = 1. Suppose lieutenant A is loyal. A receives the order “attack” from the commander, but lieutenant B says, “The commander told me to retreat.” There are two possibilities:
 
-If the proposer is loyal, it sends a proposal, but the traitor who receives it can claim to have received the opposite order. The third general, who is loyal, receives two conflicting messages and cannot tell who the traitor is. The system cannot reach agreement.
+* The commander is loyal, and lieutenant B is a traitor who lied about the order. A must attack.
+* The commander is a traitor who told A to attack and B to retreat. Lieutenant B is reporting truthfully.
 
-If the proposer is the traitor, it sends conflicting proposals to the other two generals. Both receive two conflicting messages and cannot tell who the traitor is. Again, the system cannot reach agreement.
+A receives exactly the same messages in both cases and so must make the same choice, which is to attack. By the same reasoning, lieutenant B retreats in the second case. The two loyal lieutenants act differently, so the problem has no solution.
 
-More generally, suppose the proposer is loyal and proposes the value 1. From a loyal participant’s perspective, the system contains N - F messages known to carry 1 and F messages of uncertain value. These may carry either 0 or 1, assuming the traitors do their best to disrupt agreement. Agreement is possible only when N − F > F, or N > 2F.
+More generally, if a solution existed for N <= 3F, each of three generals could simulate at most F nodes. That would give three generals a way to tolerate one traitor, contradicting the result above.
 
-If the proposer is a traitor, it tries to split the N - F loyal participants by sending them conflicting proposals. A loyal participant who receives 1 sees (N - F)/2 messages carrying 1 and (N - F)/2 carrying 0. A loyal participant who receives 0 sees (N - F)/2 messages carrying 0 and (N - F)/2 carrying 1.
+For N >= 3F + 1, the 1982 paper gives a recursive solution. Each lieutenant relays the order it received to the others and takes the majority of the relayed values, applying the procedure recursively to expose lies. The algorithm needs F + 1 rounds of message exchange.
 
-Another F − 1 messages have uncertain values. To reach agreement, loyal participants must evaluate the messages further. They ask others what value they received from a suspected traitor and take the majority response as that participant’s message value. This process can continue recursively.
+If messages carry signatures that cannot be forged, traitors cannot alter other generals’ orders. In a synchronous system, the loyal generals can then reach agreement no matter how many traitors there are.
 
-In their 1980 paper “Reaching Agreement in the Presence of Faults,” Leslie Lamport and colleagues proved that an effective Byzantine fault-tolerant algorithm exists when traitors make up no more than 1/3 of the participants. In the worst case, it requires F+1 rounds of interaction. Conversely, if traitors make up more than 1/3 of the participants, agreement cannot be guaranteed.
-
-Could a solution exist when more than 1/3 of the participants are traitors?
-
-Suppose there are F traitors and L loyal participants. The traitors can deliberately return incorrect results or refuse to respond. If all F traitors remain silent, the L loyal participants can obtain the correct result by majority vote. Now suppose all F traitors submit the same malicious proposal while F of the L loyal participants are offline. The remaining L - F loyal participants cannot tell whether traitors are among those responding. A majority vote must still yield the correct result. This requires L - F > F, or L > 2F. Equivalently, N - F > 2F, so the total system size N must exceed 3F.
-
-A Byzantine fault-tolerant system needs at least 4 nodes to guarantee consensus while tolerating a fault. With 4 nodes, at most 1 can be faulty.
+Real networks often have no known bound on delay. In a [partially synchronous system](https://groups.csail.mit.edu/tds/papers/Lynch/jacm88.pdf), N >= 3F + 1 is required even with signatures. Because a node cannot tell whether a peer has failed or is just slow, it must decide after receiving N - F replies. The F nodes that have not replied may all be loyal, while up to F of those that have replied may be traitors. For loyal nodes to remain a majority, (N - F) - F > F must hold, that is, N > 3F. At least 4 nodes are therefore needed to tolerate 1 Byzantine node.
 
 ### Byzantine Fault-Tolerant Algorithms
 
-Byzantine fault-tolerant algorithms address the Byzantine generals problem. They establish consensus when network communication is reliable but nodes may fail or act maliciously.
+Most early Byzantine fault-tolerant algorithms either assumed a synchronous system or ran too slowly. Notable later work includes “Optimal Asynchronous Byzantine Agreement” (1992) and “Fully Polynomial Byzantine Agreement for n>3t Processors in t+1 Rounds” (1998).
 
-Early discussions of Byzantine fault-tolerant algorithms date back to the 1982 paper “The Byzantine Generals Problem” by Leslie Lamport and colleagues. Many refinements followed, including “Optimal Asynchronous Byzantine Agreement” (1992) and “Fully Polynomial Byzantine Agreement for n>3t Processors in t+1 Rounds” (1998). For many years, solutions to the Byzantine generals problem were either too slow or too complex. That changed with the introduction of Practical Byzantine Fault Tolerance (PBFT).
+In 1999, Miguel Castro and Barbara Liskov introduced PBFT in their paper [“Practical Byzantine Fault Tolerance.”](https://css.csail.mit.edu/6.824/2014/papers/castro-practicalbft.pdf) It is practical to use in asynchronous environments such as the internet, and many later BFT algorithms build on it. PBFT needs at least 3f+1 replicas to tolerate f Byzantine replicas. Its safety does not depend on timing assumptions. Its liveness requires that message delays not grow without limit, so that view changes eventually select a working primary.
 
-Miguel Castro and Barbara Liskov introduced PBFT in their 1999 paper “Practical Byzantine Fault Tolerance.” The algorithm builds on earlier work, particularly Paxos-related algorithms, which is why it is also known as Byzantine Paxos. It provided the first practical Byzantine fault-tolerant state machine replication scheme for asynchronous networks that could be deployed in production systems. Its message complexity is O(n²) per view, and it has since seen widespread adoption. PBFT’s contribution was practicality. The 1998 paper “Fully Polynomial Byzantine Agreement for n>3t Processors in t+1 Rounds,” cited above, had already reduced complexity to polynomial time. PBFT guarantees safety when the number of replicas n >= 3f + 1 and at most f replicas exhibit Byzantine faults. Liveness also requires partial synchrony conditions, including eventual bounds on network delays and the ability to select a nonfaulty primary during a view change.
+PBFT uses digital signatures, message authentication codes, and digests to prevent messages from being forged or altered. The algorithm works as follows:
 
-PBFT uses cryptographic techniques, including RSA signatures, message authentication codes, and digests, to protect messages against tampering and corruption in transit.
+* Replicas take turns as the primary in order of their numbers. The period during which one primary serves is called a view. The view number modulo the number of replicas gives the number of the primary for that view.
+* A client sends a request `<REQUEST,operation,timestamp,client>` to the primary, which starts the consensus process among all replicas. If the client does not receive a reply in time, it broadcasts the request to all replicas, and the backups relay it to the primary.
+* After executing the request, each replica sends the result `<REPLY,view,timestamp,client,id_node,response>` directly to the client. The client accepts a result after receiving at least f+1 identical copies from distinct replicas.
 
-The algorithm works as follows:
+The consensus process has three phases: Pre-Prepare, Prepare, and Commit. The pre-prepare and prepare phases ensure that requests are ordered consistently within a view. The prepare and commit phases ensure that committed requests are ordered consistently across views.
 
-* First, the system selects a primary by rotation or at random. The period during which the same primary remains in place is called a view.
-* Within a view, a client sends a request `<REQUEST,operation,timestamp,client>` to the primary. If the client sends it to a backup, the backup can forward it to the primary. The primary broadcasts the request to all backups and coordinates consensus.
-* Once all nodes have processed the request, they return the result `<REPLY,view,timestamp,client,id_node,response>` to the client. The client accepts the result as final after receiving at least f+1 identical results from distinct nodes.
+* Pre-prepare phase: The primary assigns sequence number n to the request and sends each backup a signed pre-prepare message `<<PRE-PREPARE,view,n,digest>,message>`. Here, message is the client’s request and digest is its digest. The request itself can be sent by other means.
+* Prepare phase: Each backup checks the signature, view, sequence number, and digest of the pre-prepare message. If the message is valid, the backup sends the other replicas a signed prepare message `<PREPARE,view,n,digest,id>`. A node becomes prepared once it has a valid pre-prepare message and 2f matching prepare messages from distinct backups. This shows that 2f+1 replicas, including the primary, accept the sequence number.
+* Commit phase: A prepared node broadcasts a signed commit message `<COMMIT,view,n,digest,id>`. A node can execute the request once it has 2f+1 matching commit messages from distinct replicas, possibly including its own, and has executed all requests with lower sequence numbers.
 
-The primary’s broadcast protocol has three phases: Pre-Prepare, Prepare, and Commit. The pre-prepare and prepare phases ensure that requests are sent in the correct order within a view. The prepare and commit phases preserve the order of confirmed requests across views.
-
-* Pre-prepare phase: The primary assigns a proposal number to the client’s request and sends a signed pre-prepare message `<<PRE-PREPARE,view,n,digest>,message>` to each backup. Here, n is the sequence number the primary assigns to the request, message is the client’s request, and digest is the message digest. The purpose of this step is to assign the request a sequence number and notify the other nodes. The original request can therefore be omitted from the message and distributed to backups by other means.
-* Prepare phase: On receiving a pre-prepare message, a backup checks the message, including its signature, view, and sequence number. If the message is valid, the backup sends the other nodes a signed prepare message `<PREPARE,view,n,digest,id>` that includes its own id. Nodes receiving prepare messages also check their validity. Once a node has a valid pre-prepare message and 2f matching prepare messages from distinct replicas, the equivalent of 2f+1 replicas have reached the prepared state for that view, sequence number, and digest. This step confirms that a majority of nodes have agreed on the sequence number and that the local node is ready to commit.
-* Commit phase: The node broadcasts a signed commit message `<COMMIT,v,n,d,id>` to tell the other nodes that proposal number n in view v has reached the commit stage. Once the node collects at least 2f+1 verified commit messages from distinct replicas, it can execute the request.
-
-Both PBFT and Raft use a leader to simplify normal operation, but their fault models differ. Raft handles only crash faults. PBFT makes no assumption that the primary is reliable, so backups also exchange prepare, commit, and view-change messages. If the primary acts maliciously or stalls, or if the network fails to make progress for long enough, replicas change views to select a new primary and restore liveness.
-
-Implementations also include mechanisms such as checkpoints, which synchronize node state and clear local log data, and view changes, which select a new primary. See the paper for details.
-
-Byzantine fault-tolerant algorithms must account for adversaries that act as disruptively as possible. This often degrades consensus performance at scale.
+In normal operation, the number of messages per request grows with the square of the number of replicas. Unlike Raft, which handles only crash faults, PBFT does not assume that the primary is reliable, so it adds prepare and commit exchanges among replicas. If the primary acts maliciously or stops responding, the replicas time out and change views to replace it. PBFT also uses checkpoints to synchronize node state and clear local log data.
 
 ### New Approaches
 
-The Byzantine generals problem is difficult because proposals are inexpensive to make, so multiple proposals may coexist at any time. In large systems, the final confirmation process is also vulnerable to disruption, making consensus difficult to reach.
+PBFT’s communication grows with the square of the number of nodes, and its participants must be fixed in advance, so it is hard to use directly in large public blockchains. Later work has improved on it in several ways.
 
-In their 2014 paper “Tangaroa: A Byzantine Fault Tolerant Raft,” Christopher Copeland and Hongxia Zhong of Stanford University proposed adding features from PBFT to Raft, including signatures, malicious leader detection, and election verification. Their goal was to achieve Byzantine fault tolerance while balancing ease of implementation and robustness. The paper also inspired projects such as Kadena, which developed higher-performance Byzantine fault-tolerant algorithms.
+In 2014, Christopher Copeland and Hongxia Zhong of Stanford University proposed “Tangaroa: A Byzantine Fault Tolerant Raft.” It adds features from PBFT to Raft, including signatures, malicious leader detection, and election verification, to tolerate Byzantine faults. It inspired Kadena’s early consensus implementations. [Later analysis](https://arxiv.org/abs/1707.01873), however, showed that Tangaroa guarantees neither safety nor liveness.
 
-In their 2017 paper “Algorand: Scaling Byzantine Agreements for Cryptocurrencies,” Yossi Gilad, Silvio Micali, and colleagues at MIT’s Computer Science and Artificial Intelligence Laboratory (CSAIL) addressed PBFT’s poor performance with large numbers of nodes. They proposed first selecting a small group of nodes to maintain the ledger, then using a verifiable random function (VRF) to select a leader at random. This avoids involving the entire network directly in consensus, allowing Byzantine fault-tolerant algorithms to scale to larger applications while maintaining good performance (1000+ tps).
+In 2017, Rafael Pass and Elaine Shi of Cornell University studied settings in which many nodes may go offline at any time in “The Sleepy Model of Consensus.” Their protocol requires only that a majority of the online nodes be honest.
 
-Rafael Pass and Elaine Shi of Cornell University also explored how to preserve consensus safety in dynamic environments where many nodes are offline. In their paper “The Sleepy Model of Consensus,” they proposed Sleepy Consensus, an algorithm that guarantees Byzantine agreement when more than half of the active nodes are honest.
+In the same year, Yossi Gilad, Silvio Micali, and colleagues at MIT’s Computer Science and Artificial Intelligence Laboratory (CSAIL) presented a Byzantine agreement protocol called BA\* in [“Algorand: Scaling Byzantine Agreements for Cryptocurrencies.”](https://people.csail.mit.edu/nickolai/papers/gilad-algorand-eprint.pdf) It uses a verifiable random function (VRF) to select a small number of users at random, weighted by account balance, to propose blocks and vote. This avoids involving the entire network directly in consensus. In the paper’s experiments, throughput reached 125 times that of Bitcoin.
 
-In 2018, Chenxing Li and colleagues at Tsinghua University proposed the Conflux consensus protocol in “Scaling Nakamoto Consensus to Thousands of Transactions per Second.” Designed for public blockchains, Conflux improves on the security of the GHOST algorithm and can theoretically achieve 6000+ tps.
+In 2018, Chenxing Li and colleagues at Tsinghua University proposed Conflux in [“Scaling Nakamoto Consensus to Thousands of Transactions per Second.”](https://arxiv.org/abs/1805.03870) Designed for public blockchains, it organizes concurrently produced blocks in a directed acyclic graph (DAG) and uses the GHOST rule to select the main chain. In experiments with up to 20,000 full nodes, its throughput was equivalent to about 6,400 typical Bitcoin transactions per second.
 
-In 2019, Maofan Yin and colleagues at Cornell University and VMware Research proposed an improvement to PBFT in “HotStuff: BFT Consensus with Linearity and Responsiveness.” They used the primary to simplify communication, reducing communication complexity from PBFT’s O(n²) to O(n), and unified view changes with consensus operations. Facebook adopted this work in the Libra white paper. Libra was later renamed Diem. In 2022, the Diem project sold its core assets and ceased development.
+[HotStuff](https://arxiv.org/abs/1803.05069), formally published in 2019, was developed by Maofan Yin and colleagues at Cornell University and VMware Research. The primary collects votes and combines them with threshold signatures, which reduces the communication per decision from PBFT’s O(n²) to O(n). Communication stays linear even when the primary changes. Once the network stabilizes, the speed of consensus depends only on actual delays. Facebook’s Libra project, later renamed Diem, used a consensus protocol based on HotStuff. Diem sold its assets and shut down in 2022. AptosBFT, used by Aptos, draws on [Jolteon](https://arxiv.org/abs/2106.10362), a refinement of HotStuff that allows quadratic communication when the primary changes in return for lower latency in normal operation.
 
-Bitcoin’s network design uses a probabilistic approach based on proof of work (PoW) to address Byzantine fault tolerance at scale in two ways.
+Another family of algorithms lets many validators propose blocks in parallel and then derives an order from the DAG that links the blocks. Examples include [Narwhal and Tusk](https://arxiv.org/abs/2105.11827), Bullshark, and [Mysticeti](https://docs.sui.io/develop/sui-architecture/consensus), which Sui uses.
 
-First, proof of work raises the cost of making a proposal and limits the average rate of block production. Second, nodes select the chain with the greatest cumulative work among the valid chains they have verified. This provides probabilistic finality. When honest participants control a majority of the computing power, the probability that a chain reorganization will reverse a transaction decreases as the number of confirmations grows. Many subsequent PoX algorithms also use economic incentives to constrain participant behavior.
+Bitcoin uses proof of work (PoW) to address Byzantine fault tolerance at scale in two ways. First, PoW raises the cost of proposing a block and limits the average rate of block production. Second, nodes select the chain with the greatest cumulative work among the valid chains they have verified, which provides probabilistic finality. When honest participants control a majority of the computing power, the probability that a transaction will be reversed decreases as confirmations accumulate.
 
 ### Tendermint BFT
 
-Tendermint, proposed by Jae Kwon in 2014, was one of the first practical applications of BFT consensus to blockchains. It draws on the core ideas of PBFT and introduces several important optimizations for blockchains:
+Tendermint, proposed by Jae Kwon in 2014, was one of the first BFT consensus algorithms applied to blockchains. It draws on the core ideas of PBFT and adapts them to blockchains:
 
-*   **Deterministic finality**: A block becomes final as soon as it is committed. There is no need to wait for multiple block confirmations, in contrast to the probabilistic finality of Nakamoto consensus.
-*   **Round-based proposals**: Validators take turns proposing blocks in a deterministic rotation, simplifying leader election.
-*   **Application Blockchain Interface (ABCI)**: The interface decouples the consensus engine from application logic, allowing developers to build blockchain applications in any programming language.
-*   **Fault tolerance**: Tendermint tolerates Byzantine faults in up to 1/3 of nodes and has a communication complexity of O(n²).
+* **Deterministic finality**: A block is final as soon as it is committed. There is no need to wait for later blocks to confirm it.
+* **Rotating proposers**: Validators take turns proposing blocks, weighted by voting power.
+* **Application Blockchain Interface (ABCI)**: The interface decouples the consensus engine from application logic, so developers can write applications in any programming language.
+* **Fault tolerance**: Tendermint tolerates Byzantine validators that together hold less than 1/3 of the voting power.
 
-Tendermint, now renamed CometBFT, is the core consensus engine of the Cosmos ecosystem and supports hundreds of application-specific blockchains.
+The original implementation, Tendermint Core, has been succeeded by its fork [CometBFT](https://github.com/cometbft/cometbft), the main consensus engine of the Cosmos ecosystem.
 
 ### Comparison of Consensus Algorithms
 
-| Algorithm | Fault Tolerance | Fraction of Faulty Nodes Tolerated | Communication Complexity | Finality | Typical Throughput | Representative Applications |
-|------|---------|-------------|-----------|--------|-----------|---------|
-| Paxos/Raft | Crash fault tolerance | < 1/2 | O(n) | Deterministic | 10,000+ tps | etcd, Fabric |
-| PBFT | Byzantine fault tolerance | < 1/3 | O(n²) | Deterministic | 1,000-3,000 tps | Hyperledger |
-| Tendermint | Byzantine fault tolerance | < 1/3 | O(n²) | Deterministic | 1,000-10,000 tps | Cosmos |
-| HotStuff | Byzantine fault tolerance | < 1/3 | O(n) | Deterministic | 3,000-10,000 tps | Diem/Aptos |
-| Nakamoto (PoW) | Byzantine fault tolerance | < 1/2 | O(1) broadcast | Probabilistic | 7 tps | Bitcoin |
-| Gasper (PoS) | Byzantine fault tolerance | < 1/3 | O(n) | Probabilistic → deterministic | 15-30 tps | Ethereum |
+| Algorithm | Fault Tolerance | Faulty Fraction Tolerated | Communication per Decision | Finality | Representative Applications |
+|------|---------|-------------|-----------|--------|---------|
+| Paxos/Raft | Crash fault tolerance | < 1/2 of nodes | O(n) | Deterministic | etcd, Hyperledger Fabric |
+| PBFT | Byzantine fault tolerance | < 1/3 of nodes | O(n²), or O(n³) when the primary changes | Deterministic | Hyperledger Fabric 0.6 (since 3.0, the [related SmartBFT](https://hyperledger-fabric.readthedocs.io/en/latest/orderer/ordering_service.html) is an option) |
+| Tendermint | Byzantine fault tolerance | < 1/3 of voting power | O(n²) | Deterministic | Cosmos |
+| HotStuff | Byzantine fault tolerance | < 1/3 of nodes | O(n) | Deterministic | Diem (discontinued) |
+| Nakamoto (PoW) | Byzantine fault tolerance | < 1/2 of computing power | Blocks broadcast to the whole network | Probabilistic | Bitcoin |
+| Gasper (PoS) | Byzantine fault tolerance | < 1/3 of staked ether | Blocks and votes broadcast to the whole network | Probabilistic, then deterministic | Ethereum |
 
-*Note: Throughput figures are indicative values for typical scenarios. Actual performance depends on factors such as network size and transaction complexity.*
-
-BFT algorithms often have limited throughput because of the demanding conditions they must handle. One option is to relax the constraints, for example by trusting the primary during normal operation and rolling back if a problem arises. Another is to use multiple independent primaries to process requests in parallel, as in DAG-based BFT protocols such as Narwhal+Tusk/Bullshark.
+*Note: For PBFT, Tendermint, and HotStuff, communication is [measured by the number of signatures or message authentication codes transmitted](https://arxiv.org/abs/1803.05069). HotStuff uses threshold signatures. The PoW tolerance assumes that network delay is much shorter than the block interval.*

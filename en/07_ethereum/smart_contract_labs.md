@@ -6,12 +6,7 @@ These labs cover writing, deploying, and calling smart contracts on a local test
 
 #### 0.1 Use Remix IDE (No Local Installation Required)
 
-Open [Remix IDE](https://remix.ethereum.org) in your browser.
-
-**Advantages**:
-- Runs in your browser without installation
-- Includes a compiler and debugger
-- Connects directly to local blockchains and testnets
+[Remix IDE](https://remix.ethereum.org) runs in your browser. It includes a compiler and a debugger and can also connect to local blockchains and testnets.
 
 **Create your first contract**:
 
@@ -38,7 +33,7 @@ contract HelloWorld {
 ```
 
 5. Click the “Solidity Compiler” icon on the left (it looks like a building block).
-6. Select compiler version `0.8.0` or later.
+6. Select a compiler version in the `0.8.x` series. (`^0.8.0` does not accept `0.9.0` or later.)
 7. Click “Compile HelloWorld.sol”.
 8. Once compilation succeeds, open [Deploy & Run](https://remix-ide.readthedocs.io/en/latest/run.html). Select **Remix VM** as the environment, choose `HelloWorld`, and click **Deploy**. This exercise runs entirely in your browser.
 9. Expand the deployed instance and click `getMessage`. It should return `Hello, Blockchain!`.
@@ -84,7 +79,6 @@ ethereum-learning/
 #### 0.3 Verify the Environment
 
 ```bash
-
 # Compile the contracts
 npx hardhat compile
 
@@ -117,7 +111,7 @@ contract SimpleStorage {
         emit ValueChanged(newValue, msg.sender);
     }
 
-    // Function: queries state (costs no gas)
+    // Function: queries state (costs no gas when called off-chain)
     function getValue() public view returns (uint256) {
         return storedValue;
     }
@@ -201,7 +195,7 @@ describe("SimpleStorage", function () {
         });
 
         it("getValue is a read-only call", async function () {
-            // No gas is charged
+            // Off-chain call that sends no transaction
             const result = await storage.getValue();
             expect(result).to.equal(0n);
         });
@@ -241,7 +235,7 @@ SimpleStorage
 
 **Objective**: Understand standard contract interfaces and basic token operations (transfers and approvals).
 
-For real-world projects, use the `ERC20` implementation in OpenZeppelin Contracts v5 instead of implementing the entire standard from scratch. Typical v5 examples import `ERC20` from `@openzeppelin/contracts/token/ERC20/ERC20.sol` and define the supply mechanism in a derived contract. For example:
+For real-world projects, use the `ERC20` implementation in OpenZeppelin Contracts v5. Install it with `npm install @openzeppelin/contracts`, then define the supply mechanism in a derived contract. For example:
 
 ```solidity
 // SPDX-License-Identifier: MIT
@@ -284,6 +278,7 @@ contract SimpleToken {
     constructor(uint256 initialSupply) {
         totalSupply = initialSupply * 10 ** uint256(decimals);
         balanceOf[msg.sender] = totalSupply;
+        emit Transfer(address(0), msg.sender, totalSupply);
     }
 
     // Transfer function
@@ -420,11 +415,11 @@ describe("SimpleToken", function () {
 npx hardhat test test/SimpleToken.test.ts
 ```
 
-### Lab 3: Set Up a Local Testnet with Hardhat Network or Anvil
+### Lab 3: Set Up a Local Testnet with Hardhat or Anvil
 
-Ganache and its legacy CLI have been discontinued and are no longer the default choice for a local blockchain in new projects. Use Hardhat Network for new projects. If you need a high-performance standalone local node, use Foundry Anvil.
+Ganache has been discontinued. This lab uses Hardhat’s built-in local node. You can also use Foundry’s Anvil.
 
-**Hardhat Network (recommended default)**:
+**Hardhat node (default choice)**:
 
 ```bash
 # In terminal 1, start a local JSON-RPC node from the project root
@@ -433,9 +428,9 @@ npx hardhat node
 
 Leave the node running in this terminal. For Labs 4 and 5, use the same project directory in terminal 2 and the node’s preconfigured test accounts and balances. The `--network localhost` option connects both scripts to the same [local Hardhat node](https://hardhat.org/docs/guides/hardhat-node). If you restart the node, redeploy the contract before interacting with it again.
 
-Hardhat Network features:
-- Provides 20 test accounts by default, each with ample test ETH
-- Integrates closely with Hardhat tests, debugging, stack traces, and console.log
+Hardhat node features:
+- Provides 20 test accounts by default, each with 10,000 test ETH
+- Reports Solidity stack traces on errors and supports `console.log` in contracts
 - Supports testing features such as mainnet forks, snapshots, and time adjustments
 
 **Foundry Anvil (optional standalone local node)**:
@@ -453,7 +448,7 @@ Anvil features:
 - Typically uses `http://127.0.0.1:8545` as the default RPC URL
 - Supports forking, pinning a block number, automatic mining, and interval mining
 
-Leave Anvil running. In terminal 2, you can run the `--network localhost` commands in Labs 4 and 5 without changing the template’s compiler configuration.
+Leave Anvil running. In terminal 2, you can run the `--network localhost` commands in Labs 4 and 5 without changing the project configuration.
 
 ### Lab 4: Deploy a Contract to a Local Node
 
@@ -546,19 +541,13 @@ On the first run after deployment, you should see the initial value `0`, the new
 **Choose a testnet**:
 
 - **Sepolia** (recommended): The default testnet for Ethereum application and smart contract development
-- **Hoodi**: A testnet for validators, staking, and protocol upgrades. It is not the default choice for typical DApps.
-- **Polygon Amoy**: The current Polygon PoS testnet, which replaces the previous Polygon PoS testnet
+- **Hoodi**: A testnet for validators, staking, and protocol upgrades. It is rarely used for typical DApps.
+- **Polygon Amoy**: The current Polygon PoS testnet
 
 **Get test tokens only for the network you selected**:
 
-```bash
-# Visit a Sepolia faucet
-# https://sepoliafaucet.com
-# https://www.alchemy.com/faucets/ethereum-sepolia
-
-# For Polygon Amoy test POL, use a third-party faucet listed in the Polygon documentation
-# https://docs.polygon.technology/tools/gas/matic-faucet/
-```
+- Sepolia test ETH: the [Alchemy faucet](https://www.alchemy.com/faucets/ethereum-sepolia)
+- Polygon Amoy test POL: a third-party faucet listed in the [Polygon documentation](https://docs.polygon.technology/tools/gas/matic-faucet/)
 
 The Mocha + ethers template already defines the `sepolia` network in `hardhat.config.ts`. It reads the RPC URL and signing account from `SEPOLIA_RPC_URL` and `SEPOLIA_PRIVATE_KEY`. Keep the project’s existing compiler and build settings. If you switch to Polygon Amoy, add an HTTP network to the same `networks` object, set `chainId` to `80002`, and configure a separate RPC URL and test account for it.
 
@@ -612,20 +601,20 @@ contract Optimized {
     uint256 public counter;
 
     function increment() public {
-        unchecked {  // Overflow checks are enabled by default as of 0.8.0. Disable them only if overflow is impossible.
-            ++counter;  // This saves the overflow check, not SLOAD. For state variables, ++counter and counter+1 generate the same number of reads and writes.
+        unchecked {  // Overflow checks are on by default since 0.8.0. Disable them only if overflow is impossible.
+            ++counter;  // Saves only the overflow check. The number of SLOADs and SSTOREs is unchanged.
         }
     }
 }
 ```
 
-**Analyze gas usage with a test script**:
+Save both contracts in `contracts/GasCompare.sol`, then compare their gas usage with a test script (`test/GasCompare.test.ts`):
 
 ```typescript
 import { network } from "hardhat";
 
 describe("Gas optimization", function () {
-    it("compares ++ and +1", async function () {
+    it("compares increments with and without overflow checks", async function () {
         const { ethers } = await network.create();
 
         const unopt = await ethers.deployContract("Unoptimized");
@@ -646,8 +635,8 @@ describe("Gas optimization", function () {
         const saved = gas1 - gas2;
         const percent = Number(saved * 10000n / gas1) / 100;
 
-        console.log(`counter+1: ${gas1} gas`);
-        console.log(`++counter: ${gas2} gas`);
+        console.log(`With overflow check: ${gas1} gas`);
+        console.log(`Without overflow check: ${gas2} gas`);
         console.log(`Savings: ${saved} gas (${percent.toFixed(2)}%)`);
     });
 });
@@ -655,19 +644,6 @@ describe("Gas optimization", function () {
 
 ### Summary
 
-After completing these labs, you should know how to:
+These labs covered setting up a development environment, writing and compiling contracts, unit testing, deploying locally and to a testnet, interacting with contracts, and comparing gas usage. At each step, verify your results against test assertions, transaction receipts, and values read from the contracts.
 
-1. ✓ Set up Remix and Hardhat development environments
-2. ✓ Write and compile basic contracts
-3. ✓ Write and run unit tests
-4. ✓ Deploy contracts locally and on testnets
-5. ✓ Interact with contracts and listen for events
-6. ✓ Optimize gas usage and analyze performance
-
-**Suggested next steps**:
-- Study advanced Solidity features (inheritance, interfaces, and libraries)
-- Read and analyze contract code from existing projects
-- Participate in a hackathon and build a real-world project
-- Audit code and learn security best practices
-
-As you work through the labs, verify your results against local test assertions, transaction receipts, and values read from the contracts.
+As a next step, study Solidity features such as inheritance, interfaces, and libraries, and read contract code from established projects. Practice auditing code with [Smart Contract Vulnerabilities](../05_crypto/smart_contract_vulns.md) and [Smart Contract Best Practices](../05_crypto/smart_contract_best_practices.md).

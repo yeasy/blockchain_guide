@@ -1,19 +1,23 @@
 ## Overview of Use Cases
 
-Businesses in China and elsewhere are testing where blockchains can improve their operations. A useful starting point is to ask which records several parties need to share and who currently guarantees their accuracy.
+To judge whether blockchain suits a use case, first ask whether the case can take advantage of three features:
 
-When participants cannot agree on a single intermediary, a blockchain can give them a shared, tamper-resistant history of transactions. For example, recording a document’s digest on a blockchain provides evidence that a particular version existed by a given time. Establishing ownership also requires a reliable link between the record, the asset, and its owner.
+* **Shared records**: Independent institutions maintain the same ledger, reducing duplicate checks and reconciliation.
+* **Tamper resistance**: Records are kept in chronological order and can serve as evidence that data or an ownership claim existed at a given time.
+* **Automatic execution**: When conditions can be verified on-chain, smart contracts automatically carry out agreed actions such as transfers.
 
-Smart contracts can make the rules for transferring a registered asset visible to participants and execute those rules automatically. This can make assets easier to trade, particularly when several organizations would otherwise have to reconcile separate records.
+If only one institution writes the data, or if the parties already trust the same administrator, a conventional database is usually simpler and cheaper. Nor can blockchain determine whether data were true before being recorded or deliver assets off-chain.
 
-The choice of network depends on who needs to verify records and who may update them. A consumer application might use a public blockchain or a network maintained by independent operators. A business consortium might restrict access to members, who can then use smart contracts to enforce shared rules and reduce information gaps.
+The type of network also depends on the use case. Applications that serve the public and need to be verifiable by anyone can use a public blockchain. Business between companies usually calls for a consortium blockchain, where only members run nodes and view the data. For a comparison, see “[How Blockchain Designs Have Evolved](../02_overview/classify.md).”
 
-Several industries illustrate these choices.
+This chapter covers the following main areas:
 
-* Financial services. Blockchain could lower transaction costs and reduce the risks of transactions across organizations, among other benefits. Financial applications currently attract the most attention, with many banks and financial trading institutions worldwide leading adoption. Some investment firms also use blockchain to reduce management costs and control risk. Potential problems and risks warrant attention as well. For example, The DAO, a 2016 crowdfunding experiment involving an Ethereum-based decentralized autonomous organization, illustrates the need for caution in both business decisions and operations.
-* Credit reporting and ownership management. Large social platforms and insurance companies have long sought to manage credit information and ownership records digitally. Major technical challenges include insufficient data and analytical capacity, a lack of reliable platforms, and inadequate tools for integrating and managing data. Blockchain is seen as a way to facilitate the exchange and transfer of data securely and reliably. The credit reporting industry has high barriers to entry, and progress requires resources from multiple parties.
-* Resource sharing. Sharing economy companies such as Airbnb are likely to welcome decentralized applications that can lower management costs. The field has a relatively narrow focus but offers considerable room for design choices and has attracted substantial investor interest.
-* Trade management. Blockchain can help automate cumbersome procedures and workflows in international trade, logistics, and supply chains. Blockchain-based trade management solutions can greatly simplify work for all participating companies. Numerous startups have also emerged in areas such as digitizing sales and legal contracts, monitoring and inspecting goods, and processing real-time payments.
-* Internet of Things. The Internet of Things (IoT) is a major area of blockchain adoption. Decentralized physical infrastructure networks (DePIN) such as Helium and IoTeX have already validated a business model that combines blockchain and IoT. They use token incentives to deploy large numbers of IoT devices quickly. The limited computing power and network bandwidth of IoT devices remain technical challenges that require ongoing optimization.
+* **Financial services**: The earliest and most heavily funded trials took place here, in cross-border payments, trade finance, securities settlement, supply chain finance, and other areas. Many projects never got past the proof of concept, while a few, such as stablecoins and deposit tokens, are in use.
+* **Credit reporting, ownership, and provenance**: Blockchain can store authorization records, prove the integrity of documents, and trace goods. Credit reporting is tightly regulated, and the legal force of ownership records still depends on registries.
+* **Resource sharing**: Projects in short-term rentals, energy, and e-commerce tried to bypass intermediary platforms. Most never reached scale.
+* **Logistics and supply chains**: Blockchain can help trading partners share documents and track goods. The hard part is getting competitors to use the same platform.
+* **The Internet of Things**: Blockchain can give large numbers of devices common authorization and payment records. Recent growth has come mainly from decentralized physical infrastructure networks (DePIN). See “[DePIN: Decentralized Physical Infrastructure](../15_frontiers/depin.md).”
+* **Digital art, government, healthcare, and other fields**: These include NFTs, electronic evidence, authorization of medical records, and voting, and their maturity varies widely.
+* **Central bank digital currencies**: These are digital forms of legal tender issued by central banks. They do not necessarily use blockchain.
 
-Each of these industries relies on intermediaries to establish trust. The practical question is which tasks a shared ledger can perform more efficiently and which still require an independent guarantor. As more projects answer that question, new business models may emerge.
+Blockchain is only the underlying technology. Success depends more on whether the business genuinely needs multiple parties to cooperate, whether those parties have reasons to join, and whether the project meets regulatory requirements. “[Lessons from Failed Projects](failure.md)” gives concrete examples.

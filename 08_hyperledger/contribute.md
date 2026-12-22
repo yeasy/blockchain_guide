@@ -1,64 +1,45 @@
 ## 贡献代码
 
-超级账本的各个子项目，都提供了十分丰富的开发和提交代码的指南和文档，一般可以在代码的 `docs` 目录下找到。所有项目都使用 GitHub 来管理代码和进行集成测试。
-
-这里以 Fabric 项目为例讲解代码贡献流程。
+超级账本的各个项目都提供开发和提交代码的指南，一般放在代码仓库的 `docs` 目录或根目录的 `CONTRIBUTING.md` 中。本节以 Fabric 的 main 分支为例说明贡献流程，更多细节见 [Fabric 贡献指南](https://hyperledger-fabric.readthedocs.io/en/latest/CONTRIBUTING.html)。
 
 ### 安装环境
 
-推荐在 Linux（如 Ubuntu 18.04+）或 macOS 环境中开发 Hyperledger 项目代码。
+推荐在 Linux 或 macOS 中开发；Windows 用户可以使用 WSL2 中的 Linux 环境。
 
-不同项目会依赖不同的环境，可以从项目文档中找到。以 Fabric 项目为例，开发者需要安装如下依赖。
+各项目的依赖见其文档。Fabric 开发者需要安装：
 
-* Git：用来从代码仓库获取代码并进行版本管理；
-* Hub：GitHub 官方开发的基于 Git 命令的工具，可以替代 Git 命令，更方便操作 GitHub 仓库；
-* Golang（版本以目标分支 `go.mod` 声明为准）：访问 [go.dev](https://go.dev) 进行安装，现代 Go 使用 Go Modules 管理依赖，无需配置 GOPATH；
-* Docker 24+：用来支持容器环境，macOS 下推荐使用 [Docker Desktop](https://www.docker.com/products/docker-desktop)。
+* Git：获取代码并管理版本；
+* [GitHub CLI](https://cli.github.com/)（`gh`）：在命令行中 fork 仓库和创建合并请求。早期常用的 `hub` 已不再活跃维护；
+* Go：版本以目标分支 `go.mod` 的声明为准，从 [go.dev](https://go.dev) 安装。依赖由 Go Modules 管理，无需配置 GOPATH；
+* Docker：构建镜像和运行部分测试时使用，macOS 下可安装 [Docker Desktop](https://www.docker.com/products/docker-desktop)；
+* Make、C 编译器和 jq：用于编译和测试。
 
-如果是首次使用 Git，可能还会提示配置默认的用户名和 Email 地址等信息。通过如下命令进行简单配置即可：
-
-```bash
-$ git config user.name "Your name"
-$ git config user.email "Your-addr@some-email-server"
-```
-
-安装 hub 工具，方便与 GitHub 的仓库进行交互。
-
-Linux 用户可以直接[下载 `hub`](https://github.com/mislav/hub/releases)。该仓库已迁至 mislav 名下并进入维护状态，新项目建议改用官方的 [GitHub CLI](https://cli.github.com/)。
-
-macOS 下可以通过 homebrew 工具来安装：
+首次使用 Git 时，需要配置提交所用的姓名和邮箱：
 
 ```bash
-$ brew install hub
+$ git config --global user.name "Your name"
+$ git config --global user.email "Your-addr@some-email-server"
 ```
 
 ### 获取代码
 
-如果还没有 Linux Foundation（LF）ID，可以[免费注册 LF ID](https://identity.linuxfoundation.org)。
+注册 GitHub 账号，用 `gh auth login` 登录并按提示配置 SSH 或 HTTPS 凭据。外部贡献者从个人 fork 提交合并请求，无需加入 Hyperledger 的 GitHub 组织。
 
-注册并登录 GitHub 个人账号，添加个人 ssh 公钥，否则每次访问仓库可能需要手动输入用户名和密码。
-
-开启双重验证（Two-factor authentication，2FA）后，在 [Hyperledger 的 GitHub 页面](https://github.com/hyperledger)申请加入社区组织。
-
-如果是首次下载项目，则需要从官方仓库获取源码，然后 fork 到自己的仓库中：
+执行如下命令，把官方仓库 fork 到自己名下，并克隆到本地：
 
 ```sh
-$ hub clone https://github.com/hyperledger/<PROJECT>.git
+$ gh repo fork hyperledger/<PROJECT> --clone
 $ cd <PROJECT>
-$ hub fork --remote-name=origin
-$ git branch main --set-upstream-to origin/main
 ```
 
-此时，项目下会包括两个仓库：
+本地仓库此时有两个远端：
 
-* `origin` 仓库：会指向用户仓库。main 分支会追踪本仓库；
-* `upstream` 仓库：会指向官方仓库，供后续同步更新使用。
+* `origin`：指向自己的 fork，用于推送改动；
+* `upstream`：指向官方仓库，用于同步更新。
 
 ### 编译和测试
 
-大部分编译和安装过程都可以利用 Makefile 来执行，具体以项目代码为准。
-
-以 Fabric 项目为例，包括如下常见操作。
+编译和测试任务都由仓库根目录的 Makefile 定义。以下是 Fabric 的常用目标。
 
 #### 生成命令文档
 
@@ -92,15 +73,13 @@ $ make linter
 $ make native
 ```
 
-会自动生成 orderer、peer、configtxgen、configtxlator、cryptogen、discover、idemixgen 等可执行文件。
+该命令生成 orderer、peer、configtxgen、configtxlator、cryptogen、discover、ledgerutil 和 osnadmin 等可执行文件，位于 `build/bin` 目录。
 
-用户也可以使用对应的可执行文件名称来单独编译。注意 `make peer` 只生成本地可执行文件，若还需要对应的 Docker 镜像，应使用 `make peer-docker`：
+也可以用可执行文件的名称单独编译。`make peer` 只生成本地可执行文件，对应的 Docker 镜像要用 `make peer-docker` 构建：
 
 ```sh
 $ make peer
 ```
-
-*注意：有时会因网络不稳定而报错，可以进行 `make clean` 后再次执行。*
 
 #### 生成 Docker 镜像
 
@@ -112,10 +91,16 @@ $ make docker
 
 #### 执行所有的检查和测试
 
-执行如下命令：
+基础检查包括许可证头、行尾空格、代码规范和命令文档等：
 
 ```sh
-$ make checks
+$ make basic-checks
+```
+
+集成测试耗时较长，需要 Docker 环境，并会先构建所需镜像：
+
+```sh
+$ make integration-test
 ```
 
 #### 执行单元测试
@@ -126,7 +111,7 @@ $ make checks
 $ make unit-test
 ```
 
-如果要运行某个特定单元测试，则可以通过类似如下格式：
+只想运行某个测试时，进入该测试所在的包目录执行：
 
 ```sh
 $ go test -v -run=TestGetFoo
@@ -134,76 +119,76 @@ $ go test -v -run=TestGetFoo
 
 ### 提交代码
 
-可以查看项目的 GitHub Issue，查看有没有未分配（unassigned）的任务，如果对某个任务感兴趣，可以添加自己为任务的 assignee。任何人都可以自行创建新的任务。如果是较大的特性，还需要先撰写 RFC 来描述设计，可参考 [Fabric 的 RFC 提案](https://github.com/hyperledger/fabric-rfcs)。
+先在项目的 GitHub Issues 中查找未分配的任务，留言或在 Discord 中说明意向，由维护者分配；也可以自行创建 Issue。较大的特性要先撰写 RFC 描述设计，可参考 [Fabric 的 RFC 仓库](https://github.com/hyperledger/fabric-rfcs)。
 
-初始创建的任务处于 `TODO` 状态；开始工作后可以标记为 `In Progress` 状态；提交对应补丁后需要更新为 `In Review` 状态；任务完成后更新为 `Done` 状态。
-
-如果希望完成某个任务（如 FAB-XXX），则在 Clone 下来的代码上创建新的分支 FAB-XXX：
+假设要处理编号为 1234 的 Issue，先创建新分支：
 
 ```sh
-$ git checkout -b FAB-XXX
+$ git switch -c issue-1234
 ```
 
-实现任务代码，完成后，执行语法格式检查和测试等，确保所有检查和测试都通过。
-
-提交代码到本地仓库：
+完成代码和相应测试后，运行前述检查和单元测试，全部通过后提交到本地仓库：
 
 ```sh
-$ git commit -a -s
+$ git add <FILES>
+$ git commit -s
 ```
 
-会自动打开一个编辑器窗口，需要填写 commit 信息，格式一般要求如下：
+`-s` 会在提交消息末尾添加 `Signed-off-by` 行，表示贡献者接受[开发者原创声明](https://github.com/hyperledger/fabric/blob/main/docs/source/DCO1.1.txt)（Developer Certificate of Origin，DCO）。Fabric 要求每个提交都带有这一行。
 
-```bash
-[FAB-XXX] Quick brief on the change
+Git 随后打开编辑器，供填写提交消息，例如：
 
-This pathset fixes a duplication msg bug in gossip protocol.
+```text
+Fix duplicate messages in gossip
 
-A more detailed description can be here, with several paragraphs and
-sentences, including issue to fix, why to fix, what is done in the
-patchset and potential remaining issues...
+This change fixes a bug that sends duplicate messages in the
+gossip protocol.
+
+Explain what the problem is, why the change is needed, what it
+does, and any remaining issues.
+
+Resolves #1234
 ```
 
-提交消息中要写清楚所解决的问题、为何进行修改、主要改动内容、遗留问题等，并且首行宽不超过 50 个字符，详情段落行宽不要超过 72 个字符。
+标题不超过 55 个字符，与正文之间空一行。正文说明所解决的问题、修改理由、主要改动和遗留问题。写上 `Resolves #1234`，对应 Issue 会在 PR 合并后自动关闭。
 
-将代码所在的分支推送到 GitHub 上自己的仓库中，例如：
-
-```bash
-$ git push --set-upstream origin FAB-XXX
-```
-
-创建合并请求（Pull Request），例如：
+将分支推送到自己的 fork，再创建合并请求（Pull Request，PR）：
 
 ```bash
-$ hub pull-request [-b upstream:main] [-r <REVIEWERS> ]
+$ git push --set-upstream origin issue-1234
+$ gh pr create --base main
 ```
 
 ### 评审代码
 
-提交成功后，可以打开项目在 GitHub 上的页面，查看自己最新提交的合并请求。新提交的请求会自动触发 CI 的测试任务，测试都通过后可邀请项目的维护者（maintainer）进行评审。为了引起关注，可在对应的 GitHub Issue 中关联该 PR，并在 Hyperledger Discord 对应项目频道内贴出。
+PR 创建后会自动触发 CI 测试，并通知维护者评审。如果长时间没有回应，可以在 PR 中留言，或在 Hyperledger Discord 的对应频道内提醒。
 
-如果评审通过，则会被合并到主分支；否则还需要针对审阅意见进一步的修正。修正过程跟提交代码过程类似，唯一不同是，提交时需要添加 `-a --amend` 参数：
+需要按评审意见修改时，可以修订原提交并更新 PR：
 
 ```sh
-$ git commit -a --amend
+$ git add <FILES>
+$ git commit --amend
+$ git push --force-with-lease
 ```
 
-表示这个提交是对旧提交的一次修订。
+`--force-with-lease` 会在远端分支出现本地未知的新提交时拒绝覆盖。
 
-一般情况下，为了方便评审，尽量保证每个 patchset 完成的改动不要太多（最好不要超过 5 个文件，200 行），并且实现功能要明确，集中在对应 GitHub Issue 定义的范围内。
+每个 PR 只解决一个明确的问题，改动尽量控制在 200～300 行以内。超过 300 行的 PR 很可能被要求拆分。
 
-补丁被接收后可以删除对应的分支：
+PR 合并后，更新本地主分支，并删除不再使用的分支：
 
 ```bash
-$ git fetch upstream main && git rebase FETCH_HEAD
-$ git push -d origin FAB-XXX
-$ git branch -d FAB-XXX
+$ git switch main
+$ git pull --ff-only upstream main
+$ git push origin main
+$ git push -d origin issue-1234
+$ git branch -D issue-1234
 ```
+
+如果 PR 以压缩（squash）方式合并，Git 会认为本地分支尚未合并，此时 `git branch -d` 会拒绝删除，所以这里使用 `-D`。执行前先确认 PR 已合并。
 
 ### 完整流程
 
 ![代码提交流程](_images/patchset-lifecycle.png)
 
-总结一下，完整的流程如上图所示，开发者用 git 进行代码的版本管理，通过 GitHub Pull Request 进行代码的评审合作。
-
-如果需要修复某个提交补丁的问题，则通过 `git commit -a --amend` 进行修复，并作为补丁的新版本再次提交审阅。每次修订后重新推送（`git push -f`）更新对应的 Pull Request 时，应当通过 `git log` 查看，确保提交记录清晰。
+上图概括了从认领任务到合并代码的流程：克隆并 fork 仓库，创建分支并提交改动，发起 PR，再根据评审意见反复修订，直至合并。图中使用的是早期的 `hub` 工具和 `master` 分支，实际操作以本节的 `gh` 命令和 `main` 分支为准。

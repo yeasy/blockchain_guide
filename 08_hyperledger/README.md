@@ -2,8 +2,6 @@
 
 **欲戴王冠，必承其重（Uneasy lies the head that wears a crown）。**
 
-超级账本（Hyperledger）项目是全球最大的开源企业级分布式账本平台。
+超级账本（Hyperledger）是 Linux 基金会 2015 年启动的企业级分布式账本开源协作项目。2024 年 9 月，Linux 基金会正式启动 LF Decentralized Trust（LFDT），原 Hyperledger 项目随之转为 LFDT 项目。Fabric 等项目仍使用 Hyperledger 品牌，治理规则、生命周期和项目目录则由 LFDT 维护。
 
-超级账本起源于 Linux 基金会 2015 年启动的开源协作项目；2024 年 9 月，Linux Foundation Decentralized Trust（LF Decentralized Trust，LFDT）正式启动，Hyperledger Foundation 下的区块链、分布式账本和相关技术转为 LFDT 项目。Hyperledger 品牌仍用于 Fabric 等多个项目，但项目治理、生命周期和项目目录应以 LFDT 官方页面为准。
-
-本章将介绍超级账本项目的发展历史和社区组织，以及旗下的多个顶级开源项目的情况，还将展示开源社区提供的多个高效开发工具。最后介绍如何参与到超级账本项目中，进行代码贡献。想先理解各节点如何协作，可以接着做[第 9 章的 Fabric 网络实验](../09_fabric_deploy/start_docker.md)。
+各项目的现状差别很大：Fabric、Besu 等仍在持续发布，Sawtooth、Composer 等已经归档。本章先介绍超级账本的历史和社区组织，再逐一说明代表项目的定位与现状，最后介绍社区的协作工具，并以 Fabric 为例说明如何贡献代码。想先了解各节点如何协作，可以先做[第 9 章的 Fabric 网络实验](../09_fabric_deploy/start_docker.md)。

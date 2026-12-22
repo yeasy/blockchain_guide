@@ -132,13 +132,13 @@ An NFT’s images, videos, or text often reside off-chain, for example on IPFS. 
 
 #### 3.1 Standard Metadata Format
 
-The optional ERC-721 metadata extension defines a JSON schema. The example includes additional fields that marketplaces commonly use.
+The optional ERC-721 metadata extension defines a JSON schema with three fields: `name`, `description`, and `image`. The `attributes` field in the example is a convention that marketplaces commonly use.
 
 ```json
 {
-  "name": "Bored Ape #1",
-  "description": "A rare digital ape from the Bored Ape Yacht Club collection",
-  "image": "ipfs://QmRZeF3mAL4VY5N8w8Wz8H6k1m2Zx4c7v8b9d0e1f2g3h4i",
+  "name": "Demo Ape #1",
+  "description": "A sample digital collectible",
+  "image": "ipfs://<image-CID>",
   "attributes": [
     {
       "trait_type": "Background",
@@ -194,12 +194,12 @@ The contract’s `tokenURI` should return a content-addressed URI for the metada
 
 #### 4.1 Digital Art and Collectibles
 
-Platforms such as OpenSea and Blur let developers and artists create and trade NFTs without writing code.
+Users trade NFTs on marketplaces such as OpenSea and Blur. OpenSea also lets creators issue NFTs without writing code.
 
 **Characteristics**
-- Highly distinctive traits and varying degrees of rarity
-- Community-driven price discovery
-- Royalty mechanisms that can give artists a share of each resale
+- Works have distinctive traits and varying degrees of rarity.
+- Trading within the community determines prices.
+- Contracts can declare royalties, but whether artists receive a share of each resale depends on the marketplace.
 
 **Code example – An NFT that specifies royalties**
 
@@ -261,8 +261,9 @@ contract GameAsset is ERC1155, Ownable {
         _mint(to, assetId, 1, "");
     }
 
-    function upgradeAsset(uint256 assetId, uint256 increaseStats) public {
-        require(balanceOf(msg.sender, assetId) > 0, "Not owner");
+    // Restricted to the game operator; if holders could call it, they could raise stats at will
+    function upgradeAsset(uint256 assetId, uint256 increaseStats) external onlyOwner {
+        require(assetId > 0 && assetId < nextAssetId, "Unknown asset");
         assetStats[assetId] += increaseStats;
     }
 }
@@ -270,16 +271,15 @@ contract GameAsset is ERC1155, Ownable {
 
 #### 4.3 Identity and Credentials
 
-Examples include verifiable on-chain identities, academic degree certificates, and membership cards.
+Examples include academic degree certificates and membership cards.
 
-**Advantages**
-- Resistance to counterfeiting, backed by the blockchain
-- Verifiability, so anyone can check authenticity
-- Transferability where the rules permit it, as with a transferable membership
+**Characteristics**
+- Anyone can check on-chain which address issued a credential and who holds it. Whether its contents are true still depends on the issuer.
+- Some credentials, such as memberships, can be transferable. Those tied to a person, such as degrees, should not be. [ERC-5192](https://eips.ethereum.org/EIPS/eip-5192) defines soulbound tokens (SBTs) for this purpose.
 
 #### 4.4 Domain Names and Addresses
 
-The Ethereum Name Service (ENS) resolves human-readable names to wallet addresses. The simplified contract below resolves a registered name to the current owner of its token.
+The Ethereum Name Service (ENS) resolves human-readable names to wallet addresses set by the name’s owner. The simplified contract below returns the current holder of the name’s token instead.
 
 ```solidity
 // SPDX-License-Identifier: MIT
@@ -293,7 +293,7 @@ contract SimpleDomainNFT is ERC721, Ownable {
     mapping(string => uint256) public domainToTokenId;
     mapping(uint256 => string) public tokenDomains;
 
-    event DomainRegistered(string indexed domain, address indexed owner);
+    event DomainRegistered(string domain, address indexed owner);
 
     constructor() ERC721("Simple Domain", "SDOM") Ownable(msg.sender) {}
 
@@ -321,7 +321,7 @@ contract SimpleDomainNFT is ERC721, Ownable {
 
 Secondary markets let holders trade NFTs with one another.
 
-**A simple NFT marketplace implementation**
+**A simple NFT marketplace implementation** (royalties and fees omitted)
 
 ```solidity
 // SPDX-License-Identifier: MIT
@@ -402,16 +402,18 @@ contract NFTMarketplace is ReentrancyGuard {
 }
 ```
 
+A listing stays in the contract after the seller transfers the NFT away. If the NFT later returns to the seller and the approval is still valid, anyone can buy it at the old price. A production marketplace should give listings an expiry date and remind sellers to cancel a listing before transferring the token.
+
 ### 6. NFT Risks and Challenges
 
 **Technical risks**
 - Smart contract vulnerabilities can lead to asset theft.
-- Metadata links can break if IPFS nodes or centralized servers shut down.
+- Metadata links can break if IPFS nodes stop pinning the content or centralized servers shut down.
 - NFTs can be lost when transferred across chains through a bridge.
 
 **Market risks**
 - Prices are highly volatile, and speculation is widespread.
-- Wash trading can artificially inflate prices.
+- Wash trading, in which a trader sells to themselves, can inflate volume and prices.
 - Floor prices (the lowest asking prices) can remain depressed for long periods.
 
 **Legal risks**
@@ -421,22 +423,12 @@ contract NFTMarketplace is ReentrancyGuard {
 
 ### 7. Best Practices
 
-1. **Use an audited library that implements the ERC-721 standard**
-   ```solidity
-   // SPDX-License-Identifier: MIT
-   pragma solidity ^0.8.24;
-
-   import {ERC721} from "@openzeppelin/contracts/token/ERC721/ERC721.sol";
-
-   contract MyNFT is ERC721 {
-       constructor() ERC721("MyNFT", "MNFT") {}
-   }
-   ```
+1. **Use an audited library.** Inherit the ERC-721 or ERC-1155 implementation from a library such as OpenZeppelin instead of writing your own.
 
 2. **Keep metadata available.** Use content-addressed URIs and maintain backups by pinning content across multiple nodes or using services such as Filecoin and Arweave. Avoid relying on a single gateway or service.
 
 3. **Support royalties.** Implement ERC-2981 so compatible marketplaces can retrieve royalty information.
 
-4. **Provide an upgrade mechanism.** Use the proxy pattern to address newly discovered security issues.
+4. **Choose an upgrade mechanism with care.** The proxy pattern makes vulnerabilities easier to fix, but whoever holds the upgrade key can also change how the contract behaves. Put that key behind a multisignature wallet or a timelock, and disclose the arrangement to holders.
 
 An NFT application depends on more than the token contract. Metadata storage, marketplace settlement, and the rights attached to the asset all affect what a holder can do.

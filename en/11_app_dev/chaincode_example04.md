@@ -17,4 +17,4 @@
 * `UpdateDiploma` lets a school update a student's credential status.
 * `GetStudentByAddress`, `GetSchoolByAddress`, `GetRecordByID`, `GetBackgroundByID`, and `GetRecords` read state.
 
-A school can enroll a student only once and update credentials only for its own students. It cannot record the same status twice in succession. This example illustrates the business rules. In production, use client identities, certificates, and cryptographic libraries to sign and verify records.
+A school can enroll a student only once and update credentials only for its own students. It cannot record the same status twice in succession. This example illustrates only the business workflow. Its simulated private keys are stored on the ledger, so anyone who can read the ledger can impersonate a school. In a real system, private keys must never be stored on-chain. The client keeps them, and the contract uses `ctx.GetClientIdentity()` to check the certificate identity that submitted the transaction.

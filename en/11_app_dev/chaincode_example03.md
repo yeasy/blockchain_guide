@@ -20,4 +20,9 @@
 * `Transfer` transfers funds between companies.
 * `GetCenterBank`, `GetBankByID`, `GetCompanyByID`, `GetTransactionByID`, `GetBanks`, `GetCompanies`, and `GetTransactions` read state.
 
-The contract stores sequential IDs in ledger state and uses Fabric transaction timestamps to avoid dependence on a peer’s local clock. It checks balances and rejects self-transfers between company accounts. The sum of all available balances at the central bank, commercial banks, and companies remains equal to the total currency issued.
+The contract uses Fabric transaction timestamps because peers with different local clocks would otherwise produce different results. It checks balances and rejects self-transfers between company accounts. The sum of all available balances at the central bank, commercial banks, and companies therefore always equals the total currency issued.
+
+Two issues must be resolved before production use:
+
+* The example does not check the caller’s identity. A production contract should let only the central bank’s identity call `IssueCoin`.
+* Sequential IDs are stored under a single state key. When concurrent transactions read and write that key, only one passes MVCC validation. For higher volumes, use the transaction ID as the key instead.

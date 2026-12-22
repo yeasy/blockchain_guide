@@ -1,15 +1,15 @@
 ## The Chaincode Lifecycle
 
-Fabric 2.0 introduced a chaincode lifecycle that distributes governance across channel members. In Fabric 1.x, instantiation activated chaincode on a channel. Under the new lifecycle, organizations must approve a common definition before it can take effect.
+Fabric 2.0 introduced a new chaincode lifecycle. In Fabric 1.x, anyone who satisfied the instantiation policy could activate chaincode for the whole channel. Under the new lifecycle, enough organizations must approve the same definition before the chaincode takes effect.
 
-Use `peer lifecycle chaincode` to manage chaincode in Fabric 2.5 LTS and Fabric 3.x. The legacy `peer chaincode install/instantiate/upgrade/list` commands are useful for understanding earlier networks and planning migrations. Avoid them on channels with the `V2_0` application capability enabled.
+This section uses `peer lifecycle chaincode` to manage chaincode in Fabric 2.5 LTS and Fabric 3.x. For the legacy commands and their limits, see [Managing Chaincode (Legacy Lifecycle)](chaincode.md).
 
-## Chaincode Lifecycle Overview
+### Chaincode Lifecycle Overview
 
-Deploying chaincode in Fabric 2.5 LTS and Fabric 3.x involves four main steps.
+Deploying chaincode in Fabric 2.5 LTS and Fabric 3.x involves four main steps, as shown in Figure 10-1.
 
 1.  **Package**. Create a `.tar.gz` chaincode package. The package contains either source code and metadata or connection information and metadata for an external chaincode service.
-2.  **Install**. Install the chaincode package on **every** peer that needs to run the chaincode.
+2.  **Install**. Install the chaincode package on every peer that needs to run the chaincode.
 3.  **Approve**. Each organization independently decides whether to approve a specific chaincode definition, including its version, endorsement policy, and other parameters.
 4.  **Commit**. Once enough organizations approve the definition to satisfy the lifecycle endorsement policy (a majority by default), the definition is committed to the channel and takes effect.
 
@@ -25,11 +25,11 @@ flowchart TD
 
 Figure 10-1. Chaincode deployment in Fabric 2.x and later.
 
-## Deploying exp02 on the Test Network
+### Deploying exp02 on the Test Network
 
 First, complete [Starting a Fabric Network with Containers](../09_fabric_deploy/start_docker.md) to join the orderers and peers to `businesschannel` and configure the anchor peers. Run the following commands from the `hyperledger_fabric/v3.1.4` directory in the same sample repository. This lab uses the `exp02` chaincode, with definition version `1.0` and an initial sequence number of `1`.
 
-### 1. Package the Chaincode, Start the Service, and Install the Package
+#### 1. Package the Chaincode, Start the Service, and Install the Package
 
 ```bash
 make -j1 test_cc_install
@@ -40,7 +40,7 @@ The lab runs chaincode as an external service (Chaincode as a Service, or CCAAS)
 
 Both package types follow the same approval and commit process. A source package provides code and metadata to the peer’s builder. An external service package supplies connection details and metadata. The lab builds the service image separately, and peers connect to it over the container network.
 
-### 2. Have Both Organizations Approve the Same Definition
+#### 2. Have Both Organizations Approve the Same Definition
 
 ```bash
 make -j1 test_cc_approveformyorg
@@ -62,7 +62,7 @@ The script runs `peer lifecycle chaincode approveformyorg` separately as an admi
 
 All organizations must approve the same definition parameters. Each organization chooses its own package ID. An organization that approves the definition but does not run the chaincode can omit the local package ID.
 
-### 3. Commit the Definition and Check the Results
+#### 3. Commit the Definition and Check the Results
 
 ```bash
 make -j1 test_cc_commit
@@ -74,7 +74,7 @@ docker exec fabric-cli bash -lc \
 
 The script calls `peer lifecycle chaincode commit` to collect enough organization signatures to satisfy the lifecycle endorsement policy and commit the definition to the channel. The query results should include `exp02`, version `1.0`, and sequence number `1`. Installation affects only the target peer. Committing the definition makes it effective on the channel.
 
-### 4. Initialize the Chaincode, Transfer Funds, and Query Balances
+#### 4. Initialize the Chaincode, Transfer Funds, and Query Balances
 
 ```bash
 make -j1 test_cc_invoke_query
@@ -84,16 +84,18 @@ The chaincode definition in this example requires initialization. On the first i
 
 To run all four steps at once, run `make -j1 cc_test` after creating the channel and configuring the anchor peers. You can then skip the individual commands. The lifecycle exercise assumes an uninitialized test ledger. Rerunning the transfer test on the same ledger will cause the balance assertions to fail. If you need to repeat the exercise, first follow the [lab cleanup instructions](../09_fabric_deploy/start_docker.md) to stop and clean up the current lab environment. Then restart the network and rejoin the channel.
 
-## Upgrading Chaincode
+### Upgrading Chaincode
 
 In Fabric 2.x and 3.x, upgrading chaincode requires updating its definition. The following procedure describes the general process. This lab does not perform an upgrade.
 
-1.  **Package & Install**. Package and install the new version of the code (for example, v1.1). This generates a new package ID.
+1.  **Package & Install**. Package and install the new version of the code (for example, 1.1). This generates a new package ID.
 2.  **Approve**. Organizations approve the new definition. Be sure to **increment the sequence number** (for example, `--sequence 2`), update the version number, and specify the new `package-id`.
 3.  **Commit**. Commit the new definition.
 
+To change only definition parameters such as the endorsement policy, there is no need to repackage or reinstall the chaincode. Approve and commit the definition again with an incremented sequence number.
+
 After the definition takes effect, each peer uses the package its organization associated with the definition during approval. If the new sequence requires initialization, initialize it before invoking other functions.
 
-## Summary
+### Summary
 
-**Decentralized governance** lets channel members agree on the conditions for deploying and upgrading chaincode. Each organization approves the definition independently, and the lifecycle endorsement policy determines when the channel can accept it.
+The new lifecycle divides the decision to deploy chaincode among the organizations on a channel. Installation affects only an organization’s own peers, each organization approves the definition independently, and the commit must satisfy the lifecycle endorsement policy. Upgrades and endorsement policy changes follow the same process.

@@ -1,15 +1,15 @@
 ## 智能合约案例：投票
 
-本节将介绍一个用 Solidity 语言编写的智能合约案例。代码来源于 [Solidity 官方文档](https://docs.soliditylang.org/en/latest/solidity-by-example.html#voting) 中的示例。
+本节介绍一个用 Solidity 编写的投票合约，代码改编自 [Solidity 官方文档](https://docs.soliditylang.org/en/latest/solidity-by-example.html#voting)中的示例。
 
-该智能合约实现了一个自动化的、透明的投票应用。投票发起人可以发起投票，将投票权赋予投票人；投票人可以自己投票，或将自己的票委托给其他投票人；任何人都可以公开查询投票的结果。
+投票发起人创建投票，并把投票权赋予投票人；投票人可以自己投票，也可以把票委托给其他投票人；任何人都可以查询投票结果。
 
 ### 智能合约代码
 
-实现上述功能的合约代码如下所示，并不复杂，语法跟 JavaScript 十分类似。
+合约代码如下，语法与 JavaScript 类似。
 
 ```solidity
-// 教程示例使用宽松 floor；生产代码建议固定到当前稳定版（如 ^0.8.28+）。
+// SPDX-License-Identifier: GPL-3.0
 pragma solidity ^0.8.0;
 
 contract Ballot {
@@ -64,9 +64,12 @@ contract Ballot {
             require(to != msg.sender);
         }
 
+        // Voters cannot delegate to accounts that cannot vote.
+        Voter storage delegate_ = voters[to];
+        require(delegate_.weight >= 1);
+
         sender.voted = true;
         sender.delegate = to;
-        Voter storage delegate_ = voters[to];
         if (delegate_.voted) {
             proposals[delegate_.vote].voteCount += sender.weight;
         } else {
@@ -115,28 +118,28 @@ contract Ballot {
 
 #### 指定版本
 
-在第一行，`pragma` 关键字指定了和该合约兼容的编译器版本。
+`pragma` 关键字指定与该合约兼容的编译器版本。
 
 ```solidity
 pragma solidity ^0.8.0;
 ```
 
-该合约指定，不兼容比 `0.8.0` 更旧的编译器版本，且 `^` 符号表示也不兼容从 `0.9.0` 起的新编译器版本。即兼容版本范围是 `0.8.0 <= version < 0.9.0`。该语法与 npm 的版本描述语法一致。
+`^0.8.0` 表示兼容的版本范围是 `0.8.0 <= version < 0.9.0`，语法与 npm 的版本描述一致。生产代码通常固定到一个具体版本，如 `pragma solidity 0.8.28;`。
 
 #### 结构体类型
 
 Solidity 中的合约（contract）类似面向对象编程语言中的类。每个合约可以包含状态变量、函数、事件、结构体类型和枚举类型等。一个合约也可以继承另一个合约。
 
-在本例命名为 `Ballot` 的合约中，声明了 2 个结构体类型：`Voter` 和 `Proposal`。
+本例的 `Ballot` 合约声明了 2 个结构体类型：`Voter` 和 `Proposal`。
 
 * `struct Voter`：投票人，其属性包括 `uint weight`（该投票人的权重）、`bool voted`（是否已投票）、`address delegate`（如果该投票人将投票委托给他人，则记录受委托人的账户地址）和 `uint vote`（投票做出的选择，即相应提案的索引号）。
 * `struct Proposal`：提案，其属性包括 `bytes32 name`（名称）和 `uint voteCount`（已获得的票数）。
 
-需要注意，`address` 类型记录了一个以太坊账户的地址。`address` 可看作一个数值类型，可以查询余额 `<address>.balance`。注意转账相关的 `transfer`/`send` 只属于 `address payable`，普通 `address` 上没有这两个成员；且官方文档已把 `transfer` 标记为废弃、计划移除，推荐改用 `call{value: ...}("")`（本书 [智能合约最佳实践](../05_crypto/smart_contract_best_practices.md) 中即用此写法）。
+`address` 类型保存 20 字节的以太坊账户地址，可通过 `<address>.balance` 查询以 wei 计的余额。只有 `address payable` 才有转账成员 `transfer` 和 `send`。官方文档已将这两个成员标记为废弃并计划移除，推荐改用 `call{value: ...}("")`，写法见[智能合约最佳实践](../05_crypto/smart_contract_best_practices.md)。
 
 #### 状态变量
 
-合约中的状态变量会长期保存在区块链中。通过调用合约中的函数，这些状态变量可以被读取和改写。
+合约的状态变量长期保存在区块链中，可通过调用合约函数读取和改写。
 
 本例中定义了 3 个状态变量：`chairperson`、`voters`、`proposals`。
 
@@ -144,17 +147,17 @@ Solidity 中的合约（contract）类似面向对象编程语言中的类。每
 * `mapping(address => Voter) public voters`：所有投票人，类型为 `address` 到 `Voter` 的映射。
 * `Proposal[] public proposals`：所有提案，类型为动态大小的 `Proposal` 数组。
 
-3 个状态变量都使用了 `public` 关键字，使得变量可以被外部访问（即通过消息调用）。事实上，编译器会自动为 `public` 的变量创建同名的 getter 函数，供外部直接读取。
+3 个状态变量都使用了 `public` 关键字，编译器会自动为它们创建同名的 getter 函数，供外部直接读取。
 
 状态变量还可设置为 `internal` 或 `private`。`internal` 的状态变量只能被该合约和继承该合约的子合约访问，`private` 的状态变量只能被该合约访问。状态变量默认为 `internal`。
 
-将上述关键状态信息设置为 `public` 能够增加投票的公平性和透明性。
+这些关键字只限制其他合约的访问。链上数据对所有人公开，`private` 变量的内容同样可以从节点读出，不能用来保存机密。
 
 #### 函数
 
-合约中的函数用于处理业务逻辑。自 Solidity 0.5.0 起，函数**必须显式声明可见性**，省略会编译报错（状态变量则不同，默认为 `internal`）。可选值为 `public`（内外皆可调用，是合约的对外接口）、`external`、`internal` 和 `private`。
+合约中的函数用于处理业务逻辑。自 Solidity 0.5.0 起，函数**必须显式声明可见性**，省略会编译报错。可选值为 `public`（内外均可调用）、`external`（供外部调用）、`internal`（仅限本合约及子合约）和 `private`（仅限本合约）。
 
-本例实现了 1 个构造函数和 5 个 `public` 函数（后者是对外接口），功能分别如下。
+本例实现了 1 个构造函数和 5 个 `public` 函数，后者构成合约的对外接口。
 
 ##### 创建投票
 
@@ -168,21 +171,21 @@ Solidity 中的合约（contract）类似面向对象编程语言中的类。每
 
 该函数给 `address voter` 赋予投票权，即将 `voter` 的投票权重设为 1，存入 `voters` 状态变量。
 
-这个函数只有投票发起人 `chairperson` 可以调用。这里用到了 `require((msg.sender == chairperson) && !voters[voter].voted)` 函数。如果 `require` 中表达式结果为 `false`，这次调用会中止，且回滚所有状态和以太币余额的改变到调用前。但已消耗的 Gas 不会返还。
+这个函数只有投票发起人 `chairperson` 可以调用。限制由 `require((msg.sender == chairperson) && !voters[voter].voted)` 实现：如果表达式结果为 `false`，调用会中止，状态和以太币余额恢复到调用前，已消耗的 Gas 不会返还。
 
 ##### 委托投票权
 
 函数 `function delegate(address to)` 把投票委托给其他投票人。
 
-其中，用 `voters[msg.sender]` 获取委托人，即此次调用的发起人。用 `require` 确保发起人没有投过票，且不是委托给自己。由于被委托人也可能已将投票委托出去，所以接下来，用 `while` 循环查找最终的投票代表。找到后，如果投票代表已投票，则将委托人的权重加到所投的提案上；如果投票代表还未投票，则将委托人的权重加到代表的权重上。
+其中，用 `voters[msg.sender]` 获取委托人，即此次调用的发起人。用 `require` 确保发起人有投票权、没有投过票，且不是委托给自己。被委托人也可能已将投票委托出去，因此用 `while` 循环查找最终的投票代表，并检查该代表是否有投票权。缺少这项检查时，票可能委托给无权投票的地址，使其获得投票权。检查通过后，如果投票代表已投票，则将委托人的权重加到所投的提案上；如果投票代表还未投票，则将委托人的权重加到代表的权重上。
 
-该函数使用了 `while` 循环，这里合约编写者需要十分谨慎，防止调用者消耗过多 Gas，甚至出现死循环。
+使用 `while` 循环时应格外谨慎：委托链过长会使 Gas 消耗超过区块上限，调用便无法成功。
 
 ##### 进行投票
 
 函数 `function vote(uint proposal)` 实现投票过程。
 
-其中，用 `voters[msg.sender]` 获取投票人，即此次调用的发起人。接下来检查是否是重复投票，如果不是，进行投票后相关状态变量的更新。
+其中，用 `voters[msg.sender]` 获取投票人，即此次调用的发起人。接下来检查其是否有投票权、是否已投过票，通过后更新相关状态变量。
 
 ##### 查询获胜提案
 
@@ -190,10 +193,10 @@ Solidity 中的合约（contract）类似面向对象编程语言中的类。每
 
 这里，`returns (uint winningProposal_)` 指定了函数的返回值类型，`view` 表示该函数不会改变合约状态变量的值。
 
-函数通过遍历所有提案进行记票，得到获胜提案。
+函数遍历所有提案，返回得票最多的一个；票数相同时返回排在最前的提案。
 
 ##### 查询获胜者名称
 
 函数 `function winnerName() public view returns (bytes32 winnerName_)` 实现返回获胜者的名称。
 
-这里采用内部调用 `winningProposal()` 函数的方式获得获胜提案。如果需要采用外部调用，则需要写为 `this.winningProposal()`。
+它通过内部调用 `winningProposal()` 得到获胜提案。外部调用则写作 `this.winningProposal()`，会产生额外的 Gas 开销。

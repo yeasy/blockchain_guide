@@ -14,4 +14,4 @@ Could civilizations in the “dark forest” of the universe ever break the cycl
 
 These questions share a common concern. How can parties cooperate when they have little reason to trust one another? Blockchains offer a partial answer.
 
-This chapter explains how blockchains work, traces their development, and examines the challenges they face. It closes with a look at future applications and common misconceptions.
+This chapter explains how blockchains work, traces their development, and compares the main types. It then examines the challenges they face, looks at where the technology is heading, and closes with common misconceptions.

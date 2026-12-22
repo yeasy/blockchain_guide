@@ -40,10 +40,9 @@ The corresponding environment variables use the `CORE_` prefix. Common examples 
 CORE_OPERATIONS_LISTENADDRESS=127.0.0.1:9443
 CORE_OPERATIONS_TLS_ENABLED=false
 CORE_METRICS_PROVIDER=prometheus
-CORE_METRICS_STATSD_ADDRESS=127.0.0.1:8125
 ```
 
-The environment variable settings above are suitable only for local debugging. As the official Fabric documentation explains, the operations service does not use the channel MSP for access control. When TLS is disabled, any client that can reach the endpoint can use the API. If a monitoring system needs remote access, bind the service to an address on a restricted private network, enable TLS and client certificate authentication for the operations service, and use a dedicated operations CA.
+The settings above are suitable only for local debugging. When TLS is disabled, any client that can reach the endpoint can use the API. If a monitoring system needs remote access, bind the service to an address on a restricted private network and enable TLS and client certificate authentication. Issue the certificates from a dedicated operations CA, [not from the CA of any organization on a channel](https://hyperledger-fabric.readthedocs.io/en/latest/operations_service.html).
 
 Configure an orderer in the `Operations` and `Metrics` sections of `orderer.yaml`:
 
@@ -67,34 +66,33 @@ The corresponding environment variables use the `ORDERER_` prefix. Common exampl
 ORDERER_OPERATIONS_LISTENADDRESS=127.0.0.1:8443
 ORDERER_OPERATIONS_TLS_ENABLED=false
 ORDERER_METRICS_PROVIDER=prometheus
-ORDERER_METRICS_STATSD_ADDRESS=127.0.0.1:8125
 ```
 
-Do not mix the peer’s `CORE_*` variables with the orderer’s `ORDERER_*` variables. StatsD configuration keys are also case-sensitive and use component-specific prefixes. For example, peers use `CORE_METRICS_STATSD_WRITEINTERVAL`, and orderers use `ORDERER_METRICS_STATSD_WRITEINTERVAL`.
+To use StatsD instead, set the provider to `statsd` and configure the address and write interval. Peers use `CORE_METRICS_STATSD_ADDRESS` and `CORE_METRICS_STATSD_WRITEINTERVAL`, and orderers use `ORDERER_METRICS_STATSD_ADDRESS` and `ORDERER_METRICS_STATSD_WRITEINTERVAL`.
 
 ### Getting and Setting Log Levels
 
 The logging resource is `/logspec`.
 
-Send a GET request to retrieve the log levels as a JSON object. For example, with TLS disabled for the operations service:
+Send a GET request to retrieve the log levels as a JSON object. The following examples run on the node itself with the configuration above, with TLS disabled for the operations service:
 
 ```bash
-$ curl http://orderer:8443/logspec
+$ curl http://127.0.0.1:8443/logspec
 {"spec":"info"}
-$ curl http://peer:9443/logspec
+$ curl http://127.0.0.1:9443/logspec
 {"spec":"info"}
 ```
 
-To change log levels, send a PUT request with the body `{"spec":"[<logger>[,<logger>...]=]<level>[:[<logger>[,<logger>...]=]<level>...]"}`. For example, the following request sets the Gossip module’s log level to DEBUG and keeps the global default at INFO:
+To change log levels, send a PUT request with the body `{"spec":"[<logger>[,<logger>...]=]<level>[:[<logger>[,<logger>...]=]<level>...]"}`. A successful request returns `204 No Content`. For example, the following request sets the Gossip module’s log level to DEBUG and keeps the global default at INFO:
 
 ```bash
 $ curl -X PUT \
   -H 'Content-Type: application/json' \
   -d '{"spec":"gossip=debug:info"}' \
-  http://peer:9443/logspec
+  http://127.0.0.1:9443/logspec
 ```
 
-When TLS is enabled for the operations service, the logging and metrics endpoints require a valid client certificate. If `clientAuthRequired` is `true`, all endpoints require a client certificate.
+When TLS is enabled for the operations service, the logging and metrics endpoints always require a valid client certificate. The `/healthz` and `/version` endpoints require one only if `clientAuthRequired` is `true`.
 
 ### Monitoring System Component Health
 
@@ -103,27 +101,27 @@ The health check resource is `/healthz`.
 Send a GET request to retrieve a JSON object containing health information:
 
 ```bash
-$ curl http://orderer:8443/healthz
+$ curl http://127.0.0.1:8443/healthz
 {"status":"OK","time":"XXXX-YY-ZZT01:02:03.567890Z"}
-$ curl http://peer:9443/healthz
+$ curl http://127.0.0.1:9443/healthz
 {"status":"OK","time":"XXXX-YY-ZZT01:02:03.567890Z"}
 ```
 
-Peer health checks cover configured dependencies such as the Docker chaincode runtime and the CouchDB state database. Both orderers and peers return `200 OK` or `503 Service Unavailable` based on the results of their registered health checks.
+The service returns `200 OK` if all checks pass. Otherwise, it returns `503 Service Unavailable` and names the components that failed. Peers check the Docker chaincode runtime and the CouchDB state database if they are configured.
 
 ### Retrieving System Metrics
 
 The metrics resource is `/metrics`. Fabric exposes Prometheus metrics through the operations service only when `metrics.provider` / `Metrics.Provider` is set to `prometheus`.
 
 ```bash
-$ curl http://orderer:8443/metrics
+$ curl http://127.0.0.1:8443/metrics
 
 # HELP blockcutter_block_fill_duration The time from first transaction enqueuing to the block being cut in seconds.
 # TYPE blockcutter_block_fill_duration histogram
 blockcutter_block_fill_duration_bucket{channel="businesschannel",le="0.005"} 0
 ...
 
-$ curl http://peer:9443/metrics
+$ curl http://127.0.0.1:9443/metrics
 
 # HELP chaincode_launch_duration The time to launch a chaincode.
 # TYPE chaincode_launch_duration histogram
@@ -131,10 +129,10 @@ chaincode_launch_duration_bucket{chaincode="basic",success="true",le="0.005"} 1
 ...
 ```
 
-Orderer metrics cover block fill time, broadcast queues, validation time, the number of blocks sent, Go processes, gRPC requests, system resources, and more. Peer metrics cover chaincode execution, Go processes, gRPC requests, block processing, ledger commits, state database updates, system resources, and more.
+Both orderers and peers report Go runtime, gRPC request, and process resource metrics. Orderers also report block fill time, transaction validation and enqueue time, and the number of blocks sent. Peers also report chaincode execution, block processing, ledger commits, and state database updates.
 
-Fabric supports two metrics collection models. Prometheus uses a pull model and queries `/metrics` directly. StatsD uses a push model in which peers or orderers send metrics to a StatsD service. In production, restrict access to a controlled monitoring network and preferably enable TLS for the operations service with certificates from a dedicated operations CA.
+Prometheus uses a pull model and queries `/metrics` directly. StatsD uses a push model in which peers or orderers send metrics to a StatsD service.
 
-Prometheus displays request latency metrics from the chaincode shim.
+The following graph shows the `chaincode_shim_request_duration_bucket` metric in Prometheus. The vertical axis is a cumulative count of requests. Each line counts the chaincode shim requests whose latency did not exceed a given upper bound.
 
-![Prometheus graph of chaincode shim request latency](_images/prometheus.png)
+![Prometheus graph of cumulative chaincode shim request counts by latency](_images/prometheus.png)

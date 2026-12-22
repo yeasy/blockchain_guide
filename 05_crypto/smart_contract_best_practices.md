@@ -1,59 +1,26 @@
 ## 智能合约安全开发最佳实践
 
-智能合约一旦部署就几乎无法修改，且往往控制着大量资金，因此需要比传统软件更高的安全标准。本节总结了业界公认的最佳实践，帮助开发者在整个生命周期中防止安全事故。
+智能合约部署后难以修改，又往往控制着大量资金，安全要求高于一般软件。本节按设计、编码、测试、审计、部署后五个阶段介绍常用做法。代码示例使用 OpenZeppelin Contracts v5 和 Hardhat 3。
 
 ### 1. 设计阶段最佳实践
 
 #### 1.1 最小化复杂度原则
 
-**核心理念**：代码越简单，越容易被审计和验证，漏洞越少。
+**核心理念**：代码越简单，越容易审计和验证。
 
 **实践建议**：
-- 单一职责：每个合约应该只负责一个核心功能，避免臃肿合约
-- 模块化设计：将复杂逻辑分解为多个独立的小合约
-- 避免过度优化：可读性和安全性比 Gas 优化更重要
+- 单一职责：每个合约只负责一个核心功能
+- 模块化设计：将复杂逻辑拆分为多个独立的小合约
+- 避免过度优化：可读性和安全性优先于 Gas 优化
 
-**示例 - 不好的做法**：
-
-```solidity
-pragma solidity ^0.8.24;
-
-// 一个合约承载了太多职责：转账、质押、治理、预言机等
-contract Monolith {
-    // 数百行代码，混杂各种逻辑
-    function complexFunction() public {
-        // 代码越长，越容易出现漏洞
-    }
-}
-```
-
-**示例 - 好的做法**：
+例如，下面的合约只负责质押记账，奖励、治理等功能由其他合约承担：
 
 ```solidity
-// 分离职责，使用接口定义清晰的边界
 pragma solidity ^0.8.24;
 
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
 import {ReentrancyGuard} from "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
-
-interface IOracle {
-    function getPrice(address token) external view returns (uint256);
-}
-
-contract TransferModule {
-    using SafeERC20 for IERC20;
-
-    IERC20 public immutable token;
-
-    constructor(IERC20 token_) {
-        token = token_;
-    }
-
-    function safeTransfer(address to, uint256 amount) external {
-        token.safeTransfer(to, amount);
-    }
-}
 
 contract StakingModule is ReentrancyGuard {
     using SafeERC20 for IERC20;
@@ -66,94 +33,115 @@ contract StakingModule is ReentrancyGuard {
     }
 
     function stake(uint256 amount) external nonReentrant {
-        require(amount > 0, "Zero amount");       // Checks
-        stakes[msg.sender] += amount;             // Effects
-        token.safeTransferFrom(                   // Interactions
-            msg.sender,
-            address(this),
-            amount
-        );
+        require(amount > 0, "Zero amount");                        // Checks
+        stakes[msg.sender] += amount;                              // Effects
+        token.safeTransferFrom(msg.sender, address(this), amount); // Interactions
+    }
+
+    function unstake(uint256 amount) external nonReentrant {
+        require(amount > 0, "Zero amount");
+        require(stakes[msg.sender] >= amount, "Insufficient stake");
+        stakes[msg.sender] -= amount;
+        token.safeTransfer(msg.sender, amount);
     }
 }
 ```
 
-实际合约中，`unstake`、`claim` 等共享 `stakes` 状态的外部入口也应使用同一套 CEI 和重入保护策略；若代币存在转账税或 rebasing 行为，应改用余额差额记账。
+该合约假定代币按转账金额足额到账。收取转账税的代币应按转账前后的余额差额记账；余额会自动调整（rebasing）的代币应按份额记账，或不予支持。
 
 #### 1.2 状态机设计
 
-**核心理念**：为合约定义明确的状态转换规则，防止非法状态。
+**核心理念**：为合约定义明确的状态转换规则，防止进入非法状态。
 
 ```solidity
-pragma solidity ^0.8.0;
+pragma solidity ^0.8.24;
 
 contract SafeAuction {
-    enum State { Created, Active, Ended, Settled }
-    State public state = State.Created;
-    uint public endTime;
-    mapping(address => uint) public bids;
+    enum State { Created, Active, Settled }
 
-    // 状态修饰符
-    modifier atState(State _state) {
-        require(state == _state, "Invalid state");
+    State public state = State.Created;
+    address public immutable seller;
+    uint256 public endTime;
+    address public highestBidder;
+    uint256 public highestBid;
+    mapping(address => uint256) public refunds;
+
+    constructor() {
+        seller = msg.sender;
+    }
+
+    modifier atState(State expected) {
+        require(state == expected, "Invalid state");
         _;
     }
 
-    function startAuction() public atState(State.Created) {
+    function startAuction() external atState(State.Created) {
+        require(msg.sender == seller, "Not seller");
         state = State.Active;
         endTime = block.timestamp + 7 days;
     }
 
-    function placeBid() public payable atState(State.Active) {
+    function placeBid() external payable atState(State.Active) {
         require(block.timestamp < endTime, "Auction has ended");
-        require(msg.value > 0, "Bid must be positive");
-        bids[msg.sender] += msg.value;
+        require(msg.value > highestBid, "Bid too low");
+        // 只记账，由前一位出价者自行提取，避免其拒绝收款而阻塞拍卖
+        refunds[highestBidder] += highestBid;
+        highestBidder = msg.sender;
+        highestBid = msg.value;
     }
 
-    function endAuction() public atState(State.Active) {
+    function withdrawRefund() external {
+        uint256 amount = refunds[msg.sender];
+        require(amount > 0, "No refund");
+        refunds[msg.sender] = 0;
+        (bool success, ) = msg.sender.call{value: amount}("");
+        require(success, "Refund failed");
+    }
+
+    function settle() external atState(State.Active) {
         require(block.timestamp >= endTime, "Auction not ended");
-        state = State.Ended;
-    }
-
-    function settle() public atState(State.Ended) {
         state = State.Settled;
-        // 清算逻辑
+        (bool success, ) = seller.call{value: highestBid}("");
+        require(success, "Settlement failed");
     }
 }
 ```
 
 #### 1.3 明确定义业务规则和约束
 
-在代码中清晰地记录所有约束条件，这些将成为后续审计的依据。
+在代码中写明所有约束条件，作为后续审计的依据。注释中的每条约束都应有对应的实现。
 
 ```solidity
+pragma solidity ^0.8.24;
+
 /**
- * @title SafeTokenVault
- * @notice 代币保管合约
+ * @title CappedVault
+ * @notice 以太币保管合约
  * @dev 业务约束：
- *  1. 每次提取最多 50% 余额，防止突然大额提取
- *  2. 每个账户每天最多提取一次
- *  3. 紧急情况下（>50% 用户冻结账户），启动冷却期
+ *  1. 每次最多提取账户余额的 50%
+ *  2. 同一账户两次提取至少间隔 1 天
  */
-contract SafeTokenVault {
-    uint public constant MAX_WITHDRAWAL_PERCENT = 50; // 最多提取 50%
-    uint public constant WITHDRAWAL_COOLDOWN = 1 days;
+contract CappedVault {
+    uint256 public constant MAX_WITHDRAWAL_PERCENT = 50;
+    uint256 public constant WITHDRAWAL_COOLDOWN = 1 days;
 
-    mapping(address => uint) public balances;
-    mapping(address => uint) public lastWithdrawal;
-    mapping(address => bool) public frozenAccounts;
+    mapping(address => uint256) public balances;
+    mapping(address => uint256) public lastWithdrawal;
 
-    function balanceOf(address account) public view returns (uint) {
-        return balances[account];
+    function deposit() external payable {
+        balances[msg.sender] += msg.value;
     }
 
-    function withdraw(uint amount) external {
+    function withdraw(uint256 amount) external {
         require(block.timestamp >= lastWithdrawal[msg.sender] + WITHDRAWAL_COOLDOWN,
                 "Too frequent withdrawals");
-        require(amount <= balanceOf(msg.sender) * MAX_WITHDRAWAL_PERCENT / 100,
+        require(amount <= balances[msg.sender] * MAX_WITHDRAWAL_PERCENT / 100,
                 "Exceeds max withdrawal limit");
-        require(!frozenAccounts[msg.sender], "Account frozen");
 
-        // 实现
+        lastWithdrawal[msg.sender] = block.timestamp;
+        balances[msg.sender] -= amount;
+        (bool success, ) = msg.sender.call{value: amount}("");
+        require(success, "Transfer failed");
     }
 }
 ```
@@ -162,70 +150,38 @@ contract SafeTokenVault {
 
 #### 2.1 Checks-Effects-Interactions 模式
 
-这是防止重入攻击的标准模式。
+先检查条件，再更新状态，最后执行外部交互，是防止重入攻击的标准写法，前面几个示例均采用这一顺序。重入的原理及修复前后的代码见[智能合约漏洞](smart_contract_vulns.md)。
+
+#### 2.2 使用重入锁
+
+如果多个函数共享状态，或外部调用难以放到最后，可在 CEI 之外再加重入锁：
 
 ```solidity
-pragma solidity ^0.8.0;
+pragma solidity ^0.8.24;
 
-contract GoodWithdrawal {
-    mapping(address => uint) public balances;
+import {ReentrancyGuard} from "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
 
-    // 不良模式：交互在前，更新在后
-    function badWithdraw(uint amount) external {
-        (bool success, ) = msg.sender.call{value: amount}("");
-        require(success);
-        balances[msg.sender] -= amount;  // 重入时此处未执行
+contract GuardedVault is ReentrancyGuard {
+    mapping(address => uint256) public balances;
+
+    function deposit() external payable nonReentrant {
+        balances[msg.sender] += msg.value;
     }
 
-    // 正确模式：检查 -> 更新 -> 交互
-    function goodWithdraw(uint amount) external {
-        // 1. Checks：验证前置条件
-        require(balances[msg.sender] >= amount, "Insufficient balance");
+    function transfer(address to, uint256 amount) external nonReentrant {
+        balances[msg.sender] -= amount; // 余额不足时因下溢检查而回滚
+        balances[to] += amount;
+    }
 
-        // 2. Effects：修改状态
+    function withdraw(uint256 amount) external nonReentrant {
         balances[msg.sender] -= amount;
-
-        // 3. Interactions：执行外部调用
         (bool success, ) = msg.sender.call{value: amount}("");
         require(success, "Transfer failed");
     }
 }
 ```
 
-#### 2.2 使用重入锁
-
-对于无法完全避免重入的复杂场景，使用重入锁提供保护。
-
-```solidity
-pragma solidity ^0.8.24;
-
-contract WithReentrancyGuard {
-    uint private locked = 1;
-    address public externalContract;
-
-    modifier nonReentrant() {
-        require(locked == 1, "No reentrancy");
-        locked = 2;
-        _;
-        locked = 1;
-    }
-
-    function complexOperation() external nonReentrant {
-        // 即使这里调用不信任的外部合约，也不会重入
-        (bool success, ) = externalContract.call("");
-        require(success, "External call failed");
-    }
-}
-
-// 或使用 OpenZeppelin 的实现
-import {ReentrancyGuard} from "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
-
-contract SafeContract is ReentrancyGuard {
-    function withdraw() public nonReentrant {
-        // 代码
-    }
-}
-```
+重入锁只保护加了修饰符的函数，漏掉 `transfer` 这类共享余额的函数，攻击者仍可能在回调中利用。标记为 `nonReentrant` 的函数之间也不能互相调用。在支持瞬态存储（EIP-1153）的链上，可改用 `ReentrancyGuardTransient`，OpenZeppelin 计划在 v6 中以它取代 `ReentrancyGuard`。
 
 #### 2.3 显式处理低级调用的返回值
 
@@ -235,102 +191,77 @@ pragma solidity ^0.8.24;
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
 
-contract ProperErrorHandling {
+contract PaymentExample {
     using SafeERC20 for IERC20;
 
-    address public token;
-
-    // 不良做法：忽略返回值
-    function bad_transfer() public {
-        address(0x123).call{value: 1 ether}("");  // 失败时无提示
-        // 继续执行下一行，可能导致状态不一致
+    // 不良做法：忽略返回值，转账失败时仍继续执行
+    function payUnchecked(address to) external payable {
+        to.call{value: msg.value}("");
     }
 
-    // 正确做法 1：检查返回值
-    function good_transfer_v1() public {
-        (bool success, ) = address(0x123).call{value: 1 ether}("");
+    // 正确做法：检查返回值
+    function pay(address to) external payable {
+        (bool success, ) = to.call{value: msg.value}("");
         require(success, "Transfer failed");
     }
 
-    // 正确做法 2：使用高级接口
-    function good_transfer_v2() public {
-        require(
-            IERC20(token).transfer(address(0x123), 1 ether),
-            "Transfer failed"
-        );
-    }
-
-    // 正确做法 3：使用 SafeERC20 兼容不返回 bool 的 ERC-20
-    function good_transfer_v3() public {
-        IERC20(token).safeTransfer(address(0x123), 1 ether);
+    // ERC-20 转账使用 SafeERC20，兼容不返回 bool 的代币，失败时回滚
+    function payToken(IERC20 token, address to, uint256 amount) external {
+        token.safeTransferFrom(msg.sender, to, amount);
     }
 }
 ```
 
+调用没有代码的地址时，`call` 也会[返回 true](https://docs.soliditylang.org/en/v0.8.39/control-structures.html)。如果目标应为合约，还需先检查其代码是否存在。
+
 #### 2.4 使用自定义错误表达失败原因
 
-Solidity 0.8.x 中可以用 custom errors 替代长字符串错误。它们更适合 ABI 解码、测试断言和 gas 成本控制。
+Solidity 0.8.4 引入的自定义错误可以携带参数，便于测试断言，部署和回滚时的 [Gas 开销也低于字符串](https://soliditylang.org/blog/2021/04/21/custom-errors/)。以 1.2 节的拍卖合约为例，可将两处 `require` 改写为：
+
+```solidity
+error InvalidState(State expected, State actual);
+error BidTooLow(uint256 highestBid, uint256 bid);
+
+modifier atState(State expected) {
+    if (state != expected) revert InvalidState(expected, state);
+    _;
+}
+
+function placeBid() external payable atState(State.Active) {
+    if (msg.value <= highestBid) revert BidTooLow(highestBid, msg.value);
+    // 其余逻辑不变
+}
+```
+
+测试时断言具体的错误类型和参数：
+
+```typescript
+await auction.startAuction();
+await expect(auction.placeBid({ value: 0 }))
+    .to.be.revertedWithCustomError(auction, "BidTooLow")
+    .withArgs(0, 0);
+```
+
+#### 2.5 正确使用 block.timestamp
+
+时间戳适合表达以小时或天计的期限，如 1.2 节的拍卖截止时间。它可以预测，不能充当随机源，也不宜用于秒级精度的判断。
 
 ```solidity
 pragma solidity ^0.8.24;
 
-contract CheckedAuction {
-    enum State { Created, Active, Ended }
+contract TimestampUsage {
+    uint256 public lastRewardTime = block.timestamp;
 
-    error InvalidState(State expected, State actual);
-    error BidMustBePositive();
-
-    State public state = State.Created;
-
-    modifier atState(State expected) {
-        if (state != expected) {
-            revert InvalidState(expected, state);
-        }
-        _;
+    // 不良做法：结果可以提前算出
+    function drawLottery() external view returns (uint256) {
+        return uint256(keccak256(abi.encode(block.timestamp, msg.sender))) % 100;
     }
 
-    function placeBid() external payable atState(State.Active) {
-        if (msg.value == 0) {
-            revert BidMustBePositive();
-        }
-        // 记录出价
-    }
-}
-```
-
-测试中应断言具体错误，而不是只匹配字符串：
-
-```typescript
-await expect(auction.placeBid({ value: 0 }))
-    .to.be.revertedWithCustomError(auction, "BidMustBePositive");
-```
-
-#### 2.5 避免依赖 block.timestamp 进行关键判断
-
-```solidity
-pragma solidity ^0.8.0;
-
-contract TimeDependenceIssues {
-    uint lastRewardTime;
-
-    function grantReward() private {
-        // 发放奖励的具体实现
-    }
-
-    // 不良做法：仅依赖 block.timestamp
-    function vulnerable_reward() public {
-        if (block.timestamp >= lastRewardTime + 1 days) {
-            grantReward();
-            lastRewardTime = block.timestamp;
-        }
-    }
-
-    // 改进做法：添加额外保护
-    function safe_reward() public {
+    // 合理做法：以天计的间隔，数秒误差不影响结果
+    function grantReward() external {
         require(block.timestamp >= lastRewardTime + 1 days, "Too early");
-        require(block.timestamp - lastRewardTime < 2 days, "Too late");
-        grantReward();
         lastRewardTime = block.timestamp;
+        // 发放奖励
     }
 }
 ```
@@ -352,18 +283,19 @@ contract SimpleAccess is Ownable {
     }
 }
 
-// 复杂场景：使用 AccessControl 支持多角色
+// 复杂场景：使用 AccessControl 划分角色
 contract ComplexAccess is AccessControl {
-    bytes32 public constant ADMIN_ROLE = keccak256("ADMIN_ROLE");
+    bytes32 public constant TREASURER_ROLE = keccak256("TREASURER_ROLE");
     bytes32 public constant MODERATOR_ROLE = keccak256("MODERATOR_ROLE");
 
-    constructor(address admin) {
-        _grantRole(DEFAULT_ADMIN_ROLE, admin);
-        _grantRole(ADMIN_ROLE, admin);
+    constructor(address admin, address treasurer, address moderator) {
+        _grantRole(DEFAULT_ADMIN_ROLE, admin); // 可授予和撤销其他角色
+        _grantRole(TREASURER_ROLE, treasurer);
+        _grantRole(MODERATOR_ROLE, moderator);
     }
 
-    function withdraw() public onlyRole(ADMIN_ROLE) {
-        // 仅管理员可调用
+    function withdraw() public onlyRole(TREASURER_ROLE) {
+        // 仅资金管理员可调用
     }
 
     function moderate() public onlyRole(MODERATOR_ROLE) {
@@ -372,126 +304,97 @@ contract ComplexAccess is AccessControl {
 }
 ```
 
+拥有者和管理员宜由多签合约担任。转移所有权可使用 `Ownable2Step`，新拥有者须主动接受，避免误转到无法操作的地址。
+
 ### 3. 测试阶段最佳实践
 
 #### 3.1 全面的单元测试
+
+测试应覆盖正常流程、状态转换、权限和边界条件。以下测试针对 1.2 节的 `SafeAuction`：
 
 ```typescript
 // test/SafeAuction.test.ts
 import { expect } from "chai";
 import { network } from "hardhat";
 
-const { ethers } = await network.create();
+const { ethers, networkHelpers } = await network.create();
+
+async function deployAuction() {
+    const [, bidder1, bidder2] = await ethers.getSigners();
+    const auction = await ethers.deployContract("SafeAuction");
+    return { auction, bidder1, bidder2 };
+}
+
+async function startAuction() {
+    const context = await deployAuction();
+    await context.auction.startAuction();
+    return context;
+}
 
 describe("SafeAuction", function () {
-    let auction;
-    let owner, bidder1, bidder2;
-
-    beforeEach(async function () {
-        [owner, bidder1, bidder2] = await ethers.getSigners();
-        const Auction = await ethers.getContractFactory("SafeAuction");
-        auction = await Auction.deploy();
-        await auction.waitForDeployment();
+    it("开始前不能出价", async function () {
+        const { auction, bidder1 } = await networkHelpers.loadFixture(deployAuction);
+        await expect(auction.connect(bidder1).placeBid({ value: 1 }))
+            .to.be.revertedWith("Invalid state");
     });
 
-    describe("State transitions", function () {
-        it("Should not allow bidding before auction starts", async function () {
-            await expect(
-                auction.connect(bidder1).placeBid({ value: ethers.parseEther("1") })
-            ).to.be.revertedWith("Invalid state");
-        });
-
-        it("Should transition to Active state", async function () {
-            await auction.startAuction();
-            expect(await auction.state()).to.equal(1); // Active
-        });
+    it("只有卖方可以开始拍卖", async function () {
+        const { auction, bidder1 } = await networkHelpers.loadFixture(deployAuction);
+        await expect(auction.connect(bidder1).startAuction())
+            .to.be.revertedWith("Not seller");
     });
 
-    describe("Bid placement", function () {
-        beforeEach(async function () {
-            await auction.startAuction();
-        });
-
-        it("Should accept valid bids", async function () {
-            const bidAmount = ethers.parseEther("1");
-            await auction.connect(bidder1).placeBid({ value: bidAmount });
-            expect(await auction.bids(bidder1.address)).to.equal(bidAmount);
-        });
-
-        it("Should reject bids after auction ends", async function () {
-            // 快进时间超过拍卖期限
-            await ethers.provider.send("evm_increaseTime", [7 * 24 * 60 * 60 + 1]);
-            await ethers.provider.send("evm_mine");
-
-            await expect(
-                auction.connect(bidder1).placeBid({ value: ethers.parseEther("1") })
-            ).to.be.revertedWith("Auction has ended");
-        });
+    it("拒绝不高于当前最高价的出价", async function () {
+        const { auction, bidder1 } = await networkHelpers.loadFixture(startAuction);
+        await expect(auction.connect(bidder1).placeBid({ value: 0 }))
+            .to.be.revertedWith("Bid too low");
     });
 
-    describe("Attack vectors", function () {
-        it("Should prevent reentrancy in settlement", async function () {
-            // 部署攻击合约并测试
-            const AttackFactory = await ethers.getContractFactory("ReentrancyAttack");
-            const attack = await AttackFactory.deploy(await auction.getAddress());
-            await attack.waitForDeployment();
-            // 测试代码
-        });
+    it("被超过的出价者可以取回资金", async function () {
+        const { auction, bidder1, bidder2 } = await networkHelpers.loadFixture(startAuction);
+        await auction.connect(bidder1).placeBid({ value: 100 });
+        await auction.connect(bidder2).placeBid({ value: 200 });
+        await expect(auction.connect(bidder1).withdrawRefund())
+            .to.changeEtherBalance(ethers, bidder1, 100);
     });
 
-    describe("Edge cases", function () {
-        it("Should handle zero amount bids", async function () {
-            await auction.startAuction();
-            await expect(
-                auction.connect(bidder1).placeBid({ value: 0 })
-            ).to.be.revertedWith("Bid must be positive");
-        });
-
-        it("Should handle uint256 overflow", async function () {
-            // 测试边界值
-            await auction.startAuction();
-            const maxUint = ethers.MaxUint256;
-            // 测试逻辑
-        });
+    it("到期后不能出价，可以结算", async function () {
+        const { auction, bidder1 } = await networkHelpers.loadFixture(startAuction);
+        await networkHelpers.time.increase(7 * 24 * 60 * 60);
+        await expect(auction.connect(bidder1).placeBid({ value: 1 }))
+            .to.be.revertedWith("Auction has ended");
+        await auction.settle();
+        expect(await auction.state()).to.equal(2); // Settled
     });
 });
 ```
 
+重入攻击的测试写法见[智能合约安全审计工具](security_tools.md)。
+
 #### 3.2 覆盖率目标
 
-```bash
-
-# 运行覆盖率检查
-npx hardhat test --coverage
-
-# 输出示例：
-# ¦ contracts/SafeAuction.sol ¦ 96.5 % ¦
-# 目标：>95% 的语句覆盖率，>90% 的分支覆盖率
-```
+`npx hardhat test --coverage` 会在终端输出覆盖率，并在 `coverage` 目录生成 HTML 报告。可要求语句和分支覆盖率均在 90% 以上，但覆盖率只说明代码执行过，不说明断言充分，关键属性仍需模糊测试或不变量测试检验。
 
 ### 4. 审计阶段最佳实践
 
 #### 4.1 内部审计清单
 
 ```markdown
-
-## 智能合约审计清单
-
 ### 安全性检查
 - [ ] 没有重入漏洞（使用 CEI 模式或重入锁）
-- [ ] 整数溢出/下溢已处理（Solidity 0.8.0+ 内置检查；遗留 v4 代码才考虑 SafeMath）
-- [ ] 访问控制正确（所有 public 函数都检查权限）
+- [ ] 算术运算使用 Solidity 0.8.0+ 的内置检查；`unchecked` 块和缩小位宽的类型转换已逐一确认
+- [ ] 每个 public/external 函数允许谁调用均已确认
 - [ ] 外部调用都检查返回值
 - [ ] 没有依赖 tx.origin 进行认证
-- [ ] 没有不安全的随机数生成
-- [ ] 预言机数据已验证（多源、TWAP 等）
+- [ ] 没有用区块变量生成随机数
+- [ ] 预言机数据已验证（多源、TWAP、时效等）
 
 ### 代码质量
 - [ ] 没有未使用的变量或函数
-- [ ] 事件已正确触发（用于链上索引）
-- [ ] 常数已标记为 constant/immutable
-- [ ] 使用了最新的安全库版本
-- [ ] 代码注释清晰，特别是复杂逻辑
+- [ ] 关键操作均触发事件，供链下索引和监控
+- [ ] 常量已标记为 constant/immutable
+- [ ] 编译器和依赖库没有影响本合约的已知漏洞
+- [ ] 复杂逻辑有清晰的注释
 
 ### 功能验证
 - [ ] 所有业务规则已在代码中实现
@@ -502,130 +405,101 @@ npx hardhat test --coverage
 
 #### 4.2 自动化审计
 
-```bash
-
-# 运行 Slither
-slither contracts/SafeAuction.sol
-
-# 运行 Mythril
-myth analyze contracts/SafeAuction.sol
-
-# 运行 Echidna（需要定义属性）
-echidna contracts/SafeAuction.sol --solc-args "--optimize"
-```
+Slither、Mythril、Echidna 等工具的命令和适用范围见[智能合约安全审计工具](security_tools.md)。
 
 ### 5. 部署后最佳实践
 
 #### 5.1 合约验证
 
-```bash
+公开并验证源码，用户才能核对链上字节码与源码是否一致：
 
-# 在区块链浏览器上验证源码
+```bash
+# 需先在 hardhat.config.ts 中配置 mainnet 网络和 Etherscan API 密钥
 npx hardhat verify --network mainnet --constructor-args-path constructor-args.ts 0xContractAddress
 ```
 
 #### 5.2 监控和告警
 
+合约应为关键操作触发事件，例如在 1.2 节的合约中加入：
+
 ```solidity
-pragma solidity ^0.8.0;
+event BidPlaced(address indexed bidder, uint256 amount);
 
-contract MonitorableAuction {
-    address public owner = msg.sender;
-
-    modifier onlyOwner() {
-        require(msg.sender == owner, "Not owner");
-        _;
-    }
-
-    event AuctionStarted(uint startTime, uint endTime);
-    event BidPlaced(address indexed bidder, uint amount);
-    event AuctionEnded(uint finalBid);
-    event UnusualActivity(string reason);
-
-    function startAuction() public onlyOwner {
-        uint endTime = block.timestamp + 7 days;
-        emit AuctionStarted(block.timestamp, endTime);
-    }
-
-    function placeBid() external payable {
-        if (msg.value > 1000 ether) {
-            emit UnusualActivity("Unusually large bid");
-        }
-        emit BidPlaced(msg.sender, msg.value);
-    }
-}
+// 在 placeBid 末尾
+emit BidPlaced(msg.sender, msg.value);
 ```
 
-链下监控示例：
+链下程序读取事件并判断是否异常，阈值可随时调整，不必升级合约：
 
 ```python
-import requests
+import time
 from web3 import Web3
 
-w3 = Web3(Web3.HTTPProvider('http://localhost:8545'))
-contract = w3.eth.contract(address=CONTRACT_ADDRESS, abi=CONTRACT_ABI)
+w3 = Web3(Web3.HTTPProvider("http://localhost:8545"))
+auction = w3.eth.contract(address=CONTRACT_ADDRESS, abi=CONTRACT_ABI)
+THRESHOLD = Web3.to_wei(1000, "ether")
 
-# 监听异常活动事件
-def monitor_events():
+def monitor(from_block):
     while True:
-        logs = w3.eth.get_logs({
-            'address': CONTRACT_ADDRESS,
-            'topics': [w3.keccak(text='UnusualActivity(string)')]
-        })
-        for log in logs:
-            print(f"Alert: Unusual activity detected!")
-            # 发送告警
+        latest = w3.eth.block_number
+        if latest >= from_block:
+            events = auction.events.BidPlaced().get_logs(from_block=from_block, to_block=latest)
+            for event in events:
+                if event["args"]["amount"] > THRESHOLD:
+                    print(f"区块 {event['blockNumber']} 出现大额出价")  # 发送告警
+            from_block = latest + 1
+        time.sleep(12)
 ```
 
 #### 5.3 升级机制
 
+以下 UUPS 示例适用于 OpenZeppelin Contracts 5.5 及以上版本。`_disableInitializers()` 禁止直接初始化实现合约，避免其被他人接管。
+
 ```solidity
 pragma solidity ^0.8.24;
 
-import {Initializable} from "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol";
 import {OwnableUpgradeable} from "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol";
-import {UUPSUpgradeable} from "@openzeppelin/contracts-upgradeable/proxy/utils/UUPSUpgradeable.sol";
+import {Initializable} from "@openzeppelin/contracts/proxy/utils/Initializable.sol";
+import {UUPSUpgradeable} from "@openzeppelin/contracts/proxy/utils/UUPSUpgradeable.sol";
 
 contract UpgradeableAuction is Initializable, OwnableUpgradeable, UUPSUpgradeable {
-    uint256 public version;
+    /// @custom:oz-upgrades-unsafe-allow constructor
+    constructor() {
+        _disableInitializers();
+    }
 
-    function initialize(address initialOwner) public initializer {
+    function initialize(address initialOwner) external initializer {
         __Ownable_init(initialOwner);
-        __UUPSUpgradeable_init();
-        version = 1;
     }
 
-    function _authorizeUpgrade(address newImplementation) internal onlyOwner override {
-        // 升级授权逻辑
-    }
+    // 仅拥有者可以升级
+    function _authorizeUpgrade(address) internal override onlyOwner {}
 }
 ```
+
+部署代理时应在同一笔交易中调用 `initialize`，以免被他人抢先初始化。升级前用 OpenZeppelin Upgrades 插件校验存储布局，升级权限宜由多签和时间锁共同控制。
 
 ### 6. 常见漏洞快速参考表
 
 | 漏洞 | 表现 | 防护措施 | 工具检测 |
 |------|------|--------|---------|
-| 重入 | 余额被重复扣除 | CEI 模式、重入锁 | Slither, Mythril |
-| 整数溢出 | 余额回绕为极大值（或从极大值回绕为 0） | Solidity 0.8.0+ | Slither |
-| 权限缺失 | 任何人可调用关键函数 | onlyOwner, AccessControl | Slither |
-| 外部调用失败忽略 | 状态不一致 | 检查返回值、SafeERC20 | Slither |
-| 时间戳依赖 | 矿工操纵 | 添加时间范围、预言机 | Mythril |
-| 闪电贷相关操纵 | 预言机或流动性被瞬时扭曲 | 多源预言机、TWAP、价格影响限制、熔断 | 属性测试、链上监控 |
-| MEV 抢跑 | 交易被插队 | 批处理、承诺-reveal | 链上分析 |
+| 重入 | 同一笔余额被重复提取 | CEI 模式、重入锁 | Slither、Mythril |
+| 整数溢出 | 余额回绕为极大值或归零 | Solidity 0.8.0+，慎用 `unchecked` | Mythril |
+| 权限缺失 | 任何人可调用关键函数 | `onlyOwner`、`AccessControl` | Slither 可发现部分情形，其余靠人工审查 |
+| 忽略外部调用失败 | 状态不一致 | 检查返回值、SafeERC20 | Slither、Mythril |
+| 时间戳依赖 | 随机结果可预测 | 可验证随机函数，时间条件留出误差 | Slither、Mythril |
+| 闪电贷相关操纵 | 预言机价格或流动性被瞬时扭曲 | 多源预言机、TWAP、价格影响限制、熔断 | 属性测试、链上监控 |
+| 抢先交易 | 交易被插队 | 批量拍卖、承诺-揭示（commit-reveal） | 链上分析 |
 
 ### 7. 资源与工具链
 
-**必读资源**：
-- OpenZeppelin Contracts：经审计的合约库（示例默认按 v5 路径和构造函数书写）
-- Solidity 官方文档：语言规范和安全警告
-- OWASP SCSVS / SCSTG / SCWE：智能合约安全需求、测试指南和弱点枚举
-- EEA EthTrust Security Levels：审计和验收时可使用的安全等级基线
-- SWC Registry：历史漏洞编号参考；不应作为当前唯一基线
+**参考资料**：
+- [OpenZeppelin Contracts](https://docs.openzeppelin.com/contracts/5.x/)：经审计的合约库及文档
+- [Solidity 安全注意事项](https://docs.soliditylang.org/en/latest/security-considerations.html)：官方文档中的安全说明
+- OWASP、EEA 等机构的分类和验收标准：见[智能合约安全审计工具](security_tools.md)
 
-**工具集**：
-- Hardhat：开发和测试框架
-- Truffle：成熟的开发套件（ConsenSys 已于 2023-09 宣布 sunset，存量项目可参考迁移说明，新项目推荐选 Hardhat 或 Foundry）
-- Foundry：高性能的 Rust 实现
-- etherscan API：链上数据获取
-
-这些最佳实践的系统应用，能够从设计、编码、测试、审计到部署，全面保护智能合约的安全性。
+**工具**：
+- Hardhat：JavaScript/TypeScript 开发和测试框架
+- Foundry：用 Rust 编写的开发工具链，支持以 Solidity 编写测试
+- Truffle：[Consensys 于 2023 年 9 月宣布停止维护](https://consensys.com/blog/consensys-announces-the-sunset-of-truffle-and-ganache-and-new-hardhat)，仓库已归档，存量项目应迁移到 Hardhat 或 Foundry
+- Etherscan API：查询链上数据

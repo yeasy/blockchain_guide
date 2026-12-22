@@ -1,6 +1,6 @@
 ## Architecture
 
-*Fabric has retained the core transaction model introduced in 1.x. Later releases refined the components and their implementation. For changes to chaincode lifecycle management in 2.x and 3.x, see [Managing Chaincode](../10_fabric_op/chaincode_v2.md).*
+*Fabric has retained the core transaction model introduced in 1.x. Later releases refined the components and their implementation. For changes to chaincode lifecycle management in 2.x and 3.x, see [The Chaincode Lifecycle](../10_fabric_op/chaincode_v2.md).*
 
 In an **order–execute** architecture, as used by Bitcoin and early Ethereum, validating nodes process transactions in an agreed order. Repeating the computation at each node can limit throughput. The results must also be deterministic. A local clock or an independent random draw could produce different results at different nodes.
 
@@ -31,11 +31,11 @@ Peers maintain the ledger, which consists of a blockchain and a world state data
 
 #### 3. Orderer
 
-Orderers agree on a **transaction order for each channel**. They check submissions, sequence transactions, and package them into blocks. They do not run chaincode or maintain the world state.
+Orderers agree on a **transaction order for each channel**. They check each submitter’s write permission and the message size, sequence transactions, and package them into blocks. They do not run chaincode or maintain the world state.
 
-Authorized peers can retrieve blocks directly through the `Deliver` service. An organization can also designate leader peers to fetch blocks and distribute them internally through gossip.
+By default, authorized peers retrieve blocks directly through the `Deliver` service. An organization can instead designate leader peers to fetch blocks and distribute them internally through gossip.
 
-The ordering service supports pluggable consensus. Raft tolerates crash failures. Fabric v3.0, released in September 2024, added **Byzantine fault-tolerant (BFT) ordering**. A cluster of at least `3f + 1` orderers can tolerate up to `f` Byzantine faults. This option is useful when different organizations operate the orderers.
+The ordering service supports pluggable consensus. Raft is crash fault tolerant (CFT). Fabric v3.0, released in September 2024, added **Byzantine fault-tolerant (BFT) ordering**. A cluster of at least `3f + 1` orderers can tolerate up to `f` Byzantine faults. This option is useful when different organizations operate the orderers.
 
 #### 4. Membership and Access Management (Fabric CA)
 
@@ -66,7 +66,7 @@ The diagram uses the earlier term *submitting peer*. In the Gateway workflow des
 
 #### Phase 3. Validation and Commit
 
-8. **Deliver blocks**. Peers pull new blocks from the ordering service through the Deliver service and begin the commit process. In legacy or specialized configurations, an organization’s leader peers can pull blocks and distribute them to other peers through Gossip. Since Fabric v2.2, the default and recommended approach has favored fewer forwarding hops, and peers more commonly retrieve blocks directly from the ordering service.
+8. **Deliver blocks**. Peers pull new blocks from the ordering service through the Deliver service and begin the commit process. Since Fabric v2.2, every peer does this directly by default. Having leader peers pull blocks and distribute them through gossip is an optional configuration.
 9. **Validate the transactions.** The peer performs two checks for each chaincode transaction.
    - Check that the signatures satisfy the applicable endorsement policies. Peers can verify independent endorsements in parallel.
    - Compare the versions in the read set with the state after all preceding valid transactions, including earlier transactions in the same block. A mismatch indicates that a value changed after simulation. This is the **multiversion concurrency control (MVCC)** check.

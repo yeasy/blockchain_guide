@@ -9,11 +9,11 @@ Four roles support ledger operations in a Fabric network. A single peer can serv
 
 Separating these roles lets consortium members divide operational responsibilities among organizations.
 
-Each channel has its own ledger, isolating the transactions of its members from those on other channels. A network can host multiple application channels. Earlier networks also used a system channel to manage the ordering service and consortium membership. Fabric 2.3 introduced the Channel Participation API for managing application channels, and Fabric 3.x removed the system channel.
+Each channel has its own ledger, isolating the transactions of its members from those on other channels. A network can host multiple application channels. Earlier networks also used a system channel to manage the ordering service and consortium membership. Since Fabric 2.3, the recommended way to create and manage application channels is the Channel Participation API, and Fabric 3.x no longer supports the system channel.
 
 Once a Fabric network is running, most management tasks fall into two categories:
 
 * Channel operations include creating and joining channels, querying channel information, and updating channel configurations.
 * Chaincode operations follow the chaincode lifecycle. Package and install the chaincode, approve and commit its definition, then invoke and query the chaincode.
 
-Fabric also provides event notifications and service discovery.
+This chapter also covers event notifications, service discovery, the operations service, upgrades, and SDKs.

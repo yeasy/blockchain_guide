@@ -1,47 +1,37 @@
 ## Companies and Organizations
 
-Entries appear in no particular order. Most of the information comes from the internet, and its accuracy is not guaranteed. Please get in touch with any corrections.
+This directory is for reference only, and entries appear in no particular order. Organizations change what they do, so check their official websites for current information. Please get in touch with any corrections.
 
 ### International
 
 #### Companies
 
-* [IBM](https://www.ibm.com): An early contributor of enterprise blockchain code to Hyperledger. IBM also participated in blockchain projects with several banks and enterprises. The original support program for IBM Blockchain Platform has ended.
-* [DTCC](https://www.dtcc.com/): Participated in enterprise blockchain collaborations, including Hyperledger.
-* [Circle](https://www.circle.com/): A stablecoin and blockchain payments infrastructure company. Its core products include digital dollar services such as USDC. Circle’s first-quarter 2026 announcement reported $77 billion in USDC in circulation at quarter-end and $21.5 trillion in on-chain transaction volume for Q1'26.
-* [ConsenSys](https://consensys.io/): A blockchain startup working to develop blockchain platform technology and application infrastructure. It has received funding from several investors.
+* [IBM](https://www.ibm.com): A founding member of Hyperledger. IBM contributed the initial Fabric code together with Digital Asset and has taken part in blockchain projects with a number of banks and enterprises.
+* [DTCC](https://www.dtcc.com/): The Depository Trust and Clearing Corporation, a founding member of Hyperledger. In October 2026, it [launched a tokenization service for securities](https://www.dtcc.com/press-releases/2026/dtcc-tokenization-service-goes-live) that connects to the Canton Network and to its own private Besu network.
+* [Circle](https://www.circle.com/): A stablecoin and blockchain payments company that issues the U.S. dollar stablecoin USDC.
+* [Consensys](https://consensys.com/): Founded in 2014 by Ethereum co-founder Joseph Lubin. It develops the MetaMask wallet and the Ethereum clients Besu and Teku, among other products. In September 2026, it announced plans to split off MetaMask as a separate company.
+* [R3](https://r3.com/get-corda/): Founded in 2014. In September 2015, it launched a blockchain consortium of major banks. Its main product is Corda, a distributed ledger platform for regulated financial markets.
 
 #### Organizations
 
-* [R3 / Corda](https://r3.com/get-corda/): R3 was founded in 2014 and launched its banking consortium, R3 CEV, in September 2015. Its main product today is Corda, a distributed ledger platform for regulated digital markets. Early news about the R3 CEV consortium and Hyperledger should be read as historical background.
-* [Hyperledger Community](https://www.lfdecentralizedtrust.org/projects): Founded in December 2015 and now part of the Linux Foundation Decentralized Trust ecosystem. It focuses on distributed ledgers, identity, interoperability, and related infrastructure projects for enterprises and the public sector.
+* [Hyperledger Community](https://www.lfdecentralizedtrust.org/projects): Founded in December 2015 and part of LF Decentralized Trust since 2024. It maintains open-source projects for enterprise distributed ledgers, digital identity, and interoperability.
 * [Ethereum Community](https://ethereum.org): An open community centered on the Ethereum blockchain platform.
-* [DAO](https://ethereum.org/dao/): Decentralized Autonomous Organization. A member-owned organization whose members coordinate through on-chain rules and governance processes. “The DAO” was an early Ethereum crowdfunding project. That single historical case should not be confused with the general definition of a DAO.
 
 ### China
 
-#### Academia
-
-* Tsinghua University
-* Chinese Academy of Sciences
-* Shanghai Jiao Tong University
-
 #### Companies
 
-* [China Telecom](https://www.chinatelecom.com.cn/): Researches blockchain technologies, including decentralized sharing economy platforms.
-* [VNET](https://www.vnet.com/): Invested in blockchain technology teams and led the formation of the Zhongguancun Blockchain Industry Alliance.
-* [China UnionPay](https://cn.unionpay.com/): Follows blockchain technology developments and has explored introducing a blockchain-based rewards points system for banks.
-* Nenglian: An early startup focused on blockchain applications for energy products. Its original public website is no longer reliably accessible. It is best cited as a historical example rather than an active project.
-* [Hundsun Technologies](https://www.hundsun.com/): Led the formation of the Financial Blockchain Cooperation Alliance in 2016, aiming to use blockchain technology to offer simpler products to the financial industry.
-* [Bubi](https://bubi.cn): A technology startup focused primarily on digital asset management and related blockchain platforms and products.
-* [Neo (formerly Antshares)](https://neo.org/about): The project began in 2014 and was renamed Neo in 2017. It supports digital asset management through smart contracts.
-* [HTX (formerly Huobi)](https://www.htx.com/): Huobi announced its rebranding as HTX in 2023. A 2021 notice from the People’s Bank of China and other authorities explicitly set out regulatory restrictions on virtual currency businesses in mainland China. Overseas exchanges that provide services to mainland residents are also engaging in illegal financial activity under the notice.
-* BeLink: Focuses on rewards points systems for the insurance industry. Its main product is Shubei Wallet.
-* BitSe: Its main product, VeChain, focuses on product authentication and tracking, as well as digital rights management.
-* [Wanxiang Group](https://www.wxblockchain.com/): Has invested in several blockchain startups and works to advance the industry.
+* [China Telecom](https://www.chinatelecom.com.cn/): Worked with Conflux to launch a blockchain SIM card in 2023.
+* [VNET](https://www.vnet.com/): A data center operator that led the launch of the Zhongguancun Blockchain Industry Alliance in 2016.
+* [China UnionPay](https://cn.unionpay.com/): Worked with IBM in 2016 to demonstrate a blockchain-based prototype for exchanging rewards points between banks.
+* [Bubi Technologies](https://bubi.cn): Offers a blockchain platform developed in-house. Its business includes data exchange and digital finance for industry.
+* [Neo (formerly Antshares)](https://neo.org/about): A public blockchain project that began in 2014 and was renamed Neo in 2017. It supports digital asset management through smart contracts.
+* [VeChain](https://vechain.org/): A public blockchain project that began in 2015 as part of BitSE. Its early uses were mainly product authentication and tracking.
+* [Wanxiang Blockchain](https://www.wxblockchain.com/): Wanxiang Holdings set up Wanxiang Blockchain Labs in 2015 and Shanghai Wanxiang Blockchain Inc. in 2017 to develop and apply blockchain technology.
+* [HTX (formerly Huobi)](https://www.htx.com/): A crypto asset exchange founded in 2013 and renamed HTX in 2023. Under a [notice](https://www.pbc.gov.cn/tiaofasi/144941/3581332/2026020619591971323/index.html) issued in February 2026 by the People’s Bank of China and seven other agencies, business activities related to virtual currencies are illegal financial activities, and overseas entities may not illegally provide such services to parties in mainland China.
 
 #### Organizations
 
-* Zhongguancun Blockchain Industry Alliance: Founded in Beijing on February 3, 2016. VNET launched the alliance with universities including Tsinghua University and Beijing University of Posts and Telecommunications, the China Institute of Communications, telecom industry participants including China Unicom Research Institute, and companies including Unitalen and Bubi Network.
-* ChinaLedger: Founded in Shanghai in April 2016. Members include China Securities Internet System Co., Ltd., the Beijing Smart Card Technology Research Institute of China Banknote Credit Card Industry Development Co., Ltd., Wanxiang Blockchain Labs, Zhejiang Equity Exchange, Shenzhen CMB Qianhai Financial Assets Exchange, Xiamen International Financial Assets Exchange, Dalian Feichuang Information Technology Co., Ltd., Allinpay Network Services Co., Ltd., Shanghai Juzhen Financial Information Services Co., Ltd., Shenzhen Hande Maker Financial Investment Co., Ltd., and LeEco Finance.
-* Financial Blockchain Cooperation Alliance (FISCO): Founded in Shenzhen on May 31, 2016. Its 25 companies and institutions include Ping An Bank, Hundsun Technologies, JD Finance, Tencent’s WeBank, Huawei, China Southern Asset Management, Guosen Securities, Essence Securities, China Merchants Securities, and Bosera Asset Management.
+* Zhongguancun Blockchain Industry Alliance: Founded in Beijing in February 2016. VNET launched it with Tsinghua University, Beijing University of Posts and Telecommunications, the China Institute of Communications, China Unicom Research Institute, and others.
+* ChinaLedger: Founded in April 2016. Members include China Securities Internet System Co., Ltd., Wanxiang Blockchain Labs, and Zhejiang Equity Exchange.
+* [FISCO](https://www.fisco.com.cn/): Originally the Financial Blockchain Cooperation Alliance, founded in Shenzhen in May 2016 by more than 20 organizations, including WeBank, Tencent, and Shenzhen Securities Communication. In 2019, it registered as the Shenzhen Financial Blockchain Development Promotion Association. It released the consortium blockchain platform FISCO BCOS as open source.

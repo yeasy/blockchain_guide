@@ -2,103 +2,104 @@
 
 ### General Terms
 
-* Blockchain: A data structure and set of techniques that use cryptography to enable trustworthy information storage and processing.
-* Byzantine Failure: A system failure that goes beyond message delays or delivery failures. Examples include message tampering and nodes that violate the protocol. Such failures can cause targeted damage to the system.
+* Blockchain: A data structure that uses cryptography to make records trustworthy and hard to alter, and the distributed ledger technology built on it.
+* Byzantine Failure: A failure in which nodes behave arbitrarily, for example by altering messages, violating the protocol, or sending conflicting information to different nodes. It goes beyond crashes and delayed or lost messages.
 * CDN: Content Delivery Network. A network of cache servers deployed in advance at multiple geographic locations. It automatically serves requests from nearby cache servers to speed up content delivery.
 * Consensus: Agreement among multiple participants in a distributed system on a particular piece of information, most often the order in which events occurred.
 * Decentralization: An arrangement that requires no independent third party to act as a central authority. Sometimes also called polycentricity.
 * Distributed: Implemented across multiple nodes. Typically, multiple entities work together under some form of organization to present a unified service to users.
 * Distributed Ledger: A decentralized or multicenter recordkeeping platform maintained jointly by multiple parties.
 * DLT: Distributed Ledger Technology. The technologies used to implement distributed ledgers, including blockchain and permission management.
-* DTCC: Depository Trust and Clearing Corporation. The world’s largest provider of back-office services for financial transactions.
+* DTCC: Depository Trust and Clearing Corporation. It provides clearing, settlement, custody, and other post-trade services for the U.S. securities market.
 * Fintech: Financial Technology. Information technology used in finance.
 * Gossip: A protocol for synchronizing data among nodes in a P2P network, for example by forwarding data to randomly selected neighbors.
-* LDAP: Lightweight Directory Access Protocol. A distributed database protocol designed for queries and searches. It generally offers excellent read performance but often has poor write performance.
-* Market Depth: A measure of how well a market absorbs large trades while keeping exchange rates stable. In a deep securities market, for example, large trades cause little price movement.
+* LDAP: Lightweight Directory Access Protocol. A protocol for accessing directory services, which are often used to manage information about users and organizations in one place. Directory services are usually optimized for queries and suit data that is read far more often than it is written.
+* Market Depth: A measure of how well a market can absorb large trades without large price movements.
 * MTBF: Mean Time Between Failures. The expected time a system can operate without a failure.
 * MTTR: Mean Time to Repair. The expected time it takes to restore normal system operation after a failure.
-* MVCC: Multi-Version Concurrency Control. A database technique that uses versions to process concurrent updates optimistically. The database rejects an update if the data version at the time of processing differs from the version specified in the request. A successful update increments the data version.
+* MVCC: Multi-Version Concurrency Control. The database keeps multiple versions of its data so that reads and writes do not block each other. Fabric borrows the idea of checking versions. When it commits a transaction, it marks the transaction invalid if the versions in the read set do not match the current state.
 * Non-validating Peer: A historical term from Fabric 0.6. A non-validating peer did not maintain the ledger. It acted solely as a transaction proxy, handling client requests, performing basic validity checks, and forwarding transactions to validating peers. The current architecture no longer uses this role.
 * P2P: A peer-to-peer communications network in which all nodes have equal standing and no central control mechanism exists.
-* SLA/SLI/SLO: Service Level Agreement, Service Level Indicator, and Service Level Objective. These describe the service availability promised to users, the metric used to measure service performance, and its target value, respectively.
+* SLA/SLI/SLO: Service Level Agreement, Service Level Indicator, and Service Level Objective. These are, respectively, the level of service promised to users, a metric used to measure it, and the target value for that metric.
 * SWIFT: Society for Worldwide Interbank Financial Telecommunication. It operates a global financial messaging network serving banks and financial institutions.
-* Turing-complete: Capable of simulating a Turing machine, the precursor to the modern general-purpose computer. All Turing-complete machines are equivalent in terms of computability.
+* Turing-complete: Capable of simulating a Turing machine, the theoretical model of the modern general-purpose computer. All Turing-complete machines are equivalent in terms of computability.
 * Validating Peer: A historical term from Fabric 0.6. A validating peer was a core node that maintained the ledger, participated in consensus, and validated and executed transactions. Roles such as endorser and committer have replaced it in the current architecture.
 
 ### Cryptography and Security
 
 * ASN.1: Abstract Syntax Notation One. A set of standards for describing how to represent, encode, transmit, and decode data. It is widely used in computing, communications, and security.
-* CA: Certification Authority. The central authority in a PKI, responsible for creating and issuing certificates.
-* CBDC: Central Bank Digital Currency. A digital currency issued by a central bank and usually tied to an existing fiat currency system.
+* CA: Certification Authority. The central authority in a PKI, responsible for issuing and revoking certificates.
+* CBDC: Central Bank Digital Currency. Fiat currency issued by a central bank in digital form.
 * CRL: Certificate Revocation List. A list of revoked certificates.
-* CSR: Certificate Signing Request. A request sent to a CA service to obtain a signed certificate. It includes information such as the common name, names, hosts, private key generation algorithm and key size, CA configuration, and serial number.
-* DER: Distinguished Encoding Rules. A binary encoding format defined in ASN.1 that can store certificates or keys.
-* Genesis Block: The first block in a blockchain. Usually used for initialization, it contains no user transactions but typically includes a coinbase or configuration transaction. For example, Bitcoin’s genesis block includes 50 BTC and a headline from The Times.
+* CSR: Certificate Signing Request. A request sent to a CA to obtain a certificate. It contains the applicant’s name, public key, and optional attributes, and is signed with the corresponding private key.
+* DER: Distinguished Encoding Rules. A set of binary encoding rules for ASN.1 that can be used to store certificates or keys.
+* Genesis Block: The first block in a blockchain, used for initialization. It usually contains no user transactions but includes a coinbase or configuration transaction. For example, the coinbase transaction in Bitcoin’s genesis block contains a headline from The Times.
 * Hash: An algorithm that maps a binary value of arbitrary length to a shorter, fixed-length binary value.
-* IES: Integrated Encryption Scheme. A hybrid encryption scheme designed to withstand chosen-plaintext attacks, in which an attacker can obtain the ciphertext corresponding to any chosen plaintext. Implementations include DLIES, based on discrete logarithms, and ECIES, based on elliptic curves.
-* Nonce: A cryptographic term for a temporary value, usually a random string.
-* OCSP: Online Certificate Status Protocol. A protocol for querying an online service to check a certificate’s status, such as whether it has been revoked. Defined in RFC 2560.
-* PEM: Privacy Enhanced Mail. An encoding format for storing certificates and keys, defined in RFCs 1421–1424.
-* PKCS: Public-Key Cryptography Standards. A series of specifications developed by RSA Laboratories for implementing security using the RSA algorithm and related cryptographic techniques. The specifications are numbered PKCS #1 through PKCS #15. The earliest versions appeared in 1991. Each specification has since evolved independently, and other organizations now maintain some of them. For example, PKCS #1 remains at version 2.2, released in 2012, while OASIS has released version 3.2 of PKCS #11, the cryptographic token interface, since taking over its maintenance.
-* PKI: Public Key Infrastructure. A security infrastructure based on public key cryptography.
-* SM: ShangMi. China’s national commercial cryptography algorithms. Since 2010, China’s State Cryptography Administration has issued a series of related standards and specifications. The main ones are SM2 (a public key cryptography standard based on elliptic curves), SM3 (a hash algorithm standard), SM4 (a symmetric cryptography standard based on a block cipher), and SM9 (an identity-based digital certificate system). On October 30, 2017, the 55th meeting of the ISO/IEC information security subcommittee (SC27) formally accepted the SM2 and SM9 digital signature algorithms as international standards.
+* IES: Integrated Encryption Scheme. A hybrid encryption scheme that withstands chosen-plaintext and chosen-ciphertext attacks. Common variants are DLIES, based on discrete logarithms, and ECIES, based on elliptic curves.
+* Nonce: A number used only once, either to prevent replay or to keep results from repeating. It can be a random number or a counter. In a Bitcoin block header, it is the field that miners vary. In an Ethereum account, it is a count of transactions.
+* OCSP: Online Certificate Status Protocol. A protocol for checking a certificate’s status online, such as whether it has been revoked. Defined in RFC 6960.
+* PEM: Privacy Enhanced Mail. A text encoding format for storing certificates and keys. It originated in the secure email standards of RFCs 1421–1424, and RFC 7468 describes the format in use today.
+* PKCS: Public-Key Cryptography Standards. A series of specifications that RSA Laboratories began developing in 1991, numbered PKCS #1 through PKCS #15. Each has since evolved independently, and other organizations now maintain some of them. For example, OASIS maintains PKCS #11, the cryptographic token interface.
+* PKI: Public Key Infrastructure. A system that uses digital certificates to manage public keys and the identities of their owners.
+* SM: ShangMi. A family of commercial cryptography algorithms published by China’s State Cryptography Administration. The main ones are SM2 (elliptic curve public key cryptography), SM3 (a hash algorithm), SM4 (a symmetric block cipher), and SM9 (identity-based cryptography). The SM2 and SM9 digital signature algorithms are part of the international standard ISO/IEC 14888-3:2018.
 * ZKP: Zero-Knowledge Proof. A way to prove a statement without revealing unrelated information.
 
 ### Bitcoin and Ethereum Terms
 
-* Account Abstraction: The use of standards such as ERC-4337 to let smart contracts serve as user accounts, enabling features such as social recovery and gas sponsorship.
-* Bitcoin: A blockchain-based digital currency technology first proposed and implemented by Satoshi Nakamoto.
+* Account Abstraction: Lets contract code define how a user account validates and executes transactions, enabling features such as social recovery and gas sponsorship. Related Ethereum standards include ERC-4337 and EIP-7702.
+* Bitcoin: The first blockchain-based digital currency, proposed and implemented by Satoshi Nakamoto.
 * BLS: Boneh-Lynn-Shacham signatures. A cryptographic scheme that supports signature aggregation and is widely used for validator signatures in PoS consensus.
-* DAO: Decentralized Autonomous Organization. A loosely organized, self-governing group whose members coordinate through smart contracts on a blockchain.
-* DApp: Decentralized Application. A smart contract deployed on a blockchain.
+* DAO: Decentralized Autonomous Organization. An organization whose members use smart contracts and tokens to make decisions and manage shared resources.
+* DApp: Decentralized Application. An application whose core logic is implemented by smart contracts on a blockchain.
 * DeFi: Decentralized Finance. Permissionless financial applications built with smart contracts.
 * DePIN: Decentralized Physical Infrastructure Network. A network that uses token incentives to build and maintain physical infrastructure in the real world.
-* EIP-4844 (Proto-Danksharding): An Ethereum proposal that introduced the blob data type in the Dencun upgrade, substantially reducing Layer 2 transaction costs.
+* EIP-4844 (Proto-Danksharding): An Ethereum proposal activated in the Dencun upgrade. It added a transaction type that carries blob data, substantially reducing the cost of publishing Layer 2 data.
 * Flash Loan: An instant, uncollateralized DeFi loan that must be taken out and repaid within the same transaction.
+* Front-running: Seeing a pending transaction and getting one’s own transaction executed first, typically by paying a higher fee, to profit from it.
 * Layer 2: A scaling protocol built on top of Layer 1 (the main chain) to increase transaction speed and reduce costs. Rollups are one example.
-* Lightning Network: A technology that increases transaction throughput through off-chain micropayment channels.
-* MEV: Maximal Extractable Value. The additional profit validators can earn by reordering transactions.
+* Lightning Network: A technology that increases Bitcoin transaction throughput through off-chain micropayment channels.
+* MEV: Maximal Extractable Value. The additional profit that block builders, validators, or searchers can earn by inserting, excluding, or reordering transactions.
 * Miner: A person or organization that participates in mining.
-* Mining: A brute-force search for a string that, when combined with a set of transaction data, produces a hash that meets specific criteria, such as starting with a certain number of zeros. Whoever finds the string can announce the discovery of a new block and receive a digital currency reward from the system.
-* Mining Machine: Equipment designed specifically for mining digital currencies. Implementations include software, GPUs, FPGAs, and dedicated chips.
-* Mining Pool: An arrangement in which miners combine their computing power and share the digital currency they earn.
-* NFT: Non-Fungible Token. A token that represents ownership of a unique digital asset.
+* Mining: Trying different nonces until the hash of the block header meets a specific condition, such as falling below a target value. The first miner to succeed can publish the new block and receive the block reward and transaction fees.
+* Mining Machine: Computing equipment used for mining. It has evolved from CPUs through GPUs and FPGAs to dedicated chips (ASICs).
+* Mining Pool: An arrangement in which miners combine their computing power and share the proceeds according to their contributions.
+* NFT: Non-Fungible Token. A token that identifies and records a unique digital asset. Holding one on-chain does not by itself confer copyright in the work.
 * PoS: Proof of Stake. Validators participate in block production, attestation, or voting according to their stake and the protocol’s rules. PoS dispenses with the computational mining required by PoW.
-* PoW: Proof of Work. Solving a SHA256 hash puzzle at a specified difficulty.
-* Rollup: A Layer 2 solution that executes and compresses large batches of transactions off-chain, then submits them to the main chain for verification.
-* RWA: Real-World Assets. Tokenization represents traditional financial assets such as bonds and real estate on a blockchain.
-* SBT: Soulbound Token. A nontransferable NFT that represents identity, credentials, or similar attributes.
-* Smart Contract: An agreement with predefined terms that runs on a blockchain.
-* Sybil Attack: An attack in which a small number of nodes use fabricated or stolen identities to impersonate many nodes and disrupt a distributed system.
+* PoW: Proof of Work. A mechanism that requires participants to complete a computation of a certain difficulty before they can propose a block, such as the SHA-256 hash puzzle used by Bitcoin.
+* Rollup: A Layer 2 solution that executes batches of transactions off-chain, then submits compressed transaction data and the results to the main chain.
+* RWA: Real-World Assets, such as bonds and real estate. The term often refers to tokenizing these assets so they can be issued and traded on a blockchain.
+* SBT: Soulbound Token. A nontransferable token that represents identity, credentials, or similar attributes.
+* Smart Contract: A program deployed on a blockchain that runs automatically according to predefined conditions.
+* Sybil Attack: An attack in which someone creates many fake identities so that a few nodes pass for a large number of nodes, disrupting a distributed system.
 * TVL: Total Value Locked. A measure of the value of assets locked in a DeFi protocol.
-* VRF: Verifiable Random Function. A cryptographic tool that generates verifiable pseudorandom output.
+* VRF: Verifiable Random Function. Its output is pseudorandom and comes with a proof that others can verify.
 * Web3: A blockchain-based vision for the next generation of the internet that emphasizes user ownership of data and assets.
 * ZKML: Zero-Knowledge Machine Learning. The use of ZKPs to verify that a machine learning model performed inference correctly.
 
 ### Hyperledger Terms
 
-* Anchor: A peer that an organization makes visible to other organizations to help peers across organizations communicate over the gossip network.
-* Auditability: The ability to audit and inspect on-chain transactions with the appropriate permissions and authorization.
-* Block: A batch of confirmed transaction data ready to be added to the blockchain through consensus.
+* Anchor Peer: A peer that an organization makes visible to other organizations so that their peers can discover its members and communicate over gossip.
+* Auditability: The ability of authorized parties to audit and inspect on-chain transactions.
+* Block: A batch of ordered transactions, together with metadata such as the hash of the preceding block.
 * Blockchain: A linked list of blocks. Except for the genesis block, each block’s header contains a hash of the preceding block’s contents.
-* Bootstrap: A newly started peer can connect to a list of bootstrap peers to discover other peers on the network. Bootstrap peers must belong to the same organization.
-* Chaincode: Application code that runs on a blockchain. It extends the concept of smart contracts and supports languages and runtimes such as Go and Node.js. Most chaincode implementations are Turing-complete.
+* Bootstrap Peer: A peer that another peer contacts first when it starts, to learn about the rest of the network. The two must belong to the same organization.
+* Chaincode: On-chain application code in Fabric, corresponding to the concept of a smart contract. Supported languages and runtimes include Go, Java, and Node.js.
 * Channel: A mechanism for private isolation within a Fabric network. Only peers that join a channel can see its chaincode and transactions. A peer can join multiple channels and maintain a separate ledger for each.
-* Commitment: The process by which a committing peer validates ordered transactions, records the transaction data in a block, and updates the world state.
-* Committer: A peer role responsible for validating transactions after an orderer puts them in sequence. Checks cover endorsement policies, read/write set versions, and MVCC, among other things. The committer commits valid transactions to the ledger and updates the world state. It neither reexecutes chaincode nor selects transactions to execute after ordering.
+* Commitment: The process by which a committing peer validates ordered transactions, writes the block to the ledger, and updates the world state.
+* Committer: A peer role that checks ordered transactions against the endorsement policy and the versions in their read sets, writes the block to the ledger, and updates the world state with the valid transactions. It does not execute the chaincode again.
 * Confidentiality: Only parties to a transaction can see its contents. Others need authorization to view them.
-* Consenter Set: Under Raft consensus, a designated group of orderers can maintain each channel. These orderers form the channel’s consenter set. The system channel’s consenter set includes all orderers.
-* Endorsement: Under the endorsement policy specified when chaincode is deployed, the relevant peers simulate and check a transaction proposal to decide whether to endorse it. Once the proposal receives enough endorsements, the client can construct a formal transaction for the next stage of consensus.
-* Endorser: A peer role responsible for checking whether a transaction is valid and deciding whether to endorse and sign it.
+* Consenter Set: The set of ordering nodes that take part in consensus for a channel, as specified in the channel configuration.
+* Endorsement: The process in which endorsing peers simulate a transaction proposal and sign the results. The client can assemble a transaction and submit it for ordering only after it has collected signatures that satisfy the endorsement policy.
+* Endorser: A peer role that checks and simulates transaction proposals and signs the results.
 * Invoke: A transaction type that calls a chaincode method. It generally specifies the method and its arguments.
 * Ledger: The blockchain, which contains all transaction information, together with the current world state.
-* Member: The identity of a specific entity with its own root certificate on the network. Every node and application must belong to a member. A member can have multiple peers on the same channel. One serves as the leader, interacting with orderers on the member’s behalf and distributing ordered blocks to the member’s other peers.
-* MSP (Member Service Provider): An abstract component that implements membership services such as identity verification and certificate management. It supports pluggable implementations of different types of membership services.
-* Orderer: A consensus service role that establishes a globally agreed-upon order for the transactions it receives. Also called an Ordering Service Node (OSN).
+* Member: An entity on the network with its own root certificate, usually an organization. Every node and application must belong to a member. A member can have multiple peers on the same channel. It can also designate one or more of them as leader peers, which get blocks from the orderers and distribute them to its other peers.
+* MSP (Membership Service Provider): An abstraction of membership services such as identity verification and certificate management. It supports pluggable implementations.
+* Orderer: A node that puts the transactions it receives into a global order and packages them into blocks. Also called an Ordering Service Node (OSN).
 * Permissioned Ledger: A ledger whose network requires authorization for every node. Unauthorized nodes cannot join.
 * Privacy: Parties can conceal their identities in a transaction. Without special permissions, other members can verify the transaction but cannot learn the parties’ identities.
-* Private Data: Data whose plaintext is visible only to a subset of member organizations on a channel. This keeps transaction data from being disclosed to unrelated organizations or orderers.
-* System Chain: A chain of configuration blocks that record changes to the network configuration. It can generally serve as a consortium agreement among network members. Fabric 3.0 removed the system channel mechanism. The Channel Participation API now manages application channels.
-* Transaction: An operation that calls a function on the ledger or deploys or updates chaincode. Chaincode implements the function being called.
+* Private Data: Data whose plaintext is visible only to some of the organizations on a channel. It is not disclosed to other organizations or to orderers.
+* System Chain: A chain of configuration blocks, maintained by the system channel, that records the consortium members and network configuration. Fabric 3.0 removed the system channel. The Channel Participation API now manages application channels.
+* Transaction: An operation that calls a chaincode method or that deploys or updates chaincode.
 * Transactor: The client that initiates a transaction.
-* World State: The latest global state of the ledger. Fabric uses it to store the most recent state resulting from past transactions. It can use a key-value or document database for storage.
+* World State: The latest value of each key in the ledger, produced by executing past transactions in order. It can be stored in a key-value or document database.

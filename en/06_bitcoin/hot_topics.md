@@ -2,10 +2,10 @@
 
 ### Design Trade-Offs
 
-Bitcoin aims to support a secure, open, distributed digital currency system. Many aspects of the protocol reflect trade-offs made in pursuit of that goal.
+Many aspects of the Bitcoin protocol reflect trade-offs.
 
-* Block capacity: Larger blocks can increase transaction throughput, but they also raise bandwidth, verification, and storage costs for nodes, increasing the risk of centralization. Since SegWit, Bitcoin's consensus rules have imposed a block weight limit of 4,000,000 weight units in place of a simple 1 MB limit.
-* Block interval: Shorter block intervals can reduce transaction confirmation times, but they may also lead to more forks and lower network availability.
+* Block capacity: Larger blocks can increase transaction throughput, but they also raise bandwidth, verification, and storage costs for nodes, increasing the risk of centralization.
+* Block interval: Shorter block intervals can reduce transaction confirmation times, but they may also lead to more forks.
 * Scripting capabilities: A more powerful scripting instruction set offers greater flexibility but also introduces more security risks.
 
 ### Forks
@@ -19,9 +19,9 @@ Soft forks ease coordination, but a change that permits previously invalid block
 
 ### Transaction Malleability
 
-Transaction malleability is a design flaw in Bitcoin. It means that a transaction ID can change even after the sender has signed the transaction.
+Transaction malleability is a flaw in Bitcoin's original design. A transaction ID (txid) can change even after the sender has signed the transaction.
 
-Here is an example of a Bitcoin transaction.
+Here is a legacy (non-SegWit) transaction.
 
 ```json
 {
@@ -54,38 +54,40 @@ Here is an example of a Bitcoin transaction.
 }
 ```
 
-In a legacy non-SegWit transaction, the sender's signature appears in the scriptSig field of a transaction input (vin). It is part of the serialized transaction data to which the txid commits. The transaction ID (txid) is a hash of the serialized transaction data. This creates a problem. An attacker, particularly a signer, can alter scriptSig to change the txid while keeping the transaction valid. For example, negating the S value in an ECDSA signature leaves the signature valid, and the transaction can still propagate. SegWit excludes signatures and other witness data from the txid commitment, resolving the main form of third-party transaction malleability.
+The txid of a legacy transaction is a hash of all its serialized data, including the scriptSig field in each input (vin). A signature cannot cover the scriptSig that contains it. Changing scriptSig can therefore change the txid while the transaction remains valid. For example, replacing the S value of an ECDSA signature with N − S, where N is the order of the curve, leaves the signature valid. Since version 0.11.1 in 2015, Bitcoin Core has declined to relay transactions with high S values, but this is relay policy and not a consensus rule. A signer can also sign again and obtain a different txid.
 
-A malleability attack can change the transaction ID but leaves the transaction's inputs and outputs unchanged, so an attacker cannot directly steal bitcoin this way. This helps explain why the issue persisted on the Bitcoin network for so long. SegWit activation in 2017 finally addressed the main form of third-party malleability.
+A malleability attack cannot change which outputs a transaction spends or where the money goes, so an attacker cannot directly steal bitcoin this way. Before confirmation, however, a copy with a different txid can mislead the parties about the transaction's status. A later transaction may also refer to an unconfirmed transaction by its txid, as presigned refund transactions do. If the txid changes, the later transaction becomes invalid. The Lightning Network and similar designs depend on presigned transactions of this kind.
 
-Malleability attacks can still cause problems. For example, broadcasting a transaction with a modified ID before the original transaction is confirmed can mislead the parties involved about its status or even enable a denial-of-service attack. In a multisignature transaction, one signer can change the transaction ID, potentially putting other signers' assets at risk. Malleability also complicates the implementation of Bitcoin scaling solutions such as the Lightning Network.
+SegWit excludes signatures and other witness data from the txid, which resolved the main form of third-party malleability. The fix applies only to transactions that spend SegWit outputs. Transactions that spend legacy outputs can still be affected.
 
 ### Scaling and Upgrades
 
-The Bitcoin community has long debated how to scale the network. It ultimately chose to upgrade the technology rather than simply increase block capacity.
+The Bitcoin community has long debated how to scale the network. It ultimately chose technical upgrades over a direct increase in block size.
 
 #### Segregated Witness (SegWit)
 
-Segregated Witness (SegWit) activated as a soft fork in August 2017. It separated witness data from the legacy transaction serialization, resolving the main form of third-party transaction malleability. It also introduced block weight, increasing the amount of data a block can hold. Actual capacity depends on the proportion of legacy data to witness data in the block. SegWit also paved the way for off-chain solutions such as the Lightning Network.
+Segregated Witness (SegWit) is a soft fork that activated at block 481,824 on August 24, 2017. It separated witness data from the legacy transaction serialization and replaced the 1 MB limit with block weight, increasing the amount of data a block can hold. Actual capacity depends on the proportion of legacy data to witness data. SegWit also paved the way for off-chain solutions such as the Lightning Network.
 
 #### The Taproot Upgrade
 
-In November 2021, the Bitcoin network underwent its largest upgrade since SegWit. Taproot introduced **Schnorr signatures** and **Merkelized Abstract Syntax Trees (MAST)**.
-*   **Schnorr signatures** allow multiple signatures to be aggregated into one, improving privacy and efficiency.
-*   **MAST** allows complex smart contracts to reveal only the executed branch on-chain, substantially reducing data requirements and improving privacy.
+Taproot, also a soft fork, activated at block 709,632 on November 14, 2021. It introduced **Schnorr signatures** and **Merkelized Abstract Syntax Trees (MAST)**.
 
-### Ecosystem Developments: Inscriptions and Runes
+* **Schnorr signatures** let several parties aggregate their public keys and jointly produce one signature. On-chain, it looks the same as an individual's signature, which saves space and improves privacy.
+* **MAST** arranges spending conditions in a Merkle tree. The spender reveals only the branch used.
 
-Bitcoin has long been viewed as “digital gold” and has lacked an application ecosystem comparable to Ethereum's. New protocols that use features introduced by **Taproot** have spurred activity on the Bitcoin network.
+### Inscriptions and Runes
 
-*   **Ordinals (Inscriptions)**: In early 2023, Casey Rodarmor proposed ordinal theory, which assigns a number to each satoshi, the smallest unit of bitcoin. Inscribing data on individual satoshis made it possible to issue NFTs on the Bitcoin blockchain. This drew considerable attention and controversy.
-*   **Runes**: The earlier BRC-20 protocol caused substantial growth in the UTXO set. Runes, a more efficient native fungible token protocol, launched in 2024 to address that problem and expand Bitcoin's asset issuance capabilities.
+After Taproot activated, new protocols appeared for issuing assets on the Bitcoin blockchain.
 
-These developments have expanded Bitcoin's uses beyond storing value to include hosting data and supporting applications. They have also substantially increased miners' fee revenue, strengthening network security after halvings.
+* **Ordinals and inscriptions**: In 2022, Casey Rodarmor proposed ordinal theory, which assigns a number to each satoshi. Inscriptions, launched in January 2023, store data in the witness of a Taproot script and associate it with a particular satoshi. They can be used to issue NFTs.
+* **Runes**: Rodarmor argued that the BRC-20 protocol, which appeared in 2023, caused UTXOs to proliferate. He [designed Runes](https://rodarmor.com/blog/runes/), a fungible token protocol that stores its messages in OP_RETURN outputs. Runes launched with the fourth halving on April 20, 2024.
 
-### Regulatory Acceptance: The ETF Era
+These protocols drove up transaction fees for short periods. On the day Runes launched, fees across the network totaled about 1,258 BTC, more than that day's block subsidies. Activity has since subsided. In 2026, fees have made up less than 1% of miners' revenue.
 
-As blockchain technology has matured, mainstream financial markets have begun to accept Bitcoin.
+The community also disagrees over whether to restrict data that is unrelated to payments. Bitcoin Core 30.0, released in October 2025, raised the default `-datacarriersize` from 83 to 100,000, which effectively removed the relay size limit on OP_RETURN data. Opponents proposed [BIP 110](https://github.com/bitcoin/bips/blob/master/bip-0110.mediawiki), a temporary soft fork that would limit the data in transactions. Its mandatory signaling period began on August 8, 2026, with little support from miners. Nodes enforcing the new rules split onto a separate chain, which soon stopped producing blocks, and the proposal was closed.
 
-*   **Spot ETPs/ETFs**: In January 2024, the U.S. Securities and Exchange Commission (SEC) approved the listing and trading of shares in several spot bitcoin exchange-traded products (ETPs). The regulatory decision concerned changes to exchange rules and the framework for product disclosures. It did not constitute SEC approval or endorsement of bitcoin itself. Investors still need to consider the risks of bitcoin and related products.
-*   **Regulatory tracking**: Although Bitcoin addresses are anonymous, regulators can effectively trace illicit funds by combining **on-chain analysis** with know-your-customer (KYC) information from regulated exchanges. Bitcoin no longer offers complete anonymity.
+### Spot ETPs and Regulation
+
+In January 2024, the U.S. Securities and Exchange Commission (SEC) approved the listing and trading of shares in several spot bitcoin exchange-traded products (ETPs). The decision approved changes to exchange rules. It was not an endorsement of bitcoin itself.
+
+Bitcoin addresses are pseudonymous, not anonymous. Regulators can trace illicit funds by combining **on-chain analysis** with know-your-customer (KYC) information from exchanges.

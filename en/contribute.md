@@ -1,13 +1,11 @@
 ## Contributing
 
-[Contributors](https://github.com/yeasy/blockchain_guide/graphs/contributors)
+The manuscript is hosted on [GitHub](https://github.com/yeasy/blockchain_guide), and contributions are welcome. See the [list of contributors](https://github.com/yeasy/blockchain_guide/graphs/contributors).
 
-Blockchain technology and the projects that use it change rapidly. Contributions to the [open-source manuscript](https://github.com/yeasy/blockchain_guide) are welcome.
-
-Fork the repository on GitHub. The example below uses `docker_user/blockchain_guide`. Clone your fork and set the name and email address to use for your commits.
+Fork the repository on GitHub. The example below uses `your_name/blockchain_guide`. Clone your fork and set the name and email address to use for your commits.
 
 ```sh
-$ git clone git@github.com:docker_user/blockchain_guide.git
+$ git clone git@github.com:your_name/blockchain_guide.git
 $ cd blockchain_guide
 $ git config user.name "yourname"
 $ git config user.email "your email"

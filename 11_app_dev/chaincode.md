@@ -1,20 +1,18 @@
 ## 链码概念与结构
 
-超级账本 Fabric 中的链码（Chaincode）负责响应应用程序提交的交易请求，执行合约逻辑，并与账本状态交互。
+超级账本 Fabric 中的链码（Chaincode）响应应用程序的交易请求，执行合约逻辑并访问账本状态。
 
-链码执行过程中可以创建状态并写入账本。状态绑定到链码命名空间，默认仅由该链码访问；在合适的权限和业务设计下，链码也可以调用其他链码。Fabric 2.x 支持内置链码运行时，也支持外部链码服务模式。
-
-Fabric 支持多种链码开发语言，包括 Go、JavaScript/TypeScript、Java 等。Go 新项目优先使用 Contract API。
+链码读取自身命名空间中的状态，并提出修改；交易经过背书、排序和验证后，修改才会写入账本。在权限允许时，链码也可以调用其他链码。从 Fabric 2.0 起，链码既可以由 Peer 构建和启动，也可以作为外部服务独立运行。
 
 ### 推荐：Contract API
 
-Contract API 用普通 Go 方法描述交易函数，框架负责参数映射、返回值序列化、错误处理和交易上下文注入。当前示例使用 v2 模块：
+Contract API 用普通 Go 方法描述交易函数，框架负责参数映射、返回值序列化、错误处理和交易上下文注入。本章示例使用 v2 模块：
 
 ```go
-require github.com/hyperledger/fabric-contract-api-go/v2 v2.2.2
+require github.com/hyperledger/fabric-contract-api-go/v2 v2.2.4
 ```
 
-最小结构如下。
+下面的合约可以初始化、读取和写入键值对。
 
 ```go
 package main
@@ -62,7 +60,7 @@ func main() {
 
 ### 可选：底层 shim API
 
-需要直接控制 Fabric 响应对象时，可以使用 shim API。当前 Go v2 包路径如下：
+需要直接控制 Fabric 响应对象时，可以使用 shim API。Go v2 包路径如下：
 
 ```go
 import (
@@ -80,4 +78,4 @@ type Chaincode interface {
 }
 ```
 
-Fabric v1 早期示例中的独立 `Query` 回调已经不是当前链码接口的一部分。读取类交易也通过 `Invoke` 路径进入链码，再由函数名路由到只读逻辑；客户端侧则通常用 Gateway 的 evaluate 类调用表达“只读查询”。
+读取和写入都经由 `Invoke` 进入链码，再根据函数名分派。Fabric v0.6 的接口中还有独立的 `Query` 方法，从 v1.0 起已移除。只读查询通常由客户端通过 Gateway 的 evaluate 类调用发起。

@@ -4,64 +4,54 @@ Message authentication codes and digital signatures use keyed authentication alg
 
 ### Message Authentication Codes
 
-A message authentication code (MAC) uses a shared key to generate an authentication value that protects message integrity and authenticates the source. The most common construction is HMAC (RFC 2104), which uses a cryptographic hash function. Others include CMAC/GMAC, which use block ciphers, and constructions based on Poly1305. Not all MACs are hash-based. A MAC is not a symmetric encryption algorithm and provides no confidentiality.
+A message authentication code (MAC) uses a shared key to generate an authentication value. It protects message integrity and authenticates the source but provides no confidentiality. The most common construction is HMAC (RFC 2104), which uses a cryptographic hash function. Others include CMAC and GMAC, which use block ciphers, and constructions based on Poly1305.
 
-The basic HMAC process combines a message with a previously shared symmetric key and applies a hash algorithm to produce an HMAC value. The holder of this value can use it to demonstrate possession of the symmetric key to the other party and establish that the message was not altered in transit.
+An HMAC algorithm takes three parameters, K, H, and M. K is the previously shared symmetric key, H is the agreed-upon hash algorithm (such as SHA-256), and M is the message. A correct HMAC value shows that the other party holds K and that the message was not altered.
 
-A typical HMAC generation algorithm takes three parameters, K, H, and M. K is the previously shared symmetric key, H is the agreed-upon hash algorithm (such as SHA-256), and M is the message to transmit. All three are necessary to produce the correct HMAC value.
-
-A MAC can serve as a simple way to verify identity. Suppose Alice and Bob have agreed on K and H in advance. To determine whether she is communicating with Bob, Alice can send him a message M. Bob computes the HMAC of M and returns it to Alice. Alice can check the HMAC value to verify that the other party is indeed Bob.
+A MAC can serve as a simple way to verify identity. Suppose Alice and Bob have agreed on K and H in advance. To check that she is communicating with Bob, Alice can send him a random message M. Bob computes the HMAC of M and returns it, and Alice verifies the value. Alice must generate a new M each time. Otherwise, an attacker could replay an earlier response.
 
 *Note: This example assumes a secure channel and does not account for man-in-the-middle attacks.*
 
-The main drawbacks of MACs are the need to share a key in advance and the inability to trace a message to its actual source when several parties may hold the key or the key may have been exposed. Asymmetric digital signatures can effectively solve this problem.
+MACs require a key shared in advance. Anyone who holds the key can produce the same value, so a MAC cannot prove to a third party who sent a message. Asymmetric digital signatures solve this problem.
 
 ### Digital Signatures
 
-Just as a handwritten signature on a paper contract confirms its contents and establishes the signer's identity, a digital signature can establish both the integrity of digital content and its origin, providing nonrepudiation.
+Just as a handwritten signature on a paper contract confirms its contents and establishes the signer's identity, a digital signature can establish both the integrity of digital content and its origin. The signer cannot easily deny having signed, a property called nonrepudiation.
 
-Consider a typical scenario. Alice sends Bob a file containing some information over a communication channel. How can Bob tell whether the file he received is the original version Alice sent? Alice can first compute a digest of the file's contents, then use her private key and a signature algorithm to generate a signature. She sends Bob both the file and the signature. Bob uses Alice's public key and the verification procedure of the same signature algorithm to verify the signature against the contents of the file he received. If verification succeeds, the holder of Alice's private key signed the file, and its contents have not changed. Signing and verification do not generally amount to “encrypting with a private key and decrypting with a public key.” Signature algorithms such as ECDSA and EdDSA have no decryption step at all.
+Suppose Alice sends Bob a file. How can Bob tell whether the file he received is the original version? Alice can first compute a digest of the file's contents, then use her private key to generate a signature. She sends Bob both the file and the signature. Bob verifies the signature using Alice's public key and the file he received. If verification succeeds, the holder of Alice's private key signed the file, and its contents have not changed. Signing and verification do not amount to “encrypting with a private key and decrypting with a public key.” Signature algorithms such as ECDSA and EdDSA have no decryption step at all.
 
-Not every asymmetric encryption algorithm can directly implement digital signatures. In practice, use standardized digital signature algorithms with secure parameters. Common choices today include RSA-PSS, ECDSA (Elliptic Curve Digital Signature Algorithm), and EdDSA. NIST FIPS 186-5 retains traditional DSA only for verifying existing signatures and no longer recommends it for generating new ones.
+In practice, use standardized digital signature algorithms with secure parameters. Common choices include RSA-PSS, ECDSA (Elliptic Curve Digital Signature Algorithm), and EdDSA. [NIST FIPS 186-5](https://csrc.nist.gov/pubs/fips/186-5/final) no longer approves traditional DSA for generating signatures and allows it only for verifying existing ones.
 
-Specialized digital signature schemes have emerged to meet security requirements beyond those of ordinary digital signatures. They include blind signatures, multisignatures, group signatures, and ring signatures.
+Specialized schemes meet security requirements beyond those of ordinary digital signatures. They include blind signatures, multisignatures, group signatures, and ring signatures.
 
 #### Blind Signatures
 
-David Chaum [introduced](http://www.hit.bme.hu/~buttyan/courses/BMEVIHIM219/2009/Chaum.BlindSigForPayment.1982.PDF) blind signatures at CRYPTO '82 in 1982 in his paper “Blind Signatures for Untraceable Payments.” The conference proceedings appeared in 1983. A blind signature allows a signer to sign a message without seeing its original contents.
+David Chaum [introduced](http://www.hit.bme.hu/~buttyan/courses/BMEVIHIM219/2009/Chaum.BlindSigForPayment.1982.PDF) blind signatures at CRYPTO '82. A blind signature allows a signer to sign a message without seeing its original contents.
 
-Blind signatures protect the signed content by concealing it from the signer. They can also provide unlinkability, preventing the signer from matching the message presented for signing to the resulting signature. RSA blind signatures are a common implementation.
+Blind signatures conceal the content from the signer and can also provide unlinkability. A signer who later sees a signature cannot tell which signing request produced it. RSA blind signatures are a common implementation.
 
 #### Multisignatures
 
-A multisignature is valid once at least m of n signers have provided signatures (n >= m >= 1).
+A multisignature is valid only if the holders of at least m of n public keys have signed (n >= m >= 1).
 
-Here, n is the number of public keys supplied, and m is the minimum number of signatures that must match those public keys.
-
-Multisignatures work well for collective decisions made by vote. For example, two parties might negotiate with a third party acting as a reviewer. Agreement between any two of the three parties is enough to conclude the negotiation.
-
-Bitcoin transactions support multisignatures, allowing several people to jointly manage the Bitcoin transactions of a single account.
+Multisignatures work well for collective decisions. For example, two parties to a transaction might appoint a third as arbitrator, with agreement between any two of the three enough to complete it. Bitcoin supports multisignatures, allowing several people to jointly manage the same funds.
 
 #### Group Signatures
 
-A group signature allows a member to sign anonymously on behalf of a group. A verifier can establish that the signature came from the group but cannot identify which member signed.
+Group signatures, proposed by David Chaum and Eugene van Heyst in 1991, allow a member to sign anonymously on behalf of a group. A verifier can establish that the signature came from the group but cannot tell which member signed.
 
-Group signatures require a group manager to add new members. This creates a risk that the manager may be able to identify the signer.
-
-David Chaum and Eugene van Heyst first proposed group signatures in 1991.
+A group manager sets up the group. In a dispute, the manager can “open” a signature to identify the signer, so members are not anonymous to the manager.
 
 #### Ring Signatures
 
-Cryptographers Rivest, Shamir, and Tauman first proposed ring signatures in 2001. A ring signature is a simplified form of group signature.
+Cryptographers Rivest, Shamir, and Tauman proposed ring signatures in 2001. A ring signature can be seen as a simplified group signature without a manager.
 
-The signer first selects an ad hoc set of potential signers that includes the signer. Using their own private key and the public keys of the other members of the set, the signer can independently generate a signature without anyone else's help. The other members may be unaware that the final signature includes them.
-
-Ring signatures also have many applications in protecting anonymity.
+The signer selects a set of possible signers that includes the signer. Using their own private key and the public keys of the others, the signer can generate a signature without anyone else's help. The other members may be unaware that they were included. Monero uses ring signatures to hide the real input of a transaction among a set of other inputs.
 
 ### Security
 
-The security of digital signature algorithms rests on hard mathematical problems. In practice, however, security matters at every step, and standard procedures must be followed closely.
+The security of digital signature algorithms rests on hard mathematical problems, but mistakes in implementation can defeat it.
 
-For example, common digital signature algorithms today require suitable random values as parameters. Misusing or exposing these parameters can introduce security vulnerabilities and risks.
+For example, each ECDSA signature requires a random number k that must stay secret and never repeat. If k leaks, or if two signatures use the same k, an attacker can recover the private key.
 
-In December 2010, at the 27th Chaos Communication Congress (27C3), the security team fail0verflow disclosed that Sony's PS3 used the same fixed value for the random parameter k in every signature generated with ECDSA, a highly secure algorithm. As a result, any two signatures sufficed to recover the private key, ultimately causing substantial financial losses.
+In December 2010, at the 27th Chaos Communication Congress (27C3), the security team fail0verflow disclosed that Sony's PS3 used the same k for every ECDSA signature, so any two signatures sufficed to recover the private key. Deterministic ECDSA ([RFC 6979](https://www.rfc-editor.org/info/rfc6979/)), which derives k from the private key and the message, avoids this problem, as does EdDSA.

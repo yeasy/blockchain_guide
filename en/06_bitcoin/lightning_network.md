@@ -2,7 +2,7 @@
 
 Bitcoin’s base layer can process roughly seven transactions per second, and waiting for six confirmations takes about an hour on average. These delays matter particularly for frequent, low-value payments.
 
-The Lightning Network moves most payments off-chain and uses Bitcoin to open and settle payment channels. The design first appeared in the February 2015 paper *The Bitcoin Lightning Network: Scalable Off-Chain Instant Payments*.
+The Lightning Network moves most payments off-chain and uses Bitcoin to open and settle payment channels. Joseph Poon and Thaddeus Dryja introduced the design in February 2015 in a draft of the paper [*The Bitcoin Lightning Network: Scalable Off-Chain Instant Payments*](https://lightning.network/lightning-network-paper.pdf).
 
 Two mechanisms make this possible. A Revocable Sequence Maturity Contract (RSMC) lets two parties update balances directly. A Hashed Timelock Contract (HTLC) lets a payment travel across several channels.
 
@@ -16,27 +16,21 @@ When one party closes the channel unilaterally, it must wait before spending its
 
 ### HTLC
 
-Transfers across multiple channels use Hashed Timelock Contracts. An HTLC is essentially a transfer with a deadline. The two parties agree through a smart contract that the sender will first lock up funds and provide a hash value. If someone supplies a string whose hash matches that value within a specified period, the funds go to the recipient. In effect, the sender has authorized the recipient to claim the funds.
+An HTLC is a transfer with a deadline. The payer locks up funds and specifies a hash H. The recipient can claim the funds by supplying a preimage R that satisfies Hash(R) = H, along with the recipient's own signature, before the deadline. Otherwise, the payer recovers the funds.
 
-As a rough analogy, anyone who learns a particular passphrase within a specified period can claim the designated funds. The passphrase must produce the matching hash.
+HTLCs let two parties pay each other without sharing a channel. Suppose A pays C through B.
 
-Suppose Alice and Bob want to swap assets across blockchains or on the same blockchain:
+* C generates a random number R and sends its hash H to A.
+* A and B agree that B will receive funds locked by A if B supplies R before a deadline.
+* B and C make the same agreement with an earlier deadline.
+* C supplies R and claims the funds locked by B. This reveals R to B, who uses it to claim the funds locked by A.
 
-* Alice initiates the swap and generates a secret. Bob participates in the swap and needs Alice's secret to unlock the assets.
-* Alice generates a random key (the secret) and computes its hash H.
-* Alice deploys an HTLC and locks her funds in it. Anyone who supplies a secret that satisfies Hash(secret) = H can unlock the assets. Alice also sets a timelock so that the funds revert to her when the contract expires.
-* Bob sees the hash H that Alice supplied and deploys his own HTLC on the same blockchain or another blockchain. He locks his funds in the contract and uses the same hash H as the condition for unlocking them.
-* Alice submits the secret, the preimage of the hash (for example, `abc123`), to Bob's HTLC. It satisfies the hash requirement, and she receives the assets.
-* Bob reads the secret Alice supplied from the blockchain record. He uses it to unlock the funds in Alice's HTLC and receives the assets.
+The net result is a payment from A to C. B can earn a routing fee from the difference between the two amounts. The deadline between B and C must be earlier. Otherwise, C could reveal R at the last moment and leave B too little time to collect from A. If someone drops out, the locked funds return to their owners after the deadlines pass.
 
-If either party fails to supply the correct information, the smart contract returns the assets when it expires. As the sequence shows, Bob's contract must expire before Alice's.
+The same mechanism supports asset swaps across blockchains. See the discussion of hashed timelock contracts in [Cross-Chain Protocols and Interoperability](../15_frontiers/interoperability.md).
 
-HTLCs can also involve more than two parties. Consider three people, A, B, and C. A wants to send money to C, so C first sends A a hash. A can then make a contract with B: “If you tell me a passphrase within a specified period, I'll pay you an agreed amount.” B then makes a contract with C: “If you tell me that passphrase, I'll pay you an agreed amount.” C gives B the passphrase and receives payment from B. B then collects payment from A. The net result is a transfer from A to C. In effect, A and C now have a virtual end-to-end payment channel.
+### Routing and Practical Limits
 
-### The Lightning Network
+The Lightning Network combines these mechanisms to process many transactions off-chain. It does not guarantee that payments between any two nodes will always succeed.
 
-RSMCs allow two parties to transact directly off-chain, and HTLCs route payments across multiple channels. The Lightning Network combines these mechanisms to process many transactions off-chain. It does not guarantee that payments between any two nodes will always succeed.
-
-In practice, the sender must find a usable route from its node to the recipient. The public network graph shows only which channels exist. It cannot guarantee that intermediate nodes are online, that enough liquidity is available in the required direction, or that fees are acceptable. Receiving payments requires inbound liquidity, and sending payments requires outbound liquidity. Routing nodes also need liquidity in the appropriate direction across adjacent channels. Channel participants must keep their nodes online and monitor on-chain channel closures, or use a watchtower to help detect fraudulent attempts to close a channel with an outdated state while they are offline.
-
-Throughout the transaction, smart contracts serve as intermediaries, and the blockchain network ensures that the final outcome is confirmed.
+The sender must find a usable route from its node to the recipient. The public network graph shows only which channels exist. It cannot guarantee that intermediate nodes are online, that enough liquidity is available in the required direction, or that fees are acceptable. Receiving payments requires inbound liquidity, and sending payments requires outbound liquidity. Routing nodes also need liquidity in the appropriate direction across adjacent channels. Channel participants must keep their nodes online and monitor on-chain channel closures, or use a watchtower to help detect fraudulent attempts to close a channel with an outdated state while they are offline.

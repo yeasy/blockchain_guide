@@ -2,16 +2,14 @@
 
 Fabric chaincode handles transaction requests from applications. It executes contract logic and accesses ledger state.
 
-Chaincode reads and proposes changes to state in its own namespace. Valid transactions update that state at commit time. Chaincode can also call other chaincode when permissions and business rules allow. Fabric 2.x supports both built-in chaincode runtimes and external chaincode services.
-
-Fabric supports several chaincode development languages, including Go, JavaScript/TypeScript, and Java. Use the Contract API by default for new Go projects.
+Chaincode reads state in its own namespace and proposes changes to it. The changes reach the ledger only after the transaction has been endorsed, ordered, and validated. Chaincode can also call other chaincode when permissions allow. Since Fabric 2.0, chaincode can be built and launched by a peer or run independently as an external service.
 
 ### The Contract API (Recommended)
 
-The Contract API exposes ordinary Go methods as transaction functions. The framework maps arguments, serializes return values, handles errors, and supplies the transaction context. This example shows a v2 module declaration. For the exact dependency version used by the runnable examples, see `11_app_dev/go.mod` in the repository.
+The Contract API exposes ordinary Go methods as transaction functions. The framework maps arguments, serializes return values, handles errors, and supplies the transaction context. The examples in this chapter use the v2 module:
 
 ```go
-require github.com/hyperledger/fabric-contract-api-go/v2 v2.2.2
+require github.com/hyperledger/fabric-contract-api-go/v2 v2.2.4
 ```
 
 The following contract initializes, reads, and writes a key-value pair.
@@ -62,7 +60,7 @@ func main() {
 
 ### Optional: Low-Level shim API
 
-Use the shim API when you need direct control over Fabric response objects. The current Go v2 package paths are:
+Use the shim API when you need direct control over Fabric response objects. The Go v2 package paths are:
 
 ```go
 import (
@@ -80,4 +78,4 @@ type Chaincode interface {
 }
 ```
 
-The current shim interface routes both reads and writes through `Invoke`. The function name selects the operation. Early examples with a separate `Query` callback use an obsolete interface. For read-only queries, applications typically evaluate a transaction through Gateway.
+Both reads and writes enter the chaincode through `Invoke`, and the function name selects the operation. The Fabric v0.6 interface also had a separate `Query` method, which was removed in v1.0. For read-only queries, applications typically evaluate a transaction through Gateway.

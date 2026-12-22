@@ -27,6 +27,12 @@ func (s *SmartContract) InitAccounts(ctx contractapi.TransactionContextInterface
 	if err != nil {
 		return fmt.Errorf("invalid balance for %s: %w", b, err)
 	}
+	if a == b {
+		return fmt.Errorf("account names must differ")
+	}
+	if aValue < 0 || bValue < 0 {
+		return fmt.Errorf("opening balances must not be negative")
+	}
 	if err := putBalance(ctx, a, aValue); err != nil {
 		return err
 	}

@@ -2,6 +2,8 @@
 
 **All phenomena are empty, yet cause and effect endure.**
 
-As Moore’s law approaches its limits, more systems distribute work across multiple machines. This raises a question that a single machine rarely faces. When several nodes hold copies of the same data, which version should an application see?
+A blockchain relies on many nodes to maintain a single ledger. Nodes may fail, messages may be delayed or lost, and some participants may act maliciously. How can the nodes agree on which transactions took place and in what order?
 
-Blockchains face the same challenge. This chapter distinguishes consistency from consensus, explains how nodes agree on updates, and introduces metrics for assessing the reliability of distributed systems.
+This is a classic question in distributed systems, and blockchain consensus mechanisms draw on decades of research into it.
+
+This chapter first explains what consistency and consensus mean and how they differ. It then presents the theoretical limits set by the FLP and CAP theorems. Next come ACID properties and multiphase commit, Paxos and Raft, and Byzantine fault-tolerant algorithms. The chapter ends with metrics for assessing availability.

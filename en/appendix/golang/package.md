@@ -1,16 +1,12 @@
 ### Dependency Management with Go Modules
 
-Before Go 1.11, Go lacked a standard, officially supported mechanism for managing dependencies. The community developed third-party tools such as `dep`, `govendor`, and `glide`. Go 1.11 introduced **Go modules**, and Go 1.16 enabled module mode by default.
+Early versions of Go had no standard way to manage dependencies, and the community produced tools such as `glide`, `govendor`, and `dep`. Go 1.11 introduced **Go modules**, and Go 1.16 enabled module mode by default. Modules have replaced the older tools.
 
 #### What Are Go Modules?
 
-A module is a collection of related Go packages. Modules are the units in which Go source code is distributed and versioned. The `go` command supports modules directly, including recording and resolving dependencies on other modules.
-
-A `go.mod` file in the root directory defines the module.
+A module is a collection of Go packages that are released and versioned together. A `go.mod` file in the root directory defines the module. The `go` command records and resolves dependencies between modules.
 
 #### Core Commands
-
-For everyday work with Go modules, you’ll use the `go` command-line tool.
 
 **1. Initialize a Module**
 
@@ -22,13 +18,13 @@ $ go mod init <module-name>
 # Example: go mod init github.com/myuser/myproject
 ```
 
-This creates a `go.mod` file containing the module name and Go version.
+This creates a `go.mod` file containing the module path and Go version.
 
 **2. Add or Update Dependencies**
 
-Since Go 1.16, `go build` and `go test` report an error by default if a newly imported package requires changes to `go.mod`. Use `go get` to add a specific dependency or `go mod tidy` to synchronize dependencies with the source code.
+Since Go 1.16, `go build` and `go test` no longer modify `go.mod` by default. They report an error if the source code imports a package that is not yet recorded there. Use `go get` to add a specific dependency, or `go mod tidy` to add everything the source code needs.
 
-To add or upgrade a dependency to the latest version, specify `@latest` explicitly:
+To add a dependency or upgrade it to the latest version:
 
 ```bash
 $ go get example.com/pkg@latest
@@ -42,22 +38,22 @@ $ go get example.com/pkg@v1.2.3
 
 **3. Clean Up Dependencies**
 
-During development, `go.mod` may accumulate dependencies you no longer use, for example, after you remove import statements. The `tidy` command cleans them up automatically.
+The `tidy` command adds missing modules and removes unused ones to keep `go.mod` in sync with the source code:
 
 ```bash
 $ go mod tidy
 ```
 
-This command adds missing modules and removes unused ones to keep `go.mod` in sync with the source code.
-
 #### Configuration Files
 
-*   **go.mod**: Specifies the module path, the Go version, and the versions of the modules the project depends on directly.
-*   **go.sum**: Records cryptographic hashes for all module dependencies, including indirect dependencies. These hashes help verify that downloaded modules haven’t been tampered with and keep builds consistent and secure. Commit both files to version control (Git).
+*   **go.mod** records the module path, the Go version, and the versions of the modules it depends on. Modules that specify Go 1.17 or later also list the indirect dependencies needed for a build, marked with an `// indirect` comment.
+*   **go.sum** records cryptographic hashes of the dependencies, which are used to detect tampering in downloaded modules.
+
+Commit both files to version control.
 
 #### Proxy Configuration (GOPROXY)
 
-Access to official Go sources can be slow in mainland China. To speed up downloads, set the `GOPROXY` environment variable to use a proxy service based in China.
+By default, the `go` command downloads modules through `proxy.golang.org`, which may not be accessible in mainland China. Set the `GOPROXY` environment variable to use a proxy service based in China instead.
 
 **Qiniu Cloud Proxy:**
 
@@ -71,8 +67,6 @@ go env -w GOPROXY=https://goproxy.cn,direct
 go env -w GOPROXY=https://mirrors.aliyun.com/goproxy/,direct
 ```
 
-Once configured, `go get` uses the proxy server to download dependencies faster.
+#### Offline Builds
 
-### Summary
-
-For Go development today, you **no longer need** to manage a `vendor` directory unless you have special requirements for offline builds. You also **no longer need** to learn older tools such as `dep` or `glide`. The `go mod` commands are all you need to manage project dependencies.
+If you need to build offline or want to keep the source code of dependencies with your project, run `go mod vendor` to copy them into the project’s `vendor` directory.

@@ -1,15 +1,15 @@
 ## Smart Contract Example: Voting
 
-This section introduces a smart contract written in Solidity. The code comes from an example in the [official Solidity documentation](https://docs.soliditylang.org/en/latest/solidity-by-example.html#voting).
+This section introduces a voting contract written in Solidity. The code is adapted from an example in the [official Solidity documentation](https://docs.soliditylang.org/en/latest/solidity-by-example.html#voting).
 
-The smart contract implements an automated, transparent voting application. The chairperson can create a ballot and grant voting rights. Voters can vote directly or delegate their votes to other voters. Anyone can look up the results.
+The chairperson creates a ballot and grants voting rights. Voters can vote directly or delegate their votes to other voters. Anyone can look up the results.
 
 ### Smart Contract Code
 
-The following Solidity contract implements the ballot.
+The following contract implements the ballot. Its syntax resembles JavaScript.
 
 ```solidity
-// This tutorial example sets a permissive lower bound. For production code, pin the compiler to the current stable release (e.g., ^0.8.28+).
+// SPDX-License-Identifier: GPL-3.0
 pragma solidity ^0.8.0;
 
 contract Ballot {
@@ -64,9 +64,12 @@ contract Ballot {
             require(to != msg.sender);
         }
 
+        // Voters cannot delegate to accounts that cannot vote.
+        Voter storage delegate_ = voters[to];
+        require(delegate_.weight >= 1);
+
         sender.voted = true;
         sender.delegate = to;
-        Voter storage delegate_ = voters[to];
         if (delegate_.voted) {
             proposals[delegate_.vote].voteCount += sender.weight;
         } else {
@@ -115,13 +118,13 @@ contract Ballot {
 
 #### Specifying the Compiler Version
 
-The `pragma` keyword on the first line specifies which compiler versions are compatible with the contract.
+The `pragma` keyword specifies which compiler versions are compatible with the contract.
 
 ```solidity
 pragma solidity ^0.8.0;
 ```
 
-The contract excludes compiler versions earlier than `0.8.0`. The `^` symbol also excludes versions `0.9.0` and later. The compatible version range is therefore `0.8.0 <= version < 0.9.0`. This syntax matches npm’s version range syntax.
+The compatible version range for `^0.8.0` is `0.8.0 <= version < 0.9.0`. The syntax follows npm’s version ranges. Production code usually pins one specific version, such as `pragma solidity 0.8.28;`.
 
 #### Struct Types
 
@@ -132,7 +135,7 @@ The `Ballot` contract in this example declares two struct types, `Voter` and `Pr
 * `struct Voter` represents a voter. Its fields are `uint weight` (the voter’s voting weight), `bool voted` (whether the voter has voted), `address delegate` (the delegate’s account address if the voter has delegated the vote), and `uint vote` (the index of the proposal the voter chose).
 * `struct Proposal` represents a proposal. Its fields are `bytes32 name` (the proposal’s name) and `uint voteCount` (the number of votes it has received).
 
-The `address` type holds a 20-byte Ethereum address. Use `<address>.balance` to read its balance in wei. Only `address payable` has the `transfer` and `send` members for transferring ether. A plain `address` has neither. The official documentation marks `transfer` as deprecated and slated for removal. It recommends using `call{value: ...}("")` instead, as shown in [Smart Contract Best Practices](../05_crypto/smart_contract_best_practices.md).
+The `address` type holds a 20-byte Ethereum address. Use `<address>.balance` to read its balance in wei. Only `address payable` has the `transfer` and `send` members for transferring ether. A plain `address` has neither. The official documentation marks both as deprecated and slated for removal. It recommends using `call{value: ...}("")` instead, as shown in [Smart Contract Best Practices](../05_crypto/smart_contract_best_practices.md).
 
 #### State Variables
 
@@ -148,13 +151,13 @@ All three state variables use the `public` keyword, which makes them accessible 
 
 State variables can also be `internal` or `private`. Only the contract and its derived contracts can access an `internal` state variable. Only the declaring contract can access a `private` state variable. State variables default to `internal`.
 
-Making this key information `public` helps make voting fairer and more transparent.
+These keywords restrict access only by other contracts. All data on the blockchain is public, and anyone can read a `private` variable from a node. Never use one to store secrets.
 
 #### Functions
 
-Contract functions implement business logic. Since Solidity 0.5.0, functions **must explicitly declare their visibility**. Omitting it causes a compilation error. State variables, by contrast, default to `internal`. The available visibility specifiers are `public` (callable both internally and externally and part of the contract’s public interface), `external`, `internal`, and `private`.
+Contract functions implement business logic. Since Solidity 0.5.0, functions **must explicitly declare their visibility**. Omitting it causes a compilation error. The specifiers are `public` (callable both internally and externally), `external` (called from outside the contract), `internal` (this contract and its derived contracts only), and `private` (this contract only).
 
-This example implements one constructor and five `public` functions. The latter form the contract’s public interface. The following sections explain what each does.
+This example implements one constructor and five `public` functions. The latter form the contract’s public interface.
 
 ##### Creating a Ballot
 
@@ -174,15 +177,15 @@ Only the `chairperson` can call this function. The contract enforces this restri
 
 The `function delegate(address to)` function delegates a vote to another voter.
 
-The function uses `voters[msg.sender]` to look up the voter delegating the vote, who is the caller. It uses `require` to ensure that the caller has not already voted and is not delegating to themselves. The delegate may have delegated their vote in turn, so the function follows the chain of delegation in a `while` loop to find the final delegate. If that delegate has already voted, the function adds the caller’s voting weight to the vote count for the proposal the delegate chose. Otherwise, it adds the caller’s voting weight to the delegate’s weight.
+The function uses `voters[msg.sender]` to look up the voter delegating the vote, who is the caller. It uses `require` to ensure that the caller has the right to vote, has not already voted, and is not delegating to themselves. The delegate may have delegated their vote in turn, so the function follows the chain of delegation in a `while` loop to find the final delegate. It then checks that this delegate has the right to vote. Without this check, a vote could be delegated to an address with no voting rights, giving that address the power to vote. If the delegate has already voted, the function adds the caller’s voting weight to the vote count for the proposal the delegate chose. Otherwise, it adds the caller’s voting weight to the delegate’s weight.
 
-Contract authors must take particular care with `while` loops like this one to avoid excessive gas consumption or even an infinite loop.
+Take particular care with `while` loops. If the delegation chain grows too long, the gas required can exceed the block limit, and the call can no longer succeed.
 
 ##### Casting a Vote
 
 The `function vote(uint proposal)` function casts a vote.
 
-It uses `voters[msg.sender]` to look up the voter, who is the caller. It then checks whether the voter has already voted. If not, it records the vote and updates the relevant state variables.
+It uses `voters[msg.sender]` to look up the voter, who is the caller. It checks that the voter has the right to vote and has not already voted, then records the vote and updates the relevant state variables.
 
 ##### Finding the Winning Proposal
 
@@ -190,10 +193,10 @@ The `function winningProposal() public view returns (uint winningProposal_)` fun
 
 Here, `returns (uint winningProposal_)` specifies the return type, and `view` indicates that the function does not change the values of the contract’s state variables.
 
-The function iterates over all proposals and compares their vote counts to determine the winner.
+The function iterates over all proposals and returns the one with the most votes. In a tie, it returns the proposal that appears first.
 
 ##### Looking Up the Winner’s Name
 
 The `function winnerName() public view returns (bytes32 winnerName_)` function returns the name of the winning proposal.
 
-It calls `winningProposal()` internally to identify the winning proposal. An external call would use `this.winningProposal()`.
+It calls `winningProposal()` internally to identify the winning proposal. An external call would be written `this.winningProposal()` and would cost additional gas.

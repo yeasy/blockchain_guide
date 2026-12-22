@@ -1,16 +1,12 @@
 ### 依赖管理：Go Modules
 
-在 Go 1.11 之前，Go 语言缺乏官方统一的依赖管理机制，社区涌现了如 `dep`, `govendor`, `glide` 等第三方工具。**Go Modules** 从 Go 1.11 开始引入，自 Go 1.16 起默认启用模块模式。
+Go 早期没有统一的依赖管理机制，社区先后出现过 `glide`、`govendor`、`dep` 等工具。Go 1.11 引入 **Go Modules**，Go 1.16 起默认启用模块模式，取代了上述工具。
 
 #### 什么是 Go Modules
 
-Module（模块）是相关 Go 包（Package）的集合。Modules 是源代码交换和版本控制的单元。`go` 命令直接支持使用 Modules，包括记录和解析对其他模块的依赖性。
-
-一个 Module 由根目录下的 `go.mod` 文件定义。
+模块（Module）是一组共同发布、统一标注版本的 Go 包，由根目录下的 `go.mod` 文件定义。`go` 命令负责记录和解析模块之间的依赖关系。
 
 #### 核心命令
-
-Go Modules 的日常使用非常简单，主要依赖 `go` 命令行工具。
 
 **1. 初始化模块**
 
@@ -22,19 +18,19 @@ $ go mod init <module-name>
 # 例如：go mod init github.com/myuser/myproject
 ```
 
-这会创建一个 `go.mod` 文件，其中包含模块名称和 Go 版本。
+该命令创建 `go.mod` 文件，写入模块路径和 Go 版本。
 
 **2. 添加/更新依赖**
 
-从 Go 1.16 起，如果新导入的包需要更新 `go.mod`，默认运行 `go build` 或 `go test` 会报错。可用 `go get` 添加指定依赖，或用 `go mod tidy` 同步源码所需的依赖。
+Go 1.16 起，`go build` 和 `go test` 默认不再修改 `go.mod`，如果源码导入了尚未记录的包就会报错。可以用 `go get` 添加指定的依赖，也可以用 `go mod tidy` 按源码补齐。
 
-要添加或升级到最新版本，可显式指定 `@latest`：
+添加依赖，或把它升级到最新版本：
 
 ```bash
 $ go get example.com/pkg@latest
 ```
 
-如果需要特定版本：
+指定版本：
 
 ```bash
 $ go get example.com/pkg@v1.2.3
@@ -42,22 +38,22 @@ $ go get example.com/pkg@v1.2.3
 
 **3. 整理依赖**
 
-在开发过程中，`go.mod` 可能会包含一些不再使用的依赖（例如删除了某些 import）。使用 `tidy` 命令可以自动清理：
+`tidy` 命令添加缺失的模块，移除不再使用的模块，使 `go.mod` 与源代码保持一致：
 
 ```bash
 $ go mod tidy
 ```
 
-这个命令会添加缺失的模块并移除未使用的模块，确保 `go.mod` 与源代码保持一致。
-
 #### 配置文件
 
-*   **go.mod**: 定义模块路径、Go 版本以及项目直接依赖的模块版本。
-*   **go.sum**: 记录所有依赖模块（包括间接依赖）的加密 Hash 值，用于确保下载的模块未被篡改，保证构建的一致性和安全性。这两个文件都应提交到版本控制系统（Git）中。
+*   **go.mod**：记录模块路径、Go 版本和所依赖模块的版本。声明 Go 1.17 或更高版本的模块还会列出构建所需的间接依赖，并用 `// indirect` 注释标明。
+*   **go.sum**：记录依赖模块的 Hash 值，用于校验下载内容是否被篡改。
+
+两个文件都应提交到版本库。
 
 #### 代理配置 （GOPROXY）
 
-在中国大陆地区访问 Go 官方源可能较慢。可以通过设置 `GOPROXY` 环境变量来使用国内的代理服务加速下载。
+`go` 命令默认通过 `proxy.golang.org` 下载模块，在中国大陆可能无法正常访问。可以设置 `GOPROXY` 环境变量，改用国内的代理服务。
 
 **七牛云代理：**
 
@@ -71,8 +67,6 @@ go env -w GOPROXY=https://goproxy.cn,direct
 go env -w GOPROXY=https://mirrors.aliyun.com/goproxy/,direct
 ```
 
-设置后，`go get` 将通过代理服务器高速下载依赖。
+#### 离线构建
 
-### 总结
-
-现在，你在进行 Go 语言开发时，**不再需要**关注 `vendor` 目录（除非有特殊离线编译需求），也**不再需要**学习 `dep` 或 `glide` 等旧工具。只需掌握 `go mod` 系列命令即可轻松管理项目依赖。
+需要离线构建，或者希望把依赖的源码与项目一起保存时，可以运行 `go mod vendor`，将依赖复制到项目的 `vendor` 目录。

@@ -1,29 +1,19 @@
 ## Logistics and Supply Chains
 
-Logistics and supply chains are widely considered a promising area for blockchain applications. A Gartner survey found that nearly 60% of companies involved in logistics planned to consider using distributed ledger technology.
+Logistics and supply chains were identified early as a promising area for blockchain, but the industry has remained cautious. In a 2017 Gartner [survey](https://www.freightwaves.com/news/2017-11-28-gartner-research-director-delivers-upbeat-outlook-for-blockchain), nearly 60% of respondents found the technology interesting but were unclear about its usefulness in transportation and logistics.
 
-The industry typically involves many parties that manage the flow of goods, funds, and information. Coordinating their work requires extensive, complex communication and collaboration. Traditionally, each party maintains its own supply chain records. The resulting lack of transparency costs considerable time and money. When problems arise, such as fraudulent pickups or counterfeit goods, they are difficult to investigate and resolve.
+The industry involves many parties that manage interlinked flows of goods, funds, and information. Each party keeps its own supply chain records, with little visibility into the others’. This costs time and money, and problems such as fraudulent pickups or counterfeit goods are difficult to investigate.
 
-Blockchain can give all parties a single, transparent, reliable information platform. They can check the status of shipments in real time, reduce logistics costs, and trace goods throughout production and delivery. This makes supply chain management more efficient. When disputes arise, the evidence is clearer and investigations are easier.
+When the parties share one record on a blockchain, they can check status in real time and trace goods throughout production and delivery. When disputes arise, evidence is easier to gather. For example, a carrier can scan a QR code to prove that goods have reached a designated area and automatically collect an agreed fee. In cold chain transportation, temperature sensors can record readings on the blockchain in real time. A blockchain, however, only makes records hard to alter once written. Whether a QR code scan or sensor reading is true in the first place still depends on the equipment and procedures.
 
-For example, a carrier can scan a QR code to prove that goods have reached a designated area and automatically collect a previously agreed fee. In cold chain transportation, temperature sensors can monitor the goods in real time and record readings on the blockchain.
-
-California-based Skuchain developed a blockchain-based supply chain solution that synchronizes the flow of goods and funds while helping combat counterfeiting.
+California-based Skuchain offers blockchain-based inventory financing and control. Buyers gain control over inventory, while suppliers receive working capital.
 
 ### Maersk and IBM’s TradeLens Project (Discontinued in 2023)
 
-In 2018, Maersk and IBM jointly launched TradeLens, a platform for digitizing global trade. It aimed to use blockchain technology to make information transparent to all parties and reduce the cost and complexity of trade.
+In 2018, Maersk and IBM jointly launched TradeLens, a platform for digitizing global trade. It connected most of the largest shipping lines and processed billions of shipping events. Even so, it failed to achieve industry-wide collaboration or commercial viability and shut down in the first quarter of 2023. For an analysis, see “[Lessons from Failed Projects](failure.md).”
 
-TradeLens connected numerous ports, terminals, customs authorities, and logistics companies worldwide and processed hundreds of millions of shipping events. Despite its technical success, the platform fell short of its commercial sustainability goals. It proved difficult to build broad industry consensus on the business arrangement, as other major shipping companies were wary of Maersk’s dominant role.
-
-**TradeLens officially ceased operations in the first quarter of 2023.**
-
-TradeLens taught the industry an important lesson. Enterprise blockchain projects depend on technology, but their success depends even more on neutral, inclusive governance that benefits all stakeholders and gives them a voice. The industry is now exploring more lightweight, standardized approaches to interoperability, such as the DCSA standards.
+The industry has since turned to standards that let different platforms work together instead of relying on a single platform. Take electronic bills of lading. Members of the Digital Container Shipping Association (DCSA) have [committed](https://dcsa.org/get-involved/100-percent-ebl) to issuing all their bills of lading electronically by 2030. In June 2026, five electronic bill of lading providers [adopted DCSA’s interoperability agreement](https://dcsa.org/newsroom/bel-interoperability-with-omer-guy), allowing users to transfer bills across platforms.
 
 ### Blockchain in Transport Alliance
 
-The Blockchain in Transport Alliance (BiTA) was formally established in August 2017.
-
-The alliance aims to use distributed ledger technology to improve efficiency in logistics and freight transportation and to explore new industry standards.
-
-The alliance has grown to more than 500 member companies across more than 25 countries, including United Parcel Service (UPS), FedEx, Schneider Trucking, and SAP.
+The Blockchain in Transport Alliance (BiTA) was founded in August 2017 as the Blockchain in Trucking Alliance and took its current name that November. It uses distributed ledger technology to improve efficiency in logistics and freight transportation and develops industry standards. Its [website](https://bita.studio/) lists nearly 500 members in more than 25 countries.

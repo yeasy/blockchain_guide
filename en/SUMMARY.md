@@ -100,7 +100,7 @@
   * [Overview](10_fabric_op/intro.md)
   * [Using Multiple Channels](10_fabric_op/channel.md)
   * [Managing Nodes](10_fabric_op/node.md)
-  * [Managing Chaincode](10_fabric_op/chaincode.md)
+  * [Managing Chaincode (Legacy Lifecycle)](10_fabric_op/chaincode.md)
   * [The Chaincode Lifecycle](10_fabric_op/chaincode_v2.md)
   * [Listening for Network Events](10_fabric_op/events.md)
   * [Service Discovery](10_fabric_op/discover.md)

@@ -32,22 +32,19 @@ A typical Web3 application uses four layers of technology.
 
 #### 1. Infrastructure (Layers 0 and 1)
 
-The infrastructure layer establishes how blockchains agree on records and communicate with one another.
 *   **Layer 0** provides cross-chain communication or shared security. Examples include the Polkadot Relay Chain and the Inter-Blockchain Communication (IBC) protocol used in Cosmos.
 *   **Layer 1** networks such as Ethereum, Solana, and Bitcoin maintain their own ledgers, reach consensus, and enforce rules for executing transactions and contracts.
 
 #### 2. Scaling Layer (Layer 2)
 
-Layer 2 systems increase throughput and lower execution costs by handling work outside the base chain. The Ethereum chapter describes this approach in more detail.
-
-Examples include optimistic rollups, such as those used by Optimism, and zero-knowledge rollups (ZK-rollups).
+Layer 2 systems increase throughput and lower execution costs by handling work outside the base chain. The main techniques are optimistic rollups, such as Optimism, and zero-knowledge rollups (ZK-rollups). See the [Ethereum chapter](../07_ethereum/layer2.md) for details.
 
 #### 3. Middleware and Protocol Layer
 
 This layer connects the underlying blockchains to applications.
 *   **Decentralized storage** systems such as IPFS, Arweave, and Filecoin can store large files, including images and videos, off-chain.
 *   **Oracles** such as Chainlink supply smart contracts with external data, including asset prices and weather observations.
-*   **Identity and naming** services help users identify accounts. The Ethereum Name Service (ENS) resolves a human-readable name such as `alice.eth` to an address.
+*   **Naming and identity**: The Ethereum Name Service (ENS) resolves a human-readable name such as `alice.eth` to an address. Decentralized identifiers (DIDs) are a separate identity standard, covered in the [use cases chapter](../03_scenario/others.md).
 *   **Indexing** services such as The Graph let decentralized applications (DApps) query on-chain data efficiently.
 
 #### 4. Application Layer (DApps)

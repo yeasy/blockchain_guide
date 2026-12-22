@@ -1,17 +1,17 @@
 ## Smart Contract Vulnerabilities
 
-Once deployed to a blockchain, smart contracts are generally immutable unless they include an upgrade mechanism. Their code is also publicly visible. These characteristics demand great care when writing contracts. The following are some common smart contract vulnerabilities.
+Smart contracts generally cannot be changed after deployment unless they include an upgrade mechanism, and their bytecode is visible to everyone. Finding vulnerabilities before deployment is therefore especially important. The following are some common smart contract vulnerabilities.
 
 ### 1. Reentrancy Attacks
 
-Reentrancy is one of the best-known and most damaging vulnerabilities, as illustrated by the attack on The DAO.
+Reentrancy is one of the best-known and most damaging vulnerabilities. It was the cause of the 2016 attack on The DAO, in which [more than 3.6 million ETH](https://ethereum.org/ethereum-forks/) was drained.
 
 **How it works**:
-An attacker creates a malicious contract that calls the victim contract’s withdrawal function. If the victim contract sends funds before updating the user’s balance, the malicious contract can call the withdrawal function again from its `fallback` function. The calls recur until the victim contract runs out of funds.
+An attacker calls the victim contract’s withdrawal function from a malicious contract. If the victim sends the funds before updating the balance, the malicious contract can call the withdrawal function again from its `receive` or `fallback` function, which runs when the funds arrive. The calls repeat until the victim contract runs out of funds.
 
 **Prevention**:
-*   **Checks-Effects-Interactions pattern**: Check the conditions first, update the state next (deduct the balance), and perform the interaction last (send ether).
-*   Use a reentrancy guard.
+*   **Checks-Effects-Interactions (CEI) pattern**: Check the conditions first, update the state next (deduct the balance), and perform the external interaction last (send ether).
+*   Use a reentrancy guard and apply it to every external function that shares the same state.
 
 ```solidity
 // Vulnerable code
@@ -20,10 +20,10 @@ function withdraw() public {
     require(balance > 0);
     (bool success, ) = msg.sender.call{value: balance}(""); // Interaction
     require(success);
-    userBalances[msg.sender] = 0; // Effect (Too late!)
+    userBalances[msg.sender] = 0; // Effect (too late)
 }
 
-// Safe code
+// Fixed code
 function withdraw() public {
     uint balance = userBalances[msg.sender];
     require(balance > 0);
@@ -36,53 +36,51 @@ function withdraw() public {
 ### 2. Integer Overflow and Underflow
 
 **How it works**:
-Before Solidity 0.8.0, adding 1 to a `uint8` variable with a value of 255 produced 0 (overflow). Subtracting 1 from a value of 0 produced 255 (underflow). Attackers could exploit this behavior to alter balances or bypass restrictions.
+Before Solidity 0.8.0, adding 1 to a `uint8` variable with a value of 255 produced 0 (overflow), and subtracting 1 from a value of 0 produced 255 (underflow). Attackers could exploit this behavior to alter balances or bypass restrictions.
 
 **Prevention**:
-*   Use Solidity 0.8.0 or later, which includes built-in overflow checks.
-*   Legacy code written for Solidity versions before 0.8.0 can use `SafeMath` from OpenZeppelin Contracts v4. The current v5 release has removed the `SafeMath` methods superseded by Solidity 0.8.0’s built-in checks.
+*   Use Solidity 0.8.0 or later, where arithmetic that overflows reverts by default. Code in `unchecked` blocks and explicit type conversions such as `uint8(x)` are not protected. Use OpenZeppelin’s `SafeCast` when converting to a narrower type.
+*   Legacy code written for Solidity versions before 0.8.0 can use `SafeMath` from OpenZeppelin Contracts v3 or earlier. [`SafeMath` in v4](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v4.9.6/contracts/utils/math/SafeMath.sol) relies on the checks built into 0.8 and does not work with older compilers. It was removed in v5.
 
 ### 3. Short Address Attacks
 
 **How it works**:
-Early Ethereum nodes automatically padded undersized parameters with zeros when processing transaction data. A maliciously crafted short address could shift parameter boundaries during contract decoding, causing the contract to calculate the transfer amount incorrectly.
+When the EVM reads past the end of calldata, it returns zeros. If the address parameter is missing its trailing bytes, the amount that follows shifts forward and is padded with zeros at the end, which inflates the transfer amount.
 
 **Prevention**:
-*   Check input parameter lengths in the contract.
-*   Modern wallets and nodes have generally fixed this issue.
+*   Use Solidity 0.5.0 or later. Its ABI decoder [reverts when calldata is too short](https://docs.soliditylang.org/en/v0.5.0/050-breaking-changes.html).
+*   Wallets and exchanges should validate the address length before building a transaction.
 
 ### 4. Timestamp Dependence
 
 **How it works**:
-Miners can manipulate `block.timestamp` slightly, typically by less than 20 seconds. If contract logic such as random number generation or a lottery drawing relies entirely on the timestamp, miners can try to profit by manipulating block production times.
+On a PoW chain, miners can adjust `block.timestamp` slightly. Since Ethereum moved to PoS, the timestamp has been [determined by the slot](https://github.com/ethereum/consensus-specs/blob/master/specs/bellatrix/beacon-chain.md). Proposers cannot choose it, although they can decline to produce a block. In both cases the timestamp is predictable, so it must not be used to generate random numbers or decide a lottery.
 
 **Prevention**:
-*   Avoid relying solely on `block.timestamp` in critical logic.
-*   When randomness is required, use an oracle service such as Chainlink VRF.
+*   When randomness is required, use a verifiable random function service such as Chainlink VRF v2.5.
+*   Time conditions must tolerate some error. On some layer 2 networks, the sequencer sets the timestamp, and [the permitted deviation can be hours](https://docs.arbitrum.io/arbitrum-essentials/arbitrum-vs-ethereum/block-numbers-and-time).
 
 ### 5. Improper Access Control
 
 **How it works**:
-Anyone can call critical functions, such as those that change ownership, mint tokens, or withdraw funds, if they lack appropriate access modifiers such as `onlyOwner`.
+Critical functions, such as those that change ownership, mint tokens, or withdraw funds, lack an access modifier such as `onlyOwner`, so anyone can call them.
 
 **Prevention**:
-*   Carefully review the access requirements of every public/external function.
-*   Use OpenZeppelin’s `Ownable` or `AccessControl` library. When following the current v5 examples, explicitly pass `initialOwner` to the `Ownable` constructor.
+*   Review the access requirements of every public/external function.
+*   Use OpenZeppelin’s `Ownable` or `AccessControl`. In v5, the `Ownable` constructor requires an explicit `initialOwner`.
 
 ### 6. Other Common Vulnerabilities
 
-*   **TX.Origin attacks**: Using `tx.origin` instead of `msg.sender` for authorization can expose users to phishing attacks.
-*   **Unchecked return values**: Low-level calls such as `call` return false on failure without throwing an exception. If the contract does not check the return value, execution continues.
-*   **Front-running**: Attackers monitor unconfirmed transactions in the mempool and pay higher gas fees to get their own transactions executed first. Examples include buying an NFT ahead of another buyer and carrying out sandwich attacks.
+*   **`tx.origin` phishing**: When a contract uses `tx.origin` instead of `msg.sender` for authorization, an attacker can lure a user into calling a malicious contract, which then passes the check as that user.
+*   **Unchecked return values**: Low-level calls such as `call` return false on failure and do not revert. If the contract does not check the return value, execution continues.
+*   **Front-running**: Attackers monitor unconfirmed transactions in the mempool and pay a higher priority fee to get their own transactions executed first, for example, to buy an NFT ahead of someone else.
 
 ### 7. New Attacks in the DeFi Era
 
-As the DeFi ecosystem has matured, several new attack vectors have emerged:
+*   **Flash-loan-enabled attacks**: Attackers often use flash loans to increase their capital within a single transaction and then manipulate low-liquidity markets, oracle prices, governance votes, or liquidations. Detecting whether a transaction uses a flash loan is unreliable. Business logic should withstand temporary capital of any size: use oracles that draw on multiple sources or a time-weighted average price (TWAP) over a sufficiently long window, limit price impact and slippage per transaction, add circuit breakers or delays, and use property-based testing to cover extreme liquidity conditions.
 
-*   **Flash-loan-enabled attacks**: Flash loans often give attackers access to substantially more capital within a single transaction, allowing them to manipulate thinly traded markets, oracle prices, governance votes, or liquidation paths. Detecting flash loan use is an unreliable defense. The priority is to keep business logic secure even when users temporarily control large amounts of capital. Use manipulation-resistant price oracles that draw on multiple sources or a time-weighted average price (TWAP) over a sufficiently long window. Limit price impact and slippage per transaction, introduce circuit breakers or delays, and use property-based testing to cover extreme liquidity conditions.
+*   **Maximal extractable value (MEV) attacks**: Block builders, validators, or searchers extract additional value by reordering, inserting, or censoring transactions. Common forms include sandwich attacks and racing to perform liquidations. See [DeFi Protocols and Applications](../12_web3/defi.md) for details. Ethereum validators can use [MEV-Boost](https://docs.flashbots.net/flashbots-mev-boost/introduction) to implement proposer-builder separation (PBS). It eases the validator centralization caused by MEV but does not stop sandwich attacks. Users still need to set slippage limits or use private transaction pools.
 
-*   **Maximal extractable value (MEV) attacks**: Miners or validators extract additional value by reordering, inserting, or censoring transactions. Common forms include sandwich attacks (placing transactions before and after a user’s transaction to profit from arbitrage) and immediate liquidations (front-running a liquidation transaction to collect the reward). The Ethereum community works to mitigate MEV through approaches such as proposer-builder separation (PBS) and Flashbots.
+*   **Cross-chain bridge attacks**: Bridges hold large amounts of locked assets and depend on verifying messages between chains, which makes them high-value targets. In 2022, attackers obtained 5 of the 9 validator private keys of the [Ronin Bridge](https://www.chainalysis.com/blog/axie-infinity-ronin-bridge-dprk-hack-seizure/) and took 173,600 ETH and 25.5 million USDC, worth about $620 million. In the same year, attackers bypassed signature verification in [Wormhole](https://www.certik.com/blog/wormhole-bridge-exploit-incident-analysis) on Solana and took about $320 million. Multisignature schemes work only when the keys are held independently and the verification logic is correct. Bridges should also impose withdrawal delays and limits. For case studies, see [Cross-Chain Protocols and Interoperability](../15_frontiers/interoperability.md).
 
-*   **Cross-chain bridge attacks**: Cross-chain bridges are high-value targets because they manage large amounts of locked assets and interact with multiple blockchains. Notable examples include Ronin Bridge (2022, $620 million) and Wormhole (2022, $320 million). Defenses require mechanisms such as multisignature authorization, zero-knowledge proof verification, and delayed withdrawals.
-
-*   **Governance attacks**: Attackers use flash loans to temporarily acquire large quantities of governance tokens and pass malicious proposals in DAO votes. Defenses include voting lockup periods, timelocks, and snapshots.
+*   **Governance attacks**: Attackers use flash loans to temporarily acquire large quantities of governance tokens and vote through malicious proposals. In April 2022, [Beanstalk](https://bean.money/blog/beanstalk-governance-exploit) lost about $77 million this way. Defenses include counting votes from a snapshot taken before the proposal, voting lockup periods, and timelocks.

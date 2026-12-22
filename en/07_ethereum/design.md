@@ -14,8 +14,6 @@ Each full node independently executes the transactions in a block to verify the 
 
 Developers write smart contracts in high-level languages such as Solidity. A compiler translates the source into EVM bytecode, and a deployment transaction creates the contract on the blockchain.
 
-*The Merge in 2022 changed who proposes blocks. Execution clients continue to run contract code on full nodes.*
-
 ### Transaction Model
 
 Ethereum’s account model gives a contract direct access to its persistent state. Bitcoin tracks individual unspent outputs. The following table compares the two approaches.
@@ -30,47 +28,40 @@ Ethereum’s account model gives a contract direct access to its persistent stat
 
 ### Account Abstraction
 
-Ethereum has long distinguished between externally owned accounts (EOAs), controlled by private keys, and contract accounts (CAs), controlled by code. Only EOAs can initiate transactions, but managing private keys is difficult.
+The protocol fixes the rules for an externally owned account. Its private key must sign every transaction, and the account must pay for gas in its own ether. If the key is lost, the account cannot be recovered. Account abstraction lets contract code define how an account authorizes operations and who pays the fees.
 
-The **ERC-4337** standard introduced account abstraction, which lets users make a smart contract wallet their primary account. This enables several features:
-*   **Social recovery**: Users can recover their accounts through trusted contacts without a seed phrase.
-*   **Gas sponsorship (Paymaster)**: Applications can pay gas fees on behalf of users, making it easier to get started.
-*   **Batch transactions**: A single signature can authorize multiple operations.
+**ERC-4337** requires no change to the consensus protocol. Users sign operations called UserOperations and send them to a separate mempool. A bundler combines them into one transaction and submits it to the EntryPoint contract for execution. Smart contract wallets that follow this standard can offer several features:
 
-These features reduce the burden of managing keys and paying fees directly.
+* **Social recovery**: Designated contacts can help replace the signing key.
+* **Gas sponsorship (Paymaster)**: An application can pay gas fees on behalf of its users.
+* **Batch transactions**: A single signature can authorize multiple operations.
+
+**EIP-7702** brings similar features to existing EOAs. Once an account signs an authorization naming a contract address, calls to the account execute that contract’s code. The original private key keeps full control of the account. Authorizing a malicious contract can cost the user everything in it.
 
 ### Consensus
 
-In September 2022, Ethereum completed the Merge, a major upgrade that officially switched its consensus mechanism from proof of work (PoW) to proof of stake (PoS).
+Since the Merge in September 2022, Ethereum has used proof of stake (PoS):
 
-Under PoS:
-*   **Validators** replaced miners. Becoming a validator requires staking at least 32 ETH.
-*   Validators are selected at random to propose new blocks and validate other blocks.
-*   Honest validators earn ETH rewards. Malicious behavior such as double-signing results in the loss of staked funds, known as slashing.
-*   **Energy consumption fell by more than 99%**, addressing longstanding criticism of PoW’s high energy use.
+* **Validators** replaced miners. A validator needs at least 32 ETH to activate. Since the Pectra upgrade, a single validator can have an effective balance of up to 2,048 ETH.
+* Each slot lasts 12 seconds, and 32 slots form an epoch. In every slot, one randomly selected validator proposes a block, and a randomly selected group of validators votes on it. Each active validator votes once per epoch.
+* A block is usually finalized after about 15 minutes. To revert a finalized block, an attacker would lose at least one-third of all staked ether.
+* Validators earn ETH for performing their duties and lose small amounts when offline. A validator that proposes more than one block in a slot or casts conflicting votes is slashed, losing some or all of its stake.
 
-Block production moved from an average interval of about 13 seconds under PoW to fixed slots of **12 seconds** each.
-
-*Note: In its early years (2015–2022), Ethereum used PoW and the Ethash algorithm. Ethereum has since phased out both entirely.*
+Before the Merge, Ethereum used PoW with the Ethash algorithm and produced a block about every 13 seconds on average. The move to PoS cut the network’s energy consumption by more than 99%.
 
 ### Mitigating Attacks
 
-Ethereum supports a wider variety of transactions, making the network more vulnerable to attacks.
+Anyone can deploy code on Ethereum, which makes the network a target for attacks that abuse its resources. Ethereum relies on economic incentives to deter them:
 
-Ethereum’s core approach to mitigating attacks still relies on economic incentives to deter malicious behavior by a minority of participants:
+* Every transaction requires a fee, which makes spam expensive.
+* Execution stops as soon as it reaches its gas limit, so a malicious contract cannot tie up nodes with an endless loop.
 
-* All transactions require fees to deter DDoS attacks.
-* Gas limits the number of instructions a program can execute. Execution stops when the cost would exceed the specified limit, helping guard against malicious contracts.
-
-As a result, attackers must pay a substantial amount of ether to consume the computing resources of EVMs across the network. These limits also make it difficult to disrupt the network with malicious loops or unstable contract code.
+These mechanisms protect the network. They do not make up for flaws in contract code. For risks at the contract level, see [Smart Contract Vulnerabilities](../05_crypto/smart_contract_vulns.md).
 
 ### Improving Scalability
 
-Scalability is a key challenge as Ethereum handles growing transaction volumes.
+Ethereum’s scaling roadmap has shifted from its early focus on execution sharding to a **rollup-centric** strategy. Rollups execute transactions in batches off-chain, and the mainnet provides settlement and data availability. The Dencun, Pectra, and Fusaka upgrades successively increased the blob capacity available to rollups.
 
-Ethereum’s scaling roadmap has shifted from its early focus on execution sharding to a **rollup-centric** strategy. Scaling now relies primarily on Layer 2 solutions:
+The mainnet itself is also scaling. Fusaka raised the clients’ default block gas limit to 60 million. Glamsterdam will introduce block-level access lists, which help nodes verify transactions in parallel. The longer-term goal is full Danksharding.
 
-*   **Rollups** execute transactions in batches off-chain and publish compressed data to Layer 1. They use validity proofs or a challenge mechanism to verify the results. They include optimistic rollups such as Arbitrum and Optimism and ZK rollups such as zkSync and Starknet.
-*   **Proto-Danksharding (EIP-4844)**: The Dencun upgrade in March 2024 introduced blobs, a data type specifically designed to store rollup data. This substantially reduced Layer 2 transaction costs. The Pectra upgrade in May 2025 further raised the target number of blobs per block. The Fusaka upgrade in December 2025 activated PeerDAS (data availability sampling), a key step toward full Danksharding.
-
-The next upgrade on the official roadmap is Glamsterdam, targeted for the fourth quarter of 2026. It is already active on the Sepolia testnet, but the mainnet date has yet to be set. Hegotá is planned for 2027. In the longer term, Ethereum still plans to implement full Danksharding to further increase data availability capacity.
+For details on how rollups work and the status of these upgrades, see [Layer 2 and Scaling Solutions](layer2.md).

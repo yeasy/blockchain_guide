@@ -1,5 +1,5 @@
 # Developing in Go
 
-Go is a young programming language. Its design draws on the high performance of traditional C and the strengths of several modern systems programming languages. It is considered a promising language for systems development. To use Go effectively, start by mastering its development tools.
+Google released Go as an open-source language in 2009. Go has a simple syntax and built-in support for concurrency. Fabric itself is written mainly in Go, and Go is a common choice for chaincode.
 
-This section explains how to install and configure a Go environment quickly, choose a suitable editor and IDE, and use Go’s development tools together to work more efficiently.
+This section explains how to install and configure Go, choose an editor or IDE, and use Go’s development tools.

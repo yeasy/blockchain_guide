@@ -8,9 +8,9 @@ An ordinary Bitcoin transaction spends one or more **unspent transaction outputs
 
 To spend an output, the payer must satisfy the conditions in its locking script, typically by supplying a signature. Each new output specifies the conditions under which a recipient can spend it.
 
-The total input value must equal or exceed the total output value. The difference is the fee earned by the miner who includes the transaction in a block. Bitcoin sets no fixed fee of 0.0001 BTC. Nodes decide whether to relay a transaction based on local policy, the state of their mempool, and the fee rate, usually expressed in sat/vB or BTC/kvB. Wallets estimate fee rates based on the desired confirmation time. Fees reward miners and discourage floods of low-cost transactions.
+The total input value must equal or exceed the total output value. The difference is the fee earned by the miner who includes the transaction in a block. The protocol sets no fixed fee. Nodes decide whether to relay a transaction based on local policy, the state of their mempool, and the fee rate, usually expressed in sat/vB or BTC/kvB. Wallets estimate fee rates based on the desired confirmation time. In 2025, Bitcoin Core lowered its default minimum relay fee rate from 1 sat/vB to 0.1 sat/vB. Fees reward miners and discourage floods of low-cost transactions.
 
-The smallest unit is the *satoshi*, one hundred millionth (10⁻⁸) of a bitcoin.
+The smallest unit is the *satoshi*, one hundred millionth (10⁻⁸) of a bitcoin. The protocol represents amounts as 64-bit integers in satoshis. The full supply is about 2.1×10¹⁵ satoshis. Because this is below 2⁵³, JavaScript's Number type can also represent it exactly.
 
 The table shows simple payments. A transaction can also involve several payers and recipients.
 
@@ -28,51 +28,47 @@ The UTXO model makes independent transactions easier to process in parallel. It 
 
 #### Accounts/Addresses
 
-Bitcoin uses asymmetric cryptography. Users keep their private keys secret, use them to sign outgoing transactions, and make their public keys available.
+Bitcoin has keys and addresses but no accounts. Users keep their private keys secret and use them to sign outgoing transactions. Other nodes verify the signatures with the corresponding public keys.
 
-A Bitcoin address is not an account, and it is not always a public key hash. It is a string that a wallet displays to the user and that can encode a particular type of output script or witness program. A legacy P2PKH address corresponds to the HASH160 of a public key. A P2SH address corresponds to a script hash. Native SegWit v0 addresses use Bech32 to encode witness programs, and Taproot/P2TR addresses use Bech32m to encode SegWit v1 witness programs.
+An address is a string that a wallet displays to the user. It encodes a particular type of locking script. P2PKH and P2SH addresses use Base58Check, with a 1-byte version prefix and a 4-byte checksum. SegWit v0 addresses use Bech32. Addresses for witness version 1 and later, including Taproot, use [Bech32m](https://github.com/bitcoin/bips/blob/master/bip-0350.mediawiki). The section on transaction scripts lists the script types and address prefixes.
 
-Early P2PKH/P2SH addresses use Base58Check encoding, with a leading byte that identifies the supported script type and a 4-byte checksum. Modern native SegWit/Taproot addresses use Bech32/Bech32m and usually begin with `bc1q` or `bc1p`.
-
-*Note: A legacy P2PKH address exposes only the hash of the public key. This reduces the risk of attack that could arise from revealing the public key too early.*
+*Note: A P2PKH address contains only the hash of the public key, which stays hidden until the output is spent. A P2TR output contains a public key directly.*
 
 #### Transactions
 
-Transactions are central to how Bitcoin works. A raw transaction has no core fields for “payer address” or “recipient address.” Wallets and block explorers typically derive addresses from scripts for display. An ordinary raw transaction has the following main fields:
+A raw transaction has no fields for “payer address” or “recipient address.” Wallets and block explorers derive the addresses they display from scripts. An ordinary transaction has the following main fields:
 
-* Version number (version): Specifies the transaction version. Version 2 can enable relative locktime semantics.
+* Version number (version): Transactions of version 2 or higher can use [relative lock times](https://github.com/bitcoin/bips/blob/master/bip-0068.mediawiki).
 * Inputs (vin): Each input includes an outpoint (txid and vout) that references a previous transaction output, an unlocking script (scriptSig), and a sequence number (sequence). SegWit transactions also contain witness data for the corresponding inputs.
-* Outputs (vout): Each output includes an amount (value) and a locking script (scriptPubKey). An address is simply a human-readable encoding of certain standard forms of scriptPubKey.
-* Locktime (locktime): The earliest block height or Unix time at which a block can include the transaction.
+* Outputs (vout): Each output includes an amount (value) and a locking script (scriptPubKey).
+* Locktime (locktime): A value N below 500,000,000 is a block height, and the earliest block that can include the transaction is at height N+1. Larger values are Unix times. The field has no effect if every input has a sequence number of 0xffffffff.
 
 When a node receives a transaction, it performs the following checks:
 
 * Has the node already processed the transaction?
-* Is the transaction valid? In particular, do the previous outputs referenced by the inputs exist and remain unspent? Does the unlocking data satisfy the corresponding locking scripts? Do the scripts execute successfully?
+* Do the previous outputs referenced by the inputs exist and remain unspent? Does the unlocking data satisfy the corresponding locking scripts?
 * Is the sum of the inputs at least as large as the sum of the outputs?
 
-If the transaction passes all checks, the node marks it as valid but unconfirmed and broadcasts it across the network.
+If the transaction passes these checks and meets the node's relay policy, the node adds it to its mempool and relays it to its peers.
 
-Users can view transactions in real time at blockchain.info. The following figure shows an example.
+Block explorers such as [blockchain.com](https://www.blockchain.com/explorer) display transaction details. The figure shows a 2017 transaction with two inputs and two outputs.
 
 ![Example Bitcoin transaction](_images/transaction_example.png)
 
 #### Transaction Scripts
 
-Bitcoin [Script](https://en.bitcoin.it/wiki/Script) defines the conditions for spending transaction outputs. Nodes run the relevant scripts when validating a spend. The language resembles [Forth](https://en.wikipedia.org/wiki/Forth_programming_language) and deliberately limits what a program can do.
+Bitcoin [Script](https://en.bitcoin.it/wiki/Script) defines the conditions for spending transaction outputs. Nodes run the relevant scripts when validating a spend. The language resembles [Forth](https://en.wikipedia.org/wiki/Forth_programming_language). It is stack based, has a small instruction set, and is not Turing complete. Additional restrictions include limits on script size.
 
 Legacy transaction inputs typically contain an unlocking script, scriptSig, and outputs contain a locking script, scriptPubKey. SegWit transactions place signatures and other unlocking data in the witness field. The scriptSig can be empty or contain only a nested witness program.
 
-A payer can require a signature from the holder of a particular private key. The spender then supplies the data needed to satisfy that requirement.
-
 Common standard output scripts include:
 
-* P2PKH: Pay-To-Public-Key-Hash. Users can send bitcoins to a legacy address corresponding to a public key hash. The recipient must prove control of the corresponding key. Mainnet addresses usually begin with `1`.
-* P2SH: Pay-To-Script-Hash. The payer creates an output script containing the hash of another script (the redeem script). Common uses include multisignature and nested SegWit transactions. Mainnet addresses usually begin with `3`.
-* P2WPKH/P2WSH: Native SegWit v0 witness outputs corresponding to a public key hash and a script hash, respectively. Addresses use Bech32 and usually begin with `bc1q` on mainnet.
-* P2TR: A Taproot SegWit v1 output. Addresses use Bech32m and usually begin with `bc1p` on mainnet.
+* P2PKH (Pay-To-Public-Key-Hash): Locks funds to a public key hash. The spender supplies the public key and a signature. Mainnet addresses begin with `1`.
+* P2SH (Pay-To-Script-Hash): Locks funds to the hash of another script, the *redeem script*. The spender supplies that script and the data needed to satisfy it. Common uses include multisignature and nested SegWit transactions. Mainnet addresses begin with `3`.
+* P2WPKH/P2WSH: SegWit v0 outputs that lock funds to a public key hash and a script hash, respectively. Mainnet addresses begin with `bc1q`.
+* P2TR: Taproot (SegWit v1) outputs. Mainnet addresses begin with `bc1p`.
 
-For example, a P2PKH output script has the following format:
+For example, a P2PKH locking script has the following format:
 
 ```text
 scriptPubKey: OP_DUP OP_HASH160 <pubKeyHash> OP_EQUALVERIFY OP_CHECKSIG
@@ -88,7 +84,7 @@ scriptSig: <sig> <pubKey>
 
 Here, `<sig>` is a signature over the transaction digest, created with the private key corresponding to `<pubKey>`. The signature hash type determines which transaction data the digest covers. The public key’s hash must match `<pubKeyHash>`.
 
-During transaction verification, the interpreter processes scriptSig first, then scriptPubKey, using the stack. The complete instruction sequence is:
+During verification, the interpreter runs scriptSig first and then runs scriptPubKey on the resulting stack. The effect is the same as running this sequence:
 
 ```text
 <sig> <pubKey> OP_DUP OP_HASH160 <pubKeyHash> OP_EQUALVERIFY OP_CHECKSIG
@@ -96,26 +92,26 @@ During transaction verification, the interpreter processes scriptSig first, then
 
 You can trace the stack one instruction at a time to see how the script verifies the transaction.
 
-Scripts add flexibility but also introduce security risks. Bitcoin Script has a small instruction set, uses a stack, and is not Turing complete. Additional restrictions include size limits.
-
 #### Blocks
 
-Since SegWit activation, “1 MB” alone no longer describes Bitcoin's block capacity limit. The consensus rules limit block weight, calculated as block weight = base size (excluding witness data) × 3 + total size (including witness data), to 4,000,000 weight units. The base size remains subject to the roughly 1 MB limit visible to legacy nodes. A block consists primarily of the following:
+Since SegWit activated, the consensus rules have limited *block weight* to 4,000,000 weight units (WU). Block weight = base size (excluding witness data) × 3 + total size (including witness data). The data outside the witness therefore still cannot exceed 1 MB. A block consists of the following:
 
 * Block header: 80 bytes.
 * Transaction count: A CompactSize variable-length integer.
 * Full transaction data: Variable in length, in the same order as the leaves of the Merkle tree.
 
-The block header is particularly important. It contains the following fields:
+The block header contains the following fields:
 
 * Version number: 4 bytes.
 * Hash of the previous block header: Links to the previous valid block. Computed by applying SHA256 twice to that block's header. 32 bytes.
-* Merkle root hash of all transactions in this block: Computed using two rounds of SHA256. 32 bytes.
+* Merkle root of all transactions in this block: Computed level by level with double SHA256. 32 bytes.
 * Timestamp: 4 bytes.
 * Difficulty target: 4 bytes.
 * Nonce: 4 bytes. A value miners vary when searching for a valid block header hash.
 
-Block headers let a client check links between blocks and verify proof of work. With a Merkle proof, the client can also check whether a particular transaction appears in a block. This is the basis of simplified payment verification (SPV). Full transaction validation requires additional data.
+Block headers let a client check links between blocks and verify proof of work. With a Merkle proof, the client can also check whether a particular transaction appears in a block. This is the basis of simplified payment verification (SPV), which reappears in the section on sidechains. Full transaction validation requires additional data.
+
+The figure shows block 466150 in a block explorer.
 
 ![Block explorer view of Bitcoin block 466150](_images/block_example.png)
 
@@ -135,13 +131,9 @@ Miners commit computing power before they know who will find the next block. If 
 
 #### Negative Feedback
 
-Bitcoin illustrates a principle of control theory known as negative feedback. As more computing power joins the network, a miner with a fixed hash rate wins a smaller share of blocks. As miners leave, that share grows.
+When computing power increases, blocks arrive faster, and the network then raises the difficulty to bring the average interval back to ten minutes. The reverse happens when computing power falls. The section on mining gives the rules.
 
-In a simplified market model, high returns attract miners until the expected revenue from mining approaches the cost. The price of bitcoin influences this balance, but the number of miners alone cannot determine the price.
-
-Over the long term, hardware costs decline, but the block subsidy halves every 210,000 blocks (about 4 years). Because the smallest unit is the satoshi, new issuance will approach zero and eventually stop around 2140, with total issuance capped at approximately 21 million bitcoins. Miners will then earn most of their revenue from transaction fees.
-
-*Note: Bitcoin's smallest unit, the satoshi, equals 10^(-8) bitcoin. The total number of satoshis is 2.1E15. This cap matters because it falls below 2^53, approximately 9E15, the upper limit of the range in which IEEE-754 double-precision floating-point numbers and types such as JavaScript's Number can represent every integer exactly. The total number of satoshis can therefore be represented exactly. This limit comes from the floating-point format, regardless of processor word size. The Bitcoin protocol represents amounts as 64-bit integers.*
+Mining itself also adjusts. As more computing power joins the network, a miner with a fixed hash rate wins a smaller share of blocks. In a simplified market model, high returns attract miners until the expected revenue from mining approaches the cost. The price of bitcoin influences this balance, but the number of miners alone cannot determine the price.
 
 #### Consensus Mechanism
 
@@ -149,4 +141,4 @@ Many consensus protocols assume a known set of participants. Bitcoin must reach 
 
 Proof of work limits how often miners can produce valid blocks. Each block confirms a batch of transactions, giving nodes time to receive and verify updates. Temporary forks remain possible.
 
-Bitcoin therefore offers probabilistic finality. As blocks accumulate, reversing an earlier transaction requires more work. Under the usual assumption that honest miners control most of the hash rate, the probability of reversal decreases with confirmation depth.
+Bitcoin therefore offers probabilistic finality. As blocks accumulate, reversing an earlier transaction requires more work. Under the usual assumption that honest miners control most of the hash rate, the probability of reversal falls roughly exponentially with confirmation depth.

@@ -1,106 +1,77 @@
 ## Public Key Infrastructure
 
-The X.509 specification provides a certificate mechanism for protecting public keys but does not cover procedures such as certificate generation, distribution, and revocation.
+The X.509 specification defines the formats of certificates and revocation lists. It does not cover how to request, review, issue, or distribute certificates. Managing certificates securely throughout their lifecycle requires a public key infrastructure (PKI).
 
-Secure certificate management and distribution require a public key infrastructure (PKI). A PKI handles authentication and management throughout the certificate lifecycle.
-
-PKI is a general framework that uses public and private keys to transmit messages securely and reliably and to verify identities. It does not prescribe a particular cryptographic technique or procedure. Platforms that implement PKI specifications can securely and reliably manage users' keys and certificates across a network. Several specifications and implementations exist, including RSA's Public Key Cryptography Standards (PKCS) and open source tools such as OpenSSL.
+PKI is a general framework that uses public and private keys to transmit messages securely and verify identities. It does not prescribe a particular cryptographic technique or procedure. Several specifications and implementations exist, including RSA's Public Key Cryptography Standards (PKCS) and open source tools such as OpenSSL.
 
 ### Basic PKI Components
 
 A PKI typically includes at least the following core components:
 
 * Certification authority (CA): The central component of a PKI. It receives requests from the RA and issues and revokes certificates.
-* Registration authority (RA): Verifies users' identities, validates their data, handles registration, and forwards approved requests to the CA.
+* Registration authority (RA): Verifies users' identities, validates their data, and forwards approved requests to the CA.
 * Certificate database: Stores certificates, typically in formats defined by the X.500 family of standards. It can work with an LDAP directory service to manage user information.
 
-The CA is the central component. Its primary responsibility is to maintain certificate information.
-
-In a typical workflow, a user registers with the RA to apply for a certificate and provides identity and authentication information. After reviewing the request, the CA creates the certificate and issues it to the user. To revoke the certificate, the user must submit another request to the CA.
+In a typical workflow, a user applies for a certificate through the RA and provides identity and authentication information. After approval, the CA creates the certificate and issues it to the user. To revoke the certificate, the user must submit another request to the CA.
 
 ### Certificate Issuance
 
-When a CA issues a certificate to a user, it signs the user's public key information with its own private key. Anyone can then use the CA's public key to verify the certificate. Successful verification establishes trust in the user's public key as recorded in the certificate, allowing secure distribution of that key.
+To issue a certificate, a CA signs the user's public key and identity information with its own private key. Anyone can then verify the certificate with the CA's public key. Successful verification establishes trust in the user's public key.
 
-Users should generally generate their own public and private keys. The CA then signs the public key information, and only the user holds the private key. For publicly trusted TLS server certificates, the CA/B Forum Baseline Requirements explicitly prohibit a CA from generating a key pair on a subscriber's behalf for a certificate containing `serverAuth` or `anyExtendedKeyUsage`. They also prohibit the CA from accepting a key pair it previously generated. If a private PKI genuinely requires key escrow or key generation on a user's behalf, it must have explicit authorization, a clearly defined scope of use, and safeguards. Neither practice is appropriate for private signing keys that require nonrepudiation.
+Users should generally generate their own key pairs. The CA signs only the public key and never sees the private key. For publicly trusted TLS server certificates, the [CA/B Forum Baseline Requirements](https://github.com/cabforum/servercert/blob/main/docs/BR.md) explicitly prohibit a CA from generating a key pair on a subscriber's behalf. They also prohibit the CA from accepting a request that uses a key pair it previously generated. If a private PKI genuinely requires key escrow or key generation on a user's behalf, it must have explicit authorization, a clearly defined scope of use, and safeguards. Neither practice is appropriate for private signing keys that require nonrepudiation.
 
-When users generate their own keys, they typically start by creating a private key and a certificate signing request (CSR) file. The file contains the corresponding public key and basic information such as the common name (cn), organization, and geographic location. The CA need only sign the certificate request to generate a certificate file and issue it to the user. Throughout the process, the user can keep the private key confidential from all other parties, including the CA.
+The user first creates a private key and a certificate signing request (CSR) file. The CSR contains the public key and basic information such as the domain name, organization, and geographic location. It is signed with the corresponding private key to prove that the applicant holds that key. After reviewing the request, the CA issues the certificate without ever learning the private key.
 
-Creating a certificate signing request is straightforward. The open source openssl tool can generate both the CSR file and the corresponding private key file.
-
-For example, after installing openssl, you can run the following command to generate a private key and the corresponding certificate request file:
+For example, the open source openssl tool can generate both the private key and the CSR file:
 
 ```bash
-$ openssl req -new -newkey rsa:2048 -sha256 -keyout private.key -out for_request.csr
-Generating a 2048 bit RSA private key
-................................................+++++
-................................................+++++
-writing new private key to 'private.key'
-Enter PEM pass phrase:
-Verifying - Enter PEM pass phrase:
------
-You are about to be asked to enter information that will be incorporated
-into your certificate request.
-What you are about to enter is what is called a Distinguished Name or a DN.
-There are quite a few fields but you can leave some blank
-For some fields there will be a default value,
-If you enter '.', the field will be left blank.
------
-Country Name (2 letter code) [AU]:CN
-State or Province Name (full name) [Some-State]:Beijing
-Locality Name (eg, city) []:Beijing
-Organization Name (eg, company) [Internet Widgets Pty Ltd]:Blockchain
-Organizational Unit Name (eg, section) []:Dev
-Common Name (e.g. server FQDN or YOUR name) []:example.com
-Email Address []:
-
-Please enter the following 'extra' attributes
-to be sent with your certificate request
-A challenge password []:
-An optional company name []:
+$ openssl req -new -newkey rsa:2048 -sha256 \
+    -keyout private.key -out for_request.csr \
+    -subj "/C=CN/ST=Beijing/L=Beijing/O=Blockchain/OU=Dev/CN=example.com" \
+    -addext "subjectAltName=DNS:example.com"
 ```
 
-During generation, openssl prompts you for information such as your geographic location, organization, and common name. By default, it stores the private key and CSR files in PEM format with Base64-encoded contents.
+The command prompts for a pass phrase that encrypts the stored private key. Browsers check domain names against the Subject Alternative Name (SAN), so the CSR should include `subjectAltName`. Filling in the Common Name (CN) alone is not enough. Without `-subj`, openssl prompts for each part of the subject.
 
-The resulting CSR file might look like this:
+By default, openssl stores the private key and CSR files in PEM format. The CSR file looks like this:
 
-```bash
-$ cat for_request.csr
+```text
 -----BEGIN CERTIFICATE REQUEST-----
 ...base64-encoded CSR...
 -----END CERTIFICATE REQUEST-----
 ```
 
-The openssl tool can display PEM files in human-readable form. For example, the following command displays the decoded contents of the CSR file you just generated:
+The following command displays its decoded contents:
 
 ```bash
 $ openssl req -in for_request.csr -noout -text
 Certificate Request:
     Data:
-        Version: 0 (0x0)
+        Version: 1 (0x0)
         Subject: C=CN, ST=Beijing, L=Beijing, O=Blockchain, OU=Dev, CN=example.com
         Subject Public Key Info:
             Public Key Algorithm: rsaEncryption
-            Public-Key: (2048 bit)
+                Public-Key: (2048 bit)
                 Modulus:
                     ...2048-bit modulus omitted...
                 Exponent: 65537 (0x10001)
         Attributes:
-            a0:00
+            Requested Extensions:
+                X509v3 Subject Alternative Name:
+                    DNS:example.com
     Signature Algorithm: sha256WithRSAEncryption
+    Signature Value:
         ...signature omitted...
 ```
 
-This example uses 2048-bit RSA and SHA-256. Neither 1024-bit RSA nor SHA-1 signatures are suitable for new certificate requests or issuance. NIST SP 800-131A disallows generating RSA signatures with keys shorter than 2048 bits. SHA-1 should no longer be used to generate digital signatures either.
+This example uses 2048-bit RSA and SHA-256. Neither 1024-bit RSA nor SHA-1 signatures can be used for new certificates. [NIST SP 800-131A](https://csrc.nist.gov/pubs/sp/800/131/a/r2/final) disallows generating signatures with SHA-1 or with RSA keys shorter than 2048 bits.
 
-If you generate your own private key and lose the file, the CA cannot recover it because it has no copy. You will then be unable to decrypt anything encrypted with the public key in that certificate.
+If you generate your own private key, the CA has no copy. If you lose the file, no one can recover it, and you will be unable to decrypt anything encrypted with the corresponding public key.
 
 ### Certificate Revocation
 
-A certificate becomes invalid when it expires. A user can also ask the CA to revoke a certificate.
+A certificate becomes invalid when it expires. Before then, a user can ask the CA to revoke it, for example, if the private key leaks or the information in the certificate changes.
 
-A CA cannot forcibly retrieve digital certificates it has already issued. To invalidate them, it typically maintains a certificate revocation list (CRL) that records the serial numbers of revoked certificates.
+A CA cannot take back certificates it has already issued, so it regularly publishes a certificate revocation list (CRL) that records the serial numbers of revoked certificates. When verifying a certificate, check that it is not on the list, in addition to checking its signature and validity period.
 
-Certificate verification therefore usually begins by checking whether the certificate appears on the list. If it does, verification fails. Otherwise, verification proceeds to the remaining checks.
-
-To make it easier to keep revocation information in sync, the IETF introduced the Online Certificate Status Protocol (OCSP). Services that support OCSP allow real-time online queries of certificate revocation status.
+CRLs grow as more certificates are revoked, and updates lag behind revocations. The IETF therefore developed the Online Certificate Status Protocol (OCSP, RFC 6960), which allows a client to query a server for the status of a single certificate in real time. However, OCSP tells the CA which websites a user visits, and it is costly to operate. In March 2024, the CA/B Forum made OCSP optional for public TLS certificates and required CRLs. Let's Encrypt [shut down its OCSP service](https://letsencrypt.org/2025/08/06/ocsp-service-has-reached-end-of-life) in August 2025.

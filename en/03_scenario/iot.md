@@ -1,35 +1,19 @@
 ## The Internet of Things
 
-The Internet of Things (IoT) helped make large-scale data collection possible. In my view, blockchain could play a similar role in coordinating IoT devices.
+Internet of Things (IoT) devices are numerous, widely dispersed, and owned by different parties, yet they often need to verify one another, share data, or make payments. Blockchain can give them a common ledger, but limited computing power, network capacity, and transaction fees are real constraints. Most early projects never got past the proof-of-concept stage.
 
 ### Typical Use Cases
 
-Suppose each device has a network address linked to a payment account. Users could pay for access to a remote monitoring station, subscribe to temperature readings, rent server capacity, or view a camera feed.
+Suppose each device has an address linked to an account. Users could pay into the account to retrieve data from remote monitoring stations, check temperature readings, rent servers, or view camera feeds.
 
-As edge computing spreads, groups of devices must coordinate and continue operating when individual devices fail. A distributed ledger can give them a shared record of access rights and payments.
+In edge computing, large groups of devices must also coordinate among themselves and keep operating when some of them fail. A blockchain can maintain records of permissions and payments that all parties accept, without a central server. Sensor readings are normally processed off-chain, with only digests and settlement results recorded on-chain. Otherwise, storage and fees would be prohibitive.
 
-### IBM
+### Early Experiments
 
-IBM invested in IoT research and development for many years. In the 2010s, it explored combining blockchain with IoT to reduce the costs of coordination and trustworthy recordkeeping. IBM later scaled back and discontinued the relevant Watson IoT product lines. The following examples should be understood in their historical context.
+In early 2015, IBM and Samsung demonstrated Autonomous Decentralized Peer-to-Peer Telemetry (ADEPT), a proof of concept that used Ethereum as a shared ledger for IoT devices. In June 2017, IBM and AOS, a Colombian logistics solutions provider, [announced a partnership](https://www.prnewswire.com/news-releases/aos-and-ibm-developing-logistics-and-transportation-solution-built-on-ibm-blockchain-and-watson-iot-300477406.html) to collect data on truck space, loads, and weather through sensors and record them on a blockchain. At that point, the solution was a functional prototype. The Watson IoT Platform behind these efforts was [retired](https://www.theregister.com/2022/11/15/ibm_set_to_retire_watson/) in December 2023.
 
-In early 2015, IBM and Samsung announced a joint effort to develop a proof of concept for Autonomous Decentralized Peer-to-Peer Telemetry. The project explored a decentralized IoT architecture that used a blockchain as a shared ledger for IoT devices.
+Startups tried other approaches. US-based Filament enabled industrial devices to communicate directly over long-range wireless networks, execute smart contracts, and make micropayments, with proposed uses such as tracking vending machine inventory and railroad track wear. NeuroMesh, which originated at MIT, focused on device security. Its devices obtained threat information from a blockchain ledger to identify and remove malware.
 
-In 2017, IBM and Colombian logistics solutions provider AOS announced a partnership to develop blockchain and IoT solutions for the logistics industry. The proposal called for IoT sensors to collect information about available truck space, loads, weather, and temperature. Recording information about goods, cargo owners, drivers, and logistics activities on the blockchain would make it possible to trace the status of goods and the actions of the parties involved.
+### Decentralized Physical Infrastructure
 
-### Filament
-
-US-based Filament proposed a decentralized IoT software stack built on blockchain. By creating a directory of smart devices, Filament enabled its IoT devices to communicate securely, execute smart contracts, and send micropayments.
-
-Filament used this technology to connect industrial equipment across vast areas over long-range wireless networks. Applications included tracking vending machine inventory and operating status, detecting wear on railroad tracks, and monitoring emergencies through hard hats or life jackets.
-
-### NeuroMesh
-
-In February 2017, NeuroMesh, an IoT security platform developed at MIT, placed second in the MIT 100K Accelerate competition. The platform aimed to serve as an “IoT vaccine” by detecting and removing malware from IoT networks and blocking known sources of attacks.
-
-All IoT devices running NeuroMesh software consult a blockchain ledger to identify other nodes and recognize potential threats. If a device uses deep learning to detect a possible threat, it can initiate a vote to alert the entire network. The network then investigates the threat further and responds.
-
-### Public Network Services
-
-The internet relies on many services that cost little or nothing to use, such as the Domain Name System (DNS). Anyone can look up a domain name for free. Without DNS, websites as we know them would be inaccessible. Network infrastructure services like DNS must therefore be secure, reliable, and inexpensive.
-
-Blockchain technology has these characteristics. A distributed DNS built on blockchain would reduce errors in records and lookups and provide more stable, reliable service.
+More recent projects mostly use token incentives to encourage individuals to deploy devices that together form a network. Helium participants, for example, set up wireless hotspots that provide LoRaWAN connectivity to IoT devices and earn tokens for their contributions. Such projects are known as decentralized physical infrastructure networks (DePIN). See “[DePIN](../15_frontiers/depin.md).”

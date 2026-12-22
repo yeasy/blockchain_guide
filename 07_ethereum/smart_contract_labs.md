@@ -1,17 +1,12 @@
 ## 智能合约开发实验指南
 
-本章在本地测试链上完成智能合约的开发、部署和交互，无需真实的以太币。实验 5 末尾另设公开测试网选做步骤，需要联网并准备测试代币。
+本节在本地测试链上完成智能合约的开发、部署和交互，无需真实的以太币。实验 5 末尾另有公开测试网的选做步骤，需要联网并准备测试代币。
 
 ### 实验 0：搭建开发环境
 
 #### 0.1 使用 Remix IDE（无需本地安装）
 
-在浏览器中打开 [Remix IDE](https://remix.ethereum.org) 即可开始，无需安装。
-
-**优点**：
-- 无需安装，打开浏览器即可
-- 内置编译器和调试器
-- 支持直接连接本地区块链和测试网
+[Remix IDE](https://remix.ethereum.org) 在浏览器中运行，内置编译器和调试器，也可以连接本地区块链和测试网。
 
 **创建第一个合约**：
 
@@ -38,7 +33,7 @@ contract HelloWorld {
 ```
 
 5. 点击左侧 “Solidity Compiler” 图标（看起来像一个积木）
-6. 选择编译器版本 `0.8.0` 或以上
+6. 选择 `0.8.x` 系列的编译器版本（`^0.8.0` 不接受 `0.9.0` 及更高版本）
 7. 点击 “Compile HelloWorld.sol”
 8. 编译成功后，打开 [Deploy & Run](https://remix-ide.readthedocs.io/en/latest/run.html)，在环境列表中选择 **Remix VM**，选中合约 `HelloWorld`，点击 **Deploy**。这一步只在浏览器内运行。
 9. 展开已部署的合约实例，点击 `getMessage`，应返回 `Hello, Blockchain!`。
@@ -84,7 +79,6 @@ ethereum-learning/
 #### 0.3 验证环境
 
 ```bash
-
 # 编译合约
 npx hardhat compile
 
@@ -92,7 +86,7 @@ npx hardhat compile
 npx hardhat test
 ```
 
-如果以上命令都成功执行，恭喜！开发环境已搭建完成。
+两条命令都执行成功，说明开发环境已搭建完成。
 
 ### 实验 1：部署和调用简单合约
 
@@ -117,7 +111,7 @@ contract SimpleStorage {
         emit ValueChanged(newValue, msg.sender);
     }
 
-    // 函数：查询状态（不花费 Gas）
+    // 函数：查询状态（链外调用不花费 Gas）
     function getValue() public view returns (uint256) {
         return storedValue;
     }
@@ -201,7 +195,7 @@ describe("SimpleStorage", function () {
         });
 
         it("getValue 是一个只读调用", async function () {
-            // 不会消耗任何 Gas
+            // 链外调用，不发送交易
             const result = await storage.getValue();
             expect(result).to.equal(0n);
         });
@@ -241,7 +235,7 @@ SimpleStorage
 
 **目标**：理解标准合约接口、代币的基本操作（转账、授权）。
 
-实际项目应优先使用 OpenZeppelin Contracts v5 的 `ERC20` 实现，而不是从零手写完整标准。v5 示例通常从 `@openzeppelin/contracts/token/ERC20/ERC20.sol` 导入，在派生合约中定义供应机制，例如：
+实际项目应优先使用 OpenZeppelin Contracts v5 的 `ERC20` 实现。先运行 `npm install @openzeppelin/contracts` 安装，再在派生合约中定义供应机制，例如：
 
 ```solidity
 // SPDX-License-Identifier: MIT
@@ -256,7 +250,7 @@ contract MyToken is ERC20 {
 }
 ```
 
-下面的 `SimpleToken` 是教学用最小实现，用来展示 ERC-20 的核心状态和事件；生产代码不要直接复用。
+下面的 `SimpleToken` 是教学用的最小实现，展示 ERC-20 的核心状态和事件，不应直接用于生产环境。
 
 **合约代码** (`contracts/SimpleToken.sol`)：
 
@@ -284,6 +278,7 @@ contract SimpleToken {
     constructor(uint256 initialSupply) {
         totalSupply = initialSupply * 10 ** uint256(decimals);
         balanceOf[msg.sender] = totalSupply;
+        emit Transfer(address(0), msg.sender, totalSupply);
     }
 
     // 转账函数
@@ -420,11 +415,11 @@ describe("SimpleToken", function () {
 npx hardhat test test/SimpleToken.test.ts
 ```
 
-### 实验 3：使用 Hardhat Network 或 Anvil 搭建本地测试网
+### 实验 3：使用 Hardhat 或 Anvil 搭建本地测试网
 
-Ganache 及其旧 CLI 已经 sunset，不再作为新项目的默认本地链。新项目优先使用 Hardhat Network；如果需要独立的高性能本地节点，可使用 Foundry Anvil。
+Ganache 已停止维护。本节使用 Hardhat 自带的本地节点，也可以改用 Foundry 的 Anvil。
 
-**Hardhat Network（推荐默认选择）**：
+**Hardhat 节点（默认选择）**：
 
 ```bash
 # 在终端 1 的项目根目录启动本地 JSON-RPC 节点
@@ -433,10 +428,10 @@ npx hardhat node
 
 保持这个终端运行。实验 4、5 都在终端 2 的同一项目目录中操作，使用节点预置的测试账户和余额。`--network localhost` 让两个脚本连接同一个 [Hardhat 本地节点](https://hardhat.org/docs/guides/hardhat-node)；如果重启节点，需要重新部署合约再交互。
 
-Hardhat Network 的特点：
-- 默认提供 20 个测试账户，每个账户有充足测试 ETH
-- 和 Hardhat 测试、调试、stack trace、console.log 深度集成
-- 支持主网 fork、快照、时间调整等测试辅助能力
+Hardhat 节点的特点：
+- 默认提供 20 个测试账户，每个账户有 10000 个测试 ETH
+- 报错时给出 Solidity 调用栈，支持在合约中使用 `console.log`
+- 支持主网分叉、快照、时间调整等测试功能
 
 **Foundry Anvil（可选的独立本地节点）**：
 
@@ -453,7 +448,7 @@ Anvil 的特点：
 - 默认 RPC 地址通常为 `http://127.0.0.1:8545`
 - 支持 fork、固定区块、自动出块和间隔出块
 
-保持 Anvil 运行，终端 2 可以直接执行实验 4、5 的 `--network localhost` 命令，无需改动模板里的编译器配置。
+保持 Anvil 运行，终端 2 可以直接执行实验 4、5 的 `--network localhost` 命令，无需改动项目配置。
 
 ### 实验 4：在本地节点部署合约
 
@@ -546,19 +541,13 @@ npx hardhat run scripts/interact.ts --network localhost
 **选择测试网**：
 
 - **Sepolia**（推荐）：以太坊应用和智能合约开发的默认测试网
-- **Hoodi**：验证者、质押和协议升级测试网，不是普通 DApp 的默认选择
-- **Polygon Amoy**：Polygon PoS 当前测试网，替代旧 Polygon PoS 测试网
+- **Hoodi**：验证者、质押和协议升级测试网，一般不用于普通 DApp
+- **Polygon Amoy**：Polygon PoS 的现行测试网
 
 **仅为选定的网络获取测试代币**：
 
-```bash
-# 访问 Sepolia 水龙头
-# https://sepoliafaucet.com
-# https://www.alchemy.com/faucets/ethereum-sepolia
-
-# Polygon Amoy 测试 POL 可使用 Polygon 文档列出的第三方水龙头
-# https://docs.polygon.technology/tools/gas/matic-faucet/
-```
+- Sepolia 测试 ETH：[Alchemy 水龙头](https://www.alchemy.com/faucets/ethereum-sepolia)
+- Polygon Amoy 测试 POL：[Polygon 文档](https://docs.polygon.technology/tools/gas/matic-faucet/)列出的第三方水龙头
 
 Mocha + ethers 模板的 `hardhat.config.ts` 已包含 `sepolia` 网络，通过 `SEPOLIA_RPC_URL` 和 `SEPOLIA_PRIVATE_KEY` 读取连接地址和签名账户。保留项目现有的编译器和构建配置。若改用 Polygon Amoy，在同一 `networks` 对象中增添一个 HTTP 网络，将 `chainId` 设为 `80002`，并为其单独配置 RPC 地址和测试账户。
 
@@ -612,20 +601,20 @@ contract Optimized {
     uint256 public counter;
 
     function increment() public {
-        unchecked {  // 0.8.0 起默认检查，如果确定不溢出可禁用
-            ++counter;  // 省下的是溢出检查，不是 SLOAD：对状态变量而言 ++counter 与 counter+1 生成的读写次数相同
+        unchecked {  // 0.8.0 起默认检查溢出，确定不会溢出时才可关闭
+            ++counter;  // 只省去溢出检查，SLOAD 和 SSTORE 次数不变
         }
     }
 }
 ```
 
-**测试脚本分析 Gas**：
+把两个合约保存到 `contracts/GasCompare.sol`，再用测试脚本比较 Gas（`test/GasCompare.test.ts`）：
 
 ```typescript
 import { network } from "hardhat";
 
 describe("Gas 优化", function () {
-    it("对比 ++ 和 +1", async function () {
+    it("对比有无溢出检查", async function () {
         const { ethers } = await network.create();
 
         const unopt = await ethers.deployContract("Unoptimized");
@@ -646,8 +635,8 @@ describe("Gas 优化", function () {
         const saved = gas1 - gas2;
         const percent = Number(saved * 10000n / gas1) / 100;
 
-        console.log(`counter+1: ${gas1} gas`);
-        console.log(`++counter: ${gas2} gas`);
+        console.log(`有溢出检查: ${gas1} gas`);
+        console.log(`无溢出检查: ${gas2} gas`);
         console.log(`节省: ${saved} gas (${percent.toFixed(2)}%)`);
     });
 });
@@ -655,19 +644,6 @@ describe("Gas 优化", function () {
 
 ### 总结
 
-通过以上实验，你应该掌握了：
+这些实验依次完成了开发环境配置、合约编写与编译、单元测试、本地和测试网部署、合约交互以及 Gas 对比。每一步都应以测试断言、交易回执和合约读数核对结果。
 
-1. ✓ Remix 和 Hardhat 开发环境配置
-2. ✓ 基本合约编写和编译
-3. ✓ 单元测试的编写和运行
-4. ✓ 合约部署到本地和测试网
-5. ✓ 与合约的交互和事件监听
-6. ✓ Gas 优化和性能分析
-
-**下一步建议**：
-- 学习高级 Solidity 特性（继承、接口、库）
-- 阅读和分析现有项目的合约代码
-- 参与 Hackathon，实现真实项目
-- 进行代码审计，学习安全最佳实践
-
-运行实验时，请以本地测试断言、交易回执和合约读数核对结果。
+后续可以学习继承、接口、库等 Solidity 特性，阅读成熟项目的合约代码，并结合[智能合约漏洞](../05_crypto/smart_contract_vulns.md)和[智能合约最佳实践](../05_crypto/smart_contract_best_practices.md)练习代码审计。

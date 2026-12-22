@@ -13,24 +13,22 @@ The table compares three common designs.
 | Use Case | Function | Smart Contracts | Consensus | Permissions | Type | Performance | Programming Language | Example |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | Digital currency | Bookkeeping | None or limited | PoW | None | Public blockchain | Relatively low | Simple scripts | Bitcoin network |
-| Distributed application engine | Smart contracts | Turing-complete | PoS (after the Ethereum Merge in 2022) | None | Public blockchain | Limited | Specialized languages | Ethereum network |
+| Distributed application engine | Smart contracts | Turing-complete | PoS (after the Ethereum Merge in 2022) | None | Public blockchain | Limited | Specialized languages such as Solidity | Ethereum network |
 | Permissioned distributed ledger | Business processing | Multiple languages, Turing-complete | Pluggable mechanisms, including CFT and BFT | Supported | Consortium blockchain | Scalable | High-level programming languages | Hyperledger Fabric |
 
 ### Blockchains and Distributed Ledgers
 
 ![A double-entry ledger](_images/ledger.jpg)
 
-[Modern double-entry bookkeeping](https://zh.wikipedia.org/wiki/%E5%A4%8D%E5%BC%8F%E7%B0%BF%E8%AE%B0) first appeared in Renaissance Italy and remains central to accounting today. Double-entry bookkeeping records both the source and destination of each transaction. It was the first method to build reconciliation and verification into bookkeeping, making records more reliable and easier to trace. A blockchain records and protects the complete transaction history.
+[Modern double-entry bookkeeping](https://en.wikipedia.org/wiki/Double-entry_bookkeeping) took shape in Italy between the late Middle Ages and the Renaissance and remains central to accounting today. It records both the source and destination of each transaction. The built-in cross-check makes records more reliable and easier to trace, but only within a single set of books. A blockchain gives several parties the same verifiable transaction history. **It extends reconciliation from one ledger to many parties.**
 
-From this perspective, **a blockchain is the first digital ledger structure with built-in reconciliation**.
-
-More broadly, a blockchain enables decentralized recordkeeping. Participating nodes need not belong to the same organization, and they may or may not trust one another. All nodes jointly maintain the data on the chain, and each stores a full or partial copy of the records.
+The nodes in a blockchain network can belong to different organizations and need not trust one another. They jointly maintain the data on the chain, and each stores a full or partial copy of the records.
 
 Compared with traditional bookkeeping technologies, blockchain-based distributed ledgers have the following characteristics.
 
 * They maintain an append-only chain that makes changes to confirmed records difficult to conceal.
-* They use decentralized consensus, or consensus distributed across multiple centers, without central control. Implementations distribute operations as widely as practical.
-* They use cryptography to prevent parties from repudiating transactions, protect transaction integrity, and preserve the privacy of user information and records as far as possible.
+* They use decentralized consensus, or consensus distributed across multiple centers, without central control.
+* They use cryptography to prevent parties from repudiating transactions and to protect transaction integrity. Privacy for users and records has to be designed in separately.
 
 ### Types of Blockchains
 
@@ -38,15 +36,17 @@ Based on who can participate, blockchains fall into three categories: public (pe
 
 Anyone can use and help maintain a public blockchain. Participants often use pseudonyms. On public blockchains such as Bitcoin and Ethereum, anyone can inspect the transactions recorded on the ledger.
 
-Adding permission controls makes private and consortium blockchains possible. A hybrid model known as a “permissioned public chain” also exists. Some public blockchains with governing councils or permissioned validator sets, for example, use specific node admission rules to balance performance and security. Algorand officially describes itself as an open, permissionless network and uses Pure Proof-of-Stake consensus. It should not be classified as a permissioned public chain.
-
 A central administrator controls access to a private blockchain. Only a small number of insiders can use it, and its information is private. Private blockchains are generally considered to differ little from traditional centralized bookkeeping systems.
 
-A consortium blockchain falls between the two. Several organizations, such as participants in a supply chain or members of a banking consortium, jointly maintain a blockchain. Access requires permission, and the relevant information is protected. Hyperledger Fabric is one platform for building such networks. Architecturally, most blockchain implementations today have at least a network layer, a consensus layer, a smart contract layer, and an application layer. Consortium blockchains often add permission management mechanisms.
+A consortium blockchain falls between the two. Several organizations, such as participants in a supply chain or members of a banking consortium, jointly maintain a blockchain. Access requires permission, and the relevant information is protected. Hyperledger Fabric is a typical platform for building such networks.
 
-Public blockchains allow independent verification, but open participation also creates security challenges. Processing transactions at internet scale remains difficult. In the near term, many organizations may find it easier to deploy consortium blockchains with a known set of participants.
+A hybrid model known as a “permissioned public chain” also exists. Anyone can use the network, but only approved nodes take part in consensus. The [mainnet nodes](https://docs.hedera.com/support/glossary) of Hedera, for example, are run by trusted entities.
 
-For most scenarios, the relationship between trust and centralization can be plotted as shown below. In general, greater decentralization increases trust, but the relationship is far from linear. Trust often grows rapidly at first as control spreads among more independent parties and key resources become more widely distributed. Beyond a certain point, adding nodes alone does little to improve trust if a few parties still control most of the computing power, stake, development authority, or infrastructure.
+Architecturally, most blockchains have at least a network layer, a consensus layer, a smart contract layer, and an application layer. Consortium blockchains often add permission management mechanisms.
+
+Public blockchains allow anyone to verify the ledger independently, but open participation also creates security challenges, and processing transactions at internet scale requires further scaling. Applications such as cryptocurrencies, stablecoins, and decentralized finance run mainly on public blockchains. Consortium blockchains have a known set of participants, which makes it easier to meet enterprise requirements for access control and compliance.
+
+The figure below sketches the relationship between trust and decentralization. In general, greater decentralization increases trust, but the relationship is not linear. Trust often grows rapidly at first as control spreads among more independent parties and key resources become more widely distributed. Beyond a certain point, adding nodes alone does little to improve trust if a few parties still control most of the computing power, stake, development authority, or infrastructure.
 
 ![Trust and degree of decentralization](_images/trust_curve.png)
 
@@ -54,4 +54,4 @@ Blockchains can also be classified by purpose and use case. Currency chains supp
 
 #### Modular Blockchains
 
-A monolithic blockchain handles execution, settlement, and data availability on a single chain. **Modular blockchains** separate these functions so that individual components can specialize and scale independently. One chain might execute transactions while another makes the transaction data available for verification. Celestia, Polkadot, and Cosmos illustrate different approaches to modular design.
+A monolithic blockchain handles execution, settlement, and data availability on a single chain. **Modular blockchains** separate these functions so that individual components can specialize and scale independently. Ethereum rollups, for example, execute transactions on Layer 2 and rely on the main network for settlement and data availability (see [Layer 2 and Scaling](../07_ethereum/layer2.md)). [Celestia](https://celestia.org/what-is-celestia/) specializes in providing data availability to rollups. Polkadot and Cosmos use multichain architectures. The Polkadot relay chain provides shared security to many parachains, and the IBC protocol used in Cosmos connects independent application chains.

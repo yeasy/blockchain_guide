@@ -2,9 +2,9 @@
 
 Microsoft Azure offers infrastructure as a service (IaaS) and platform as a service (PaaS).
 
-Microsoft retired Azure Blockchain Service on September 10, 2021. Quorum Blockchain Service (QBS), a subsequent managed option, is also of historical interest. Teams running blockchain networks on Azure can manage them directly on virtual machines or Azure Kubernetes Service (AKS).
+Microsoft retired its managed Azure Blockchain Service on September 10, 2021. At the time, its [recommended migration destination](https://github.com/Azure-Samples/blockchain/blob/master/abs/migration-guide.md) was Quorum Blockchain Service (QBS) from ConsenSys. QBS used Quorum as its ledger technology, but ConsenSys has [stopped maintaining GoQuorum](https://github.com/Consensys-inc-archive/quorum). It archived the repository in June 2026 and advises against using GoQuorum for new projects. Teams running blockchain networks on Azure can deploy and manage them on virtual machines or Azure Kubernetes Service (AKS).
 
-A search for “blockchain” in [Azure Marketplace](https://azuremarketplace.microsoft.com/en-us/marketplace/apps) returns images, templates, and partner offerings. The publisher may be a third party. Check who operates the service, maintains the software, and provides security updates.
+A search for “blockchain” in [Microsoft Marketplace](https://marketplace.microsoft.com/), formerly Azure Marketplace, returns images, templates, and partner offerings. The publisher may be a third party. Check who operates the service, maintains the software, and provides security updates.
 
 ![Historical Azure Marketplace results showing Azure Blockchain Service alongside partner products](_images/azure_marketplace.png)
 
@@ -14,11 +14,9 @@ A search for “blockchain” in [Azure Marketplace](https://azuremarketplace.mi
 
 Use the Fabric documentation to plan a deployment on AKS or virtual machines. For third-party templates, check that the publisher still maintains them.
 
-A self-managed AKS deployment gives the operator three options.
+A self-managed AKS deployment has three characteristics.
 *   **Network control.** The operator sets network policies and manages the nodes.
 *   **Orchestration.** Kubernetes manages the Fabric containers.
-*   **Integration.** Operators can connect the deployment to services such as Azure Active Directory (AAD) and Azure Monitor.
+*   **Integration.** Operators can connect the deployment to services such as Microsoft Entra ID (formerly Azure Active Directory) and Azure Monitor.
 
 The Azure CLI, Bicep or ARM templates, Helm, and Kubernetes manifests can provision resources for ordering and peer organizations. Operators then use the Fabric CLI, Gateway SDK, and monitoring tools to interact with the network.
-
-*Check the provider’s current documentation before selecting a managed service.*

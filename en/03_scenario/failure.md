@@ -1,56 +1,33 @@
-## Analyzing Failed Projects
+## Lessons from Failed Projects
 
-Studying failed projects in depth is as valuable as examining successful applications. Failures offer lessons for those who follow and expose potential pitfalls in technology, business models, and governance. This section examines two well-known cases in detail: TradeLens in supply chain management and The DAO in the field of decentralized autonomous organizations (DAOs).
+This section examines two well-known failures: TradeLens in supply chain management and The DAO, an early decentralized autonomous organization (DAO). The first failed as a business. The second failed because of a flaw in its code.
 
-### 1. TradeLens: The Decline of a Giant
+### 1. TradeLens: A Working Platform Without a Viable Business
 
-IBM and shipping giant Maersk jointly launched TradeLens in 2018 as a blockchain-based logistics platform designed to connect participants in global supply chains digitally. After nearly five years in operation, the platform officially shut down in the first quarter of 2023.
+IBM and shipping giant Maersk jointly launched TradeLens in 2018. The blockchain-based logistics platform was meant to replace the shipping industry’s burdensome paperwork and connect carriers, ports, freight forwarders, and customs authorities. Maersk [announced the shutdown](https://www.maersk.com/news/articles/2022/11/29/maersk-and-ibm-to-discontinue-tradelens) in November 2022, and the platform went offline in the first quarter of 2023.
 
-#### Vision and Achievements
-
-TradeLens sought to address the shipping industry’s burdensome paperwork and widespread information silos. At its peak, the platform connected hundreds of organizations, including carriers, ports, terminal operators, and customs authorities, and processed hundreds of millions of shipping events.
+TradeLens did not lack users. By [June 2021](https://www.maersk.com/news/articles/2021/06/24/hapag-lloyd-and-ocean-network-express-complete-tradelens-integration), five of the world’s six largest carriers were connected, more than 300 organizations were taking part, and the platform had processed nearly 2.2 billion events.
 
 #### Why TradeLens Failed
 
-1.  **An exclusionary business model**:
-    *   **Problem**: Maersk led the effort to launch TradeLens. For competitors such as MSC and CMA CGM, joining TradeLens meant sharing sensitive data with a platform controlled by their largest rival. Although IBM later tried to emphasize the platform’s neutrality, TradeLens struggled to shake its association with Maersk.
-    *   **Lesson**: A **neutral governance structure** is essential when establishing an industry consortium blockchain. If the industry leader exercises too much control over the platform, other major participants are unlikely to commit fully.
+Maersk’s explanation was that the platform itself was viable but that “the need for full global industry collaboration has not been achieved.” As a result, TradeLens had not reached the commercial viability needed to continue or to meet financial expectations as an independent business. Three factors stand out:
 
-2.  **Uneven distribution of benefits**:
-    *   **Problem**: The platform needed ports, customs authorities, freight forwarders, and others to upload data. Shipping lines received most of the benefits through greater operating efficiency. Data providers had too little incentive to participate, limiting engagement across the network.
-    *   **Lesson**: A blockchain ecosystem needs an **incentive model that benefits all participants** and gives data contributors a fair share of the gains.
-
-3.  **Weak digital infrastructure**:
-    *   **Problem**: Digital adoption varied widely across the global shipping industry. Many ports and logistics companies in developing regions still lacked even basic information systems. Moving directly to blockchain applications would have required closing a substantial infrastructure gap.
-    *   **Lesson**: Technology deployments must account for the industry’s current capabilities.
-
-4.  **Costs that outweighed the benefits**:
-    *   **Problem**: Although TradeLens achieved “commercial viability,” it fell short of “global commercial sustainability.” Maintaining a complex enterprise blockchain network was expensive, and direct financial returns did not cover those costs in the short term.
-
----
+1.  **Neutral governance**: Maersk and IBM led the platform, and competitors were wary of handing data to a system controlled by their largest rival. MSC and CMA CGM did not complete their integration until October 2020, two years after launch. An industry consortium blockchain should settle on a **neutral governance structure** at the design stage. Otherwise, other major participants will be slow to join.
+2.  **Distribution of benefits**: Ports, customs authorities, and freight forwarders had to invest in new systems to upload data, but the efficiency gains did not necessarily go to them. Without a return that matches each party’s contribution, the data will remain incomplete however many organizations connect.
+3.  **Costs and revenue**: Participants and events are not revenue. A platform can last only if someone is willing to pay for it and the income covers development and operating costs.
 
 ### 2. The DAO: A Warning About Smart Contract Security
 
-The DAO was a decentralized venture capital fund launched on Ethereum in 2016. It was the largest crowdfunding project of its time, raising more than $150 million worth of ETH.
+The DAO was a decentralized venture capital fund launched on Ethereum in 2016. It raised ETH worth more than $150 million, making it the largest crowdfunding project of its time.
 
-#### What Happened
+On June 17, 2016, an attacker exploited a reentrancy vulnerability in the contract and transferred approximately 3.6 million ETH, worth about $50 million at the time, to a child DAO.
 
-In June 2016, an attacker exploited a reentrancy vulnerability in The DAO’s smart contract and transferred approximately 3.6 million ETH, worth about $50 million at the time, to a child DAO.
+#### Causes and Response
 
-#### Why The DAO Failed
+1.  **Payment before the balance update**: The `splitDAO` function in the [contract](https://github.com/blockchainsllc/DAO/blob/v1.0/DAO.sol) called `withdrawRewardFor`, which made an external payment, before setting the caller’s balance to zero. On receiving the payment, the attacker called `splitDAO` again. Because the balance was still intact, the attacker could withdraw funds repeatedly. For how this vulnerability works and how to prevent it, see “[Smart Contract Vulnerabilities](../05_crypto/smart_contract_vulns.md).”
+2.  **No emergency stop**: Once the vulnerability was known, the contract could be neither paused nor upgraded immediately, so it had no way to stop the outflow. High-value contracts need independent audits before deployment. They also need an **emergency circuit breaker**, with clear rules on who can trigger it and how it is lifted.
+3.  **Recovery through a hard fork**: Under the contract’s rules, the funds in the child DAO could not be withdrawn for about a month, which gave the community time to debate. On July 20, 2016, Ethereum [carried out a hard fork](https://blog.ethereum.org/2016/07/20/hard-fork-completed) at block 1,920,000. An irregular state change moved about 12 million ETH into a recovery contract, from which token holders could redeem their share. No past transactions were reversed, but changing account state directly was still controversial. Those who rejected the fork continued on the original chain, now Ethereum Classic (ETC).
 
-1.  **A code vulnerability and inadequate auditing**:
-    *   **Problem**: The contract’s `withdrawRewardFor` function performed operations in the wrong order. It sent ether before updating the balance. This allowed the attacker to make repeated withdrawals through recursive calls before the balance reached zero. Smart contract security auditing was still in its infancy, with few mature tools or methods available.
-    *   **Lesson**: **Code is law** assumes that the code itself is free of bugs. High-value contracts must undergo multiple rounds of rigorous, independent security audits before deployment.
+### Summary
 
-2.  **Slow emergency response under decentralized governance**:
-    *   **Problem**: When the attack occurred, the community became embroiled in heated debate. The decentralized governance process prevented a quick freeze of the attacker’s funds.
-    *   **Lesson**: Decentralized systems also need an **emergency circuit breaker** that can suspend operations under extreme conditions to protect assets.
-
-3.  **Lasting effects on the Ethereum ecosystem (hard fork)**:
-    *   **Outcome**: To recover the losses, the Ethereum community ultimately decided to conduct a hard fork that reversed the transactions involved in the theft. The highly controversial decision split Ethereum into two chains: Ethereum (ETH) and Ethereum Classic (ETC).
-    *   **Lesson**: The incident sparked a lasting ethical debate over the conflict between blockchain “immutability” and “justice.”
-
-#### Summary
-
-TradeLens primarily offers a lesson in business governance. **Technology cannot resolve fundamental conflicts over trust and the distribution of benefits.** The DAO offers a costly lesson in technical security. **Smart contract security can determine whether a project survives.** Together, these cases illustrate the substantial challenges of putting blockchain into practice.
+TradeLens shows that working technology is not the same as a viable business. **A blockchain cannot replace an agreement among participants on data, control, and revenue.** The DAO shows that contracts are hard to change after deployment. **Security design and emergency measures must be in place before launch.**

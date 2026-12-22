@@ -1,58 +1,35 @@
 ## Resource Sharing
 
-The sharing economy, exemplified by Uber and Airbnb, is disrupting traditional businesses across multiple industries. This model encourages people to share idle resources over the internet. The main challenges in resource sharing today include:
+Platforms such as Uber and Airbnb let individuals share idle resources over the internet, but several problems remain:
 
-* High costs of sharing resources
-* Difficulty assessing user behavior
-* Difficulty managing sharing services
+* Platform commissions make sharing expensive.
+* User behavior is hard to assess.
+* Sharing services are hard to manage.
 
-Blockchain technology offers new ways to address these challenges. Compared with models that rely on intermediaries, blockchain-based models could connect resource providers and users more directly. Blockchain’s transparency and immutability can help reduce friction.
-
-Some see blockchain technology as the foundation of the next generation of the sharing economy. In the author’s view, the value of blockchain in resource sharing depends on whether it can deliver greater efficiency and lower costs than traditional professional providers or intermediaries without compromising the user experience.
+Blockchain-based models aim to let providers and users trade more directly and reduce friction through shared records. Their value depends on whether they can be more efficient and less expensive than professional providers or intermediary platforms without harming the user experience. Most early projects fell short.
 
 ### Short-Term Rentals
 
-Many companies that offer short-term rentals have begun experimenting with blockchain to address the challenges of sharing resources.
-
-In its report *Blockchain: Putting Theory into Practice*, Goldman Sachs stated:
-
-> Peer-to-peer (P2P) lodging platforms such as Airbnb have begun to transform the lodging industry by creating an open marketplace for private accommodations. But concerns about personal safety and property damage could limit adoption. We believe blockchain could help increase adoption of P2P lodging by introducing a secure, tamperproof system for managing digital credentials and reputations.
-
-The report also identified Airbnb, HomeAway, and OneFineStay as potential adopters of blockchain technology and estimated the market size at $3 billion to $9 billion.
+A 2016 Goldman Sachs [report on blockchain](https://econotimes.com/Goldman-Sachs-examines-seven-real-world-applications-of-blockchain-technology-213492) argued that it could support identity and reputation management on platforms such as Airbnb. Users could prove who they are and how they have behaved in the past, easing concerns about personal safety and property damage. The idea never became mainstream. Short-term rental platforms still mostly verify identities, manage reviews, and handle disputes themselves.
 
 ### Community Energy Sharing
 
-In one Brooklyn neighborhood in New York City, a project has experimented with letting households buy and sell solar power directly over the community’s electrical grid. The blockchain executes the transactions without involving the utility company.
+In 2016, the energy company LO3 and ConsenSys formed a joint venture, TransActive Grid, to test the buying and selling of solar power among neighbors in one part of Brooklyn, New York, with a blockchain recording and settling the trades. This became the Brooklyn Microgrid project. The electricity still travels over the local utility’s grid, and residents need regulatory permission to sell it. In late 2019, the project was cleared for a 12-month [regulatory sandbox pilot](https://www.microgridknowledge.com/microgrids/article/11429213/brooklyn-microgrid-moves-ahead-with-pilot-regulatory-sandbox-for-program), in which participants would trade energy attributes rather than replace the utility’s power supply.
 
-Similarly, ConsenSys and microgrid developer LO3 proposed jointly building a solar power trading network to enable peer-to-peer energy trading.
-
-The main challenges these projects face include:
-
-* Managing solar cells
-* Building a community electrical grid
-* Installing energy storage systems
-* Supporting low-cost transactions
-
-Many startups are already working on these problems, and a range of solutions are available, particularly for the hardware. A blockchain-based platform can address the last challenge by providing a reliable, low-cost transaction system for the community.
+Beyond a trading system, such projects also need energy storage, community grids, and metering. Blockchain addresses only recordkeeping and settlement.
 
 ### E-Commerce Platforms
 
-Traditionally, e-commerce platforms serve as intermediaries. When buyers and sellers disagree, the platform acts as a third-party arbitrator. The process can be lengthy and expensive, and it lacks independent certification. OpenBazaar seeks to enable secure e-commerce transactions without intermediaries.
+E-commerce platforms usually act as intermediaries and arbitrate disputes between buyers and sellers. OpenBazaar tried to support peer-to-peer trade without one. Buyers and sellers could choose a third-party moderator and lock the payment in a multisignature address. In a dispute, the moderator and one of the parties together decided where the money went. Moderators usually charged a fee, so dispute resolution was not free.
 
-Specifically, OpenBazaar’s distributed e-commerce platform uses multisignature and reputation scoring mechanisms to let multiple participants jointly evaluate disputes and resolve them at no cost.
+OB1, the company behind OpenBazaar, shut down supporting services such as its wallet and search in January 2021 because the user base had not grown enough to sustain the business.
 
-### Big Data Sharing
+### Data Sharing
 
-In the age of big data, value comes from mining data. The more dimensions a dataset has and the larger its volume, the greater its potential value.
+Data sharing raises three questions: how to value data, how to exchange and trade it, and how to prevent unauthorized disclosure.
 
-Persistent challenges include determining what data is worth, how to exchange and trade it, and how to prevent unauthorized disclosure of valuable data.
-
-Blockchain technology offers potential solutions to these problems.
-
-A shared ledger that participants maintain jointly allows them to track and manage data flows in real time. By masking sensitive information and setting access permissions, a blockchain can provide fine-grained control over who may share large datasets, helping to regulate and facilitate data trading and exchange.
+Blockchain can record how data are authorized, used, and paid for, so that the parties can trace them. Once plaintext data have been handed over, however, blockchain cannot stop the recipient from copying or reselling them. In practice, solutions usually combine it with data masking, access control, and privacy-preserving computation, so that data can be used without being revealed.
 
 ### Reducing the Risks of Sharing
 
-Traditional resource-sharing platforms mediate and arbitrate financial disputes. Blockchain-based sharing platforms still face challenges such as representing complex offline transactions digitally. In addition to reputation scoring and assessments by multiple parties, some proposals call for insurance to offset risk.
-
-In July 2016, Deloitte, Stratumn, and LemonWay jointly introduced LenderBot, a proof-of-concept platform for “microinsurance” designed for the sharing economy. To address the risks of temporarily exchanging assets, LenderBot lets users register customized microinsurance policies on a blockchain and insure shared assets such as cameras, phones, and computers. The blockchain serves as a trusted third party and enforces the policy terms.
+Sharing platforms also have to mediate disputes. Offline transactions are hard to digitize fully, so besides reputation scores and multiparty assessments, some have tried insurance. In July 2016, Deloitte, Stratumn, and the payment company LemonWay unveiled LenderBot, a [proof of concept](https://econotimes.com/Stratumn-Deloitte-LemonWay-team-up-for-LenderBot-a-micro-insurance-POC-for-sharing-economy-235886). Users could insure items they lent out, such as cameras, phones, and computers, through a chatbot. Each step of the contract was recorded on the Bitcoin blockchain for the parties to verify.

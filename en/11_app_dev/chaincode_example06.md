@@ -20,4 +20,4 @@
 * `FinishExpressOrder` lets the recipient confirm delivery and complete payment.
 * `GetExpressOrderByID`, `GetExpress`, `GetUserByAddress`, and `GetExpressPointByAddress` read state.
 
-The sender can prepay, or the recipient can pay on delivery. A service location can appear only once in a company’s list or an order’s route. Once the recipient confirms delivery, the contract rejects further confirmations and route changes. In production, integrate proof of delivery and settlement with existing identity verification, payment, and risk management systems.
+The sender can prepay, or the recipient can pay on delivery. A service location can appear only once in a company’s list or an order’s route. Once the recipient confirms delivery, the contract rejects further confirmations and route changes. As in the previous two examples, the simulated private keys are stored on the ledger for demonstration only. In production, the client keeps the private key, and the contract integrates with established identity verification, payment, and risk management systems.

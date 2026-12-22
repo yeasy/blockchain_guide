@@ -1,59 +1,26 @@
 ## Best Practices for Secure Smart Contract Development
 
-Smart contracts are nearly impossible to modify once deployed and often control substantial funds. They therefore require higher security standards than traditional software. This section summarizes widely accepted industry practices to help developers prevent security incidents throughout the contract lifecycle.
+Smart contracts are hard to modify once deployed and often control substantial funds, so they require higher security standards than ordinary software. This section covers common practices in five stages: design, coding, testing, auditing, and postdeployment. The code examples use OpenZeppelin Contracts v5 and Hardhat 3.
 
 ### 1. Design Best Practices
 
 #### 1.1 Minimize Complexity
 
-**Core principle**: Simpler code is easier to audit and verify and tends to have fewer vulnerabilities.
+**Core principle**: Simpler code is easier to audit and verify.
 
 **Recommendations**:
-- Single responsibility: Give each contract one core function to keep it manageable.
-- Modular design: Break complex logic into small, independent contracts.
-- Avoid overoptimization: Prioritize readability and security over gas savings.
+- Single responsibility: Give each contract one core function
+- Modular design: Break complex logic into small, independent contracts
+- Avoid overoptimization: Prioritize readability and security over gas savings
 
-**Example - Poor practice**:
-
-```solidity
-pragma solidity ^0.8.24;
-
-// One contract handles too many responsibilities: transfers, staking, governance, oracles, etc.
-contract Monolith {
-    // Hundreds of lines of code mix unrelated logic
-    function complexFunction() public {
-        // The longer the code, the more likely it is to contain vulnerabilities
-    }
-}
-```
-
-**Example - Good practice**:
+For example, the following contract only records stakes. Other contracts handle rewards, governance, and similar functions:
 
 ```solidity
-// Separate responsibilities and use interfaces to define clear boundaries
 pragma solidity ^0.8.24;
 
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
 import {ReentrancyGuard} from "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
-
-interface IOracle {
-    function getPrice(address token) external view returns (uint256);
-}
-
-contract TransferModule {
-    using SafeERC20 for IERC20;
-
-    IERC20 public immutable token;
-
-    constructor(IERC20 token_) {
-        token = token_;
-    }
-
-    function safeTransfer(address to, uint256 amount) external {
-        token.safeTransfer(to, amount);
-    }
-}
 
 contract StakingModule is ReentrancyGuard {
     using SafeERC20 for IERC20;
@@ -66,94 +33,115 @@ contract StakingModule is ReentrancyGuard {
     }
 
     function stake(uint256 amount) external nonReentrant {
-        require(amount > 0, "Zero amount");       // Checks
-        stakes[msg.sender] += amount;             // Effects
-        token.safeTransferFrom(                   // Interactions
-            msg.sender,
-            address(this),
-            amount
-        );
+        require(amount > 0, "Zero amount");                        // Checks
+        stakes[msg.sender] += amount;                              // Effects
+        token.safeTransferFrom(msg.sender, address(this), amount); // Interactions
+    }
+
+    function unstake(uint256 amount) external nonReentrant {
+        require(amount > 0, "Zero amount");
+        require(stakes[msg.sender] >= amount, "Insufficient stake");
+        stakes[msg.sender] -= amount;
+        token.safeTransfer(msg.sender, amount);
     }
 }
 ```
 
-In production contracts, external entry points such as `unstake` and `claim` that share the `stakes` state should follow the same Checks-Effects-Interactions (CEI) pattern and use the same reentrancy protection. For tokens that charge transfer fees or rebase, use the change in balance for accounting.
+This contract assumes that tokens arrive in the full transfer amount. For tokens that charge a transfer fee, record the difference in the contract’s balance before and after the transfer. For tokens whose balances adjust automatically (rebasing tokens), account in shares or do not support them.
 
 #### 1.2 State Machine Design
 
 **Core principle**: Define explicit rules for state transitions to prevent the contract from entering invalid states.
 
 ```solidity
-pragma solidity ^0.8.0;
+pragma solidity ^0.8.24;
 
 contract SafeAuction {
-    enum State { Created, Active, Ended, Settled }
-    State public state = State.Created;
-    uint public endTime;
-    mapping(address => uint) public bids;
+    enum State { Created, Active, Settled }
 
-    // State modifier
-    modifier atState(State _state) {
-        require(state == _state, "Invalid state");
+    State public state = State.Created;
+    address public immutable seller;
+    uint256 public endTime;
+    address public highestBidder;
+    uint256 public highestBid;
+    mapping(address => uint256) public refunds;
+
+    constructor() {
+        seller = msg.sender;
+    }
+
+    modifier atState(State expected) {
+        require(state == expected, "Invalid state");
         _;
     }
 
-    function startAuction() public atState(State.Created) {
+    function startAuction() external atState(State.Created) {
+        require(msg.sender == seller, "Not seller");
         state = State.Active;
         endTime = block.timestamp + 7 days;
     }
 
-    function placeBid() public payable atState(State.Active) {
+    function placeBid() external payable atState(State.Active) {
         require(block.timestamp < endTime, "Auction has ended");
-        require(msg.value > 0, "Bid must be positive");
-        bids[msg.sender] += msg.value;
+        require(msg.value > highestBid, "Bid too low");
+        // Only record the refund. The previous bidder withdraws it, so refusing payment cannot block the auction
+        refunds[highestBidder] += highestBid;
+        highestBidder = msg.sender;
+        highestBid = msg.value;
     }
 
-    function endAuction() public atState(State.Active) {
+    function withdrawRefund() external {
+        uint256 amount = refunds[msg.sender];
+        require(amount > 0, "No refund");
+        refunds[msg.sender] = 0;
+        (bool success, ) = msg.sender.call{value: amount}("");
+        require(success, "Refund failed");
+    }
+
+    function settle() external atState(State.Active) {
         require(block.timestamp >= endTime, "Auction not ended");
-        state = State.Ended;
-    }
-
-    function settle() public atState(State.Ended) {
         state = State.Settled;
-        // Settlement logic
+        (bool success, ) = seller.call{value: highestBid}("");
+        require(success, "Settlement failed");
     }
 }
 ```
 
 #### 1.3 Define Business Rules and Constraints Explicitly
 
-Document all constraints clearly in the code. They will serve as the basis for subsequent audits.
+State all constraints in the code as a basis for later audits. Every constraint in a comment should have a matching implementation.
 
 ```solidity
+pragma solidity ^0.8.24;
+
 /**
- * @title SafeTokenVault
- * @notice Token custody contract
+ * @title CappedVault
+ * @notice Ether custody contract
  * @dev Business constraints:
- *  1. Limit each withdrawal to 50% of the balance to prevent sudden large withdrawals
- *  2. Allow at most one withdrawal per account per day
- *  3. In an emergency (>50% of users freeze their accounts), start a cooldown period
+ *  1. Each withdrawal is limited to 50% of the account balance
+ *  2. An account must wait at least 1 day between withdrawals
  */
-contract SafeTokenVault {
-    uint public constant MAX_WITHDRAWAL_PERCENT = 50; // Withdraw at most 50%
-    uint public constant WITHDRAWAL_COOLDOWN = 1 days;
+contract CappedVault {
+    uint256 public constant MAX_WITHDRAWAL_PERCENT = 50;
+    uint256 public constant WITHDRAWAL_COOLDOWN = 1 days;
 
-    mapping(address => uint) public balances;
-    mapping(address => uint) public lastWithdrawal;
-    mapping(address => bool) public frozenAccounts;
+    mapping(address => uint256) public balances;
+    mapping(address => uint256) public lastWithdrawal;
 
-    function balanceOf(address account) public view returns (uint) {
-        return balances[account];
+    function deposit() external payable {
+        balances[msg.sender] += msg.value;
     }
 
-    function withdraw(uint amount) external {
+    function withdraw(uint256 amount) external {
         require(block.timestamp >= lastWithdrawal[msg.sender] + WITHDRAWAL_COOLDOWN,
                 "Too frequent withdrawals");
-        require(amount <= balanceOf(msg.sender) * MAX_WITHDRAWAL_PERCENT / 100,
+        require(amount <= balances[msg.sender] * MAX_WITHDRAWAL_PERCENT / 100,
                 "Exceeds max withdrawal limit");
-        require(!frozenAccounts[msg.sender], "Account frozen");
 
-        // Implementation
+        lastWithdrawal[msg.sender] = block.timestamp;
+        balances[msg.sender] -= amount;
+        (bool success, ) = msg.sender.call{value: amount}("");
+        require(success, "Transfer failed");
     }
 }
 ```
@@ -162,70 +150,38 @@ contract SafeTokenVault {
 
 #### 2.1 The Checks-Effects-Interactions Pattern
 
-This is the standard pattern for preventing reentrancy attacks.
+The standard way to prevent reentrancy attacks is to check conditions first, update state next, and perform external interactions last. The preceding examples all follow this order. For how reentrancy works and code before and after a fix, see [Smart Contract Vulnerabilities](smart_contract_vulns.md).
+
+#### 2.2 Use a Reentrancy Guard
+
+When several functions share state, or an external call is hard to move to the end, add a reentrancy guard in addition to CEI:
 
 ```solidity
-pragma solidity ^0.8.0;
+pragma solidity ^0.8.24;
 
-contract GoodWithdrawal {
-    mapping(address => uint) public balances;
+import {ReentrancyGuard} from "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
 
-    // Poor pattern: interact first, update state afterward
-    function badWithdraw(uint amount) external {
-        (bool success, ) = msg.sender.call{value: amount}("");
-        require(success);
-        balances[msg.sender] -= amount;  // This line has not yet executed when reentry occurs
+contract GuardedVault is ReentrancyGuard {
+    mapping(address => uint256) public balances;
+
+    function deposit() external payable nonReentrant {
+        balances[msg.sender] += msg.value;
     }
 
-    // Correct pattern: check -> update -> interact
-    function goodWithdraw(uint amount) external {
-        // 1. Checks: Verify preconditions
-        require(balances[msg.sender] >= amount, "Insufficient balance");
+    function transfer(address to, uint256 amount) external nonReentrant {
+        balances[msg.sender] -= amount; // Reverts on underflow if the balance is too low
+        balances[to] += amount;
+    }
 
-        // 2. Effects: Update state
+    function withdraw(uint256 amount) external nonReentrant {
         balances[msg.sender] -= amount;
-
-        // 3. Interactions: Make external calls
         (bool success, ) = msg.sender.call{value: amount}("");
         require(success, "Transfer failed");
     }
 }
 ```
 
-#### 2.2 Use a Reentrancy Guard
-
-In complex scenarios where reentrancy cannot be ruled out entirely, use a reentrancy guard.
-
-```solidity
-pragma solidity ^0.8.24;
-
-contract WithReentrancyGuard {
-    uint private locked = 1;
-    address public externalContract;
-
-    modifier nonReentrant() {
-        require(locked == 1, "No reentrancy");
-        locked = 2;
-        _;
-        locked = 1;
-    }
-
-    function complexOperation() external nonReentrant {
-        // The guard prevents reentry even when calling an untrusted external contract here
-        (bool success, ) = externalContract.call("");
-        require(success, "External call failed");
-    }
-}
-
-// Alternatively, use OpenZeppelin's implementation
-import {ReentrancyGuard} from "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
-
-contract SafeContract is ReentrancyGuard {
-    function withdraw() public nonReentrant {
-        // Code
-    }
-}
-```
+A reentrancy guard protects only the functions that carry the modifier. If a function that shares the balances, such as `transfer`, is left out, an attacker may still exploit it during a callback. Functions marked `nonReentrant` also cannot call one another. On chains that support transient storage (EIP-1153), `ReentrancyGuardTransient` can be used instead. OpenZeppelin plans to replace `ReentrancyGuard` with it in v6.
 
 #### 2.3 Explicitly Handle Return Values from Low-Level Calls
 
@@ -235,102 +191,77 @@ pragma solidity ^0.8.24;
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
 
-contract ProperErrorHandling {
+contract PaymentExample {
     using SafeERC20 for IERC20;
 
-    address public token;
-
-    // Poor practice: Ignore the return value
-    function bad_transfer() public {
-        address(0x123).call{value: 1 ether}("");  // Failures go unnoticed
-        // Execution continues, potentially leaving the state inconsistent
+    // Poor practice: ignores the return value, so execution continues even if the transfer fails
+    function payUnchecked(address to) external payable {
+        to.call{value: msg.value}("");
     }
 
-    // Good practice 1: Check the return value
-    function good_transfer_v1() public {
-        (bool success, ) = address(0x123).call{value: 1 ether}("");
+    // Good practice: check the return value
+    function pay(address to) external payable {
+        (bool success, ) = to.call{value: msg.value}("");
         require(success, "Transfer failed");
     }
 
-    // Good practice 2: Use a high-level interface
-    function good_transfer_v2() public {
-        require(
-            IERC20(token).transfer(address(0x123), 1 ether),
-            "Transfer failed"
-        );
-    }
-
-    // Good practice 3: Use SafeERC20 for ERC-20 tokens that do not return a bool
-    function good_transfer_v3() public {
-        IERC20(token).safeTransfer(address(0x123), 1 ether);
+    // Use SafeERC20 for ERC-20 transfers. It handles tokens that do not return a bool and reverts on failure
+    function payToken(IERC20 token, address to, uint256 amount) external {
+        token.safeTransferFrom(msg.sender, to, amount);
     }
 }
 ```
 
+`call` also [returns true](https://docs.soliditylang.org/en/v0.8.39/control-structures.html) when the target address has no code. If the target should be a contract, check that its code exists first.
+
 #### 2.4 Use Custom Errors to Explain Failures
 
-Solidity 0.8.x supports custom errors in place of long error strings. Custom errors make ABI decoding and test assertions easier and help control gas costs.
+Custom errors, introduced in Solidity 0.8.4, can carry parameters, which makes test assertions easier. They also [cost less gas than strings](https://soliditylang.org/blog/2021/04/21/custom-errors/) both at deployment and when a call reverts. In the auction contract from Section 1.2, two `require` statements can be rewritten as follows:
+
+```solidity
+error InvalidState(State expected, State actual);
+error BidTooLow(uint256 highestBid, uint256 bid);
+
+modifier atState(State expected) {
+    if (state != expected) revert InvalidState(expected, state);
+    _;
+}
+
+function placeBid() external payable atState(State.Active) {
+    if (msg.value <= highestBid) revert BidTooLow(highestBid, msg.value);
+    // The remaining logic is unchanged
+}
+```
+
+Tests should assert the specific error type and its arguments:
+
+```typescript
+await auction.startAuction();
+await expect(auction.placeBid({ value: 0 }))
+    .to.be.revertedWithCustomError(auction, "BidTooLow")
+    .withArgs(0, 0);
+```
+
+#### 2.5 Use block.timestamp Correctly
+
+Timestamps suit deadlines measured in hours or days, such as the auction deadline in Section 1.2. They are predictable, so they cannot serve as a source of randomness, and they are a poor fit for decisions that need precision to the second.
 
 ```solidity
 pragma solidity ^0.8.24;
 
-contract CheckedAuction {
-    enum State { Created, Active, Ended }
+contract TimestampUsage {
+    uint256 public lastRewardTime = block.timestamp;
 
-    error InvalidState(State expected, State actual);
-    error BidMustBePositive();
-
-    State public state = State.Created;
-
-    modifier atState(State expected) {
-        if (state != expected) {
-            revert InvalidState(expected, state);
-        }
-        _;
+    // Poor practice: the result can be computed in advance
+    function drawLottery() external view returns (uint256) {
+        return uint256(keccak256(abi.encode(block.timestamp, msg.sender))) % 100;
     }
 
-    function placeBid() external payable atState(State.Active) {
-        if (msg.value == 0) {
-            revert BidMustBePositive();
-        }
-        // Record the bid
-    }
-}
-```
-
-Tests should assert the specific error rather than simply match a string:
-
-```typescript
-await expect(auction.placeBid({ value: 0 }))
-    .to.be.revertedWithCustomError(auction, "BidMustBePositive");
-```
-
-#### 2.5 Avoid Relying on block.timestamp for Critical Decisions
-
-```solidity
-pragma solidity ^0.8.0;
-
-contract TimeDependenceIssues {
-    uint lastRewardTime;
-
-    function grantReward() private {
-        // Reward distribution logic
-    }
-
-    // Poor practice: Rely solely on block.timestamp
-    function vulnerable_reward() public {
-        if (block.timestamp >= lastRewardTime + 1 days) {
-            grantReward();
-            lastRewardTime = block.timestamp;
-        }
-    }
-
-    // Improved practice: Add safeguards
-    function safe_reward() public {
+    // Reasonable use: an error of a few seconds does not matter for an interval measured in days
+    function grantReward() external {
         require(block.timestamp >= lastRewardTime + 1 days, "Too early");
-        require(block.timestamp - lastRewardTime < 2 days, "Too late");
-        grantReward();
         lastRewardTime = block.timestamp;
+        // Distribute the reward
     }
 }
 ```
@@ -343,7 +274,7 @@ pragma solidity ^0.8.24;
 import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
 import {AccessControl} from "@openzeppelin/contracts/access/AccessControl.sol";
 
-// Simple cases: Use Ownable
+// Simple cases: use Ownable
 contract SimpleAccess is Ownable {
     constructor(address initialOwner) Ownable(initialOwner) {}
 
@@ -352,18 +283,19 @@ contract SimpleAccess is Ownable {
     }
 }
 
-// Complex cases: Use AccessControl to support multiple roles
+// Complex cases: use AccessControl to define roles
 contract ComplexAccess is AccessControl {
-    bytes32 public constant ADMIN_ROLE = keccak256("ADMIN_ROLE");
+    bytes32 public constant TREASURER_ROLE = keccak256("TREASURER_ROLE");
     bytes32 public constant MODERATOR_ROLE = keccak256("MODERATOR_ROLE");
 
-    constructor(address admin) {
-        _grantRole(DEFAULT_ADMIN_ROLE, admin);
-        _grantRole(ADMIN_ROLE, admin);
+    constructor(address admin, address treasurer, address moderator) {
+        _grantRole(DEFAULT_ADMIN_ROLE, admin); // Can grant and revoke other roles
+        _grantRole(TREASURER_ROLE, treasurer);
+        _grantRole(MODERATOR_ROLE, moderator);
     }
 
-    function withdraw() public onlyRole(ADMIN_ROLE) {
-        // Only administrators can call this function
+    function withdraw() public onlyRole(TREASURER_ROLE) {
+        // Only treasurers can call this function
     }
 
     function moderate() public onlyRole(MODERATOR_ROLE) {
@@ -372,126 +304,97 @@ contract ComplexAccess is AccessControl {
 }
 ```
 
+The owner and administrators should preferably be multisignature contracts. To transfer ownership, consider `Ownable2Step`. The new owner must accept the transfer, which prevents ownership from going to an address that cannot act on it.
+
 ### 3. Testing Best Practices
 
 #### 3.1 Comprehensive Unit Tests
+
+Tests should cover normal flows, state transitions, permissions, and boundary conditions. The following tests target `SafeAuction` from Section 1.2:
 
 ```typescript
 // test/SafeAuction.test.ts
 import { expect } from "chai";
 import { network } from "hardhat";
 
-const { ethers } = await network.create();
+const { ethers, networkHelpers } = await network.create();
+
+async function deployAuction() {
+    const [, bidder1, bidder2] = await ethers.getSigners();
+    const auction = await ethers.deployContract("SafeAuction");
+    return { auction, bidder1, bidder2 };
+}
+
+async function startAuction() {
+    const context = await deployAuction();
+    await context.auction.startAuction();
+    return context;
+}
 
 describe("SafeAuction", function () {
-    let auction;
-    let owner, bidder1, bidder2;
-
-    beforeEach(async function () {
-        [owner, bidder1, bidder2] = await ethers.getSigners();
-        const Auction = await ethers.getContractFactory("SafeAuction");
-        auction = await Auction.deploy();
-        await auction.waitForDeployment();
+    it("rejects bids before the auction starts", async function () {
+        const { auction, bidder1 } = await networkHelpers.loadFixture(deployAuction);
+        await expect(auction.connect(bidder1).placeBid({ value: 1 }))
+            .to.be.revertedWith("Invalid state");
     });
 
-    describe("State transitions", function () {
-        it("Should not allow bidding before auction starts", async function () {
-            await expect(
-                auction.connect(bidder1).placeBid({ value: ethers.parseEther("1") })
-            ).to.be.revertedWith("Invalid state");
-        });
-
-        it("Should transition to Active state", async function () {
-            await auction.startAuction();
-            expect(await auction.state()).to.equal(1); // Active
-        });
+    it("allows only the seller to start the auction", async function () {
+        const { auction, bidder1 } = await networkHelpers.loadFixture(deployAuction);
+        await expect(auction.connect(bidder1).startAuction())
+            .to.be.revertedWith("Not seller");
     });
 
-    describe("Bid placement", function () {
-        beforeEach(async function () {
-            await auction.startAuction();
-        });
-
-        it("Should accept valid bids", async function () {
-            const bidAmount = ethers.parseEther("1");
-            await auction.connect(bidder1).placeBid({ value: bidAmount });
-            expect(await auction.bids(bidder1.address)).to.equal(bidAmount);
-        });
-
-        it("Should reject bids after auction ends", async function () {
-            // Advance time past the auction deadline
-            await ethers.provider.send("evm_increaseTime", [7 * 24 * 60 * 60 + 1]);
-            await ethers.provider.send("evm_mine");
-
-            await expect(
-                auction.connect(bidder1).placeBid({ value: ethers.parseEther("1") })
-            ).to.be.revertedWith("Auction has ended");
-        });
+    it("rejects bids that do not exceed the highest bid", async function () {
+        const { auction, bidder1 } = await networkHelpers.loadFixture(startAuction);
+        await expect(auction.connect(bidder1).placeBid({ value: 0 }))
+            .to.be.revertedWith("Bid too low");
     });
 
-    describe("Attack vectors", function () {
-        it("Should prevent reentrancy in settlement", async function () {
-            // Deploy the attack contract and run the test
-            const AttackFactory = await ethers.getContractFactory("ReentrancyAttack");
-            const attack = await AttackFactory.deploy(await auction.getAddress());
-            await attack.waitForDeployment();
-            // Test code
-        });
+    it("lets an outbid bidder withdraw a refund", async function () {
+        const { auction, bidder1, bidder2 } = await networkHelpers.loadFixture(startAuction);
+        await auction.connect(bidder1).placeBid({ value: 100 });
+        await auction.connect(bidder2).placeBid({ value: 200 });
+        await expect(auction.connect(bidder1).withdrawRefund())
+            .to.changeEtherBalance(ethers, bidder1, 100);
     });
 
-    describe("Edge cases", function () {
-        it("Should handle zero amount bids", async function () {
-            await auction.startAuction();
-            await expect(
-                auction.connect(bidder1).placeBid({ value: 0 })
-            ).to.be.revertedWith("Bid must be positive");
-        });
-
-        it("Should handle uint256 overflow", async function () {
-            // Test boundary values
-            await auction.startAuction();
-            const maxUint = ethers.MaxUint256;
-            // Test logic
-        });
+    it("rejects bids and can be settled after the deadline", async function () {
+        const { auction, bidder1 } = await networkHelpers.loadFixture(startAuction);
+        await networkHelpers.time.increase(7 * 24 * 60 * 60);
+        await expect(auction.connect(bidder1).placeBid({ value: 1 }))
+            .to.be.revertedWith("Auction has ended");
+        await auction.settle();
+        expect(await auction.state()).to.equal(2); // Settled
     });
 });
 ```
 
+For a reentrancy test, see [Smart Contract Security Audit Tools](security_tools.md).
+
 #### 3.2 Coverage Targets
 
-```bash
-
-# Run the coverage check
-npx hardhat test --coverage
-
-# Sample output:
-# ¦ contracts/SafeAuction.sol ¦ 96.5 % ¦
-# Targets: >95% statement coverage, >90% branch coverage
-```
+`npx hardhat test --coverage` prints coverage in the terminal and generates an HTML report in the `coverage` directory. A project can require at least 90% statement and branch coverage. Coverage shows only that code was executed, not that the assertions are sufficient. Key properties still need fuzzing or invariant tests.
 
 ### 4. Auditing Best Practices
 
 #### 4.1 Internal Audit Checklist
 
 ```markdown
-
-## Smart Contract Audit Checklist
-
 ### Security Checks
 - [ ] No reentrancy vulnerabilities (use the CEI pattern or a reentrancy guard)
-- [ ] Integer overflow and underflow are handled (Solidity 0.8.0+ has built-in checks; consider SafeMath only for legacy v4 code)
-- [ ] Access control is correct (all public functions check permissions)
+- [ ] Arithmetic uses the built-in checks in Solidity 0.8.0+; every `unchecked` block and narrowing type conversion has been reviewed
+- [ ] The permitted callers of every public/external function have been confirmed
 - [ ] All external calls check return values
 - [ ] Authentication does not rely on tx.origin
-- [ ] No insecure random number generation
-- [ ] Oracle data is validated (multiple sources, TWAP, etc.)
+- [ ] Block variables are not used to generate random numbers
+- [ ] Oracle data is validated (multiple sources, TWAP, freshness, etc.)
 
 ### Code Quality
 - [ ] No unused variables or functions
-- [ ] Events are emitted correctly for on-chain indexing
+- [ ] Key operations emit events for off-chain indexing and monitoring
 - [ ] Constants are marked constant/immutable
-- [ ] Security libraries are up to date
-- [ ] Code comments are clear, especially for complex logic
+- [ ] The compiler and dependencies have no known vulnerabilities that affect this contract
+- [ ] Complex logic is clearly commented
 
 ### Functional Verification
 - [ ] The code implements all business rules
@@ -502,130 +405,101 @@ npx hardhat test --coverage
 
 #### 4.2 Automated Auditing
 
-```bash
-
-# Run Slither
-slither contracts/SafeAuction.sol
-
-# Run Mythril
-myth analyze contracts/SafeAuction.sol
-
-# Run Echidna (requires property definitions)
-echidna contracts/SafeAuction.sol --solc-args "--optimize"
-```
+For the commands and uses of tools such as Slither, Mythril, and Echidna, see [Smart Contract Security Audit Tools](security_tools.md).
 
 ### 5. Postdeployment Best Practices
 
 #### 5.1 Contract Verification
 
-```bash
+Publish and verify the source code so that users can check that it matches the on-chain bytecode:
 
-# Verify the source code on a block explorer
+```bash
+# First configure the mainnet network and an Etherscan API key in hardhat.config.ts
 npx hardhat verify --network mainnet --constructor-args-path constructor-args.ts 0xContractAddress
 ```
 
 #### 5.2 Monitoring and Alerts
 
+Contracts should emit events for key operations. For example, add the following to the contract in Section 1.2:
+
 ```solidity
-pragma solidity ^0.8.0;
+event BidPlaced(address indexed bidder, uint256 amount);
 
-contract MonitorableAuction {
-    address public owner = msg.sender;
-
-    modifier onlyOwner() {
-        require(msg.sender == owner, "Not owner");
-        _;
-    }
-
-    event AuctionStarted(uint startTime, uint endTime);
-    event BidPlaced(address indexed bidder, uint amount);
-    event AuctionEnded(uint finalBid);
-    event UnusualActivity(string reason);
-
-    function startAuction() public onlyOwner {
-        uint endTime = block.timestamp + 7 days;
-        emit AuctionStarted(block.timestamp, endTime);
-    }
-
-    function placeBid() external payable {
-        if (msg.value > 1000 ether) {
-            emit UnusualActivity("Unusually large bid");
-        }
-        emit BidPlaced(msg.sender, msg.value);
-    }
-}
+// At the end of placeBid
+emit BidPlaced(msg.sender, msg.value);
 ```
 
-Off-chain monitoring example:
+An off-chain program reads the events and decides whether they are abnormal. The threshold can be changed at any time without upgrading the contract:
 
 ```python
-import requests
+import time
 from web3 import Web3
 
-w3 = Web3(Web3.HTTPProvider('http://localhost:8545'))
-contract = w3.eth.contract(address=CONTRACT_ADDRESS, abi=CONTRACT_ABI)
+w3 = Web3(Web3.HTTPProvider("http://localhost:8545"))
+auction = w3.eth.contract(address=CONTRACT_ADDRESS, abi=CONTRACT_ABI)
+THRESHOLD = Web3.to_wei(1000, "ether")
 
-# Listen for unusual activity events
-def monitor_events():
+def monitor(from_block):
     while True:
-        logs = w3.eth.get_logs({
-            'address': CONTRACT_ADDRESS,
-            'topics': [w3.keccak(text='UnusualActivity(string)')]
-        })
-        for log in logs:
-            print(f"Alert: Unusual activity detected!")
-            # Send an alert
+        latest = w3.eth.block_number
+        if latest >= from_block:
+            events = auction.events.BidPlaced().get_logs(from_block=from_block, to_block=latest)
+            for event in events:
+                if event["args"]["amount"] > THRESHOLD:
+                    print(f"Large bid in block {event['blockNumber']}")  # Send an alert
+            from_block = latest + 1
+        time.sleep(12)
 ```
 
 #### 5.3 Upgrade Mechanisms
 
+The following UUPS example applies to OpenZeppelin Contracts 5.5 and later. `_disableInitializers()` prevents the implementation contract from being initialized directly and taken over by someone else.
+
 ```solidity
 pragma solidity ^0.8.24;
 
-import {Initializable} from "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol";
 import {OwnableUpgradeable} from "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol";
-import {UUPSUpgradeable} from "@openzeppelin/contracts-upgradeable/proxy/utils/UUPSUpgradeable.sol";
+import {Initializable} from "@openzeppelin/contracts/proxy/utils/Initializable.sol";
+import {UUPSUpgradeable} from "@openzeppelin/contracts/proxy/utils/UUPSUpgradeable.sol";
 
 contract UpgradeableAuction is Initializable, OwnableUpgradeable, UUPSUpgradeable {
-    uint256 public version;
+    /// @custom:oz-upgrades-unsafe-allow constructor
+    constructor() {
+        _disableInitializers();
+    }
 
-    function initialize(address initialOwner) public initializer {
+    function initialize(address initialOwner) external initializer {
         __Ownable_init(initialOwner);
-        __UUPSUpgradeable_init();
-        version = 1;
     }
 
-    function _authorizeUpgrade(address newImplementation) internal onlyOwner override {
-        // Upgrade authorization logic
-    }
+    // Only the owner can upgrade the contract
+    function _authorizeUpgrade(address) internal override onlyOwner {}
 }
 ```
+
+When deploying the proxy, call `initialize` in the same transaction so that no one else can initialize it first. Before an upgrade, check the storage layout with the OpenZeppelin Upgrades plugin. Upgrade authority should preferably be controlled by both a multisignature contract and a timelock.
 
 ### 6. Quick Reference for Common Vulnerabilities
 
 | Vulnerability | Symptom | Safeguards | Detection Tools |
 |------|------|--------|---------|
-| Reentrancy | A balance is debited repeatedly | CEI pattern, reentrancy guard | Slither, Mythril |
-| Integer overflow | A balance wraps around to a very large value (or from a very large value to 0) | Solidity 0.8.0+ | Slither |
-| Missing access control | Anyone can call critical functions | onlyOwner, AccessControl | Slither |
-| Ignored external call failures | Inconsistent state | Check return values, use SafeERC20 | Slither |
-| Timestamp dependence | Miners can manipulate timestamps | Time windows, oracles | Mythril |
-| Flash loan manipulation | Oracle data or liquidity is briefly distorted | Multisource oracles, TWAP, price impact limits, circuit breakers | Property-based testing, on-chain monitoring |
-| MEV front-running | Another transaction jumps ahead of the original transaction | Batching, commit-reveal | On-chain analysis |
+| Reentrancy | The same balance is withdrawn repeatedly | CEI pattern, reentrancy guard | Slither, Mythril |
+| Integer overflow | A balance wraps around to a very large value or to 0 | Solidity 0.8.0+, careful use of `unchecked` | Mythril |
+| Missing access control | Anyone can call critical functions | `onlyOwner`, `AccessControl` | Slither finds some cases; the rest need manual review |
+| Ignored external call failures | Inconsistent state | Check return values, use SafeERC20 | Slither, Mythril |
+| Timestamp dependence | Random results are predictable | Verifiable random functions, tolerance in time conditions | Slither, Mythril |
+| Flash loan manipulation | Oracle prices or liquidity are briefly distorted | Multisource oracles, TWAP, price impact limits, circuit breakers | Property-based testing, on-chain monitoring |
+| Front-running | Another transaction jumps ahead | Batch auctions, commit-reveal | On-chain analysis |
 
 ### 7. Resources and Toolchain
 
-**Essential reading**:
-- OpenZeppelin Contracts: An audited contract library. Examples use v5 paths and constructors by default.
-- Official Solidity documentation: Language specification and security warnings.
-- OWASP SCSVS / SCSTG / SCWE: Smart contract security requirements, testing guidance, and a catalog of weaknesses.
-- EEA EthTrust Security Levels: A baseline for security levels in audits and acceptance reviews.
-- SWC Registry: A reference for historical vulnerability IDs. It should not be the sole baseline for current assessments.
+**References**:
+- [OpenZeppelin Contracts](https://docs.openzeppelin.com/contracts/5.x/): An audited contract library and its documentation
+- [Solidity Security Considerations](https://docs.soliditylang.org/en/latest/security-considerations.html): Security guidance in the official documentation
+- Classification and acceptance standards from OWASP, the EEA, and others: See [Smart Contract Security Audit Tools](security_tools.md)
 
 **Tools**:
-- Hardhat: A development and testing framework.
-- Truffle: An established development suite. ConsenSys announced its sunset in September 2023. Existing projects can consult the migration guide. Hardhat or Foundry is recommended for new projects.
-- Foundry: A high-performance toolkit written in Rust.
-- etherscan API: Access to on-chain data.
-
-Applying these practices consistently helps secure smart contracts throughout design, coding, testing, auditing, and deployment.
+- Hardhat: A JavaScript/TypeScript development and testing framework
+- Foundry: A development toolchain written in Rust that supports tests written in Solidity
+- Truffle: [Consensys announced its sunset in September 2023](https://consensys.com/blog/consensys-announces-the-sunset-of-truffle-and-ganache-and-new-hardhat), and the repository has been archived. Existing projects should migrate to Hardhat or Foundry
+- Etherscan API: Queries on-chain data

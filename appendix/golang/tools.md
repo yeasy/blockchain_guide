@@ -1,356 +1,301 @@
 ### 高效开发工具
 
-Go 语言自带了不少高效的工具和命令，使用好这些工具和命令，可以很方便地进行程序的维护、编译和调试。
+Go 自带文档查询、编译、测试、代码检查和性能分析等命令。本节介绍其中常用的命令，以及 golangci-lint 和 goimports 两款独立安装的工具。
 
 #### go doc 和 godoc
 
-go doc 可以快速显示指定软件包的帮助文档。
-
-godoc 是一个类似的命令，功能更强大，它以 web 服务的形式提供文档，即允许用户通过浏览器查看软件包的文档。
-
-可以通过如下命令进行快速安装。
+`go doc` 显示指定包或符号的文档，例如：
 
 ```bash
-$ go install golang.org/x/tools/cmd/godoc@latest
+$ go doc net/http
+$ go doc net/http.Client
 ```
 
-godoc 命令使用格式如下。
+从 Go 1.25 起，加上 `-http` 参数可以启动本地文档服务，并在浏览器中打开对应页面：
 
 ```bash
-$ godoc package [name ...]
+$ go doc -http net/http
 ```
 
-比较有用的命令行参数包括：
-
-* `-http=:PORT`：指定监听的地址，默认是 `:6060`。
-* `-index`：支持关键词索引。
-* `-play`：支持 Go 语言的 playground，用户可以在浏览器里面对 Go 语言进行测试。
-
-例如，下面的命令将在本地快速启动一个类似 [https://go.dev/](https://go.dev/) 的网站，包括本地软件包的文档和 playground 等。
-
-```bash
-$ godoc -http=:6060 -index -play
-```
-
-![godoc 启动本地网站](_images/godoc.png)
+早期教程常用独立的 `godoc` 工具提供 Web 文档，该工具现已弃用。公开模块的文档也可以在 [pkg.go.dev](https://pkg.go.dev/) 在线查阅。
 
 #### go build
 
-编译软件包，例如编辑当前软件包内容。
+编译软件包，例如编译当前目录下的包：
 
 ```sh
 $ go build .
 ```
 
-支持如下参数：
+常用参数如下：
 
-* `-x` 参数：可以打印出执行过程的详细信息，辅助调试。
-* `-gcflags`：指定编译器参数。
-* `-ldflags`：指定链接器参数，常见的可以通过 -X 来动态指定包变量值。
+* `-x`：打印执行的命令，用于排查编译问题。
+* `-gcflags`：指定编译器参数。例如，`-gcflags="all=-N -l"` 关闭优化和内联，便于使用调试器。
+* `-ldflags`：指定链接器参数。例如，`-ldflags="-X main.version=1.0.0"` 设置包变量 `main.version` 的值。
 
 #### go clean
 
-清理项目，删除编译生成的二进制文件和临时文件。使用格式如下
+删除当前包目录下由 `go build`、`go test -c` 等命令生成的文件：
 
 ```sh
 $ go clean
 ```
 
-支持如下参数：
+常用参数如下：
 
-* `-i` 参数：删除 go install 安装的文件。
-* `-n` 参数：打印删除命令，而不执行，方便进行测试检查。
-* `-r` 参数：递归清除，对依赖包也执行清理工作。
-* `-x` 参数：执行清除过程同时打印执行的删除命令，方便进行测试检查。
+* `-i`：同时删除 `go install` 安装的文件。
+* `-n`：只打印将要执行的删除命令，不实际执行。
+* `-r`：递归清理所依赖的包。
+* `-x`：执行并打印删除命令。
+* `-cache`、`-modcache`：分别清空编译缓存和模块缓存。
 
 #### go env
 
-打印与 go 相关的环境变量，命令使用格式如下。
-
-```bash
-$ go env [var ...]
-```
-
-例如，通过如下命令查看所有跟 go 相关的环境变量。
+打印与 Go 相关的环境变量。不带参数时打印全部，例如（节选）：
 
 ```bash
 $ go env
-
-GOARCH="amd64"
-GOBIN=""
-GOEXE=""
-GOHOSTARCH="amd64"
-GOHOSTOS="darwin"
-GOOS="darwin"
-GOPATH="/opt/Go"
-GORACE=""
-GOROOT="/usr/local/go/1.23.5/libexec"
-GOTOOLDIR="/usr/local/go/1.23.5/libexec/pkg/tool/darwin_amd64"
-GCCGO="gccgo"
-CC="clang"
-GOGCCFLAGS="-fPIC -m64 -pthread -fno-caret-diagnostics -Qunused-arguments -fmessage-length=0 -fdebug-prefix-map=/var/folders/d8/3h28zg552853gpp7ymrxl2r80000gn/T/go-build128111214=/tmp/go-build -gno-record-gcc-switches -fno-common"
-CXX="clang++"
-CGO_ENABLED="1"
-PKG_CONFIG="pkg-config"
-CGO_CFLAGS="-g -O2"
-CGO_CPPFLAGS=""
-CGO_CXXFLAGS="-g -O2"
-CGO_FFLAGS="-g -O2"
-CGO_LDFLAGS="-g -O2"
+GOARCH='arm64'
+GOOS='darwin'
+GOPATH='/Users/user/go'
+GOPROXY='https://proxy.golang.org,direct'
+GOROOT='/usr/local/go'
 ```
+
+`go env GOPATH` 只打印指定的变量，`go env -w NAME=VALUE` 修改默认值。
 
 #### go fmt 和 gofmt
 
-两者都是对代码进行格式化检查和修正。
+gofmt 按统一风格格式化代码。`go fmt` 是对它的封装，相当于对指定的包执行 `gofmt -l -w`。
 
-go fmt 命令实际上是对 gofmt 工具进行了封装，默认调用 `gofmt -l -w` 命令。
-
-gofmt 命令的使用格式如下。
+gofmt 命令的使用格式如下：
 
 ```sh
 $ gofmt [flags] [path ...]
 ```
 
-支持如下参数：
+常用参数如下：
 
-* `-d` 参数：仅显示不符合格式规定的地方，不进行修正。
-* `-e` 参数：打印完整错误内容，默认是只打印 10 行。
-* `-l` 参数：列出不符合格式规定的文件路径。
-* `-r` 参数：重写的规则。
-* `-s` 参数：对代码尝试进行简化。
-* `-w` 参数：对不符合默认风格的代码进行修正。
+* `-d`：显示修改前后的差异，不写入文件。
+* `-e`：报告所有错误。默认只报告不同行上的前 10 个错误。
+* `-l`：列出格式不符合规范的文件。
+* `-r`：按指定规则重写代码，例如 `'a[b:len(a)] -> a[b:]'`。
+* `-s`：尝试简化代码。
+* `-w`：将结果写回文件。
 
 #### go get
 
-在 Go modules 时代，`go get` 主要用于向当前模块添加或更新依赖，例如
+为当前模块添加、升级或降级依赖，例如：
 
 ```sh
 $ go get google.golang.org/grpc@latest
 ```
 
-支持如下参数：
+加上 `-u` 参数，会把所指定包的依赖也更新到较新的次版本或补丁版本。早期用于“只下载不安装”的 `-d` 参数，自 Go 1.18 起成为默认行为，现已弃用。
 
-* `-u` 参数：可以强制更新到最新版。
-
-注意：早期用于“只下载不安装”的 `-d` 参数自 Go 1.18 起恒为默认行为并已弃用，当前版本执行时会提示 `-d flag is deprecated`。
-
-注意：若要安装命令行工具，应改用 `go install` 命令并指定版本（例如 `go install google.golang.org/protobuf/cmd/protoc-gen-go@latest`），以避免污染项目的依赖管理。
+安装命令行工具应使用 `go install`。
 
 #### go install
 
-对本地软件包执行编译，并将编译好的二进制文件安装到 $GOPATH/bin。
+编译软件包，并把生成的可执行文件安装到 `GOBIN` 指定的目录，默认为 `$GOPATH/bin`。
 
-等价于先执行 `go build` 命令，之后执行复制命令。
+带版本后缀时，`go install` 会忽略当前目录的 `go.mod`，因此安装工具不会影响项目的依赖：
+
+```sh
+$ go install google.golang.org/protobuf/cmd/protoc-gen-go@latest
+```
 
 #### go list
 
-列出本地包中的所有的导入依赖。
-
-命令格式为
+列出包或模块的信息，默认输出包的导入路径。例如，下面的命令分别列出当前模块的所有包和构建所涉及的全部模块：
 
 ```sh
-$ go list [-e] [-f format] [-json] [build flags] [packages]
+$ go list ./...
+$ go list -m all
 ```
 
-其中，-e 可以指定忽略出错的包。
+`-f` 和 `-json` 参数用于指定输出格式，`-e` 参数使命令遇到有错误的包时继续执行。
 
 #### go run
 
-编译并直接运行某个主程序包。
-
-需要注意，可以执行 `go run` 的程序包必须是主包，意味着包内必须有入口的主函数：main。
+编译并直接运行某个主程序包，例如 `go run .`。包名必须为 `main`，并且包含入口函数 `main`。
 
 #### go test
 
-执行软件包内带的测试用例（`*_test.go` 文件），例如递归执行当前包内所有的测试案例。
+执行软件包的测试用例（`*_test.go` 文件）。例如，测试当前目录及其子目录下的所有包：
 
 ```sh
 $ go test ./...
 ```
 
-支持如下参数：
+常用参数如下：
 
-* `-v` 参数：可以参数来打开详细测试日志，辅助调试。
+* `-v`：输出每个测试的详细日志。
+* `-run`：只运行名称匹配指定正则表达式的测试。
+* `-race`：启用数据竞争检测。
 
 #### golangci-lint
 
-对代码进行格式风格检查，打印出不符合 Go 语言推荐风格的代码。
+golangci-lint 可以并行运行多种代码检查工具，并汇总结果。早期常用的 golint 已弃用并归档。
 
-注意：golint 已被废弃并归档。推荐使用 golangci-lint 作为其替代品，它提供了更全面的代码检查功能。
-
-安装该工具十分简单，通过如下命令即可快速安装。
+[官方文档](https://golangci-lint.run/docs/welcome/install/local/)推荐安装预编译的二进制文件，不保证通过 `go install` 安装的版本能正常工作。macOS 用户也可以使用 Homebrew：
 
 ```bash
-$ go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@latest
+$ brew install golangci-lint
 ```
 
-使用时，指定软件包路径即可，如对超级账本 Fabric 项目所有代码进行风格检查。
+在项目根目录下运行以下命令，检查所有包：
 
 ```bash
 $ golangci-lint run ./...
 ```
 
-注意后面的 `...` 代表递归检查所有子目录下内容。
+其中 `...` 表示递归包含子目录。
 
 #### goimports
 
-也是代码风格检查工具，重点在于对 imports 相关格式进行检查，比较强大的是能自动修正。
-
-安装该工具十分简单，通过如下命令即可快速安装。
+goimports 自动补全缺失的 import，删除未使用的 import，并按 gofmt 的风格格式化代码。安装命令如下：
 
 ```bash
 $ go install golang.org/x/tools/cmd/goimports@latest
 ```
 
-使用时，也是指定软件包路径即可。
+使用时指定文件或目录，常用参数如下：
 
-另外，goimports 支持几个很有用的参数。
-
-`-d`：仅显示修订，不实际写入文件。
-`-e`：显示所有的错误。
-`-l`：列出含有错误的文件路径。
-`-w`：将修订直接写入文件，不显示出来。
-`-srcdir`：指定对软件包进行查找的相对路径。
+* `-d`：显示差异，不写入文件。
+* `-e`：报告所有错误。
+* `-l`：列出需要修改的文件。
+* `-w`：将结果写回文件。
+* `-srcdir`：解析 import 时，视代码位于指定目录。
 
 #### go vet
 
-go vet 对代码的准确性进行基本检查，如函数调用参数缺失、不可达代码，或调用格式不匹配等。使用也十分简单，指定要检查的软件包路径作为参数即可。
+检查编译器不会报错的可疑代码，如 Printf 的格式字符串与参数不匹配、按值复制锁，以及不可达代码等：
+
+```bash
+$ go vet ./...
+```
+
+#### go fix
+
+Go 1.26 重写了 `go fix`，用于将代码改为较新的语言和标准库写法。加上 `-diff` 参数时只显示差异，不修改文件：
+
+```bash
+$ go fix -diff ./...
+```
 
 #### go tool
 
-`go tool` 命令中包括许多有用的工具子命令，包括 addr2line、api、asm、cgo、compile、cover、dist、doc、fix、link、nm、objdump、pack、pprof、trace。
+运行 Go 自带的底层工具，如 compile、link、cover、nm、objdump、pprof 和 trace。从 Go 1.24 起，它还可以运行 `go.mod` 中用 `tool` 指令声明的工具。
 
-其中，比较常用的包括 fix、trace 等。
-
-fix 命令可以对自动对旧版本的代码进行升级修复，替换为使用新版本的特性。
-
-trace 命令可以通过分析 trace 文件来追踪程序运行过程中的事件（包括 goroutine 的创建、使用和结束，以及系统调用和网络 IO 等底层事件），并提供图形化界面展示。例如如下命令会打开网页提供图形界面，展示程序执行情况。
+例如，trace 可以分析程序运行过程中的事件，包括 goroutine 的创建、阻塞和结束，以及系统调用和网络 I/O 等。以下命令记录基准测试的事件，并在浏览器中展示：
 
 ```bash
 $ go test -bench=. -trace trace.out
 $ go tool trace trace.out
 ```
 
-可以通过 `go tool cmd -h` 命令查看子目录具体支持的相关参数，在此不再赘述。
+各工具支持的参数可以通过 `go tool <工具名> -h` 查看。
 
 #### pprof 工具包
 
-Go 语言自带了方便的性能分析工具，可以查看程序的 CPU、内存等在运行时的使用情况。
+pprof 用于分析程序的 CPU、内存等资源消耗。标准库提供了两个采集数据的包。
 
-目前支持两种性能分析工具包。如果希望在程序执行过程中通过 Web 网页实时查看运行信息（go routine、堆栈等），可以导入 `net/http/pprof` 工具包，并在代码中启动 Web 服务，如下所示：
+长期运行的服务可以导入 `net/http/pprof` 包，通过 HTTP 提供实时数据：
 
 ```go
 import (
+	"log"
 	"net/http"
 	_ "net/http/pprof"
 )
 
 func main() {
-	// 提供 profiling web 界面 localhost:6060/debug/pprof
+	// 只监听本地地址，避免对外暴露运行数据
 	go func() {
-		http.ListenAndServe("localhost:6060", nil)
+		log.Println(http.ListenAndServe("localhost:6060", nil))
 	}()
 
 	// 应用程序代码
 }
 ```
 
-程序运行后，可以通过访问 localhost:6060/debug/pprof 路径来查看 go routine、thread、堆栈使用等实时信息。
+程序运行后，访问 `http://localhost:6060/debug/pprof/`，即可查看 goroutine、线程和堆内存等信息。
 
-如果是希望执行完毕后统一进行分析，可以使用 `runtime/pprof` 包，并在代码中启动性能分析功能。
-
-例如，编写 main.go 文件，通过 go routine 来启动若干计时器，但并没有进行释放。
+运行后自行结束的程序可以使用 `runtime/pprof` 包，将数据写入文件后再分析。例如，下面的程序模拟挖矿过程，反复计算 Hash 值，同时采集 CPU 和内存数据：
 
 ```go
 package main
 
 import (
-    "flag"
-    "fmt"
-    "log"
-    "os"
-    "runtime"
-    "runtime/pprof"
-    "time"
-    "github.com/pkg/errors"
+	"crypto/sha256"
+	"encoding/binary"
+	"fmt"
+	"log"
+	"os"
+	"runtime"
+	"runtime/pprof"
 )
 
-func testTimeout() error{
-    incChan := make(chan int, 1)
-    errChan := make(chan error, 1)
-    timeout := 10 * time.Millisecond
-
-    go func() {
-        incChan <- 1
-    }()
-
-    select {
-    case <-time.NewTicker(timeout).C:
-        fmt.Println("Ticker")
-        return errors.Errorf("Timed out waiting for connection message")
-    case m := <-incChan:
-        fmt.Printf("incChan: %d\n", m)
-        return nil
-    case err := <-errChan:
-        fmt.Println("errChan")
-        return errors.WithStack(err)
-    }
+// mine 查找一个随机数，使 SHA-256 结果的前 bits 位为 0
+func mine(data []byte, bits int) uint64 {
+	buf := append(append([]byte{}, data...), make([]byte, 8)...)
+	for nonce := uint64(0); ; nonce++ {
+		binary.BigEndian.PutUint64(buf[len(data):], nonce)
+		sum := sha256.Sum256(buf)
+		if binary.BigEndian.Uint64(sum[:8])>>(64-bits) == 0 {
+			return nonce
+		}
+	}
 }
-
-var cpuprofile = flag.String("cpuprofile", "cpu.prof", "write cpu profile to `file`")
-var memprofile = flag.String("memprofile", "mem.prof", "write memory profile to `file`")
 
 func main() {
-    // 启用 CPU profiling
-    flag.Parse()
-    if *cpuprofile != "" {
-        f, err := os.Create(*cpuprofile)
-        if err != nil {
-            log.Fatal("could not create CPU profile: ", err)
-        }
-        if err := pprof.StartCPUProfile(f); err != nil {
-            log.Fatal("could not start CPU profile: ", err)
-        }
-        defer pprof.StopCPUProfile()
-    }
+	cpu, err := os.Create("cpu.prof")
+	if err != nil {
+		log.Fatal("could not create CPU profile: ", err)
+	}
+	defer cpu.Close()
+	if err := pprof.StartCPUProfile(cpu); err != nil {
+		log.Fatal("could not start CPU profile: ", err)
+	}
 
-    // 应用代码
-    i := 1
-    for i = 1; i <= 100; i++ {
-        fmt.Println(i)
-        go testTimeout()
-        time.Sleep(time.Duration(1) * time.Second)
-    }
+	// 应用代码
+	for i := 0; i < 10; i++ {
+		fmt.Println(mine([]byte(fmt.Sprintf("block %d", i)), 22))
+	}
+	pprof.StopCPUProfile()
 
-    // 导出内存统计
-    if *memprofile != "" {
-        f, err := os.Create(*memprofile)
-        if err != nil {
-            log.Fatal("could not create memory profile: ", err)
-        }
-        runtime.GC() // get up-to-date statistics
-        if err := pprof.WriteHeapProfile(f); err != nil {
-            log.Fatal("could not write memory profile: ", err)
-        }
-        f.Close()
-    }
+	// 导出内存统计
+	mem, err := os.Create("mem.prof")
+	if err != nil {
+		log.Fatal("could not create memory profile: ", err)
+	}
+	defer mem.Close()
+	runtime.GC() // 先触发垃圾回收，使统计反映当前存活的对象
+	if err := pprof.WriteHeapProfile(mem); err != nil {
+		log.Fatal("could not write memory profile: ", err)
+	}
 }
 ```
 
-执行 `go build -o main .` 编译后运行 `./main`，观察到 CPU 使用率会逐步上升（后面 pprof 需要读取该二进制的符号表，因此这里不用 `go run`）。
-
-程序运行完成后，同一路径下会生成 cpu.prof 和 mem.prof 文件。其中记录了运行过程中的调用信息，之后可以通过 pprof 工具或较新版本的 `go tool pprof` 对其进行分析。这里以分析 CPU 使用为例。
-
-*说明：如果没有安装 pprof 工具，可以通过 `go install github.com/google/pprof@latest` 快速安装。*
-
-pprof 工具最常见的功能是提供一个 Web 交互界面，供用户查看调用图、火焰图、CPU 消耗，可以通过如下命令打开 Web 操作界面。
+编译并运行程序，当前目录下会生成 cpu.prof 和 mem.prof 文件。随后用 `go tool pprof` 列出 CPU 消耗最多的函数：
 
 ```bash
-$ pprof -http=localhost:6060 main cpu.prof
+$ go build -o main .
+$ ./main
+$ go tool pprof -top main cpu.prof
 ```
 
-用户可以根据需要从不同角度查看运行信息，并分析程序消耗资源较多的环节。如下图所示。
+结果显示，时间几乎都花在 `crypto/sha256.Sum256` 及其调用的函数上。
+
+加上 `-http` 参数，可以在浏览器中交互查看火焰图、调用图和源码等，其中调用图需要安装 [Graphviz](https://graphviz.org/)：
+
+```bash
+$ go tool pprof -http=localhost:8080 main cpu.prof
+```
+
+下图是另一个程序的火焰图，每一格的宽度表示该函数及其调用的函数所占的比例。
 
 ![pprof Web 界面](_images/pprof.png)
 
-另外，runtime 包中也提供了如 `runtime/trace` 等工具包，可以生成 trace 文件供进行事件追踪分析，使用方法与 `runtime/pprof` 包类似，在此不再赘述。
+如需记录 trace 文件，可以在代码中使用 `runtime/trace` 包，再用前面介绍的 `go tool trace` 分析。

@@ -1,6 +1,8 @@
 ## Merkle Tree Structure
 
-A [Merkle tree](https://en.wikipedia.org/wiki/Merkle_tree), also called a hash tree, is typically a binary tree with a root node, a set of intermediate nodes, and a set of leaf nodes. Ralph Merkle first proposed the structure in 1980. It has seen widespread use in file systems and peer-to-peer (P2P) systems.
+A [Merkle tree](https://en.wikipedia.org/wiki/Merkle_tree), also called a hash tree, was proposed by Ralph Merkle in 1979 and is widely used in file systems, peer-to-peer (P2P) systems, and blockchains. It is typically a binary tree with a root node, a set of intermediate nodes, and a set of leaf nodes. The figure shows a Merkle tree built from data blocks D0 through D3.
+
+![Merkle tree example](_images/Merkle_tree.png)
 
 Its main characteristics are as follows:
 
@@ -9,32 +11,22 @@ Its main characteristics are as follows:
 
 Merkle trees can also be generalized to trees with more than two children per node. Each nonleaf node then contains the hash of the combined contents of all its children.
 
-Storing hashes at every level gives Merkle trees several distinctive properties. For example, any change to the underlying data propagates to the parent node and continues up the path, level by level, to the root. The root value thus serves as a digital digest of all the underlying data.
+Because every level stores hashes, any change to the underlying data propagates up the path, level by level, to the root. The root value thus serves as a digital digest of all the underlying data.
 
 The following are common applications of Merkle trees.
 
-### Proving That an Element Is Present in or Absent from a Set
+### Proving That an Element Is Present or Absent
 
-You can prove that an element belongs to a set without revealing the entire set. Build a Merkle tree for the set and provide the hashes of the sibling nodes at each level along the element's path.
+In the figure, suppose a prover wants to show that D0 belongs to the set represented by Root. The prover discloses only D0 and the hashes of the sibling nodes along its path, N1 and N5. The verifier recomputes the hashes level by level. If the result matches a Root the verifier already trusts, D0 is in the set. The proof grows only with the height of the tree, however large the set, and the full set stays undisclosed. Bitcoin light clients use this method to confirm from block headers that a block includes a transaction.
 
-For a set whose elements can be ordered, you can also build a sparse Merkle tree by placing null values at the positions of absent elements. This structure can prove that a specified element is absent from the set.
+This kind of membership proof is not a zero-knowledge proof. It discloses the leaf in question, the path length, and the sibling hashes, and many implementations also reveal the leaf's position. A zero-knowledge proof requires that the verifier learn nothing beyond the fact that the statement is true.
+
+To prove that an element is absent, use a sparse Merkle tree. Each possible key, such as the hash of an element, has a fixed leaf position, and the positions of absent elements hold null values. Proving that a position is null proves that the element is not in the set.
 
 ### Comparing Large Data Sets Quickly
 
-Sort each data set and build a Merkle tree for it. If the roots of two Merkle trees match, the two data sets are identical with extremely high probability. If the roots differ, the data sets must differ.
-
-Hashing can be very fast, so preprocessing takes little time. Merkle trees can substantially speed up comparisons.
+Sort each data set and build a Merkle tree for it. If the roots match, the two data sets are identical with extremely high probability. If the roots differ, the data sets must differ. Once the trees exist, comparing the data sets means comparing just two roots.
 
 ### Locating Changes Quickly
 
-The figure below shows a Merkle tree built from data blocks D0 through D3. A change to D1 affects N1, N4, and Root.
-
-![Merkle tree example](_images/Merkle_tree.png)
-
-Once you detect a change in the value of a node such as Root, you can follow the path Root --> N4 --> N1 to locate the modified data block D1 in at most O(lgN) time.
-
-### Membership Proofs (Not Zero-Knowledge Proofs)
-
-In the same example, suppose a prover wants to show someone that the Merkle root commits to data block D0. The prover can disclose D0, the hashes of the sibling nodes along its path (N1 and N5), and Root. The verifier recomputes Root along the path. If the result matches, the verifier can confirm that D0 belongs to the data set represented by that Merkle root.
-
-A Merkle inclusion proof avoids revealing the entire set, but it discloses the leaf in question, the path length, and the sibling hashes. Many implementations also reveal the leaf's position. The proof establishes that a given leaf belongs to the set committed to by a given root. It is not a zero-knowledge proof. A zero-knowledge proof requires that the verifier learn nothing beyond whether the statement is true. Merkle membership proofs generally do not satisfy this property.
+A change to D1 also changes N1, N4, and Root. After noticing that Root differs from its earlier value, you can compare the tree with the original level by level along the path Root --> N4 --> N1 and locate the modified data block D1 in O(lgN) time.

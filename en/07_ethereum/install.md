@@ -1,12 +1,12 @@
 ## Installing a Client
 
-This section explains how to install Geth, an Ethereum client written in Go. Geth is one of the most widely used Ethereum execution clients.
+This section explains how to install Geth, an Ethereum client written in Go. Geth is the most widely used Ethereum execution client.
 
 *Note: Since the Merge in 2022, running a full Ethereum node requires both an execution client such as Geth and a consensus client such as Prysm or Lighthouse. Geth alone cannot sync with the network.*
 
-## Quick Installation (Recommended)
+### Quick Installation (Recommended)
 
-### macOS
+#### macOS
 
 Install with Homebrew:
 
@@ -15,9 +15,9 @@ brew tap ethereum/ethereum
 brew install ethereum
 ```
 
-### Ubuntu/Debian
+#### Ubuntu
 
-The following PPA commands apply to Ubuntu and Ubuntu-based distributions. On Debian, use the source build described below.
+Add the PPA and install Geth. On Debian, build from source as described below.
 
 ```bash
 sudo add-apt-repository -y ppa:ethereum/ethereum
@@ -25,11 +25,11 @@ sudo apt-get update
 sudo apt-get install ethereum
 ```
 
-### Windows
+#### Windows
 
 Download the Windows installer from the [official Geth downloads page](https://geth.ethereum.org/downloads/).
 
-### Verify the Installation
+#### Verify the Installation
 
 ```bash
 geth version
@@ -40,23 +40,22 @@ geth version
 # ...
 ```
 
-## Building from Source
+### Building from Source
 
-Build from source if you need the latest development version or want to customize Geth.
+Build from source if you need the latest development version or want to modify the code.
 
-### 1. Install Go
+#### 1. Install Go
 
-Download and install Go 1.25 or later from the [official Go downloads page](https://go.dev/dl/). The `go.mod` file on the `master` branch specifies go 1.25.0, and Go 1.24 has reached the end of support. When building an older stable branch, use the Go version specified in that branch’s `go.mod` file.
+Download and install Go 1.25 or later from the [official Go downloads page](https://go.dev/dl/). The exact requirement appears in the `go.mod` file of the source you are building.
 
 ```bash
-
 # Verify the installation
 go version
 ```
 
-*Note: Modern versions of Go use Go modules to manage dependencies. You do not need to configure GOPATH.*
+*Note: Go uses Go modules to manage dependencies. You do not need to configure GOPATH.*
 
-### 2. Clone and Build
+#### 2. Clone and Build
 
 ```bash
 git clone https://github.com/ethereum/go-ethereum.git
@@ -70,14 +69,13 @@ After the build finishes, the executable is available at `build/bin/geth`.
 ./build/bin/geth version
 ```
 
-## Running a Node
+### Running a Node
 
-Since the Merge, the execution and consensus layers must work together. For production or long-running nodes, configure both Geth and a consensus client to share the same JWT secret. Node deployment tools can also simplify setting up the two clients.
+A node must run both Geth and a consensus client. The two authenticate each other with the same JWT secret file.
 
 Basic commands for starting Geth:
 
 ```bash
-
 # Connect to mainnet (requires a consensus client)
 geth --http --http.api eth,net --authrpc.addr localhost --authrpc.port 8551 --authrpc.vhosts localhost --authrpc.jwtsecret /path/to/jwtsecret
 

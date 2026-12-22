@@ -1,8 +1,8 @@
 ## Sidechains
 
-The sidechain protocol allows assets to move between the Bitcoin blockchain and other blockchains. This project also originated in the Bitcoin community. First proposed in December 2013, it formally began in April 2014. Blockstream, a company cofounded by Bitcoin core developers Adam Back, Matt Corallo, and others, led the research and development. The protocol was published in October 2014 in the white paper *Enabling Blockchain Innovations with Pegged Sidechains*.
+A sidechain protocol allows assets to move between the Bitcoin blockchain and other blockchains. Adam Back, Matt Corallo, and seven coauthors proposed the design in October 2014 in the white paper [*Enabling Blockchain Innovations with Pegged Sidechains*](https://blockstream.com/sidechains.pdf). Several of the authors were cofounders of Blockstream.
 
-Before sidechains emerged, the proliferation of altcoins was fragmenting the digital currency market. Faced with competition from projects such as Ethereum, some Bitcoin developers hoped to use sidechains to extend Bitcoin's underlying protocol.
+At the time, the proliferation of altcoins was fragmenting the digital currency market, and projects such as Ethereum were competing with Bitcoin. Some Bitcoin developers hoped to use sidechains to try out new features without changing Bitcoin's underlying protocol.
 
 A two-way peg links Bitcoin, the parent chain, to a sidechain. The peg locks bitcoin on the parent chain while an equivalent asset circulates on the sidechain. Returning the asset releases the original bitcoin.
 
@@ -12,13 +12,13 @@ A two-way peg links Bitcoin, the parent chain, to a sidechain. The peg locks bit
 
 A sidechain can have its own ledger, consensus rules, transaction types, and scripting language. It can handle specialized or frequent transactions without issuing new BTC on the parent chain.
 
-Security depends on how the peg verifies that funds are locked. Blockstream’s original proposal used simplified payment verification (SPV) proofs. Other systems rely on a custodian or a federation. Liquid, for instance, entrusts the peg to a group of operators known as functionaries.
+Security depends on how the peg verifies that funds are locked. The white paper proposed simplified payment verification (SPV) proofs. Systems in operation such as Liquid and Rootstock rely on federations instead.
 
 ### SPV Proofs
 
 Full nodes check transaction inputs against the UTXO set, verify scripts, and reject double spends. A recipient who only wants to check whether a payment appears in the chain and how many confirmations it has can use a lighter client.
 
-In Satoshi Nakamoto’s SPV design, the client downloads block headers and checks their proof of work. A Merkle proof connects the payment transaction to the Merkle root in one of those headers. The client can then measure how much work has accumulated since that block.
+In the SPV design from the Bitcoin white paper, the client downloads block headers and checks their proof of work. A Merkle proof connects the payment transaction to the Merkle root in one of those headers. The client can then measure how much work has accumulated since that block.
 
 An SPV proof thus combines a chain of headers with evidence that a block contains the transaction creating a particular output. It establishes inclusion without independently validating every transaction.
 
@@ -39,12 +39,14 @@ In the proposed SPV design, the two chains verify each other’s proofs as follo
 * The corresponding asset can now circulate on the sidechain.
 * To return bitcoin to the parent chain, the user follows a similar process in reverse. First, the user creates a transaction on the sidechain that sends the bitcoin to a special output. After a confirmation period, the user supplies the parent chain with a sufficient SPV proof of the sidechain output to unlock the original output. Once the contest period ends, the bitcoin can circulate on the parent chain again.
 
-### Recent Developments
+This design requires Bitcoin Script to recognize SPV proofs, which would take a soft fork to add a new opcode. Bitcoin has never adopted such a change. An appendix to the white paper therefore describes an interim approach, the *federated peg*.
 
-Blockstream pioneered sidechain research and released work on the Liquid prototype and test network in 2015. The production Liquid Network generated its first block on September 27, 2018, at 1:29 UTC. Blockstream publicly announced the launch in October 2018.
+### Systems in Operation
 
-Liquid's trust model differs from the proof-of-work (PoW) model of the Bitcoin parent chain. A subset of Liquid Federation members operate functionaries. These functionaries take turns proposing and signing new blocks and manage the BTC/L-BTC two-way peg and the federation's multisignature wallet. Liquid offers faster confirmations and asset issuance, but users must trust that the federation's signing thresholds, hardware security modules, and member governance will operate as prescribed.
+Blockstream announced the Liquid prototype in October 2015. In December 2016, it described the design, including federated block signing and federated pegs, in the paper [*Strong Federations*](https://arxiv.org/abs/1612.05491). The production network generated its first block on September 27, 2018, and Blockstream announced the launch that October.
 
-After more than a year of research, Blockstream published *Strong Federations: An Interoperable Blockchain Solution to Centralized Third Party Risks* in January 2017. Described as a supplement to and refinement of the original sidechain white paper, it focuses on the concepts and applications of federated pegs.
+Liquid does not use proof of work. Some members of the Liquid Federation operate nodes called functionaries, which take turns proposing blocks, each of which needs signatures from at least two-thirds of the block signers. The locked BTC sits in an [11-of-15 multisignature wallet](https://help.blockstream.com/liquid-network/faqs/how-does-liquid-bitcoin-lbtc-work). Liquid produces a block every minute and supports asset issuance, but users must trust that the signing thresholds, hardware security modules, and member governance will operate as prescribed.
 
-Other companies and organizations, including ConsenSys and Rootstock, have also explored practical uses for sidechains. Lisk initially pursued a sidechain architecture with the Lisk SDK. In 2024, it switched to an Ethereum Layer 2 built on the OP Stack and joined the Optimism Superchain. It is no longer a representative example of a sidechain implementation.
+[Rootstock](https://dev.rootstock.io/concepts/foundations/powpeg/) launched in 2018. It is compatible with the Ethereum Virtual Machine and reuses Bitcoin's hash rate through merged mining. Its peg, PowPeg, relies on keys held in dedicated hardware by federation members, so it is not an SPV peg verified by the parent chain either.
+
+Lisk, which originally pursued a sidechain architecture with the Lisk SDK, moved in 2024 to an Ethereum Layer 2 built on the OP Stack. That chain [closed](https://lisk.com/blog/posts/lisk-chain-has-closed) on November 2, 2026.

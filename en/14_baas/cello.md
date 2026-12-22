@@ -1,22 +1,18 @@
 ## Building a Blockchain Service with Hyperledger Cello
 
-A BaaS platform can spare developers and operators much of the manual work of provisioning networks. Hyperledger Cello illustrates how an organization can provide that service on its own infrastructure.
+The previous two sections covered commercial cloud services. Hyperledger Cello is an open-source alternative that lets an organization build a blockchain service platform on its own infrastructure and manage networks throughout their lifecycle.
 
 ![An operator uses Cello to manage the infrastructure that hosts users’ blockchain networks](_images/cello.png)
-
-Cello is an open-source platform for managing blockchain networks across several types of infrastructure.
-
-> **Version note (May 16, 2026).** This section describes the architecture and historical use of Cello. Before deploying it, check the official repository and release notes for compatible Fabric versions, image names, commands, and port mappings. The examples span several releases.
 
 The name refers to the strings of a cello, each representing a blockchain under management.
 
 ### Basic Architecture and Features
 
-In January 2017, the IBM engineering team I led contributed Cello to Hyperledger. Written primarily in Python and JavaScript, Cello combines network deployment, runtime management, and data analysis.
+In January 2017, the IBM engineering team I led contributed Cello to Hyperledger. It is written primarily in Python and JavaScript. The project moved to LFDT Labs in May 2025.
 
 ![Cello user and operations dashboards call REST APIs for orchestration, logging, monitoring, and analytics. Backends include Docker, Swarm, and Kubernetes.](_images/cello_arch.png)
 
-Cello supports the following operations.
+Cello has the following design goals.
 
 * Manage the entire blockchain lifecycle, including creation, configuration, use, health checks, and deletion.
 * Use various types of infrastructure as underlying resource pools, including bare-metal servers, virtual machines, and container clouds (Docker, Swarm, Kubernetes).
@@ -24,138 +20,74 @@ Cello supports the following operations.
 * Monitor and analyze the operational health of blockchain networks and smart contracts.
 * Integrate third-party blockchain platforms, schedulers, monitoring systems, and driver agents through pluggable interfaces.
 
-The example below uses a pool of Docker hosts.
+Releases differ in what they implement. The first example uses v1.2.0, released in October 2025, to deploy Cello on a Docker host and create a Fabric network. The section then uses the interface of an earlier release to show how Cello managed resource pools.
 
 ### Preparing the Environment
 
-This deployment uses a master node and several worker nodes.
+Cello v1.2.0 consists of a server and agents. Organizations share the server, which includes the dashboard, the API engine, and a PostgreSQL database. Agents run on the hosts that provide blockchain nodes and use Docker to create peers and ordering nodes.
 
-The master creates and removes blockchain clusters on the workers. In the example configuration, it serves the web dashboard on port `8081` and the REST API on port `8080`. A worker can run several clusters on a Docker host or a Swarm cluster.
-
-Each node can run on a Linux server or virtual machine, for example one running Ubuntu 22.04.
-
-![An early Cello master controls Docker and Swarm workers](_images/cello_deployment_topo.png)
-
-*The diagram shows an earlier configuration with the dashboard on port `8080` and the REST server on `80`. The container listing below uses `8081` and `8080`, respectively. The worker port `2375` in the diagram is for a legacy setup and must remain private.*
-
-Size the master and workers for the expected load. As a starting point, the example allocates at least 8 CPUs, 16 GB of memory, and 100 GB of disk space to a worker hosting ten blockchain clusters.
+The [setup guide](https://github.com/hyperledger-cello/cello/blob/v1.2.0/docs/setup/server.md) calls for a host with 4 CPU cores, 8 GB of memory, and 100 GB of disk space. Install git, make, Docker, and Docker Compose V2.
 
 ### Downloading the Cello Source Code
 
-Clone the Cello repository from GitHub and enter the project directory.
+Clone v1.2.0 from the official repository. Image names, ports, and commands on the main branch may differ from those below.
 
 ```sh
-$ git clone https://github.com/hyperledger-cello/cello.git && cd cello
+$ git clone --branch v1.2.0 https://github.com/hyperledger-cello/cello.git && cd cello
 ```
 
-### Configuring Worker Nodes
+### Starting the Services
 
-#### Installing and Configuring Docker
-
-Check the Docker documentation for a supported version of Docker Engine or Docker Desktop. Early Cello instructions specified Docker 1.12 or later, an obsolete baseline. Prefer a package repository or an enterprise mirror. The `get.docker.com` script shown here is intended for development and testing.
-
-```sh
-$ curl -fsSL https://get.docker.com -o get-docker.sh
-$ sudo sh get-docker.sh --dry-run
-```
-
-For a local experiment, review the dry-run output before deciding whether to install. For a long-lived deployment, use Docker’s official apt or yum repository instructions. Access to a rootful Docker daemon effectively grants root access to the host. Keep unauthenticated port `2375` off public interfaces. Prefer a Docker context over SSH. If direct remote API access is necessary, require TLS authentication on port `2376` and restrict source addresses.
-
-```sh
-$ docker context create cello-worker --docker "host=ssh://cello@worker.example.com"
-$ docker --context cello-worker ps
-```
-
-If a legacy Cello component accepts only a Daemon URL, configure the worker to listen only on its loopback address. Forward the port through an SSH tunnel or an internal network proxy to avoid listening on a public interface:
-
-```sh
-$ ssh -L 127.0.0.1:2375:127.0.0.1:2375 cello@worker.example.com
-```
-
-#### Downloading Docker Images
-
-Early Cello releases used this command to download images for Fabric v1.0. Check the available image versions against the Fabric and Cello documentation before planning a new deployment.
-
-```sh
-$ cd scripts/worker_node_setup && bash download_images.sh
-```
-
-#### Configuring the Firewall
-
-The example enables IPv4 forwarding on the worker host for container networking.
-
-```sh
-$ sysctl -w net.ipv4.ip_forward=1
-```
-
-Check the host’s `iptables` rules and allow only the Fabric service ports the deployment needs. The example uses ports in the range `7050–10000`. Keep unauthenticated Docker port `2375` private. For remote Docker API access on `2376`, require TLS authentication and restrict traffic to trusted sources.
-
-### Configuring the Master Node
-
-#### Preparing the Environment and Starting Services
-
-With Docker Compose V2 installed, set the local storage path and start the services on the master.
+Set the local storage path and run `make local`. The command builds the images and starts the server and an agent on the same host.
 
 ```sh
 $ export CELLO_STORAGE_PATH=$(pwd)/cello
 $ make local
 ```
 
-To build the Docker images locally, use the `docker` target.
+Run `docker ps` to check for the following containers.
 
-```sh
-$ make docker
-```
+| Container | Purpose | Published host ports |
+| --- | --- | --- |
+| `cello-dashboard` | Web interface | 8081 |
+| `cello-api-engine` | REST API | 8080 |
+| `cello-postgres` | Database | 5432 |
+| `cello-docker-agent` | Creates and manages blockchain nodes | 5001, 2375 |
 
-The `start` target launches `cello-agent-docker`, `postgres`, `cello-api-engine`, and `cello-dashboard`.
+If a container fails to start, inspect its output with `docker logs`. Once the images have been built, `make start` and `make stop` start and stop the services. `make clean` stops the services and removes the containers, and `make help` lists all commands.
 
-```sh
-$ make start
-```
+Use this default configuration only for testing in an isolated environment. The ports listen on all of the host’s network addresses, and the database uses a fixed, weak password. The agent mounts the host’s Docker socket, and its API has no authentication. Anyone who can reach port `5001` can create containers on the host, which amounts to root access. Before deploying Cello on a shared network, change the default passwords and restrict access to these ports with a firewall. Only the server should be able to reach the agent port.
 
-Check that the four containers are running and that the port mappings match the configuration. If a service fails to start, inspect its logs.
+### Creating a Fabric Network
 
-```sh
-CONTAINER ID   IMAGE                            COMMAND                  CREATED         STATUS         PORTS                                                                                  NAMES
-81e6459965ec   hyperledger/cello-agent-docker   "gunicorn server:app…"   4 seconds ago   Up 2 seconds   127.0.0.1:5001->5001/tcp                    cello.docker.agent
-04367ab6bd5e   postgres:16.4                    "docker-entrypoint.s…"   4 seconds ago   Up 2 seconds   127.0.0.1:5432->5432/tcp                    cello-postgres
-29b56a279893   hyperledger/cello-api-engine     "/bin/sh -c 'bash /e…"   4 seconds ago   Up 2 seconds   127.0.0.1:8080->8080/tcp                    cello-api-engine
-a272a06d8280   hyperledger/cello-dashboard      "bash -c 'nginx -g '…"   4 seconds ago   Up 2 seconds   127.0.0.1:8081->8081/tcp                    cello-dashboard
-```
+The [v1.2.0 tutorials](https://github.com/hyperledger-cello/cello/tree/v1.2.0/docs/tutorials) use the dashboard to create a Fabric network as follows.
 
-#### Managing Platform Services
+1. **Register an organization.** Open `localhost:8081`, create the organization and its first administrator on the registration page, and log in. Name the organization like a hostname, for example `org1.cello.com`. The built-in user `admin@cello.com` belongs to no organization and can only browse.
+2. **Register an agent.** Enter the agent’s URL on the agent management page. The default port is `5001`.
+3. **Create nodes.** Create at least one peer and one ordering node.
+4. **Create a network.** The server asks the agent to start node containers only after the nodes join a network.
+5. **Create a channel.** Select the peers and ordering nodes that will join. In v1.2.0, [channel creation](https://github.com/hyperledger-cello/cello/issues/733) works only when the server and agents run on the same host.
+6. **Deploy chaincode.** Package the chaincode yourself and upload it, then install, approve, and commit it. The v1.2.0 dashboard cannot invoke chaincode, so use the Fabric CLI or Gateway SDK.
 
-Run `make stop` to stop the services.
+### Resource Pools in Earlier Releases
 
-The `clean` target stops and removes the containers for this deployment.
+Cello v0.9 and earlier used a master-worker architecture. A master managed several workers, created blockchains on them in advance, and assigned those chains to users on request. The interface below no longer applies to current releases, but it shows how a BaaS platform can manage pools of hosts and chains.
 
-```sh
-$ make clean
-```
+![An early Cello master controls Docker and Swarm workers](_images/cello_deployment_topo.png)
 
-The `help` target lists the available commands.
+The master in the diagram reaches the Docker service on each worker through port `2375`. This unencrypted, unauthenticated access effectively grants root access to the host and should no longer be used. Prefer SSH for remote Docker management. If the API must be exposed, use port `2376` with mutual TLS authentication and restrict source addresses.
 
-```sh
-$ make help
-```
-
-### Managing Blockchains with Cello
-
-The following screenshots show an earlier version of the Cello administration dashboard.
-
-In the example deployment, the dashboard listens on `localhost:8081`. The example credentials `admin:pass` are for isolated local testing. Change them at first sign-in, before allowing access from a shared network.
+The administration dashboard contained the following pages.
 
 ![Cello system overview showing working hosts, active chains, and released chains](_images/cello_dashboard.png)
 
-The navigation menu groups tasks by resource and status.
-
-| Page |  Function |
-| --- |  --- |
-| Overview |  Shows the overall system status |
-| System Status |  Displays selected statistics |
-| Hosts |  Manages all hosts (worker nodes) |
-| Active Chains |  Manages all chains in the resource pool |
-| Inused Chains |  Manages chains currently assigned to users |
+| Page | Function |
+| --- | --- |
+| Overview | Shows the overall system status |
+| System Status | Displays selected statistics |
+| Hosts | Manages all hosts (worker nodes) |
+| Active Chains | Manages all chains in the resource pool |
+| Inused Chains | Manages chains currently assigned to users |
 | Release History | Lists chains that users have released |
 
 #### Hosts Page
@@ -164,7 +96,7 @@ The **Hosts** page lists worker nodes, their status, the number of chains on eac
 
 ![Hosts page](_images/cello_dashboard_hosts.png)
 
-Open a host’s Action drop-down menu to access the following options.
+A host’s Actions drop-down menu contains the following options.
 
 * Fillup: Start additional blockchains until the host reaches its limit.
 * Clean: Remove all chains on the host that are not assigned to users.
@@ -182,7 +114,7 @@ The **Active Chains** page lists each chain’s name, type, status, health, size
 
 ![Active Chains page](_images/cello_dashboard_activechains.png)
 
-Open a chain’s Actions drop-down menu to access the following options.
+A chain’s Actions drop-down menu contains the following options.
 
 * Start: Start the chain if it is stopped.
 * Stop: Stop a running chain.
@@ -194,50 +126,38 @@ If a host has spare capacity, select **Add Chain** and specify the name, host, c
 
 ![Create a cluster form with fields for the host, chain size, and consensus plugin](_images/cello_dashboard_addcluster.png)
 
-### Requesting a Chain from the User Dashboard
+#### User Dashboard
 
-Users can log in to the User Dashboard to request and use chains.
+Users logged in to the User Dashboard to request and use chains.
 
 ![Login page](_images/cello_user_dashboard_login.png)
-
-#### Chain List Page
 
 The Chain List page shows all chains the user has requested.
 
 ![Chain List page](_images/cello_user_dashboard_chain_list.png)
 
-#### Chain Details Page
-
-The details view shows the block height, channel count, and number of chaincode installations and instantiations. It also lists recent blocks, transactions, and administrative actions.
+The details view shows the block height, channel count, and number of chaincode installations and instantiations. It also lists recent blocks, recent transactions, and the operation history.
 
 ![Chain Details page](_images/cello_user_dashboard_chain_info.png)
 
-#### Smart Contract Templates
-
-This page lists the smart contract code templates the user has uploaded and supports managing multiple versions.
+The template list shows the smart contract code the user has uploaded and supports multiple versions.
 
 ![Smart Contract Template List page](_images/cello_user_dashboard_chain_code_template.png)
 
-#### Template Details
-
-The template details page shows information about a smart contract template, including lists of contract versions and deployments. Users can also deploy contracts from this page.
+The template details page lists the versions and deployments of a contract. Users can also deploy the contract from this page.
 
 ![Smart Contract Details page](_images/cello_user_dashboard_chain_code_template_info.png)
 
-#### Invoking and Querying Contracts
-
-Users can invoke and query deployed smart contracts on this page.
+The operations page lets users invoke and query deployed smart contracts.
 
 ![Smart Contract Operations page](_images/cello_user_dashboard_chain_code_operate.png)
 
-#### Contract Deployments
-
-This page lists all smart contract deployments, including both successful and failed attempts.
+The Running page lists all smart contract deployments, including failed attempts.
 
 ![The Running page groups contract deployments by status, including instantiation in progress, completed deployments, and errors.](_images/cello_user_dashboard_chain_code_running.png)
 
 ### Extending Cello
 
-Cello exposes management operations through a REST API on the master node, on port `8080` in this example. Applications can request or release chains and retrieve connection details, including service endpoints. The Cello documentation describes the available requests.
+The Cello server exposes a REST API, on port `8080` by default. In v1.2.0 it covers organizations, users, agents, networks, nodes, channels, and chaincode. The default deployment serves the API documentation at `localhost:8080/api/v1/docs/`.
 
 A service provider can use this API to build a custom interface or integrate network management with existing operational tools.

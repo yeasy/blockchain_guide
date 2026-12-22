@@ -8,24 +8,21 @@ Hyperledger Fabric provides the `install-fabric.sh` script to download Docker im
 
 ### 1. Operating System
 
-Linux (Ubuntu/CentOS), macOS, or Windows (via WSL2).
+Linux, macOS, or Windows (via WSL2).
 
 ### 2. Install Git and curl
 
-Make sure `git` and `curl` are installed on your system.
+Make sure `git` and `curl` are installed on your system. On Ubuntu, for example:
+
 ```bash
 sudo apt-get install git curl
 ```
 
 ### 3. Install Docker
 
-For the container-based setup, install Docker and Compose.
-*   **Docker**. Use version 24.0 or later and keep security patches current.
-*   **Docker Compose**: Install Docker Desktop (which includes Docker Compose) or the separate Docker Compose plugin.
+You need Docker and Docker Compose to download the images and run the test network. For installation steps and version requirements, see [Configuring Containers](install_docker.md).
 
 ## Installing with the Official Script (Recommended)
-
-The official `install-fabric.sh` script downloads the components you select.
 
 ### Step 1: Create a Working Directory
 
@@ -44,17 +41,17 @@ chmod +x install-fabric.sh
 ./install-fabric.sh docker binary samples
 ```
 
-By default, the official script installs the Fabric and Fabric CA versions specified in the script. The default CA version may not be the latest patch release. To pin versions, specify them explicitly. For example, to install Fabric v2.5.16 and Fabric CA v1.5.24, run:
+By default, the official script installs the Fabric and Fabric CA versions specified in the script. The default CA version may not be the latest patch release. To pin versions, specify them explicitly. For example, to install Fabric v2.5.17 and Fabric CA v1.5.24, run:
 
 ```bash
-./install-fabric.sh --fabric-version 2.5.16 --ca-version 1.5.24 docker binary samples
+./install-fabric.sh --fabric-version 2.5.17 --ca-version 1.5.24 docker binary samples
 ```
 
 The script performs the following steps:
-1.  Clones the `fabric-samples` repository.
-2.  Downloads Fabric binaries (`peer`, `orderer`, `configtxgen`, and others) to `fabric-samples/bin`.
-3.  Downloads the specified version of the Hyperledger Fabric Docker images.
-4.  Downloads the Fabric CA client and server binaries to `fabric-samples/bin`.
+1.  Clones the `fabric-samples` repository. If there is no tag matching the Fabric version, it uses the main branch.
+2.  Downloads the Fabric binaries (`peer`, `orderer`, `configtxgen`, and others) to `fabric-samples/bin` and the default configuration files to `fabric-samples/config`.
+3.  Downloads the Fabric CA client and server binaries to `fabric-samples/bin`.
+4.  Pulls the `fabric-peer`, `fabric-orderer`, `fabric-ccenv`, `fabric-baseos`, and `fabric-ca` images. It does not pull `fabric-tools`.
 
 ### Step 3: Configure Environment Variables
 
@@ -72,33 +69,37 @@ peer version
 
 ## Building and Installing from Source (Advanced)
 
-Build from source to develop Fabric or test changes between releases. Fabric 3.x is generally available.
+Build from source to develop Fabric or test unreleased changes.
 
 ### 1. Install Go
 
-Install a Go version listed as tested in the release notes for your target Fabric version. For example, the `go.mod` files for Fabric v2.5.16 and v3.1.5 both specify Go 1.26.4.
+Install the Go version specified in the `go.mod` file of your target release. Fabric v2.5.17, for example, specifies Go 1.27.5, and v3.1.5 specifies Go 1.26.4.
 
 ### 2. Get the Source Code
 
 ```bash
 git clone https://github.com/hyperledger/fabric.git
 cd fabric
+git checkout v2.5.17
 ```
+
+If you do not check out a tag, you will build the development version from the main branch.
 
 ### 3. Build the Components
 
-Use `make` to build the components. The resulting binaries are in `build/bin`.
+Use `make` to build the binaries. The results are in `build/bin`.
 
 ```bash
+# Build all binaries
+make native
 
-# Build all components
-make all
-
-# Or build individual components
+# Or build individual binaries
 make peer
 make orderer
 make configtxgen
 ```
+
+In v2.5.17, `make all` also builds the Docker images and runs code checks, unit tests, and integration tests. You do not need it if you want only the binaries.
 
 ### 4. Install the Binaries
 

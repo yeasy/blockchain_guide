@@ -1,17 +1,15 @@
 ## Working with Smart Contracts
 
-Ethereum smart contract developers generally no longer use the Geth console directly, rely on legacy built-in JavaScript objects, or mine on private PoW chains. Since the Merge, Geth has served as an execution client, and a full node also requires a consensus client. The local mining and JavaScript console deployment workflows in older tutorials are no longer suitable for current development.
-
-This section uses Hardhat’s local development network to demonstrate how to write, compile, deploy, and call a contract. This approach closely follows current DApp development practices and makes it easy to switch to a testnet such as Sepolia.
+This section uses Hardhat’s local simulated network to demonstrate how to write, compile, deploy, and call a contract. The same project can later target a testnet such as Sepolia. Since the Merge, Geth has required a consensus client to run, so older tutorials that mine and deploy contracts from the Geth console no longer apply.
 
 ### Initialize the Project
 
-Use Node.js 22.13.0 or a later supported release. Create a Hardhat project with the Viem template used in this example.
+Install Node.js 22.13.0 or later, then create a Hardhat 3 project with the Viem template used in this example.
 
 ```bash
 mkdir hardhat-example
 cd hardhat-example
-npx hardhat --init
+npx hardhat@3 --init --template node-test-runner-viem
 npx hardhat test
 ```
 
@@ -38,7 +36,7 @@ Compile the contract.
 npx hardhat compile
 ```
 
-Hardhat manages the Solidity compiler based on the project configuration. You do not need to copy the output of `solc --bin` and `solc --abi` into the console manually.
+Hardhat downloads and runs the Solidity compiler version specified in the project configuration and generates the bytecode and ABI.
 
 ### Deploy Locally
 
@@ -89,7 +87,7 @@ npx hardhat console
 70n
 ```
 
-If you have already deployed the contract to a local node or testnet, you can use its address and ABI to call it from a frontend, a script, or a command-line tool. Foundry’s `cast` is also a common choice for quickly reading from and writing to contracts.
+Once the contract is deployed to a local node or testnet, a frontend, script, or command-line tool can call it through its address and ABI. For example, with Foundry’s `cast`:
 
 ```bash
 cast call <CONTRACT_ADDRESS> "multiply(uint256)(uint256)" 10 --rpc-url http://127.0.0.1:8545
@@ -97,4 +95,4 @@ cast call <CONTRACT_ADDRESS> "multiply(uint256)(uint256)" 10 --rpc-url http://12
 
 ### When to Use a Private Geth Network
 
-To test how the execution and consensus layers behave across multiple nodes, rather than for routine contract development, consult Geth’s official documentation on private networks with Kurtosis. Private Geth networks now require both execution and consensus clients. Older tutorials that rely on mining or a single PoA client no longer apply.
+To test how the execution and consensus layers behave across multiple nodes, [set up a private network with Kurtosis](https://geth.ethereum.org/docs/fundamentals/kurtosis) as described in the Geth documentation. A private Geth network requires both execution and consensus clients. Older tutorials that rely on mining or a single PoA client no longer apply.

@@ -1,47 +1,37 @@
 ## 相关企业和组织
 
-排名不分先后，大部分信息来自互联网，不保证信息准确性，如有修改意见，欢迎联系。
+以下名录仅供参考，排名不分先后。各机构的业务可能变化，请以其官方信息为准。如有修改意见，欢迎联系。
 
 ### 国际
 
 #### 企业
 
-* [IBM](https://www.ibm.com): 早期向 Hyperledger 项目贡献企业区块链相关代码，并参与多家银行和企业区块链项目；IBM Blockchain Platform 已结束原产品支持路径。
-* [DTCC](https://www.dtcc.com/): 参与过 Hyperledger 等企业区块链生态合作。
-* [Circle](https://www.circle.com/)：稳定币和区块链支付基础设施公司，核心产品包括 USDC 等数字美元服务。Circle 2026 年一季度公告显示，季末 USDC 流通量为 770 亿美元，Q1'26 链上交易量为 21.5 万亿美元。
-* [ConsenSys](https://consensys.io/)：区块链创业团队，试图打造区块链平台技术和应用支撑，获得多家投资。
+* [IBM](https://www.ibm.com)：Hyperledger 的创始成员，与 Digital Asset 共同贡献了 Fabric 的初始代码，并参与过多个银行和企业的区块链项目。
+* [DTCC](https://www.dtcc.com/)：美国证券集中保管结算公司，Hyperledger 的创始成员。2026 年 10 月[上线证券代币化服务](https://www.dtcc.com/press-releases/2026/dtcc-tokenization-service-goes-live)，接入 Canton Network 和自有的 Besu 私有网络。
+* [Circle](https://www.circle.com/)：稳定币和区块链支付公司，美元稳定币 USDC 的发行方。
+* [Consensys](https://consensys.com/)：由以太坊联合创始人 Joseph Lubin 于 2014 年创立，开发 MetaMask 钱包以及以太坊客户端 Besu、Teku 等。2026 年 9 月宣布将 MetaMask 拆分为独立公司。
+* [R3](https://r3.com/get-corda/)：成立于 2014 年，2015 年 9 月启动由多家大型银行参与的区块链联盟，主要产品是面向受监管金融市场的分布式账本平台 Corda。
 
 #### 组织
 
-* [R3 / Corda](https://r3.com/get-corda/)：R3 成立于 2014 年，其银行联盟（R3 CEV）于 2015 年 9 月启动；当前重点产品是面向受监管数字市场的 Corda 分布式账本平台。早期 R3 CEV 联盟与 Hyperledger 相关的新闻应作为历史背景阅读。
-* [Hyperledger 社区](https://www.lfdecentralizedtrust.org/projects)：创立于 2015 年 12 月，现属于 Linux Foundation Decentralized Trust 生态，聚焦面向企业和公共部门场景的分布式账本、身份、互操作和相关基础设施项目。
-* [Ethereum 社区](https://ethereum.org): 围绕以太坊区块链平台的开放社区。
-* [DAO](https://ethereum.org/dao/)：Decentralized Autonomous Organization，指由成员共同拥有、通过链上规则和治理流程协作的组织形态。“The DAO” 曾是以太坊早期众筹案例，不应把单一历史事件等同于 DAO 的通用定义。
+* [Hyperledger 社区](https://www.lfdecentralizedtrust.org/projects)：创立于 2015 年 12 月，2024 年起归入 LF Decentralized Trust，维护面向企业的分布式账本、数字身份和互操作等开源项目。
+* [Ethereum 社区](https://ethereum.org)：围绕以太坊区块链平台的开放社区。
 
 ### 国内
 
-#### 学术界
-
-* 清华大学
-* 中科院
-* 上海交通大学
-
 #### 企业
 
-* [中国电信](https://www.chinatelecom.com.cn/)：研究区块链相关技术，包括去中心化共享经济平台等。
-* [世纪互联](https://www.vnet.com/)：投资区块链技术团队，牵头成立“中关村区块链产业联盟”。
-* [银联](https://cn.unionpay.com/)：关注区块链相关技术，尝试引入基于区块链的银行业积分系统。
-* 能链：早期关注能源产品相关区块链应用的创业项目，原公开站点已不可稳定访问，适合作为历史案例而非当前活跃项目引用。
-* [恒生电子](https://www.hundsun.com/)：2016 年牵头成立“金链盟”，希望通过区块链技术为金融行业提供更简单的产品。
-* [布比](https://bubi.cn)：主要关注数字资产管理的技术型创业企业，区块链相关平台和产品。
-* [Neo（原小蚁 Antshares）](https://neo.org/about)：项目始于 2014 年，2017 年更名为 Neo，支持通过智能合约管理数字资产。
-* [HTX（原火币）](https://www.htx.com/)：火币于 2023 年宣布品牌更新为 HTX。需注意中国人民银行等部门 2021 年通知已明确虚拟货币相关业务活动在中国大陆的监管红线，境外交易所面向境内居民提供服务同样属于非法金融活动。
-* BeLink：关注保险行业积分系统，主要产品为数贝荷包。
-* BitSe：主要产品为唯链（Vechain），面向物品防伪追踪、数字版权管理相关。
-* [万向集团](https://www.wxblockchain.com/)：投资多家区块链创业团队，致力于推动产业发展。
+* [中国电信](https://www.chinatelecom.com.cn/)：2023 年与 Conflux（树图）合作推出区块链 SIM 卡。
+* [世纪互联](https://www.vnet.com/)：数据中心服务商，2016 年牵头发起中关村区块链产业联盟。
+* [银联](https://cn.unionpay.com/)：2016 年与 IBM 合作展示了基于区块链的跨行积分兑换原型。
+* [布比科技](https://bubi.cn)：提供自主研发的区块链底层平台，业务包括数据要素流通和产业数字金融。
+* [Neo（原小蚁 Antshares）](https://neo.org/about)：公有链项目，始于 2014 年，2017 年更名为 Neo，支持通过智能合约管理数字资产。
+* [唯链（VeChain）](https://vechain.org/)：公有链项目，始于 2015 年，原属 BitSE，早期主要用于商品防伪和溯源。
+* [万向区块链](https://www.wxblockchain.com/)：万向控股于 2015 年设立区块链实验室，2017 年成立上海万向区块链股份公司，从事区块链技术研发和应用。
+* [HTX（原火币）](https://www.htx.com/)：加密资产交易平台，2013 年创立，2023 年更名为 HTX。按照中国人民银行等八部门 2026 年 2 月发布的[通知](https://www.pbc.gov.cn/tiaofasi/144941/3581332/2026020619591971323/index.html)，虚拟货币相关业务活动属于非法金融活动，境外机构也不得非法向境内主体提供此类服务。
 
 #### 组织
 
-* 中关村区块链产业联盟：2016 年 2 月 3 日成立于北京，由世纪互联联合清华大学、北京邮电大学等高校、中国通信学会、中国联通研究院等运营商，及集佳、布比网络等公司发起；
-* ChinaLedger：2016 年 4 月成立于上海，成员包括中证机构间报价系统股份有限公司、中钞信用卡产业发展有限公司北京智能卡技术研究院、万向区块链实验室、浙江股权交易中心、深圳招银前海金融资产交易中心、厦门国际金融资产交易中心、大连飞创信息技术有限公司、通联支付网络服务股份有限公司、上海矩真金融信息服务有限公司、深圳瀚德创客金融投资有限公司、乐视金融等；
-* 金融区块链合作联盟（金链盟）：2016 年 5 月 31 日成立于深圳，包括平安银行、恒生电子、京东金融、腾讯微众银行、华为、南方基金、国信证券、安信证券、招商证券、博时基金等 25 家公司与机构。
+* 中关村区块链产业联盟：2016 年 2 月成立于北京，由世纪互联联合清华大学、北京邮电大学、中国通信学会、中国联通研究院等单位发起；
+* ChinaLedger：2016 年 4 月成立，成员包括中证机构间报价系统股份有限公司、万向区块链实验室、浙江股权交易中心等；
+* [金链盟](https://www.fisco.com.cn/)：原名金融区块链合作联盟，2016 年 5 月成立于深圳，由微众银行、腾讯、深证通等二十余家机构发起，2019 年注册为深圳市金融区块链发展促进会，开源了联盟链平台 FISCO BCOS。

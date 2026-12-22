@@ -2,17 +2,17 @@
 
 Clients need to know which organizations belong to the network, where to find endorsing peers, and which chaincode those peers have installed.
 
-Before Fabric 1.2.0, operators collected this information manually. Static configurations were prone to errors and needed updates whenever a node came online or went offline.
+Before Fabric 1.2, operators collected this information manually. Static configurations were prone to errors and needed updates whenever a node came online or went offline.
 
-Fabric 1.2.0 introduced a discovery service on peers. The `discover` command-line client (in `discovery/cmd`) queries a peer for network information.
+Fabric 1.2 introduced a discovery service on peers. The `discover` command-line client (source in `cmd/discover` and `discovery/cmd`) queries a peer for network information. A peer appears in the results only if `peer.gossip.externalEndpoint` is configured.
 
 This section covers the standalone discovery tool. The sample output illustrates the structure of the queries. The signing material, paths, and network addresses come from the original example environment. In [this book's Raft lab](../09_fabric_deploy/start_docker.md), first use the [channel and chaincode commands](node.md) to check membership and deployment status. For applications, Fabric Gateway calls the discovery service on the server side, so clients do not need to run `discover` separately.
 
 ### Main Features
 
-The discover tool currently supports the following queries.
+The discover tool supports the following queries.
 
-* Peer information. Use the `peers` subcommand to query peer identities, services, and other details.
+* Peer information. Use the `peers` subcommand to query peer identities, service addresses, and other details.
 * Channel configuration. Use the `config` subcommand to query the channel configuration, including member organizations and ordering service information.
 * Chaincode endorsement information. Use the `endorsers` subcommand to find peers that can endorse a particular chaincode.
 
@@ -35,11 +35,11 @@ The discover tool supports the following global options.
 
 ### Subcommands
 
-The discover tool currently supports four subcommands, `peers`, `config`, `endorsers`, and `saveConfig`. Use `help <subcommand>` to see what each subcommand does and how to use it.
+The discover tool supports four subcommands, `peers`, `config`, `endorsers`, and `saveConfig`. Use `help <subcommand>` to see what each subcommand does and how to use it.
 
 #### The peers Subcommand
 
-Displays information about peers in the network, including their MSP IDs, gRPC listening addresses, and identity certificates.
+Displays information about peers in the network, including their MSP IDs, gRPC service addresses, and identity certificates. If a channel is specified, the results also include each peer’s ledger height and installed chaincode. If no channel is specified, the query requires an administrator identity from the peer’s organization.
 
 The command syntax is `peers [options]`. The following options are available.
 
@@ -48,7 +48,7 @@ The command syntax is `peers [options]`. The following options are available.
 * --channel=CHANNEL: Specify the channel whose peers to query.
 ```
 
-For example, run the following command to query peer0.org1.example.com for information about peers on businesschannel.
+For example, run the following command as an Org1 administrator to query peer0.org1.example.com for the peers it knows about.
 
 ```bash
 $ discover \
@@ -59,8 +59,7 @@ $ discover \
     --tlsCert tls/client.crt \
     --tlsKey tls/client.key \
     peers \
-    --server peer0.org1.example.com:7051 \
-    --channel businesschannel
+    --server peer0.org1.example.com:7051
 
 [
 	{
@@ -86,18 +85,11 @@ $ discover \
 ]
 ```
 
-The results show that businesschannel currently has 4 peers belonging to 2 organizations.
-
-* Org1MSP
-  * peer0.org1.example.com
-  * peer1.org1.example.com
-* Org2MSP
-  * peer0.org2.example.com
-  * peer1.org2.example.com
+The results list four peers, two each from Org1MSP and Org2MSP.
 
 #### The config Subcommand
 
-Displays channel configuration information, including each organization's MSP information and details about the orderers.
+Displays channel configuration information, including each organization's MSP information and the addresses of the orderers.
 
 The command syntax is `config [<options>]`. The following options are available.
 
@@ -206,19 +198,20 @@ $ discover \
 }
 ```
 
-The results show information about each MSP on the channel and the ordering service.
+The `msps` section lists the certificates and settings of each MSP on the channel. The `orderers` section lists the orderer addresses.
 
 #### The endorsers Subcommand
 
-Displays information about endorsing peers in the network, including their MSP IDs, ledger heights, service endpoints, and identity certificates.
+Displays information about peers that can endorse a given chaincode, including their MSP IDs, ledger heights, service endpoints, and identity certificates.
 
 The command syntax is `endorsers [options]`. The following options are available.
 
 ```text
 * --server=SERVER: Specify the address of the peer to connect to.
 * --channel=CHANNEL: Specify the channel whose peers to query.
-* --chaincode=CHAINCODE: Specify a list of chaincode names.
-* --collection=CC:C1,C2...: Specify the collections for a chaincode.
+* --chaincode=CHAINCODE: Specify a chaincode name. Repeat the option to specify several.
+* --collection=CC:C1,C2...: Specify the private data collections that a chaincode accesses.
+* --noPrivateReads=CHAINCODE: Specify a chaincode that does not read private data (Fabric 2.x and later).
 ```
 
 For example, run the following command to find peers that can endorse transactions involving the collectionMarbles collection of the marblesp chaincode.
@@ -286,7 +279,7 @@ $ discover \
 ]
 ```
 
-The results list eligible endorsing peers by group.
+`EndorsersByGroups` lists eligible endorsing peers by group, and `Layouts` lists the combinations that satisfy the policy. In this example, an endorsement from any one peer in G0 or G1 is enough.
 
 #### The saveConfig Subcommand
 
@@ -323,6 +316,4 @@ signerconfig:
   keypath: /etc/hyperledger/fabric/crypto-config/peerOrganizations/org1.example.com/users/Admin@org1.example.com/msp/keystore/f76cf3c92dac81103c82d5490c417ac0123c279f93213f65947d8cc69e11fbc5_sk
 ```
 
-To reuse these settings without entering them manually, specify `--configFile discover_config.yaml`.
-
-You can also write the configuration file by hand, but generating it with saveConfig is faster and easier.
+Other subcommands can then use `--configFile discover_config.yaml` in place of these options.

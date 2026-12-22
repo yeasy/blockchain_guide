@@ -2,30 +2,29 @@
 
 Fabric uses **gRPC** for remote procedure calls and **gossip** for peer discovery and data distribution.
 
-Earlier versions relied more heavily on network-wide broadcasts. In the current architecture, peers exchange data through gossip, clients request endorsements through the Gateway, and orderers accept transactions and deliver blocks over gRPC.
+Peers exchange data through gossip, clients request endorsements through the Gateway, and orderers accept transactions and deliver blocks over gRPC.
 
 ### 1. How Gossip Distributes Data
 
-Gossip helps peers discover one another, exchange service discovery metadata, and distribute private data. It can also propagate blocks and synchronize ledger state. Since Fabric v2.2, peers typically retrieve blocks directly from the ordering service.
+Gossip helps peers discover one another, exchange state metadata, and distribute private data. It can also propagate blocks and synchronize ledgers. Since Fabric v2.2, peers retrieve blocks directly from the ordering service by default.
 
 Peers on a channel use gossip for three main purposes.
 
-#### a. Membership Discovery (Service Discovery)
+#### a. Membership Discovery
 
 As peers join, leave, or reconnect, each peer needs an up-to-date view of the network.
 - Peers periodically exchange signed liveness messages that identify the sender.
-- Recipients use these messages to maintain a local view of the network. Fabric checks identities and limits the distribution of channel-specific information to authorized recipients.
+- Recipients use these messages to maintain a local view of the network. Peers in different organizations find one another through the anchor peers defined in the channel configuration. Fabric checks identities and limits the distribution of channel-specific information to authorized recipients.
 
-#### b. Transaction and Block Data Dissemination
+#### b. Block Dissemination
 
-After an orderer packages a batch of transactions into a block, peers pull the new block through the Deliver service. In modern configurations, multiple peers or even all peers can pull blocks directly from the ordering service, reducing reliance on forwarding within the organization.
-- To reduce the number of connections to the ordering service or support legacy deployments, an organization can configure one or more **leader peers** to pull blocks from the ordering service.
-- Leader peers distribute new blocks within the organization over peer-to-peer (P2P) Gossip connections only when the corresponding option is enabled.
-- If a peer falls behind because of network instability, it can pull missing blocks from other peers when state transfer is enabled. It can also retrieve them directly from the ordering service.
+After an orderer packages transactions into a block, peers pull it through the Deliver service. By default, every peer pulls blocks directly from the ordering service.
+- To reduce the number of connections to the ordering service, an organization can let only one or more **leader peers** pull blocks and enable `peer.deliveryclient.blockGossipEnabled` so that they distribute blocks to its other peers through gossip.
+- A peer that falls behind can retrieve missing blocks from the ordering service. When `peer.gossip.state.enabled` is set, it can also pull them from other peers.
 
 #### c. Secure Distribution of Private Data
 
-A private data collection keeps plaintext values out of the blocks that orderers distribute. Peers use gossip to send those values directly to organizations authorized by the collection policy. Authorized peers store the private data locally. Hashes of the keys and values appear on the channel ledger so members can validate transactions and later verify disclosed data.
+A private data collection keeps plaintext values out of the blocks that orderers distribute. Endorsing peers use gossip to send those values directly to peers of the organizations authorized by the collection policy. Authorized peers store the private data locally. Hashes of the keys and values appear on the channel ledger so members can validate transactions and later verify disclosed data.
 
 ### 2. Gateway and Endorsement Services
 
@@ -59,6 +58,6 @@ service AtomicBroadcast {
 ```
 
 * **Broadcast** accepts transaction envelopes and returns acknowledgments over a bidirectional gRPC stream. The orderer checks the submitter’s permission to write to the channel before accepting a transaction for ordering. Acceptance does not guarantee that the transaction will pass validation.
-* **Deliver** lets peers with valid channel read permissions pull a stream of blocks over a specified range. Both an organization’s leader peers and ordinary peers can pull blocks directly from the ordering service. Configuration determines whether they then propagate new blocks through Gossip.
+* **Deliver** lets peers with valid channel read permissions pull a stream of blocks over a specified range. Both leader peers and ordinary peers can use it.
 
-These interfaces isolate clients and peers from the choice of consensus engine. For example, switching from the older Kafka implementation to Raft did not require new submission or delivery protocols.
+These interfaces have stayed the same as the consensus engine changed from Kafka to Raft and then BFT. Submission does differ. With Raft, the Gateway needs a successful response from only one orderer. With BFT, it submits the transaction to all orderers and waits for a quorum of successful responses.

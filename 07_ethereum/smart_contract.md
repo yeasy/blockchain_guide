@@ -1,21 +1,19 @@
 ## 使用智能合约
 
-以太坊智能合约开发通常不再直接使用 Geth 控制台、旧式内置 JS 对象或 PoW 私链挖矿流程。自 The Merge 之后，Geth 是执行层客户端，完整节点需要配合共识层客户端；旧教程中的本地挖矿和 JS 控制台部署流程不适合当前开发。
-
-本节采用 Hardhat 本地开发网络演示合约编写、编译、部署和调用。它更接近当前 DApp 开发流程，也便于切换到 Sepolia 等测试网。
+本节用 Hardhat 的本地模拟网络演示合约的编写、编译、部署和调用，完成后可以方便地切换到 Sepolia 等测试网。“合并”之后，Geth 需要配合共识层客户端才能运行，旧教程中用 Geth 控制台挖矿并部署合约的流程已不适用。
 
 ### 初始化项目
 
-先安装 Node.js 22 或更高版本，然后创建 Hardhat 项目。
+先安装 Node.js 22.13.0 或更高版本，然后用本例所需的 Viem 模板创建 Hardhat 3 项目。
 
 ```bash
 mkdir hardhat-example
 cd hardhat-example
-npx hardhat --init
+npx hardhat@3 --init --template node-test-runner-viem
 npx hardhat test
 ```
 
-按默认模板创建项目即可。默认项目会包含 `contracts/`、`test/`、`ignition/modules/` 和 `hardhat.config.ts` 等文件。
+生成的项目包含 `contracts/`、`test/`、`ignition/modules/` 目录和 `hardhat.config.ts` 等文件。
 
 ### 创建合约
 
@@ -38,7 +36,7 @@ contract TestContract {
 npx hardhat compile
 ```
 
-Hardhat 会根据项目配置管理 Solidity 编译器，不需要手工把 `solc --bin` 和 `solc --abi` 输出复制到控制台。
+Hardhat 会根据项目配置下载并调用相应版本的 Solidity 编译器，生成字节码和 ABI。
 
 ### 本地部署
 
@@ -54,19 +52,19 @@ export default buildModule("TestContractModule", (m) => {
 });
 ```
 
-如果只想在一次性模拟网络中验证部署，直接运行：
+在临时的模拟网络中验证部署：
 
 ```bash
 npx hardhat ignition deploy ignition/modules/TestContract.ts
 ```
 
-如果需要一个持续运行的本地 JSON-RPC 节点，在第一个终端运行：
+如需持续运行的本地 JSON-RPC 节点，先在一个终端启动：
 
 ```bash
 npx hardhat node
 ```
 
-在第二个终端部署到该本地节点：
+再在另一个终端部署到该节点：
 
 ```bash
 npx hardhat ignition deploy ignition/modules/TestContract.ts --network localhost
@@ -76,7 +74,7 @@ npx hardhat ignition deploy ignition/modules/TestContract.ts --network localhost
 
 ### 调用合约
 
-调试阶段可以用 Hardhat 控制台在本地模拟网络中部署并调用。
+调试时可以用 Hardhat 控制台在模拟网络中部署并调用合约。
 
 ```bash
 npx hardhat console
@@ -89,7 +87,7 @@ npx hardhat console
 70n
 ```
 
-如果已经部署到本地节点或测试网，可使用前端、脚本或命令行工具通过合约地址和 ABI 调用。Foundry 的 `cast` 也常用于快速读写合约。
+合约部署到本地节点或测试网后，前端、脚本或命令行工具都可以通过合约地址和 ABI 调用它。例如使用 Foundry 的 `cast`：
 
 ```bash
 cast call <CONTRACT_ADDRESS> "multiply(uint256)(uint256)" 10 --rpc-url http://127.0.0.1:8545
@@ -97,4 +95,4 @@ cast call <CONTRACT_ADDRESS> "multiply(uint256)(uint256)" 10 --rpc-url http://12
 
 ### 使用 Geth 私有网络的场景
 
-如果目标是测试多节点执行层/共识层行为，而不是普通合约开发，应参考 Geth 官方的 Kurtosis 私有网络文档。当前 Geth 私网需要同时启动执行客户端和共识客户端，不应再按旧版挖矿或 PoA 单客户端教程搭建。
+如需测试多节点之间执行层与共识层的行为，可按 Geth 官方文档[用 Kurtosis 搭建私有网络](https://geth.ethereum.org/docs/fundamentals/kurtosis)。Geth 私有网络需要同时启动执行客户端和共识客户端，旧教程中的挖矿或单客户端 PoA 方案已不适用。

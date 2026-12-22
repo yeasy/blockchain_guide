@@ -2,14 +2,14 @@
 
 ### 概述
 
-NFT（非同质化代币，Non-Fungible Token）是指具有唯一性和不可互换性的链上代币。与 ERC-20 代币（每个代币完全相同）不同，每个 NFT 都有独特的标识和属性，可代表某个链上凭证及其约定权益，但不自动等同于底层作品、实物资产或知识产权的所有权。
+NFT（非同质化代币，Non-Fungible Token）是具有唯一标识、不可互换的链上代币。同一种 ERC-20 代币的每个单位完全相同，而每个 NFT 都有自己的标识和属性。NFT 可以代表链上凭证及其约定权益，但持有 NFT 不等于拥有底层作品、实物资产或知识产权。
 
 ### 1. 与 ERC-20 的本质区别
 
 | 特性 | ERC-20 代币 | NFT (ERC-721) |
 |------|-----------|--------------|
-| 同质性 | 完全同质，可互换 | 非同质，每个唯一 |
-| 转账 | 任意数量转账 | 一次一个，不可分割 |
+| 同质性 | 同一合约内完全同质，可互换 | 非同质，每个唯一 |
+| 转账 | 任意数量 | 一次一个，不可分割 |
 | 识别 | 通过数量识别 | 通过 Token ID 识别 |
 | 应用场景 | 货币、支付 | 艺术品、收藏、游戏资产 |
 | 智能合约标准 | ERC-20 | ERC-721, ERC-1155 |
@@ -18,7 +18,7 @@ NFT（非同质化代币，Non-Fungible Token）是指具有唯一性和不可�
 
 #### 2.1 ERC-721 标准
 
-最基础的 NFT 标准，每个代币通过唯一的 tokenId 识别。
+ERC-721 用 `tokenId` 在合约内唯一标识一个代币。
 
 ```solidity
 // SPDX-License-Identifier: MIT
@@ -52,7 +52,7 @@ interface IERC721Metadata is IERC721 {
 }
 ```
 
-**安全最小实现示例**：
+**最小实现示例（仅所有者可铸造）**：
 
 ```solidity
 // SPDX-License-Identifier: MIT
@@ -82,7 +82,7 @@ contract SimpleCollectible is ERC721, Ownable {
 
 #### 2.2 ERC-1155 标准
 
-支持同时发行可交换和不可交换代币，更灵活且 Gas 高效。
+一个 ERC-1155 合约可以同时发行同质化和非同质化代币，批量操作可降低 Gas 消耗。
 
 ```solidity
 // SPDX-License-Identifier: MIT
@@ -113,7 +113,7 @@ interface IERC1155 {
         bytes calldata data
     ) external;
 
-    // 批量授权
+    // 授权全部代币
     function setApprovalForAll(address operator, bool approved) external;
 
     // 检查授权
@@ -122,23 +122,23 @@ interface IERC1155 {
 ```
 
 **ERC-1155 的优势**：
-- 可同时管理多种资产（纯 NFT、可交换代币、半可交换代币）
-- 单次交易可处理多个 ID，Gas 费用更低
-- 适合游戏中各类资源的管理（武器、皮肤、货币等）
+- 一个合约可管理多种资产，包括 NFT、同质化代币和半同质化代币。
+- 一笔交易可处理多个 ID，Gas 费用更低。
+- 适合管理武器、皮肤、货币等游戏资源。
 
 ### 3. NFT 元数据标准
 
-NFT 的真实内容（图片、视频、文本）通常不存储在区块链上，而是存储在链外存储（如 IPFS），智能合约仅保存指向这些资源的 URI。
+NFT 对应的图片、视频、文本通常保存在链外（如 IPFS），智能合约只提供指向元数据的 URI。
 
 #### 3.1 标准元数据格式
 
-ERC-721 使用 JSON 格式描述元数据：
+ERC-721 的可选元数据扩展用 JSON 描述资产，规定了 `name`、`description` 和 `image` 三个字段；下例中的 `attributes` 是交易市场普遍采用的约定。
 
 ```json
 {
-  "name": "Bored Ape #1",
-  "description": "A rare digital ape from the Bored Ape Yacht Club collection",
-  "image": "ipfs://QmRZeF3mAL4VY5N8w8Wz8H6k1m2Zx4c7v8b9d0e1f2g3h4i",
+  "name": "Demo Ape #1",
+  "description": "A sample digital collectible",
+  "image": "ipfs://<image-CID>",
   "attributes": [
     {
       "trait_type": "Background",
@@ -187,18 +187,18 @@ async function uploadMetadata(storage, imageFile) {
 }
 ```
 
-关键点是把合约中的 `tokenURI` 指向内容寻址的元数据 URI，并为生产项目准备多个存储/固定副本，避免单一网关或单一服务影响可用性。
+合约的 `tokenURI` 应返回内容寻址的元数据 URI。生产项目应在多处存储或固定（pin）副本，避免依赖单一网关或服务。
 
 ### 4. NFT 应用场景
 
 #### 4.1 数字艺术品与收藏品
 
-OpenSea、Blur 等平台使开发者和艺术家无需编写代码即可创建和交易 NFT。
+用户可以在 OpenSea、Blur 等市场交易 NFT，其中 OpenSea 还支持不写代码直接创建 NFT。
 
 **特点**：
-- 高度个性化和稀有性
-- 社区驱动的价值发现
-- 版税机制（艺术家可在每次转售中获得分成）
+- 作品各有特征，稀有程度不同。
+- 价格由社区交易形成。
+- 可声明版税，艺术家能否从转售中分成取决于市场是否执行。
 
 **代码示例 - 声明版税的 NFT**：
 
@@ -228,11 +228,11 @@ contract RoyaltyCollectible is ERC721Royalty, Ownable {
 }
 ```
 
-ERC-2981 只负责让市场通过 `royaltyInfo(tokenId, salePrice)` 查询收款地址和金额；NFT 合约不应暴露自定义销售回调或在合约内直接转账。是否支付、如何支付应由支持该标准的市场在交易结算中处理。
+ERC-2981 只让市场通过 `royaltyInfo(tokenId, salePrice)` 查询收款地址和金额，既不转移资金，也不强制付款，版税由支持该标准的市场在结算时支付。
 
 #### 4.2 游戏资产
 
-链上游戏（GameFi）常用 NFT 表示游戏内物品，玩家可以在链上持有相应凭证；但具体使用权、转让权和游戏内效力仍受合约、游戏规则和服务条款约束，不能简单等同于对全部资产权益的无条件所有权。
+链上游戏（GameFi）常用 NFT 表示游戏内物品。玩家如何使用和转让这些物品，以及物品在游戏中的效力，由合约、游戏规则和服务条款决定。
 
 **示例架构**：
 
@@ -260,8 +260,9 @@ contract GameAsset is ERC1155, Ownable {
         _mint(to, assetId, 1, "");
     }
 
-    function upgradeAsset(uint256 assetId, uint256 increaseStats) public {
-        require(balanceOf(msg.sender, assetId) > 0, "Not owner");
+    // 只能由游戏运营方调用；若开放给持有者，玩家可以任意提高装备数值
+    function upgradeAsset(uint256 assetId, uint256 increaseStats) external onlyOwner {
+        require(assetId > 0 && assetId < nextAssetId, "Unknown asset");
         assetStats[assetId] += increaseStats;
     }
 }
@@ -269,16 +270,15 @@ contract GameAsset is ERC1155, Ownable {
 
 #### 4.3 身份与凭证
 
-可验证的链上身份、学位证书、会员证等。
+例如学位证书、会员证等。
 
-**优势**：
-- 防伪性强（由区块链保证）
-- 可验证性（任何人可查证真伪）
-- 可转移性（持有者可出售或转赠）
+**特点**：
+- 任何人都可以在链上核对凭证由哪个地址签发、当前由谁持有，但签发内容是否真实仍取决于签发方。
+- 会员证等凭证可以转让；学位证书这类与个人绑定的凭证应限制转让，可采用 [ERC-5192](https://eips.ethereum.org/EIPS/eip-5192) 灵魂绑定代币（Soulbound Token，SBT）。
 
 #### 4.4 域名和地址
 
-ENS（Ethereum Name Service）将复杂的钱包地址映射到易记的域名。
+ENS（Ethereum Name Service）把易读的域名解析为钱包地址，解析结果由域名所有者设置。下面的简化合约直接返回域名代币的当前持有者。
 
 ```solidity
 // SPDX-License-Identifier: MIT
@@ -292,7 +292,7 @@ contract SimpleDomainNFT is ERC721, Ownable {
     mapping(string => uint256) public domainToTokenId;
     mapping(uint256 => string) public tokenDomains;
 
-    event DomainRegistered(string indexed domain, address indexed owner);
+    event DomainRegistered(string domain, address indexed owner);
 
     constructor() ERC721("Simple Domain", "SDOM") Ownable(msg.sender) {}
 
@@ -320,7 +320,7 @@ contract SimpleDomainNFT is ERC721, Ownable {
 
 二级市场允许持有者之间交易 NFT。
 
-**简单的 NFT 市场实现**：
+**简单的 NFT 市场实现**（未处理版税和手续费）：
 
 ```solidity
 // SPDX-License-Identifier: MIT
@@ -401,41 +401,33 @@ contract NFTMarketplace is ReentrancyGuard {
 }
 ```
 
+卖家转出 NFT 后，原挂单仍留在合约中。如果 NFT 日后回到卖家手中且授权仍然有效，他人就可以按旧价格买走。实际项目应为挂单设置有效期，并提醒卖家先撤单再转出。
+
 ### 6. NFT 的风险和挑战
 
 **技术风险**：
-- 智能合约漏洞可导致资产被盗
-- 元数据链接失效（IPFS 节点关闭，中心化服务器关闭）
-- 跨链桥接风险（跨链 NFT 时可能丢失）
+- 智能合约漏洞可能导致资产被盗。
+- IPFS 节点停止固定内容或中心化服务器关闭后，元数据链接会失效。
+- NFT 经跨链桥转移时可能丢失。
 
 **市场风险**：
-- 价格波动剧烈，投机成分大
-- 洗盘行为（人为抬高价格）
-- 地板价格（底价）可能长期低迷
+- 价格波动剧烈，投机成分大。
+- 洗售交易（Wash Trading）通过自买自卖虚增成交量、抬高价格。
+- 地板价（Floor Price，最低挂单价）可能长期低迷。
 
 **法律风险**：
-- 知识产权问题（NFT 不等于版权）
-- 监管不确定性
-- 税收处理复杂
+- 持有 NFT 不等于拥有版权。
+- 监管要求尚不确定。
+- 税务处理复杂。
 
 ### 7. 最佳实践
 
-1. **使用经审计的 ERC-721 标准库**
-   ```solidity
-   // SPDX-License-Identifier: MIT
-   pragma solidity ^0.8.24;
+1. **使用经审计的标准库**：直接继承 OpenZeppelin 等库的 ERC-721/ERC-1155 实现，不自行重写。
 
-   import {ERC721} from "@openzeppelin/contracts/token/ERC721/ERC721.sol";
+2. **元数据持久化**：使用内容寻址 URI，并通过多节点 pinning、Filecoin、Arweave 等保留备份。
 
-   contract MyNFT is ERC721 {
-       constructor() ERC721("MyNFT", "MNFT") {}
-   }
-   ```
+3. **版税支持**：实现 ERC-2981，便于兼容的市场查询版税信息。
 
-2. **元数据持久化**：使用内容寻址 URI，并准备多节点 pinning、Filecoin、Arweave 等备份，避免依赖单一网关或单一服务
+4. **谨慎选择升级机制**：代理模式便于修复漏洞，但升级权限持有者也能改变合约行为，应由多签或时间锁控制，并向持有者公开。
 
-3. **版税支持**：实现 ERC-2981 标准以获得市场支持
-
-4. **提供升级机制**：使用代理模式以应对安全发现
-
-这样深入理解 NFT 技术和应用，将为进一步的区块链应用开发打下坚实基础。
+NFT 应用并不限于代币合约，元数据存储、市场结算和资产附带的权利都会影响持有者的实际权益。

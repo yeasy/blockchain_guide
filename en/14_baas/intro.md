@@ -6,7 +6,9 @@ Running a distributed network requires hardware and ongoing development and oper
 
 A platform can also manage device connections, control access, and monitor services.
 
-Early commercial offerings appeared in 2016 on platforms such as IBM Bluemix and Microsoft Azure. The Hyperledger community subsequently introduced Cello as an open-source framework for operating blockchain networks.
+Microsoft [introduced Ethereum BaaS on Azure](https://azure.microsoft.com/en-us/blog/ethereum-blockchain-as-a-service-now-on-azure/) in November 2015, and IBM later offered a blockchain service on its Bluemix cloud platform. The Hyperledger community subsequently introduced Cello as an open-source framework for operating blockchain networks.
+
+A managed service may end before the business systems that depend on it. Azure Blockchain Service was retired in 2021, and support for IBM Blockchain Platform ended in 2023. Amazon Managed Blockchain closed to new customers on October 29, 2026, and will [end service](https://docs.aws.amazon.com/managed-blockchain/latest/hyperledger-fabric-dev/managed-blockchain-end-of-support.html) at the end of September 2027. Before adopting a managed service, confirm that ledgers, keys, and configuration can be exported, and prepare a migration plan.
 
 ### Reference Architecture
 

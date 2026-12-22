@@ -1,69 +1,69 @@
 ## Central Bank Digital Currency (CBDC)
 
-As the digital economy grows and cryptoasset technology evolves, many central banks continue to study central bank digital currencies (CBDCs). CBDCs generally fall into two categories. **Retail CBDCs** serve the public’s everyday payment needs, while **wholesale CBDCs** support clearing and settlement among financial institutions. Whether a CBDC serves as a digital form of cash (M0) depends on each central bank’s institutional design.
+Central bank digital currencies (CBDCs) generally fall into two categories. **Retail CBDCs** serve the public’s everyday payment needs, while **wholesale CBDCs** support clearing and settlement among financial institutions. Whether a CBDC serves as a digital form of cash (M0) depends on each central bank’s design.
 
-Among the countries exploring CBDCs, China was one of the first to launch large-scale retail pilots with its digital renminbi (e-CNY). This section examines the technical architecture and design principles of a retail CBDC using the e-CNY design described in the People’s Bank of China’s 2021 white paper.
+China’s digital renminbi (e-CNY) was one of the first CBDCs to enter large-scale retail pilots. This section describes the architecture and design of a retail CBDC, drawing on the People’s Bank of China’s 2021 [white paper](https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/4293590/2021071614200022055.pdf) (in Chinese) and the rules in force since 2026.
 
 ### What Is the Digital Renminbi (e-CNY)?
 
-The digital renminbi is a digital form of legal tender issued by the People’s Bank of China (PBOC). Designated operators help run the system and provide exchange services to the public. The e-CNY has the same value as physical renminbi, has legal tender status, and is intended primarily as a retail CBDC.
+The digital renminbi is a digital form of legal tender issued by the People’s Bank of China (PBOC). Designated operators help run the system and provide exchange services to the public. It has the same value as physical renminbi and has legal tender status.
 
-Unlike decentralized cryptoassets such as bitcoin, CBDCs are issued by central banks or backed by central bank liabilities. Their institutional status differs from that of private cryptoassets. The PBOC designed the e-CNY primarily as a form of M0. It is a central bank liability and pays no interest. Third-party services such as Alipay and WeChat Pay primarily provide payment tools and account systems, with underlying funds held as commercial bank deposits, customer reserve funds, or similar arrangements.
+The 2021 white paper positioned the e-CNY mainly as M0. It was a liability of the central bank to the public and paid no interest. An [action plan](https://www.gov.cn/lianbo/202512/content_7053034.htm) that took effect on January 1, 2026, changed this arrangement:
+
+*   The e-CNY in a customer’s commercial bank wallet is an account-based liability of that bank.
+*   Banks pay interest on balances in real-name wallets. The balances are covered by deposit insurance and count toward the deposit base used to calculate required reserves.
+*   Participating nonbank payment institutions must hold a 100% e-CNY reserve.
+
+The PBOC describes this as a move from “digital cash” to “digital deposit money.”
 
 ### Core Design: A Two-Tier Operating System
 
-To make full use of existing financial infrastructure, encourage commercial banks to participate, and avoid financial disintermediation, the e-CNY uses a **two-tier operating system involving the central bank and commercial banks**.
+To make use of existing financial infrastructure, encourage commercial banks to participate, and avoid financial disintermediation, the e-CNY uses a **two-tier operating system**.
 
-1.  **First tier (issuance)**: **People’s Bank of China**.
-    *   The PBOC issues and retires e-CNY, builds systems for interoperability, and manages information.
-    *   The central bank plays the central role, sets technical standards, safeguards the system, and sits at the top of the chain of trust.
-
-2.  **Second tier (circulation)**: **Designated operators**.
-    *   These primarily include state-owned commercial banks such as Industrial and Commercial Bank of China, Agricultural Bank of China, Bank of China, China Construction Bank, Bank of Communications, and Postal Savings Bank of China, as well as selected online banks such as MYbank and WeBank.
-    *   They provide exchange services to the public, develop digital wallet applications, and manage the circulation of e-CNY.
+1.  **First tier (issuance)**: The PBOC issues and retires e-CNY, connects the operators’ systems, and manages the wallet ecosystem.
+2.  **Second tier (circulation)**: Designated operators open wallets for the public and provide exchange services. Together with other commercial institutions, they handle circulation and retail services. There were originally 10 operators: the six large state-owned commercial banks, China Merchants Bank, Industrial Bank, MYbank, and WeBank. Two rounds of expansion in 2026 [brought the total to 30](https://www.news.cn/20260818/d9654b805b5e456eaae30df0523707f0/c.html).
 
 ### Technical Architecture: A Hybrid Approach
 
-The e-CNY design does not prescribe a single technology. It uses a hybrid architecture that **combines stable and agile systems**.
+The white paper describes a hybrid architecture in which stable and agile systems coexist and centralized and distributed designs are combined.
 
-*   **Core system (transaction processing)**: To handle the high volume of concurrent retail transactions, the core transaction registry uses a proven **centralized architecture** rather than relying entirely on blockchain. Current blockchain performance still falls short of the demands of nationwide, real-time retail payments.
-*   **Supporting systems and specific use cases**: Blockchain technology is used primarily to verify the authenticity of e-CNY, trace transactions, and support **smart contracts** for applications such as targeted fund disbursements and supply chain finance. It helps keep information immutable and traceable.
+*   **Core system**: The system runs under the PBOC’s centralized management and uses a distributed, platform-based design to handle growing transaction volumes. The white paper does not name blockchain as part of its technical foundation. “Distributed” here describes the system architecture and does not mean a distributed ledger.
+*   **Where blockchain fits**: Blockchain supports peripheral services. The e-CNY International Operation Center, which opened in Shanghai in September 2025, launched a [blockchain service platform](https://www.news.cn/fortune/20250925/cde9c376e1b347809530a97e449dc322/c.html) that relays cross-chain transaction information and provides on-chain e-CNY payments for industry blockchains.
 
 ### Key Features
 
 #### 1. Managed Anonymity
 
 The e-CNY follows the principle of “anonymity for small payments and traceability under the law for large payments.”
-*   **Anonymity for small payments**: Members of the public can open a Category 4 wallet with just a mobile phone number and use it for small payments. Transaction information is kept confidential from merchants and third-party platforms to protect user privacy.
-*   **Traceability for large payments**: The central bank has the legal authority to trace and monitor large, suspicious transactions to prevent crimes such as telecommunications fraud, money laundering, and terrorist financing.
-*   This approach balances personal privacy with efforts to combat financial crime.
+
+*   **Anonymity for small payments**: Wallets are graded by the strength of identity verification, and transaction and balance limits vary by grade. By default, users open a wallet of the lowest grade, which requires no identity information.
+*   **Traceability for large payments**: Large and suspicious transactions are reported and can be traced under the law to prevent crimes such as telecommunications fraud, money laundering, and terrorist financing.
 
 #### 2. Dual Offline Payments
 
-The e-CNY supports **dual offline payments** through near-field communication (NFC) and trusted execution environment (TEE) technology on smartphones. As with cash, the payer and payee can complete a transaction even when neither phone has a network signal, for example, in a basement, in a remote area, or during a natural disaster. This substantially improves the payment system’s resilience and accessibility.
+When neither the payer nor the payee has a network signal, for example in a basement, in a remote area, or during a natural disaster, their devices can still complete a payment through short-range communication.
 
 #### 3. Programmability (Smart Contracts)
 
-The e-CNY supports smart contracts. This innovative feature allows payment conditions to be programmed directly into the currency.
+The e-CNY can carry smart contracts that do not affect its function as money. They make payments automatically on terms agreed by both parties.
+
 *   **Targeted payments**: For example, a government subsidy to a business can be restricted to purchases of production inputs to prevent misuse of funds.
-*   **Prepaid fund management**: When consumers purchase gym memberships or training sessions, a smart contract can hold the funds and release a payment to the merchant after each visit or session. This prevents merchants from disappearing with customers’ money.
+*   **Prepaid fund management**: When consumers prepay for gym memberships or training sessions, a smart contract can hold the funds and release a payment to the merchant after each visit or session. This prevents merchants from disappearing with customers’ money.
 
 ### Cross-Border Payments: Project mBridge
 
-Beyond domestic retail payments, cross-border payments are another major area of CBDC research. The PBOC has participated in **Project mBridge (Multiple CBDC Bridge)**. The Bank for International Settlements (BIS) Innovation Hub and several central banks initially led the project together. It tests wholesale CBDCs for cross-border payments and foreign exchange transactions between commercial banks.
+Traditional cross-border payments often pass through several correspondent banks, making the process slow, expensive, and difficult to track. **Project mBridge (Multiple CBDC Bridge)** lets central banks and commercial banks in different jurisdictions settle cross-border payments and foreign exchange transactions in wholesale CBDCs on a shared distributed ledger platform.
 
-Traditional cross-border payments often pass through several correspondent banks, making the process slow, expensive, and difficult to track. mBridge uses distributed ledger technology (DLT) to explore how central banks and commercial banks in different jurisdictions could settle transactions on a single platform. The goal is to make cross-border payments faster, less expensive, and more transparent. Publicly available information does not support claims that the system operates at “zero cost” or has already entered large-scale commercial use.
+The project was developed by the Bank for International Settlements (BIS) Innovation Hub, the Bank of Thailand, the Central Bank of the UAE, the PBOC’s Digital Currency Institute, and the Hong Kong Monetary Authority. The Saudi Central Bank joined in 2024. The 2022 pilot involved 20 banks and more than 160 real-value transactions totaling more than $22 million. The project reached the [minimum viable product (MVP) stage](https://www.hkma.gov.hk/eng/news-and-media/press-releases/2024/06/20240605-4/) in June 2024. In October 2024, the BIS announced that it was [handing the project over to the partners](https://www.bis.org/project/mbridge).
 
-According to public disclosures, the BIS reported that its 2022 pilot involved 20 banks and 164 real-value payment and foreign exchange transactions totaling more than $22 million. In 2024, the Hong Kong Monetary Authority announced that the project had reached the minimum viable product (MVP) stage. It said participating commercial banks had conducted real-value transactions on the MVP platform in preparation for a formal launch. The project is therefore best understood as an interim pilot of cross-border settlement using wholesale CBDCs.
+According to [figures from the PBOC](https://www.news.cn/fortune/20251229/b4769a74c4874897935a9bbd7ee2359f/c.html), the platform had processed 4,047 cross-border payments worth RMB 387.2 billion by the end of November 2025, with the e-CNY accounting for about 95.3% of the value. Volumes have grown far beyond the pilot stage but remain concentrated in one currency.
 
 ### Global Overview of CBDC Development
 
-CBDCs have become a major topic in financial technology worldwide. Progress varies across major economies:
+*   **China (e-CNY)**: By the end of November 2025, the system had processed 3.48 billion transactions worth RMB 16.7 trillion, and 230 million personal wallets had been opened through the e-CNY app.
+*   **European Union (digital euro)**: The European Central Bank (ECB) completed its preparation phase in October 2025 and [plans a pilot for the second half of 2027](https://www.ecb.europa.eu/euro/digital_euro/progress/html/index.en.html). It has selected 36 payment service providers to take part. A political agreement on the digital euro Regulation was reached in December 2026, but the European Parliament and the Council must still vote on the text. The ECB’s Governing Council can decide on an issuance date only after the Regulation enters into force.
+*   **United States**: An [executive order](https://www.whitehouse.gov/presidential-actions/2025/01/strengthening-american-leadership-in-digital-financial-technology/) of January 2025 prohibits federal agencies from advancing a CBDC. The [21st Century ROAD to Housing Act](https://www.govinfo.gov/app/details/PLAW-119publ101), which became law in July 2026, bars the Federal Reserve from issuing one until December 31, 2030. The Federal Reserve’s **FedNow** service is an instant payment system, not a CBDC.
+*   **The Bahamas (Sand Dollar)**: The Sand Dollar launched nationwide in October 2020 and was the first retail CBDC to be officially issued.
+*   **Nigeria (eNaira)**: Africa’s first CBDC launched in October 2021. In 2026, the Central Bank of Nigeria [acknowledged slow adoption](https://weetracker.com/2026/06/09/nigeria-enaira-cbn-reposition/) and plans to redirect the eNaira toward government payments and cross-border settlement.
 
-*   **China (e-CNY)**: One of the first CBDCs to enter large-scale retail pilots, the e-CNY has been used for retail payments, government services, and transportation in multiple locations. For official statistics and their scope, consult the PBOC’s periodic disclosures.
-*   **European Union (digital euro)**: In October 2025, the European Central Bank (ECB) announced that it had completed the preparation phase and moved to the next phase. Once the relevant legislation passes, the ECB Governing Council will make the final decision on whether and when to issue a digital euro. Under the ECB’s assumptions, if EU co-legislators adopt the regulation in 2026, a pilot and initial transactions could begin in 2027. The Eurosystem aims to be ready for a potential first issuance in 2029.
-*   **United States**: The Federal Reserve has taken a relatively cautious approach, focusing on research and evaluation. Although its **FedNow** instant payment system is not a CBDC, it reflects the Federal Reserve’s emphasis on modernizing payment systems.
-*   **The Bahamas (Sand Dollar)**: In 2020, the Bahamas became the first country to officially issue a retail CBDC.
-*   **Nigeria (eNaira)**: Africa’s first CBDC launched in 2021 to improve financial inclusion.
-
-According to the BIS’s 2024 survey, published in 2025, 91% of the 93 central banks surveyed were exploring retail CBDCs, wholesale CBDCs, or both. Progress, intended uses, and designs varied considerably across jurisdictions.
+In the BIS’s [2025 survey](https://www.bis.org/publications/cpmi-brief-14-setting-foundation---results-2025-bis-survey-tokenisation--retail-central-bank-digital), 79% of the 104 central banks that responded were exploring a retail CBDC, tokenized wholesale central bank money, or both. Overall, work has been shifting from retail to wholesale.

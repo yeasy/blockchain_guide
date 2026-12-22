@@ -1,55 +1,57 @@
 ## Other Applications
 
-Blockchain has several other interesting applications, including cloud storage, social networking, and gaming.
+This section covers blockchain experiments in cloud storage, social networking, voting, prediction markets, and other areas. It also introduces two building blocks widely used by other applications: stablecoins and decentralized identifiers.
 
 ### Cloud Storage
 
-The Storj project provides secure, distributed cloud storage based on blockchain technology. The service guarantees that only users can view their own data and claims to offer fast downloads and 99.99999% availability. Users can also earn money by renting out spare disk space.
+Storj provides distributed cloud storage and lets users earn money by renting out spare disk space. Files are end-to-end encrypted before upload, split into pieces using erasure coding, and spread across different nodes. A file can be reconstructed from any sufficient number of pieces.
 
-The Storj protocol lets nodes on the network transfer data, verify the integrity and availability of remote data, recover data, negotiate contracts, and pay other nodes. Data sharding and end-to-end encryption protect the data, while proofs of retrievability ensure its integrity.
+Storj is not fully decentralized. Services called [Satellites](https://storj.dev/learn/concepts/satellite) manage file metadata, node reputation, data audits and repairs, and payments. The blockchain is used mainly to pay node operators in STORJ tokens. In October 2025, the data company Inveniam [announced its acquisition of Storj](https://www.storj.io/blog/storj-joins-inveniam-to-accelerate-innovation/).
 
 ### Communication and Social Networking
 
-BitMessage is a decentralized communication system that uses peer-to-peer communication to preserve user anonymity and message privacy. The BitMessage protocol draws heavily on Bitcoin’s design. The two use similar mechanisms for encoding addresses and relaying messages. BitMessage also uses proof of work to prevent spam from overwhelming the network.
+BitMessage is a peer-to-peer encrypted messaging protocol designed to hide both the identities of the parties and the contents of their messages. It borrows Bitcoin’s approach to encoding addresses and broadcasting messages and requires senders to complete a proof of work to limit spam.
 
-Similarly, Twister is a decentralized microblogging system, and Dot-Bit is a decentralized DNS system.
+Similar early experiments include Twister, a decentralized microblogging service, and Dot-Bit, a domain name system based on Namecoin.
 
 ### Voting
 
-The Follow My Vote project aims to provide a secure, transparent online voting system. Voters who use the system in an election can check at any time that their ballots are on record and accurately reflect their choices, view the tally in real time, and change their votes if they change their minds.
+Projects such as Follow My Vote proposed recording ballots on a blockchain so voters could check that their ballots had been counted and follow the tally in real time.
 
-The project uses a blockchain to tally votes and makes its source code available for community review. It also offers solutions to challenges such as verifying voter identities, preventing duplicate votes, and protecting ballot secrecy.
+Blockchain can keep recorded ballots from being quietly altered, but it does not address the main risks of online voting. Malware may control a voter’s device, voters may be coerced, and ballot secrecy may be compromised. West Virginia tested Voatz, a blockchain-based voting app. In 2020, MIT researchers [found](https://www.usenix.org/conference/usenixsecurity20/presentation/specter) vulnerabilities that would let attackers alter, stop, or expose a user’s vote.
 
 ### Online Music
 
-The Ujo music platform uses smart contracts to create a transparent, decentralized database of music copyrights and their owners and to automate royalty payments.
+Ujo, a ConsenSys venture, used smart contracts to register music rights and automatically distribute revenue to rights holders. The singer Imogen Heap released the song “Tiny Human” through it in 2015. The platform later shut down.
 
 ### Prediction Markets
 
-Augur is a prediction market platform that runs on Ethereum. Anyone, anywhere in the world, can use Augur to create a market for an event of their choice or join other markets to predict event outcomes. Smart contracts strictly govern how outcomes are determined and winnings are paid, so participants can place bets without worrying about security.
+Augur is a prediction market on Ethereum launched in 2018. Anyone can create a market on the outcome of an event or trade in existing markets. Smart contracts hold the funds and pay out according to the result. REP token holders report the outcome, and contested reports go through a dispute process. Users therefore still face the risks of incorrect reports, contract vulnerabilities, and market manipulation. After a long period of inactivity, the project [restarted](https://www.augur.net/) in 2025. Many jurisdictions treat prediction markets as gambling or financial derivatives, so users should check local rules first.
 
 ### Video Games
 
-In March 2017, Malaysian video game studio Xhai Studios announced plans to introduce blockchain technology into its gaming platform. Some of the studio’s games would integrate XEM, the token of the NEM blockchain. The platform would let developers call payment functions directly from within their games, eliminating the need for third-party payment services. Players could freely exchange XEM for in-game currency, points, and similar assets, and vice versa.
+In March 2017, the Malaysian game studio Xhai Studios announced that some of its games would integrate XEM, the token of the NEM blockchain, for in-game payments and exchange with game currency. This was an early attempt to replace third-party payment services with cryptocurrency. Later blockchain games more often represent items as NFTs. See “[Digital Art and NFTs](nft.md).”
 
-### Evidence Preservation
+### Proof of Existence
 
-Blockchain’s resistance to tampering makes it an ideal infrastructure for preserving digital evidence. For example, Zhigui Copyright enlisted notary offices, copyright bureaus, and prominent universities to operate nodes that preserve and oversee copyright evidence on a consortium blockchain. Multiple nodes verify and oversee all copyright records added to the blockchain. This ensures that a state-recognized notarial certificate carrying the highest legal weight can be issued at any time. Deploying a consortium blockchain server that runs an evidence preservation node at a notary office also allows the office itself to be regarded as the entity preserving the evidence. In an infringement case, a court may accept a blockchain copyright registration certificate as evidence of ownership.
+A blockchain can prove that a document existed at a given time and has not changed since. Zhigui Technology’s copyright platform in China, for example, lets creators register digital fingerprints of their works as evidence for later claims.
 
-On December 22, 2018, the Beijing Internet Court officially launched Tianping Chain. The blockchain platform brought together forensic examination centers, notary offices, industry organizations, and other institutions. Within three months, it had grown to 17 nodes and collected more than one million records. These records could make evidence collection more efficient in online litigation.
+Such records prove only the time of registration and the integrity of the content. They do not, by themselves, prove that the person who registered a work created it. In an infringement case, courts still examine the evidence under the applicable law. See “[Digital Government](gov.md)” for the rules in China.
 
 ### Stablecoins
 
-A stablecoin is a cryptocurrency pegged to a specific value whose price fluctuates very little. Its primary purpose is to provide a stable means of payment and store of value on a blockchain.
+Stablecoins are crypto tokens pegged to an asset, usually the US dollar. They are used for on-chain payments, settlement, and holding funds. There are three main types:
 
-Stablecoins fall into three main categories based on how they maintain their pegs:
+* **Fiat-backed**: The issuer holds reserves such as cash and short-term government securities and promises redemption. Examples are USDT (issued by Tether) and USDC (issued by Circle). Issuers differ in reserve composition, disclosure, redemption terms, and regulators.
+* **Overcollateralized**: Users mint stablecoins by depositing crypto assets or other collateral worth more than the amount minted. Examples are DAI and USDS in the Sky (formerly MakerDAO) system.
+* **Algorithmic**: These rely mainly on minting and burning tokens to balance supply and demand, without full reserves. TerraUSD (UST) lost its peg and collapsed in May 2022, exposing the risks of this design.
 
-* Fiat-collateralized stablecoins are backed by fiat-denominated collateral, such as cash, short-term U.S. Treasury securities, repurchase agreements, money market funds, or bank deposits. Examples include USDT, issued by Tether, and USDC, issued by Circle. The two differ in reserve composition, disclosure frequency, redemption eligibility, regulators, and jurisdiction. Consult each issuer’s latest reserve and attestation reports and the applicable regulatory requirements for current details.
-* Cryptoasset- and real-world asset (RWA)-collateralized stablecoins are issued against collateral or reserves worth more than 100% of the stablecoins’ value. These assets may include cryptoassets, stablecoins, and RWAs. Examples include DAI and USDS in the MakerDAO/Sky ecosystem. How well they maintain their pegs depends on collateral prices, liquidation mechanisms, oracles, governance parameters, and reserve composition.
-* Algorithmic stablecoins rely primarily on algorithms that adjust supply and demand through minting and burning to stabilize prices. A prominent high-risk example is TerraUSD (UST), which collapsed. FRAX can no longer be classified simply as a purely algorithmic stablecoin. It initially combined partial collateralization with algorithmic adjustments. Starting with FRAX v3, it shifted to at least 100% external collateralization. The current frxUSD is positioned as a stablecoin backed by assets such as tokenized U.S. Treasury securities that can be minted and redeemed at a 1:1 ratio.
+Some projects have changed their designs. Frax, for example, initially relied partly on an algorithm but later moved toward full collateralization. For how stablecoins are minted and the risks involved, see “[DeFi Protocols and Applications](../12_web3/defi.md).” For US regulation, see “[The GENIUS Act](../15_frontiers/genius_act.md).”
 
 ### Decentralized Identifiers (DIDs)
 
-A decentralized identifier (DID) is a digital identifier that users generate and control themselves. A DID document binds an identity to a public key. Verifiable credentials (VCs) express attributes such as educational qualifications, age, and occupation.
+A decentralized identifier (DID) is a digital identifier that users generate and control themselves. Each DID corresponds to a DID document listing the public keys that can be used for verification. The World Wide Web Consortium (W3C) published the [DID 1.0](https://www.w3.org/TR/did-1.0/) standard in 2022.
 
-DIDs differ from traditional centralized mechanisms in two main ways. First, they bind public keys to identities differently. Traditional systems rely on a centralized certificate authority (CA) or an institutional certificate repository. DIDs record public key information in a DID document on a distributed network, usually blockchain-based, so trust does not depend on a single point. Second, the two approaches use credentials differently. Once issued, traditional certificates must be presented in full, offering little privacy protection. VCs are designed to support selective disclosure and zero-knowledge proofs. Users can disclose only the information needed, such as an educational qualification, or provide a derived proof, such as proof that they are over 18. This lets users manage their own identities and minimize what they disclose during verification.
+Attributes such as education and age are expressed as verifiable credentials (VCs). An issuer signs a credential and gives it to the holder, who presents it to verifiers. [VC 2.0](https://www.w3.org/TR/vc-data-model-2.0/), published by W3C in 2025, supports selective disclosure. Holders can present only what is needed, such as proof that they are over 18, without revealing their date of birth.
+
+DIDs do not necessarily use blockchain. The standard allows many methods. Some write DID documents to a blockchain, some (such as did:web) host them on a website, and others (such as did:key) derive them directly from a public key. The right choice depends on the trust and update mechanisms an application needs.

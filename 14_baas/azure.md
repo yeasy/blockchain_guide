@@ -1,22 +1,22 @@
 ## 微软 Azure 区块链方案
 
-Azure 是微软推出的云计算平台，向用户提供开放的 IaaS 和 PaaS 服务。
+Azure 是微软的云计算平台，提供 IaaS 和 PaaS 服务。
 
-微软曾提供 Azure Blockchain Service，但该服务已于 2021 年 9 月 10 日正式停止支持和停用（Retired）。后续的 Quorum Blockchain Service（QBS）也已结束历史阶段，不应再视为当前可选的主流托管路径。本文档中的 Azure Blockchain Service 相关内容仅供历史参考；对今天的用户来说，更现实的方案是直接在 Azure 的虚拟机、AKS 或其他通用基础设施上自行部署区块链网络。
+微软曾在 Azure 上提供托管的 Azure Blockchain Service，该服务已于 2021 年 9 月 10 日停用。微软当时[推荐的迁移目标](https://github.com/Azure-Samples/blockchain/blob/master/abs/migration-guide.md)是 ConsenSys 的 Quorum Blockchain Service（QBS）。QBS 以 Quorum 为账本技术，而 ConsenSys 已[停止维护 GoQuorum](https://github.com/Consensys-inc-archive/quorum)，并于 2026 年 6 月归档其代码仓库，不建议用于新项目。需要在 Azure 上运行区块链网络的团队，可以在虚拟机或 Azure Kubernetes Service（AKS）上自行部署和管理。
 
-用户可以在 [Azure 应用市场](https://azuremarketplace.microsoft.com/en-us/marketplace/apps)中搜索 “blockchain” 关键字查看最新的区块链相关镜像、模板或合作伙伴方案。需要注意：市场条目不等同于 Azure 官方托管区块链服务，部署前应核对发布方、维护状态和安全更新策略。
+在[微软应用市场](https://marketplace.microsoft.com/)（Microsoft Marketplace，原 Azure Marketplace）中搜索 “blockchain”，可以找到区块链相关的镜像、模板和合作伙伴方案。这些条目可能由第三方发布，部署前应核对由谁运营服务、维护软件和提供安全更新。
 
-![Azure 上的区块链服务](_images/azure_marketplace.png)
+![Azure Marketplace 早期的区块链搜索结果](_images/azure_marketplace.png)
+
+*截图早于 Azure Blockchain Service 停用，展示了当时微软与合作伙伴的产品并列出现的情形。*
 
 ### 替代方案：在 AKS 上自建 Hyperledger Fabric
 
-对于希望在 Azure 上运行 Hyperledger Fabric 的用户，更稳妥的路径是在 Azure Kubernetes Service (AKS) 或虚拟机上按 Fabric 官方文档自建网络，或审慎采用仍在维护的第三方模板。
+可以参照 Fabric 官方文档，在 AKS 或虚拟机上自建网络。采用第三方模板前，应确认发布方仍在维护。
 
-该方案具有以下特点：
-*   **完全控制**：用户对网络拥有完全的控制权；
-*   **云原生**：利用 Kubernetes 的编排能力管理 Fabric 容器；
-*   **集成**：可与 Azure Active Directory (AAD)、Azure Monitor 等服务集成。
+在 AKS 上自建网络有以下特点：
+*   **控制权**：网络策略和节点均由运营方自行管理；
+*   **编排**：由 Kubernetes 管理 Fabric 容器；
+*   **集成**：可以接入 Microsoft Entra ID（原 Azure Active Directory）、Azure Monitor 等服务。
 
-用户可以通过 Azure CLI、Bicep/ARM、Helm 或 Kubernetes 清单部署 Orderer 组织和 Peer 组织。部署完成后，用户可以通过标准的 Fabric CLI、Gateway SDK 和运维监控工具与网络进行交互。
-
-*注：由于云厂商服务策略调整频繁，建议在选择 BaaS 服务前查阅最新的官方文档。*
+排序组织和 Peer 组织所需的资源可以用 Azure CLI、Bicep/ARM、Helm 或 Kubernetes 清单部署。部署完成后，用户通过 Fabric CLI、Gateway SDK 和监控工具与网络交互。

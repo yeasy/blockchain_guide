@@ -1,175 +1,162 @@
 ## Smart Contract Security Audit Tools
 
-As blockchain applications grow more complex, smart contract security has become a critical concern across the ecosystem. Security audit tools use static analysis, dynamic testing, symbolic execution, and other techniques to help developers find potential vulnerabilities before deploying contracts. This section introduces widely used smart contract audit tools and explains when to use them.
+Smart contract security tools use static analysis, symbolic execution, fuzzing, and other techniques to help developers find vulnerabilities before deployment. This section explains how to use the common tools, where each fits, and whether it is still maintained.
 
 ### 1. Slither
 
-**Overview**: Slither is a static analysis framework developed by Trail of Bits. Written in Python, it supports Solidity and Vyper. It quickly scans contract code for common security vulnerabilities and code smells and integrates with CI pipelines, Hardhat, and Foundry projects.
+**Overview**: Slither is a static analysis framework developed by Trail of Bits. Written in Python, it supports Solidity and Vyper and integrates with CI pipelines, Hardhat, and Foundry projects.
 
 **Key features**:
-- **Fast static analysis**: Uses data flow and control flow analysis to identify potential issues without executing the code
-- **Extensive detector library**: Includes detectors for common vulnerabilities such as reentrancy, integer overflow, and access control flaws
-- **Easy integration**: Works as a command-line tool or Python library and supports CI/CD integration
-- **Detailed reports**: Classifies findings by severity (high, medium, low, informational) and recommends fixes
+- **Fast**: Analyzes data flow and control flow without executing the code
+- **Extensive detector library**: Includes about 100 detectors for issues such as reentrancy, unchecked return values, and unprotected self-destruct
+- **Graded results**: Labels each finding with an impact (high, medium, low, informational, optimization) and a confidence level
 
 **Usage examples**:
 
 ```bash
-
-# Install Slither
+# Install Slither (requires Python 3.10 or later; analyzing a single file also requires solc)
 pip install slither-analyzer
 
-# Analyze a contract
+# Analyze a single contract
 slither contract.sol
 
-# Run the analysis from the root of a Hardhat/Foundry/Dapp/Brownie project
+# Run the analysis from the root of a Hardhat or Foundry project
 slither .
 
-# Generate a detailed report
+# Write a JSON report
 slither contract.sol --json results.json
 ```
 
 **Typical detection scenarios**:
 ```solidity
-pragma solidity ^0.8.0;
+pragma solidity ^0.8.24;
 
 contract VulnerableContract {
-    uint public balance;
+    mapping(address => uint256) public balances;
+    uint256 public fee;
+    uint256 unusedVar; // Slither: unused state variable (unused-state)
 
-    // Slither warns about an unused state variable
-    uint unused_var;
-
-    // Reentrancy detection
-    function withdraw(uint amount) public {
-        require(balance >= amount);
-        (bool success, ) = msg.sender.call{value: amount}("");
-        require(success);
-        balance -= amount;  // Slither: State updated in the wrong order
+    function deposit() external payable {
+        balances[msg.sender] += msg.value;
     }
 
-    // Access control checks
-    function setBalance(uint newBalance) public {
-        balance = newBalance;  // Slither: Missing access control check
+    function withdraw() external {
+        uint256 amount = balances[msg.sender];
+        require(amount > 0, "No balance");
+        (bool success, ) = msg.sender.call{value: amount}("");
+        require(success, "Transfer failed");
+        balances[msg.sender] = 0; // Slither: state updated after an external call (reentrancy-eth)
+    }
+
+    // Anyone can change fee. Slither does not report missing business permissions like this one; they need manual review
+    function setFee(uint256 newFee) external {
+        fee = newFee;
     }
 }
 ```
 
-Running Slither produces warnings similar to the following:
+Slither reports reentrancy in the following form (file paths and line numbers omitted):
 
 ```text
-INFO:Slither:Analyzing contract...
-Reentrancy in withdraw (VulnerableContract.withdraw):
-	External call: (bool success, ) = msg.sender.call{value: amount}("")
-	State change after call: balance -= amount
+Reentrancy in VulnerableContract.withdraw():
+	External calls:
+	- (success,None) = msg.sender.call{value: amount}()
+	State variables written after the call(s):
+	- balances[msg.sender] = 0
 ```
 
 ### 2. Mythril
 
-**Overview**: Mythril is a symbolic execution tool for EVM bytecode maintained by ConsenSys Diligence. It can analyze compiled Solidity code or a deployed contract at an on-chain address to find vulnerabilities triggered only along specific execution paths.
+**Overview**: Mythril is a symbolic execution tool for EVM bytecode developed by Consensys Diligence. It can analyze compiled Solidity code or a deployed contract. The latest release, v0.24.8, dates from March 2024 and does not support instructions introduced by Ethereum’s Cancun upgrade, such as `MCOPY`. To analyze newer contracts, set the compilation target to Shanghai or an earlier EVM version.
 
 **Key features**:
-- **Symbolic execution**: Simulates all possible contract execution paths to find vulnerabilities triggered only under specific conditions
-- **Bytecode analysis**: Analyzes Ethereum Virtual Machine (EVM) bytecode directly, allowing it to work beyond Solidity source code
-- **Security property verification**: Supports custom properties and constraints for verification
-- **Visual output**: Generates control flow graphs that show where vulnerabilities occur
+- **Symbolic execution**: Treats inputs as symbolic variables, explores execution paths within limits on time and the number of transactions, and gives the transaction sequence that triggers a vulnerability
+- **Bytecode analysis**: Works without source code
+- **Assertion checking**: Reports `assert` failures that can be triggered, which can be used to verify custom properties
+- **Control flow graphs**: Exported with the `-g` option
 
 **Usage examples**:
 
 ```bash
-
-# Install Mythril
+# Install Mythril (officially supports Python 3.7–3.10)
 pip install mythril
 
-# Analyze contract source code
-myth analyze contract.sol
+# Analyze contract source code, exploring at most 3 transactions for up to 300 seconds
+myth analyze contract.sol -t 3 --execution-timeout 300
 
-# Analyze a contract deployed on mainnet
-myth analyze 0x06012c8cf97bead5deae237070f9587f8e7a266d
+# Analyze a contract on mainnet (requires an Infura project ID; --rpc can specify another node)
+myth analyze -a 0x06012c8cf97bead5deae237070f9587f8e7a266d --infura-id "$INFURA_ID"
 
-# Generate a JSON report for automated processing
+# Write a JSON report for integration with other tools
 myth analyze contract.sol -o jsonv2
 ```
 
-**Use cases**:
-- Detecting complex logic flaws, such as state machine inconsistencies
-- Analyzing complex flows of funds
-- Verifying access control policies
-
 **Limitations**:
-- Symbolic execution takes considerable time, making it unsuitable for very large contracts
-- Complex scenarios involving external calls may produce false positives
+- The number of paths grows quickly with contract size, making it unsuitable for large contracts
+- Scenarios involving external calls may produce false positives, and business logic flaws still require manual review
 
 ### 3. Echidna
 
 **Overview**: Echidna is a property-based fuzzing tool from Trail of Bits. It explores a contract’s state space by generating random sequences of transactions.
 
 **Key features**:
-- **Property testing**: Developers define security properties, such as a balance that must never be negative. Echidna tries to construct transaction sequences that violate those properties
-- **Efficient randomized testing**: Can cover complex execution paths faster than symbolic execution
-- **Multicontract testing**: Supports testing multiple contracts that interact with one another
-- **Extensive configuration options**: Supports custom initialization, constraints, callbacks, and more
+- **Property testing**: Developers define properties that should always hold. Echidna tries to construct transaction sequences that violate them and automatically simplifies those it finds
+- **Coverage guidance**: Keeps inputs that increase coverage, gradually reaching deeper states
+- **Multicontract testing**: Can call several contracts that interact with one another
 
 **Usage example**:
 
+The `transfer` function below caches both balances before writing them back. When an account transfers to itself, the second write overwrites the first, and the balance grows out of nowhere.
+
 ```bash
+cat > Token.sol << 'EOF'
+pragma solidity ^0.8.24;
 
-# Install Echidna (requires Docker)
-docker pull trailofbits/echidna
+contract Token {
+    uint256 public constant TOTAL = 10_000;
+    mapping(address => uint256) public balances;
 
-# Create a contract with properties to test
-cat > contract_with_properties.sol << 'EOF'
-pragma solidity ^0.8.0;
-
-contract TestTarget {
-    uint public balance = 1000;
-
-    function deposit(uint amount) public {
-        balance += amount;
+    constructor() {
+        balances[msg.sender] = TOTAL;
     }
 
-    function withdraw(uint amount) public {
-        require(balance >= amount);
-        balance -= amount;
+    function transfer(address to, uint256 amount) public {
+        uint256 fromBalance = balances[msg.sender];
+        uint256 toBalance = balances[to];
+        require(fromBalance >= amount);
+        balances[msg.sender] = fromBalance - amount;
+        balances[to] = toBalance + amount;
     }
 
-    // Echidna will try to make this property return false
-    function echidna_balance_never_negative() public view returns (bool) {
-        return balance >= 0;
-    }
-
-    function echidna_balance_not_too_large() public view returns (bool) {
-        return balance <= 10**18;  // Prevent integer overflow
+    // Property functions start with echidna_; returning false means the property is violated
+    function echidna_balance_within_total() public view returns (bool) {
+        return balances[msg.sender] <= TOTAL;
     }
 }
 EOF
 
-# Run Echidna
-docker run --rm -v /path/to/contracts:/contracts trailofbits/echidna echidna /contracts/contract_with_properties.sol
+# Run in the official image after selecting a solc version
+docker run --rm -v "$(pwd)":/src ghcr.io/crytic/echidna/echidna \
+  bash -c "solc-select install 0.8.24 && solc-select use 0.8.24 && echidna /src/Token.sol --contract Token"
 ```
 
-**Strengths and weaknesses**:
-- Strengths: Can uncover problems involving combinations of states that symbolic execution may miss. Provides fast feedback
-- Weaknesses: Cannot guarantee detection of every vulnerability. Effectiveness depends on the quality of the property definitions
+**Limitations**:
+- Passing the tests does not mean there are no vulnerabilities. Effectiveness depends on the quality of the property definitions
+
+Foundry’s `forge test` also supports fuzzing and [invariant testing](https://www.getfoundry.sh/guides/invariant-testing) (functions that start with `invariant_`). Projects already using Foundry can rely on it directly.
 
 ### 4. Hardhat and OpenZeppelin Upgrades
 
-**Overview**: Hardhat is a framework for development, testing, and deployment. OpenZeppelin’s `@openzeppelin/hardhat-upgrades` plugin lets Hardhat scripts deploy and upgrade proxy contracts and check upgrade safety. It does not provide an integrated Slither/Mythril audit suite. Run Slither and Mythril separately as CLI tools, pre-commit hooks, or CI steps.
+**Overview**: Hardhat is a framework for development, testing, and deployment. It has no vulnerability detection rules of its own, so run Slither and Mythril separately as CLI tools, pre-commit hooks, or CI steps. OpenZeppelin’s `@openzeppelin/hardhat-upgrades` plugin deploys and upgrades proxy contracts and checks that the storage layouts of the old and new implementations are compatible.
 
-**Primary uses**:
-- **Development and testing**: Use Hardhat to compile contracts, run unit tests, and test against a local mainnet fork
-- **Safe upgrades**: Use OpenZeppelin Upgrades to deploy proxies and check upgrade compatibility
-- **Independent scanning**: Slither can scan Hardhat/Foundry projects directly. Run Mythril separately with `myth analyze`
-- **Security libraries**: When using OpenZeppelin Contracts v5, use the current import paths and account for the constructor changes in v5
-
-**Usage example**:
+The following examples use Hardhat 3. Its configuration and assertions differ from those in Hardhat 2.
 
 ```bash
-
-# Install Hardhat (Hardhat 3 requires Node.js 22 or later), the toolbox, and OpenZeppelin Upgrades
-npm install --save-dev hardhat @nomicfoundation/hardhat-toolbox-mocha-ethers @openzeppelin/hardhat-upgrades
-
-# Create a project
+# Initialize the project (requires Node.js 22.13 or later) and choose the Mocha + Ethers template
 npx hardhat --init
+
+# Install the OpenZeppelin contract library and upgrades plugin
+npm install --save-dev @openzeppelin/contracts @openzeppelin/hardhat-upgrades
 ```
 
 ```typescript
@@ -180,17 +167,7 @@ import hardhatUpgrades from "@openzeppelin/hardhat-upgrades";
 
 export default defineConfig({
   plugins: [hardhatToolboxMochaEthers, hardhatUpgrades],
-  solidity: "0.8.24",
-  paths: {
-    sources: "./contracts",
-    tests: "./test"
-  },
-  networks: {
-    localhost: {
-      type: "http",
-      url: "http://127.0.0.1:8545"
-    }
-  }
+  solidity: "0.8.24"
 });
 ```
 
@@ -208,113 +185,107 @@ myth analyze contracts/VulnerableContract.sol -o jsonv2
 
 **Test example**:
 
-```javascript
+An attack contract can show whether a tool’s warning is real. Place the following contract in the same file as the `VulnerableContract` shown earlier:
+
+```solidity
+contract ReentrancyAttack {
+    VulnerableContract private immutable target;
+
+    constructor(VulnerableContract target_) {
+        target = target_;
+    }
+
+    function attack() external payable {
+        target.deposit{value: msg.value}();
+        target.withdraw();
+    }
+
+    // Withdraw again on receiving funds until the target contract runs short
+    receive() external payable {
+        if (address(target).balance >= msg.value) {
+            target.withdraw();
+        }
+    }
+}
+```
+
+```typescript
 import { expect } from "chai";
 import { network } from "hardhat";
 
 const { ethers } = await network.create();
 
 describe("VulnerableContract", function () {
-    let contract;
+    it("lets a reentrancy attack take other users' deposits", async function () {
+        const [, depositor, attacker] = await ethers.getSigners();
+        const target = await ethers.deployContract("VulnerableContract");
+        await target.connect(depositor).deposit({ value: ethers.parseEther("5") });
 
-    beforeEach(async function () {
-        const VulnerableContract = await ethers.getContractFactory("VulnerableContract");
-        contract = await VulnerableContract.deploy();
-    });
+        const attack = await ethers.deployContract("ReentrancyAttack", [await target.getAddress()]);
+        await attack.connect(attacker).attack({ value: ethers.parseEther("1") });
 
-    it("a reentrancy attack succeeds against VulnerableContract, confirming the tool's warning", async function () {
-        const [owner, attacker] = await ethers.getSigners();
-
-        // Deploy the attack contract
-        const AttackContract = await ethers.getContractFactory("ReentrancyAttack");
-        const attack = await AttackContract.deploy(await contract.getAddress());
-
-        // VulnerableContract transfers funds externally before deducting them from the balance
-        // and has no reentrancy guard, so the attack should succeed. Reverse this assertion after the fix.
-        await expect(
-            attack.attack({ value: ethers.parseEther("1") })
-        ).to.not.be.reverted;
+        // The attacker deposits 1 ETH and withdraws 6 ETH
+        expect(await ethers.provider.getBalance(await attack.getAddress()))
+            .to.equal(ethers.parseEther("6"));
     });
 });
 ```
 
+After the contract is fixed with the CEI pattern, the second withdrawal fails because the balance is zero, and the entire attack transaction reverts. Change the assertion to `await expect(attack.attack(...)).to.revert(ethers)`.
+
 ### 5. Manticore
 
-**Overview**: Manticore is a symbolic execution tool from Trail of Bits that supports smart contracts, binaries, and WASM. Its official repository is in maintenance mode. The team has stopped ongoing internal development and accepts only small fixes and minor improvements. Manticore is therefore best suited to reproducing experiments, conducting research, or performing custom analysis in existing workflows. New projects should generally favor actively maintained tools such as Slither, Echidna, and Foundry fuzz and invariant tests.
-
-**Key features**:
-- **Multilanguage support**: Supports EVM bytecode, binaries, and WASM
-- **Advanced analysis**: Can detect complex vulnerabilities that involve multiple steps
-- **Plugin support**: Supports custom analyzers and detection rules
-
-**Basic usage**:
-
-```python
-from manticore.ethereum import ManticoreEVM
-
-m = ManticoreEVM()
-
-# Load a contract from Solidity source code
-source_code = open('contract.sol').read()
-user_account = m.create_account(balance=1*10**18)
-contract_account = m.solidity_create_contract(source_code, owner=user_account, balance=0)
-
-# Run symbolic analysis
-m.run()
-```
+Manticore is a symbolic execution tool developed by Trail of Bits that supports EVM bytecode, Linux ELF binaries, and WASM. Its [official repository](https://github.com/trailofbits/manticore) was archived in June 2026, and the last release, 0.3.7, dates from 2022. It is suitable only for reproducing earlier research. New projects should choose tools that are still maintained.
 
 ### 6. Comprehensive Security Audit Practices
 
-In practice, projects usually need several tools to achieve broad security coverage. The following audit workflow is recommended:
+Projects usually combine several tools:
 
 ```text
-1. Automated scanning
-   ├─ Slither: Quickly identify common vulnerabilities (5 minutes)
-   └─ Mythril: Perform in-depth symbolic execution (30–60 minutes)
+1. Development (every commit)
+   ├─ Hardhat or Foundry: Unit and integration tests
+   └─ Slither: Quickly identify common vulnerabilities
 
-2. Property testing
-   └─ Echidna: Run property-based fuzzing continuously to find edge cases
+2. In-depth testing
+   ├─ Echidna or Foundry: Long property-testing runs to find edge cases
+   ├─ Mythril: Symbolic execution of critical contracts
+   └─ Tests on a mainnet fork
 
 3. Manual review
    ├─ Code review (verify logic and check permissions)
    └─ Design review (architecture security and upgrade mechanisms)
 
-4. Integration testing
-   ├─ Hardhat: Run unit and integration tests
-   ├─ Test in a simulated mainnet environment
-   └─ Coverage target: >90%
-
-5. Before launch
-   ├─ Multisig audit by an independent security firm
-   ├─ Extended operation on a testnet
-   └─ Bug bounty program
+4. Before and after launch
+   ├─ Audit by an independent security firm
+   ├─ Operation on a testnet
+   └─ Bug bounty program and on-chain monitoring
 ```
 
 ### 7. Tool Comparison
 
-| Tool | Type | Learning Curve | Speed | Accuracy | Best Use |
-|------|------|--------|------|------|---------|
-| Slither | Static analysis | Gentle | Fast | Medium | Quick initial review |
-| Mythril | Symbolic execution | Steep | Slow | High | Finding deep logic flaws |
-| Echidna | Fuzzing | Moderate | Medium | Medium | Exploring the state space |
-| Hardhat | Development and testing framework | Gentle | Medium | Medium | Compilation, testing, local mainnet forks |
-| Manticore | Symbolic execution (maintenance mode) | Steep | Slow | High | Research, reproducing results, existing custom workflows |
+| Tool | Type | Best Use | Main Limitation |
+|------|------|---------|---------|
+| Slither | Static analysis | Quick screening on every commit | Findings need manual triage; rarely finds business logic flaws |
+| Mythril | Symbolic execution | In-depth analysis of a single contract or on-chain bytecode | Slow; does not support newer EVM instructions |
+| Echidna | Fuzzing | Checking properties that must hold after many transactions | Depends on the property definitions; cannot prove the absence of vulnerabilities |
+| Foundry | Development and testing framework | Unit, fuzz, and invariant tests written in Solidity | Same as Echidna |
+| Hardhat | Development and testing framework | Compilation, testing, local mainnet forks | No vulnerability detection rules |
+| Manticore | Symbolic execution (archived) | Reproducing earlier results | No longer maintained |
+
+Another tool, Securify, is not recommended for new projects. The v1 repository is deprecated and points to [Securify v2](https://github.com/eth-sri/securify2), which has itself seen almost no updates since 2021.
 
 ### 8. Security Classifications and Acceptance Criteria
 
-- **SWC Registry**: Useful for looking up historical vulnerability identifiers and mapping findings from older reports. The official site states that the content is no longer actively maintained. It should not serve as the sole basis for current acceptance criteria.
-- **OWASP SCSVS / SCSTG / SCWE**: Provide requirements checklists, testing guidance, and a weakness enumeration for development, testing, and security acceptance reviews.
-- **EEA EthTrust Security Levels v2 / Editor's Draft**: Help audit teams and project owners agree on security levels and establish baseline acceptance criteria for contracts.
-- **Securify**: The original Securify v1 repository is deprecated and directs users to Securify v2. Avoid using it as the default scanner for new projects unless the goal is to reproduce historical results.
+- **OWASP Smart Contract Security**: [SCSVS, SCSTG, and SCWE](https://scs.owasp.org/) provide a security requirements checklist, a testing guide, and a weakness enumeration for development, testing, and acceptance reviews. The 2026 edition of the [Smart Contract Top 10](https://scs.owasp.org/sctop10/) lists access control vulnerabilities first.
+- **EEA EthTrust Security Levels**: Defines three security levels (S, M, and Q) and the requirements for each. It helps audit teams and project owners agree on acceptance criteria. [Version 3](https://entethalliance.org/specs/ethtrust-sl/), the current release, was published in March 2025.
+- **SWC Registry**: Useful for looking up historical vulnerability identifiers and mapping findings from older reports. The [official site](https://swcregistry.io/) states that the content has not been thoroughly updated since 2020. It should not serve as the sole acceptance baseline.
 
 ### 9. Recommended Best Practices
 
-1. **Integrate automated audits early**: Add security checks to the CI/CD pipeline during development instead of waiting until just before deployment
-2. **Cross-check findings with multiple tools**: Avoid relying entirely on one tool. Each has its own blind spots
-3. **Define clear properties**: In Echidna, property definitions directly affect test effectiveness
-4. **Watch for false positives and false negatives**: Tune tool settings to balance the false positive rate against coverage
-5. **Monitor continuously**: Contracts still need on-chain monitoring and alerts after deployment
-6. **Use security libraries**: Prefer audited libraries such as OpenZeppelin over custom implementations
-7. **Document and comment the code**: Add detailed comments to complex logic so auditors can understand its intent
+1. **Start early**: Add security checks to the CI/CD pipeline during development
+2. **Cross-check findings**: Each tool has its own blind spots, so do not rely on only one
+3. **Manage false positives**: Record the reason once a false positive is confirmed, then exclude it in the configuration
+4. **Use mature libraries**: Prefer audited libraries such as OpenZeppelin over custom implementations
+5. **Document intent**: Comment complex logic so auditors can check it against the code
 
-An appropriate combination of these tools can significantly improve smart contract security and reduce the risk of attack.
+Tools can reduce the number of vulnerabilities, but they cannot replace a manual audit.

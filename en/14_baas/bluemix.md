@@ -1,6 +1,6 @@
 ## IBM Blockchain Platform
 
-IBM Blockchain Platform provided tools for managing enterprise networks built on Hyperledger Fabric. IBM has ended support for the product. Its design illustrates an early approach to operating Fabric across cloud and on-premises environments.
+IBM Blockchain Platform provided tools for managing Hyperledger Fabric networks. IBM [ended support for the software](https://www.ibm.com/support/pages/node/6952383) on April 30, 2023, and directed customers who still needed support to IBM Support for Hyperledger Fabric. This section treats the product as a historical example of an enterprise platform for operating Fabric.
 
 ### Service Overview
 
@@ -8,26 +8,24 @@ The platform used Kubernetes to deploy, operate, and scale networks on IBM Cloud
 
 Four features supported these deployments.
 
-*   **Multicloud deployment.** The platform supported Kubernetes clusters running v1.14 or later at the time.
-*   **Advanced operations tools**: A graphical console let users manage nodes, channels, smart contracts, and identities.
-*   **Development support**: The integrated IBM Blockchain Platform Extension for VS Code helped developers write, test, and debug smart contracts.
-*   **Security.** Operators could integrate hardware security modules (HSMs).
+*   **Multicloud deployment.** The platform ran on Kubernetes clusters in different clouds or on premises.
+*   **Operations console.** A graphical interface let users manage nodes, channels, smart contracts, and identities.
+*   **Development support.** The IBM Blockchain Platform Extension for VS Code helped developers write, test, and debug smart contracts.
+*   **Key protection.** Operators could integrate hardware security modules (HSMs).
 
-IBM announced April 30, 2023, as the end of software support.
+Two Hyperledger Labs projects offer similar functions as open source. [Fabric Operations Console](https://github.com/hyperledger-labs/fabric-operations-console) is a graphical console, and [Fabric Operator](https://github.com/hyperledger-labs/fabric-operator) deploys Fabric nodes on Kubernetes.
 
 ### Operating the Network
 
-The console brought network configuration and administration into a single interface.
+IBM first offered a Fabric trial service on its Bluemix cloud platform. It consolidated the Bluemix brand under IBM Cloud in 2017, and the service later evolved into IBM Blockchain Platform. The figure shows the console from the Bluemix period. Its validating peers belong to an early version of Fabric.
 
-![Historical IBM Blockchain administration console, redrawn in English](_images/bluemix_dashboard.svg)
+![IBM Blockchain administration console from the Bluemix period, redrawn in English](_images/bluemix_dashboard.svg)
 
-Administrators used the console for four common tasks.
+In the later IBM Blockchain Platform console, administrators could perform four common tasks.
 
-1.  **Create CAs and nodes**: Quickly deploy peers, orderers, and certificate authorities (CAs).
-2.  **Manage organizations and identities**: Register users and issue certificates.
-3.  **Create channels**: Define channel membership and policies.
-4.  **Install and instantiate chaincode**: Deploy smart contracts to channels.
+1.  **Create nodes.** Deploy certificate authorities (CAs), peers, and ordering nodes.
+2.  **Manage organizations and identities.** Register users and issue certificates.
+3.  **Create channels.** Define channel membership and policies.
+4.  **Deploy smart contracts.** Install chaincode on peers and deploy it to channels.
 
-Applications could interact with the network through APIs and SDKs.
-
-*IBM consolidated the Bluemix brand under IBM Cloud in 2017. The early Fabric trial service later evolved into IBM Blockchain Platform.*
+Applications could also interact with the network through APIs and SDKs.

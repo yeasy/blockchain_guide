@@ -1,109 +1,72 @@
 ### Tools for Efficient Development
 
-Go comes with a range of tools and commands that simplify program maintenance, compilation, and debugging.
+Go comes with commands for reading documentation, compiling, testing, checking, and profiling code. This section covers the most common ones, along with two tools that you install separately, golangci-lint and goimports.
 
 #### go doc and godoc
 
-go doc displays documentation for a specified package.
-
-godoc is a similar but more powerful command. It serves documentation over HTTP so you can browse package documentation in a web browser.
-
-To install it, run:
+`go doc` displays the documentation for a package or symbol. For example:
 
 ```bash
-$ go install golang.org/x/tools/cmd/godoc@latest
+$ go doc net/http
+$ go doc net/http.Client
 ```
 
-The godoc command has the following syntax:
+Since Go 1.25, the `-http` flag starts a local documentation server and opens the page in your browser:
 
 ```bash
-$ godoc package [name ...]
+$ go doc -http net/http
 ```
 
-Useful command-line flags include:
-
-* `-http=:PORT` specifies the address to listen on. The default is `:6060`.
-* `-index` enables keyword indexing.
-* `-play` enables the Go Playground so you can test Go code in your browser.
-
-For example, the following command starts a local site similar to [https://go.dev/](https://go.dev/), complete with documentation for local packages and a playground.
-
-```bash
-$ godoc -http=:6060 -index -play
-```
-
-![Local website started by godoc](_images/godoc.png)
+Older tutorials often use a separate tool, `godoc`, to serve documentation over HTTP. It is now deprecated. Documentation for public modules is also available online at [pkg.go.dev](https://pkg.go.dev/).
 
 #### go build
 
-Compiles packages. For example, to compile the current package, run:
+Compiles packages. For example, to compile the package in the current directory:
 
 ```sh
 $ go build .
 ```
 
-Supported flags include:
+Common flags include:
 
-* `-x` prints detailed information about the commands executed to help with debugging.
-* `-gcflags` specifies compiler flags.
-* `-ldflags` specifies linker flags. A common use is to set the value of a package variable at link time with -X.
+* `-x` prints the commands as they run, which helps when diagnosing build problems.
+* `-gcflags` passes flags to the compiler. For example, `-gcflags="all=-N -l"` turns off optimization and inlining to make debugging easier.
+* `-ldflags` passes flags to the linker. For example, `-ldflags="-X main.version=1.0.0"` sets the package variable `main.version`.
 
 #### go clean
 
-Cleans up a project by removing binaries and temporary files generated during compilation. The command has the following syntax:
+Removes files that commands such as `go build` and `go test -c` created in the current package directory:
 
 ```sh
 $ go clean
 ```
 
-Supported flags include:
+Common flags include:
 
-* `-i` removes files installed by go install.
-* `-n` prints the removal commands without executing them so you can check what would happen.
-* `-r` recursively cleans up dependencies as well.
-* `-x` prints the removal commands as it executes them so you can check what happens.
+* `-i` also removes files installed by `go install`.
+* `-n` prints the removal commands without running them.
+* `-r` cleans dependencies recursively.
+* `-x` prints the removal commands as it runs them.
+* `-cache` and `-modcache` clear the build cache and the module cache, respectively.
 
 #### go env
 
-Prints Go environment variables. The command has the following syntax:
-
-```bash
-$ go env [var ...]
-```
-
-For example, run the following command to display all Go environment variables.
+Prints Go environment variables. With no arguments, it prints all of them. For example (excerpt):
 
 ```bash
 $ go env
-
-GOARCH="amd64"
-GOBIN=""
-GOEXE=""
-GOHOSTARCH="amd64"
-GOHOSTOS="darwin"
-GOOS="darwin"
-GOPATH="/opt/Go"
-GORACE=""
-GOROOT="/usr/local/go/1.23.5/libexec"
-GOTOOLDIR="/usr/local/go/1.23.5/libexec/pkg/tool/darwin_amd64"
-GCCGO="gccgo"
-CC="clang"
-GOGCCFLAGS="-fPIC -m64 -pthread -fno-caret-diagnostics -Qunused-arguments -fmessage-length=0 -fdebug-prefix-map=/var/folders/d8/3h28zg552853gpp7ymrxl2r80000gn/T/go-build128111214=/tmp/go-build -gno-record-gcc-switches -fno-common"
-CXX="clang++"
-CGO_ENABLED="1"
-PKG_CONFIG="pkg-config"
-CGO_CFLAGS="-g -O2"
-CGO_CPPFLAGS=""
-CGO_CXXFLAGS="-g -O2"
-CGO_FFLAGS="-g -O2"
-CGO_LDFLAGS="-g -O2"
+GOARCH='arm64'
+GOOS='darwin'
+GOPATH='/Users/user/go'
+GOPROXY='https://proxy.golang.org,direct'
+GOROOT='/usr/local/go'
 ```
+
+`go env GOPATH` prints a single variable, and `go env -w NAME=VALUE` changes its default value.
 
 #### go fmt and gofmt
 
-Both commands check and correct code formatting.
-
-go fmt wraps the gofmt tool and runs `gofmt -l -w` by default.
+gofmt formats code in a standard style. `go fmt` is a wrapper that runs `gofmt -l -w` on the packages you specify.
 
 The gofmt command has the following syntax:
 
@@ -111,246 +74,228 @@ The gofmt command has the following syntax:
 $ gofmt [flags] [path ...]
 ```
 
-Supported flags include:
+Common flags include:
 
-* `-d` displays formatting differences without changing the files.
-* `-e` prints all errors. The default is to print only 10 lines.
-* `-l` lists the paths of files that need formatting.
-* `-r` specifies a rewrite rule.
-* `-s` attempts to simplify the code.
-* `-w` reformats code to match the default style and writes the changes to the files.
+* `-d` displays the differences without changing the files.
+* `-e` reports all errors. By default, gofmt reports only the first 10 errors on different lines.
+* `-l` lists the files whose formatting differs from the standard style.
+* `-r` rewrites code according to a rule, such as `'a[b:len(a)] -> a[b:]'`.
+* `-s` tries to simplify the code.
+* `-w` writes the result back to the files.
 
 #### go get
 
-With Go modules, `go get` primarily adds or updates dependencies in the current module. For example:
+Adds, upgrades, or downgrades dependencies of the current module. For example:
 
 ```sh
 $ go get google.golang.org/grpc@latest
 ```
 
-Supported flags include:
+The `-u` flag also updates the dependencies of the packages you name to newer minor or patch releases. The `-d` flag once meant “download without installing.” That has been the default since Go 1.18, and the flag is now deprecated.
 
-* `-u` forces an update to the latest version.
-
-Note: The `-d` flag originally meant “download without installing.” Since Go 1.18, this has been the default behavior in all cases, and the flag is deprecated. Current versions display the warning `-d flag is deprecated`.
-
-Note: To install a command-line tool, use `go install` with an explicit version instead (for example, `go install google.golang.org/protobuf/cmd/protoc-gen-go@latest`). This keeps the tool out of your project’s dependencies.
+To install command-line tools, use `go install` instead.
 
 #### go install
 
-Compiles local packages and installs the resulting binaries in $GOPATH/bin.
+Compiles packages and installs the resulting executables in the directory named by `GOBIN`, which defaults to `$GOPATH/bin`.
 
-This is equivalent to running `go build` and then copying the binaries.
+When you include a version suffix, `go install` ignores the `go.mod` file in the current directory, so installing a tool does not affect your project’s dependencies:
+
+```sh
+$ go install google.golang.org/protobuf/cmd/protoc-gen-go@latest
+```
 
 #### go list
 
-Lists all import dependencies of local packages.
-
-The command has the following syntax:
+Lists information about packages or modules. By default, it prints package import paths. For example, the following commands list all packages in the current module and all modules involved in the build:
 
 ```sh
-$ go list [-e] [-f format] [-json] [build flags] [packages]
+$ go list ./...
+$ go list -m all
 ```
 
-The -e flag lets you ignore package errors.
+The `-f` and `-json` flags control the output format. The `-e` flag lets the command continue when it encounters packages with errors.
 
 #### go run
 
-Compiles and runs a main package directly.
-
-You can use `go run` only with a main package, which must define a main function named main as its entry point.
+Compiles and runs a main package directly, as in `go run .`. The package must be named `main` and define a `main` function as its entry point.
 
 #### go test
 
-Runs the tests included in a package (`*_test.go` files). For example, the following command recursively runs all tests in the current package and its subpackages.
+Runs a package’s tests (`*_test.go` files). For example, to test all packages in the current directory and its subdirectories:
 
 ```sh
 $ go test ./...
 ```
 
-Supported flags include:
+Common flags include:
 
-* `-v` enables verbose test logs to help with debugging.
+* `-v` prints detailed output for each test.
+* `-run` runs only the tests whose names match a regular expression.
+* `-race` enables the data race detector.
 
 #### golangci-lint
 
-Checks code style and reports code that deviates from Go’s recommended style.
+golangci-lint runs many code checkers in parallel and combines their results. The older golint has been deprecated and archived.
 
-Note: golint has been deprecated and archived. The recommended replacement, golangci-lint, provides more comprehensive code checks.
-
-To install the tool, run:
+The [official documentation](https://golangci-lint.run/docs/welcome/install/local/) recommends installing a prebuilt binary and does not guarantee that builds made with `go install` will work. On macOS, you can also use Homebrew:
 
 ```bash
-$ go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@latest
+$ brew install golangci-lint
 ```
 
-To use it, specify a package path. For example, the following command checks the style of all code in the Hyperledger Fabric project.
+Run the following command from the project root to check all packages:
 
 ```bash
 $ golangci-lint run ./...
 ```
 
-The trailing `...` tells the tool to check all subdirectories recursively.
+The `...` includes subdirectories recursively.
 
 #### goimports
 
-goimports is another code style checker. It focuses on import formatting and can automatically correct problems.
-
-To install the tool, run:
+goimports adds missing imports, removes unused ones, and formats code in the same style as gofmt. To install it, run:
 
 ```bash
 $ go install golang.org/x/tools/cmd/goimports@latest
 ```
 
-To use it, specify a package path.
+Pass it the files or directories to process. Common flags include:
 
-goimports also supports several useful flags.
-
-`-d` displays the proposed changes without writing them to the files.
-`-e` displays all errors.
-`-l` lists the paths of files with errors.
-`-w` writes changes directly to the files without displaying them.
-`-srcdir` specifies the directory relative to which the tool looks up packages.
+* `-d` displays the differences without changing the files.
+* `-e` reports all errors.
+* `-l` lists the files that need changes.
+* `-w` writes the result back to the files.
+* `-srcdir` resolves imports as if the code were in the specified directory.
 
 #### go vet
 
-go vet performs basic correctness checks. It looks for problems such as missing function arguments, unreachable code, and mismatches between format strings and arguments. To use it, pass the path of the package you want to check.
+Finds suspicious code that the compiler accepts, such as Printf calls whose arguments do not match the format string, locks copied by value, and unreachable code:
+
+```bash
+$ go vet ./...
+```
+
+#### go fix
+
+Rewritten in Go 1.26, `go fix` updates code to use newer language and standard library features. With the `-diff` flag, it displays the changes without modifying the files:
+
+```bash
+$ go fix -diff ./...
+```
 
 #### go tool
 
-The `go tool` command provides many useful subcommands, including addr2line, api, asm, cgo, compile, cover, dist, doc, fix, link, nm, objdump, pack, pprof, and trace.
+Runs the low-level tools that come with Go, such as compile, link, cover, nm, objdump, pprof, and trace. Since Go 1.24, it can also run tools declared with `tool` directives in `go.mod`.
 
-Commonly used subcommands include fix and trace.
-
-The fix command automatically updates older code to use features of newer Go versions.
-
-The trace command analyzes trace files to track events during program execution. These include goroutine creation, activity, and termination, as well as low-level events such as system calls and network I/O. It also provides a graphical interface. For example, the following commands open a web page that shows how the program ran.
+For example, trace analyzes events that occur while a program runs. These include the creation, blocking, and termination of goroutines, as well as system calls and network I/O. The following commands record the events of a benchmark and display them in a browser:
 
 ```bash
 $ go test -bench=. -trace trace.out
 $ go tool trace trace.out
 ```
 
-Use `go tool cmd -h` to see the flags supported by a particular subcommand. We won’t cover them in detail here.
+Run `go tool <name> -h` to see the flags that a tool supports.
 
 #### The pprof Packages
 
-Go includes profiling tools that let you examine a program’s CPU, memory, and other resource usage at runtime.
+pprof analyzes how much CPU, memory, and other resources a program uses. The standard library provides two packages for collecting the data.
 
-Go currently provides two profiling packages. To view runtime information such as goroutines and call stacks in a browser while the program runs, import `net/http/pprof` and start a web server in your code, as shown below.
+A long-running service can import `net/http/pprof` to serve live data over HTTP:
 
 ```go
 import (
+	"log"
 	"net/http"
 	_ "net/http/pprof"
 )
 
 func main() {
-	// Serve the profiling web interface at localhost:6060/debug/pprof
+	// Listen on the local interface only so that runtime data is not exposed
 	go func() {
-		http.ListenAndServe("localhost:6060", nil)
+		log.Println(http.ListenAndServe("localhost:6060", nil))
 	}()
 
 	// Application code
 }
 ```
 
-Once the program starts, visit localhost:6060/debug/pprof to view live information about goroutines, threads, stack usage, and more.
+While the program is running, visit `http://localhost:6060/debug/pprof/` for information about goroutines, threads, and heap memory.
 
-To analyze the results after the program finishes, use the `runtime/pprof` package and enable profiling in your code.
-
-For example, the following main.go file uses goroutines to start several timers without releasing them.
+A program that finishes on its own can use `runtime/pprof` to write the data to files for later analysis. For example, the following program imitates mining by computing hashes repeatedly while it collects CPU and memory data:
 
 ```go
 package main
 
 import (
-    "flag"
-    "fmt"
-    "log"
-    "os"
-    "runtime"
-    "runtime/pprof"
-    "time"
-    "github.com/pkg/errors"
+	"crypto/sha256"
+	"encoding/binary"
+	"fmt"
+	"log"
+	"os"
+	"runtime"
+	"runtime/pprof"
 )
 
-func testTimeout() error{
-    incChan := make(chan int, 1)
-    errChan := make(chan error, 1)
-    timeout := 10 * time.Millisecond
-
-    go func() {
-        incChan <- 1
-    }()
-
-    select {
-    case <-time.NewTicker(timeout).C:
-        fmt.Println("Ticker")
-        return errors.Errorf("Timed out waiting for connection message")
-    case m := <-incChan:
-        fmt.Printf("incChan: %d\n", m)
-        return nil
-    case err := <-errChan:
-        fmt.Println("errChan")
-        return errors.WithStack(err)
-    }
+// mine finds a nonce for which the SHA-256 hash starts with the given number of zero bits.
+func mine(data []byte, bits int) uint64 {
+	buf := append(append([]byte{}, data...), make([]byte, 8)...)
+	for nonce := uint64(0); ; nonce++ {
+		binary.BigEndian.PutUint64(buf[len(data):], nonce)
+		sum := sha256.Sum256(buf)
+		if binary.BigEndian.Uint64(sum[:8])>>(64-bits) == 0 {
+			return nonce
+		}
+	}
 }
-
-var cpuprofile = flag.String("cpuprofile", "cpu.prof", "write cpu profile to `file`")
-var memprofile = flag.String("memprofile", "mem.prof", "write memory profile to `file`")
 
 func main() {
-    // Enable CPU profiling
-    flag.Parse()
-    if *cpuprofile != "" {
-        f, err := os.Create(*cpuprofile)
-        if err != nil {
-            log.Fatal("could not create CPU profile: ", err)
-        }
-        if err := pprof.StartCPUProfile(f); err != nil {
-            log.Fatal("could not start CPU profile: ", err)
-        }
-        defer pprof.StopCPUProfile()
-    }
+	cpu, err := os.Create("cpu.prof")
+	if err != nil {
+		log.Fatal("could not create CPU profile: ", err)
+	}
+	defer cpu.Close()
+	if err := pprof.StartCPUProfile(cpu); err != nil {
+		log.Fatal("could not start CPU profile: ", err)
+	}
 
-    // Application code
-    i := 1
-    for i = 1; i <= 100; i++ {
-        fmt.Println(i)
-        go testTimeout()
-        time.Sleep(time.Duration(1) * time.Second)
-    }
+	// Application code
+	for i := 0; i < 10; i++ {
+		fmt.Println(mine([]byte(fmt.Sprintf("block %d", i)), 22))
+	}
+	pprof.StopCPUProfile()
 
-    // Export memory statistics
-    if *memprofile != "" {
-        f, err := os.Create(*memprofile)
-        if err != nil {
-            log.Fatal("could not create memory profile: ", err)
-        }
-        runtime.GC() // get up-to-date statistics
-        if err := pprof.WriteHeapProfile(f); err != nil {
-            log.Fatal("could not write memory profile: ", err)
-        }
-        f.Close()
-    }
+	// Export memory statistics
+	mem, err := os.Create("mem.prof")
+	if err != nil {
+		log.Fatal("could not create memory profile: ", err)
+	}
+	defer mem.Close()
+	runtime.GC() // Collect garbage first so the profile reflects live objects
+	if err := pprof.WriteHeapProfile(mem); err != nil {
+		log.Fatal("could not write memory profile: ", err)
+	}
 }
 ```
 
-Compile the program with `go build -o main .` and run `./main`. You’ll see CPU usage gradually increase. We avoid `go run` here because pprof will need to read the binary’s symbol table later.
-
-When the program finishes, it creates cpu.prof and mem.prof in the same directory. These files record information about calls made during execution. You can analyze them with the pprof tool or, in newer versions of Go, with `go tool pprof`. Here we’ll examine CPU usage.
-
-*Note: If you don’t have pprof installed, run `go install github.com/google/pprof@latest`.*
-
-One of the most common uses of pprof is to provide an interactive web interface for exploring call graphs, flame graphs, and CPU usage. To open it, run:
+Build and run the program to create cpu.prof and mem.prof in the current directory. Then use `go tool pprof` to list the functions that use the most CPU time:
 
 ```bash
-$ pprof -http=localhost:6060 main cpu.prof
+$ go build -o main .
+$ ./main
+$ go tool pprof -top main cpu.prof
 ```
 
-You can explore runtime information from different perspectives to identify the parts of the program that consume the most resources, as shown below.
+The results show that nearly all the time goes to `crypto/sha256.Sum256` and the functions it calls.
+
+Add the `-http` flag to explore flame graphs, call graphs, and source code in a browser. Call graphs require [Graphviz](https://graphviz.org/):
+
+```bash
+$ go tool pprof -http=localhost:8080 main cpu.prof
+```
+
+The flame graph below comes from a different program. The width of each box shows the share of resources used by a function and the functions it calls.
 
 ![pprof web interface](_images/pprof.png)
 
-The runtime package also includes tools such as `runtime/trace`, which generates trace files for event analysis. Its usage is similar to that of `runtime/pprof`, so we won’t cover it in detail here.
+To record a trace file from your own code, use the `runtime/trace` package, then analyze the file with `go tool trace` as described above.

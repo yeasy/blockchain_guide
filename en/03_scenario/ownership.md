@@ -1,31 +1,31 @@
-## Ownership Management and Provenance Tracking
+## Ownership and Provenance
 
-Blockchain technology can help manage and track property rights, copyrights, and other ownership interests. Applications include transactions involving valuable items such as cars, homes, and works of art, as well as digital publications and other digital resources that can be tagged.
+Blockchain can help manage and track records of property rights, copyrights, and other ownership interests. The assets include valuables such as cars, homes, and works of art, as well as digital publications and other digital resources that can be tagged.
 
-Ownership management currently faces several challenges:
+The main problems to solve are:
 
-* Establishing and managing ownership of assets.
-* Ensuring that transactions are secure and reliable.
-* Providing the necessary privacy protections.
+* Establishing and managing ownership of assets
+* Ensuring that transactions are secure and reliable
+* Providing the necessary privacy protections
 
-Consider a home sale. Buyers and sellers often rely on intermediaries to see the transaction through and on paper documents to prove ownership. In practice, even intermediaries often cannot guarantee that the transaction will proceed as expected.
+Consider a home sale. Buyers and sellers often rely on intermediaries to see the transaction through and on paper documents to prove ownership, but even intermediaries cannot always guarantee that it will proceed as expected.
 
-A blockchain can store hashes of ownership records or documents establishing rights, along with changes in status. This limits the ability of any one party to alter records. For physical assets such as homes and works of art, on-chain records must still be coordinated with registries, written contracts, and procedures for physical delivery. Smart contracts can automatically perform agreed actions only when verifiable conditions are met. In some circumstances, this can reduce manual intervention and enforcement costs in traditional dispute arbitration.
+A blockchain can store hashes of ownership records or documents establishing rights, along with changes in status. This limits the ability of any one party to alter records. For physical assets such as homes and works of art, on-chain records must still be coordinated with registries, written contracts, and procedures for physical delivery. Smart contracts can automatically perform agreed actions only when verifiable conditions are met.
 
-Factom, for example, sought to use blockchain technology to change how businesses and government agencies manage and record data. Its applications included auditing systems, medical records, supply chain management, voting systems, property deeds, legal applications, and financial systems. Factom stored fingerprints of data used to establish ownership in a blockchain-based distributed ledger, allowing it to track asset ownership.
+Factom, an early project, stored fingerprints of data in a distributed ledger for use in auditing, medical records, property deeds, and other fields. After failing to raise further funding, the company [began dissolution](https://www.theblock.co/news/ecosystems/2020-04-03-blockchain-firm-factom-begins-dissolution-process-after-failing-to-source-additional-funding-60885) in 2020. Its protocol was [upgraded to Accumulate](https://www.inveniam.io/resources/insights/the-accumulate-era-has-begun) through a hard fork in October 2022.
 
-A blockchain’s shared ledger, traceable information, and resistance to tampering can also help combat counterfeiting and prevent fraud. In 2016, Everledger began researching a blockchain-based system for verifying valuable assets. It recorded digital fingerprints of diamonds, works of art, and other items on a blockchain. For diamonds, a fingerprint included more than 40 data points covering characteristics such as color, clarity, cut, and weight. In 2017, Everledger announced a partnership with IBM to explore trusted collaboration among producers, processors, carriers, retailers, and other parties. Everledger Australia Pty. Ltd. entered voluntary administration in 2023. The project should therefore be cited as an early experiment in provenance tracking, with no implication that the company remains active.
+### Combating Counterfeits and Tracing Origins
 
-Similarly, to address food fraud, IBM, Walmart, and Tsinghua University jointly announced a food safety partnership in late 2016. They planned to use blockchain technology to build a transparent, traceable cross-border food supply chain. The new supply chain would improve food traceability and logistics and help make the global food market safer.
+Shared records that resist tampering can also help combat counterfeiting. Everledger recorded digital fingerprints of diamonds on a blockchain, covering more than 40 characteristics such as color, clarity, cut, and weight. In 2017, it announced a partnership with IBM to share these records among producers, processors, carriers, and retailers. The company ran out of money in 2023. Its Australian subsidiary [went into liquidation](https://www.jewellermagazine.com/Article/12354/Thats-all-folks-Everledgers-19-million-liquidation), and its UK subsidiary was wound up.
+
+In the food industry, Walmart, IBM, and Tsinghua University announced a partnership in October 2016 to test blockchain tracking of pork sold in Walmart’s stores in China. Walmart and IBM ran a parallel pilot on mangoes sold in US stores. According to the [case study](https://www.lfdecentralizedtrust.org/case-studies/walmart-case-study), a system based on Hyperledger Fabric cut the time needed to trace a mango from 7 days to 2.2 seconds, and Walmart went on to require its suppliers of fresh leafy greens to use it.
 
 ### Other Projects
 
-In human resources and education, the [Blockcerts](https://www.blockcerts.org/) project, launched by the MIT Media Lab and Learning Machine, explored standards for blockchain-based digital credentials. Employers can use the system to verify job applicants’ educational qualifications. In 2017, the Massachusetts Institute of Technology began issuing blockchain-based digital diplomas to some graduates.
+In education, [Blockcerts](https://www.blockcerts.org/), launched by the MIT Media Lab and Learning Machine, is an open standard for blockchain-based credentials. Employers can use it to check that a diploma was issued by the school and has not been altered. In a [pilot](https://news.mit.edu/2017/mit-debuts-secure-digital-diploma-using-bitcoin-blockchain-technology-1017) in the summer of 2017, MIT offered digital diplomas to 111 graduates.
 
 Other related projects include the following:
 
-* Chronicled developed a blockchain-based sneaker authentication system that attaches electronic tags to genuine sneakers and records them on a blockchain.
-* Mediachain uses a metadata protocol to link each work uniquely to its creator.
-* Mycelia is a blockchain-based rights protection project that lets musicians trade their music freely.
-* Tierion anchors user data to the Bitcoin or Ethereum blockchain and generates a “blockchain receipt.”
-* Ziggurat provides blockchain-based services for registering and managing copyrights in text, images, audio, and video.
+* Tierion anchors data fingerprints to a public blockchain and generates timestamp proofs for document preservation and audit trails.
+* Chronicled began by attaching electronic tags to genuine sneakers and recording them on a blockchain. It later turned to the pharmaceutical supply chain and runs the MediLedger network (see “[Healthcare](healthcare.md)”).
+* Mediachain used a metadata protocol to link works to their creators. Spotify acquired it in 2017 and absorbed its team.

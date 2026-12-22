@@ -6,7 +6,7 @@
 * `Write` creates or updates the value for a specified key.
 * `Read` retrieves the value for a specified key.
 
-The entry point calls `contractapi.NewChaincode` to create the chaincode instance, then `Start` to run it under the peer’s control.
+The entry point calls `contractapi.NewChaincode` to create the chaincode instance, then `Start` to connect to the peer and wait for transaction requests.
 
 ```go
 func main() {
@@ -20,5 +20,7 @@ func main() {
 	}
 }
 ```
+
+`Write` overwrites existing values. A real notarization contract should first check whether the key exists and reject repeated writes.
 
 On Fabric 2.4 and later, use the Gateway API to evaluate `Read` for queries and submit `Write` for updates.

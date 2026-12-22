@@ -20,7 +20,7 @@ The third design exploits a useful property of the previous digest. It already r
 
 ![Design 3. Incremental digest verification](_images/dlt-03.svg)
 
-The third design has the structure of a blockchain. **Linking each new record to the previous digest gives participants a simple, efficient way to check the integrity of a shared history.**
+The third design has the structure of a blockchain. **Linking each new record to the previous digest gives participants a simple, efficient way to check the integrity of a shared history.** It does not settle who may add a record or how the participants agree on one. That is the job of a consensus mechanism, introduced in [Definitions and Principles](../02_overview/definition.md).
 
 ![Structure of a blockchain](_images/blockchain.png)
 
@@ -34,23 +34,19 @@ Bitcoin was the first large-scale application of a blockchain. Three waves of in
 
 The first wave came around 2013. Bitcoin had attracted little attention for much of its early life. As its price rose and other cryptocurrencies appeared, people began to examine the data structure behind them. By 2014 the term *blockchain* was increasingly common, mainly among people working on cryptocurrencies and related technologies.
 
-The second wave came around 2016, as businesses began testing distributed ledgers for a wider range of applications. In October 2015, *The Economist* ran a cover story, “The Trust Machine,” that highlighted the role of blockchains in building distributed ledgers and encouraged further experiments. New ways of raising funds, including initial coin offerings (ICOs), gained momentum in the second half of 2016.
-
-The technology was also changing. Ethereum, an open-source project launched in late July 2015, addressed some of Bitcoin’s limitations as a public network. Its main contribution was support for general-purpose smart contracts. Its designers also worked on performance and security.
-
-In late 2015 the Linux Foundation brought organizations from several industries together to launch Hyperledger. The project focused on networks run by consortia, where members need control over access, privacy, and security. Early members included IBM, Intel, Cisco, and Digital Asset. The Apache License 2.0 helped attract commercial users. In September 2024 the Hyperledger Foundation’s projects and communities joined Linux Foundation Decentralized Trust. Fabric, Besu, Indy, Iroha, and Cacti continued to evolve. The foundation publishes current project and membership figures.
+The second wave came around 2016, as businesses began testing distributed ledgers for a wider range of applications. Ethereum, an open-source project launched in late July 2015, brought general-purpose smart contracts to a public blockchain and widened its uses. In October 2015 *The Economist* ran a cover story, “The Trust Machine,” that highlighted the role of blockchains in building distributed ledgers and encouraged further experiments. Late that year the Linux Foundation launched Hyperledger (see the [previous section](ledger_history.md)) for networks run by consortia, where members need control over access, privacy, and security. New ways of raising funds, including initial coin offerings (ICOs), gained momentum in the second half of 2016.
 
 The third wave began in 2017. As more projects entered commercial use, investors in the internet sector turned to blockchain technology. Demand for specialists outpaced supply, and businesses and policymakers paid closer attention. Blockchain joined AI as a major focus of technology investment.
 
-Each wave coincided with a broader use of blockchains in finance, a sector particularly quick to recognize new applications of information technology.
+Each wave was closely tied to experiments with blockchains in finance.
 
 ### Why Distributed Ledgers Matter
 
-Consider what the internet changed. The largest distributed network ever built made it possible to exchange **information** on a global scale. Its original design offered little assurance that the information itself could be trusted. Independent parties need more than delivery guarantees to coordinate their work.
+Consider what the internet changed. The largest distributed network ever built made it possible to exchange **information** on a global scale. Its original design offered little assurance that the information itself could be trusted, which limited its use for large-scale cooperation.
 
 A distributed ledger can help them exchange **verifiable records**. Participants can check whether they hold the same transaction history and whether anyone has altered it. That shared basis for trust could change how businesses collaborate and how they organize themselves.
 
-Klaus Schwab of the World Economic Forum placed the technology alongside the steam engine, electrification, and computing in its potential significance. In his words, “Blockchains are at the heart of the Fourth Industrial Revolution.”
+In his [endorsement](https://penguinrandomhouselibrary.com/book/?isbn=9781101980149) of the book *Blockchain Revolution*, Klaus Schwab, founder of the World Economic Forum, wrote that “Blockchains are at the heart of the fourth industrial revolution.”
 
 ### Where Distributed Ledgers Stand
 

@@ -6,7 +6,7 @@ A blockchain application typically combines smart contracts deployed on the netw
 
 *The CA issues a certificate to the application. On the user’s behalf, the application invokes a contract and subscribes to ledger updates. The contract reads and writes ledger state.*
 
-Developers implement both the client application and the on-chain business rules. Smart contracts typically run in response to requests and keep persistent state in the ledger. That state includes asset details, ownership, and transaction records.
+Developers implement both the client application and the on-chain business rules. A smart contract runs when it is called. It holds no state of its own and writes all data to the ledger, including asset details, ownership, and transaction records.
 
 On a permissioned network, the application obtains an identity certificate from a certificate authority (CA) and uses it to authenticate.
 
@@ -20,7 +20,7 @@ The rest of this chapter uses Fabric to explain chaincode structure, development
 
 ### Application Development
 
-Web applications, mobile apps, and backend services invoke transaction functions to implement business workflows. Clients can run near Fabric nodes or on external servers, provided they can reach a Fabric Gateway endpoint.
+Web applications, mobile apps, and backend services invoke transaction functions to implement business workflows. Clients can run on any server that can reach a Fabric Gateway endpoint.
 
 For Fabric 2.4 and later, use the **Fabric Gateway API**. Gateway coordinates endorsement and submission and lets clients wait for commit status or subscribe to events. Official client libraries are available for the following platforms.
 
@@ -28,7 +28,7 @@ For Fabric 2.4 and later, use the **Fabric Gateway API**. Gateway coordinates en
 * Node.js (TypeScript/JavaScript)
 * Java
 
-Python SDKs provide community support or compatibility with legacy applications. For new projects, choose an official Gateway client library.
+The Python SDK mainly supports Fabric 1.4.x and is not one of the official Gateway client libraries. Avoid it for new projects.
 
 A typical client follows these steps.
 

@@ -1,6 +1,6 @@
 ## Core Concepts
 
-Four concepts underpin Ethereum’s design—smart contracts, accounts, ether, and gas.
+Four concepts underpin Ethereum’s design: smart contracts, accounts, ether, and gas.
 
 ### Smart Contracts
 
@@ -19,7 +19,7 @@ Ethereum distinguishes two types of accounts.
 * **Contract accounts** contain code and persistent state. No private key controls them directly. Their code determines how they respond to calls.
 * **Externally owned accounts (EOAs)** are controlled by private keys. They can sign and initiate transactions.
 
-Each entry in the state trie has four fields—`nonce`, `balance`, `storageRoot`, and `codeHash`. The last two identify the account’s storage trie and code. A conventional EOA has an empty storage trie and the hash of empty code. Since EIP-7702, an EOA can also delegate execution to code at another address.
+Each entry in the state trie has four fields—`nonce`, `balance`, `storageRoot`, and `codeHash`. The last two identify the account’s storage trie and code. A conventional EOA has an empty storage trie and the hash of empty code. Since the Pectra upgrade introduced EIP-7702, an EOA can also delegate execution to the code of a contract at another address.
 
 Contract execution consumes gas, which the transaction sender pays for in ether.
 
@@ -29,7 +29,7 @@ Contract execution consumes gas, which the transaction sender pays for in ether.
 
 An Ethereum transaction is a signed instruction to transfer ether, call a contract, or deploy one. An EIP-1559 transaction includes the following fields.
 
-* `chainId` identifies the network.
+* `chainId` identifies the network and prevents replay on other chains.
 * `to` specifies the destination address. It is empty for contract creation.
 * `value` specifies how much ether to transfer, in wei.
 * `nonce` is the sender’s sequence number. It prevents the same transaction from being executed twice.
@@ -40,15 +40,13 @@ An Ethereum transaction is a signed instruction to transfer ether, call a contra
 * `accessList` identifies addresses and storage keys the transaction expects to access.
 * The signature comprises the values `yParity`, `r`, and `s`.
 
-Ethereum charges transaction fees in ether. The base layer typically processes about 15–30 transactions per second. Layer 2 rollups such as Arbitrum, Optimism, and zkSync increase overall throughput by processing transactions in batches.
+The Ethereum mainnet (Layer 1) typically processes about 15–30 transactions per second. Layer 2 networks increase overall throughput by processing transactions in batches.
 
 ### Ether
 
 Ether (ETH) is Ethereum’s native currency. Its smallest unit is the wei. One ether equals 10¹⁸ wei.
 
-Before the Merge, miners earned newly issued ether and transaction fees. Under proof of stake, validators stake ETH and earn rewards for helping secure the network. EIP-1559 introduced a base fee that the protocol burns. When the amount burned exceeds new issuance, the supply of ether falls. Users can also buy ether on exchanges.
-
-*Note: Ether prices fluctuate considerably. For current market data, consult platforms such as CoinGecko and CoinMarketCap.*
+Ether pays transaction fees and serves as stake. Before the Merge, new ether came from PoW mining. Under proof of stake, validators stake ETH to participate in consensus and earn newly issued ether and priority fees. The base fee introduced by EIP-1559 is burned by the protocol and does not go to validators.
 
 ### Gas
 
@@ -56,4 +54,8 @@ Gas measures the work a transaction performs. Some EVM instructions have a fixed
 
 If a transaction runs out of gas, execution stops and the contract’s state changes revert. The sender still pays for the gas consumed.
 
-Under EIP-1559, the price per unit of gas includes a protocol-set base fee and a priority fee for the block producer. The sender caps both the total price and the tip. Wallets usually estimate these limits based on network congestion.
+Under EIP-1559, the effective price per unit of gas is
+
+`min(maxFeePerGas, baseFee + maxPriorityFeePerGas)`
+
+The protocol adjusts `baseFee` automatically according to the gas used in the previous block. Suppose the base fee is 10 gwei, the priority fee cap is 2 gwei, and the total fee cap is 30 gwei. The effective price is 12 gwei. A plain transfer to an existing account uses 21,000 gas and costs 252,000 gwei, or 0.000252 ETH, of which 0.00021 ETH is burned. Wallets usually estimate these parameters based on network congestion.

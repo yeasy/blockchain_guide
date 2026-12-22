@@ -1,16 +1,14 @@
 ## SDK Support
 
-Hyperledger Fabric clients include command-line tools and libraries for Node.js, Python, Java, and Go. For applications targeting Fabric 2.4 or later, use **Fabric Gateway**.
-
-The legacy SDKs below are relevant when maintaining older applications or assessing compatibility.
+Besides the command-line clients, applications can interact with a Fabric network through an SDK. Since Fabric 2.4, the recommended choice is the Fabric Gateway client API. The earlier language SDKs are relevant only when maintaining older applications.
 
 ### Fabric Gateway (Recommended)
 
-An application connects to a trusted peer running the Gateway service. The client signs proposals and transactions. Gateway coordinates proposal evaluation, collects the required endorsements, submits transactions, and reports commit status.
+Gateway is a service built into the peer. It collects endorsements, submits transactions to the ordering service, and reports commit status, all of which client SDKs previously had to do. The application connects to one trusted Gateway peer and signs proposals and transactions with its own private key.
 
-The Gateway API supports Go, Node.js, and Java. The source repository is at github.com/hyperledger/fabric-gateway.
+The Gateway client API supports Go, Node.js, and Java. The source repository is [hyperledger/fabric-gateway](https://github.com/hyperledger/fabric-gateway).
 
-The Go example calls `CreateAsset` and `ReadAsset` on an asset contract. It requires a client identity and access to a deployed contract that implements these functions. The `exp02` exercise uses different functions.
+The Go example calls `CreateAsset` and `ReadAsset` on an asset contract. It requires a deployed contract that implements these functions, along with a client certificate and private key. The `exp02` exercise uses different functions.
 
 ```go
 package main
@@ -37,11 +35,13 @@ func main() {
 		grpc.WithTransportCredentials(tlsCreds))
 	defer clientConnection.Close()
 
-	// 2. Create the client identity from the MSP certificate and private key
+	// 2. Create the client identity and signing function from the MSP certificate and private key
 	clientCertPEM, _ := os.ReadFile("path/to/client-cert.pem")
 	clientCert, _ := identity.CertificateFromPEM(clientCertPEM)
 	clientID, _ := identity.NewX509Identity("Org1MSP", clientCert)
-	// ... Loading the private key and creating the Sign function are omitted here
+	keyPEM, _ := os.ReadFile("path/to/client-key.pem")
+	privateKey, _ := identity.PrivateKeyFromPEM(keyPEM)
+	sign, _ := identity.NewPrivateKeySign(privateKey)
 
 	// 3. Create a Gateway connection
 	gw, _ := client.Connect(clientID, client.WithSign(sign),
@@ -52,44 +52,29 @@ func main() {
 	network := gw.GetNetwork("mychannel")
 	contract := network.GetContract("mychaincode")
 
-	// 5. Submit a transaction (endorsement, ordering, and commit are automatic)
+	// 5. Submit a transaction (endorse, order, and wait for the commit)
 	result, _ := contract.SubmitTransaction("CreateAsset", "asset1", "blue", "10", "Alice", "500")
 	fmt.Printf("Transaction result: %s\n", string(result))
 
-	// 6. Query the ledger (endorsement only, no submission)
+	// 6. Query the ledger (simulated on a peer, not submitted)
 	result, _ = contract.EvaluateTransaction("ReadAsset", "asset1")
 	fmt.Printf("Query result: %s\n", string(result))
 }
 ```
 
-*Note: This simplified example omits error handling and private key loading. For a complete, runnable example, see [fabric-samples/asset-transfer-basic](https://github.com/hyperledger/fabric-samples/tree/main/asset-transfer-basic/application-gateway-go).*
+*Note: This example omits error handling to keep the structure clear. For a complete, runnable example, see [fabric-samples/asset-transfer-basic](https://github.com/hyperledger/fabric-samples/tree/main/asset-transfer-basic/application-gateway-go).*
 
-Gateway uses service discovery to select endorsers, reducing the number of requests the application must coordinate. It can retry failed requests on other eligible peers and return the relevant errors to the client.
+Gateway uses service discovery to find a set of peers that satisfies the endorsement policy, so the application does not need to know the network topology. If a peer or orderer is unavailable, Gateway [retries with another eligible node](https://hyperledger-fabric.readthedocs.io/en/latest/gateway.html). If the request still fails, it returns the failing endpoint and organization to the client.
 
-### Legacy Node.js SDK (Compatibility Reference)
+### Legacy SDKs
 
-The Node.js SDK was one of the earliest SDK projects. It supported the main Fabric chaincode operations and access to Fabric CA services. For current Fabric releases, it serves primarily as a historical reference. Use Fabric Gateway for new development.
+The following SDKs predate Gateway. Do not choose them for new projects.
 
-The source repository is at github.com/hyperledger/fabric-sdk-node.
+SDK | Source repository | Status
+--- | --- | ---
+Node.js | [fabric-sdk-node](https://github.com/hyperledger/fabric-sdk-node) | Archived. The last release is 2.2.20
+Java | [fabric-sdk-java](https://github.com/hyperledger/fabric-sdk-java) | Archived. The last release is 2.2.26
+Go | [fabric-sdk-go](https://github.com/hyperledger/fabric-sdk-go) | Archived. The last release is 1.0.0
+Python | [fabric-sdk-py](https://github.com/hyperledger/fabric-sdk-py) | Not archived. Mainly supports Fabric 1.4.x
 
-The `test/integration/e2e` directory contains end-to-end application examples.
-
-### Legacy Python SDK (Historical Project)
-
-The Python SDK is a legacy project. New production applications should use one of the supported Gateway client APIs.
-
-The source repository is at github.com/hyperledger/fabric-sdk-py.
-
-The `test/integration` directory contains application examples.
-
-### Legacy Java SDK (Compatibility Reference)
-
-The Java SDK supported the main Fabric chaincode operations and access to Fabric CA services. Fabric Gateway is also the preferred approach for modern Java application development.
-
-The source repository is at github.com/hyperledger/fabric-sdk-java.
-
-### Legacy Go SDK (Superseded by Gateway)
-
-The original Go SDK predates the Fabric Gateway client. Use the Gateway API for new Go applications.
-
-The source repository is at github.com/hyperledger/fabric-sdk-go.
+The Node.js and Java SDKs also support Fabric CA services, which the Gateway client API does not cover. The Python SDK’s example code is in the `test/integration` directory.

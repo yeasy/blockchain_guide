@@ -32,3 +32,17 @@ func TestTransferConservesBalancesAndRejectsInvalidOperations(t *testing.T) {
 		t.Fatalf("rejected operations changed state: alice=%d bob=%d", alice.Balance, bob.Balance)
 	}
 }
+
+func TestInitAccountsRejectsInvalidOpeningState(t *testing.T) {
+	ctx, _ := testledger.New("init-1", 100)
+	contract := new(SmartContract)
+	if err := contract.InitAccounts(ctx, "alice", "-1", "bob", "50"); err == nil {
+		t.Fatal("negative opening balance must be rejected")
+	}
+	if err := contract.InitAccounts(ctx, "alice", "100", "alice", "50"); err == nil {
+		t.Fatal("duplicate account names must be rejected")
+	}
+	if _, err := contract.ReadAccount(ctx, "alice"); err == nil {
+		t.Fatal("rejected initialization must not write state")
+	}
+}

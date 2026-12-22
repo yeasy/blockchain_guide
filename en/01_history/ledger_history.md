@@ -2,7 +2,7 @@
 
 Keeping accurate records is fundamental to financial technology, or fintech. International trade and everyday purchases alike depend on banks and exchanges keeping track of money and other assets as they change hands.
 
-Bookkeeping has evolved alongside human civilization. Yet few accounts of its history explain how the problems of keeping a ledger led to the development of blockchains. Which problems do blockchains solve, and why do they matter so much to finance?
+Bookkeeping has evolved alongside human civilization. Yet few people can explain how blockchains relate to the problems of keeping a ledger. Which problems do blockchains solve, and why do they matter so much to finance?
 
 The history of bookkeeping falls into four broad periods.
 
@@ -19,11 +19,11 @@ Developments in trade, computing, and data processing shaped each stage of this 
 
 ### Stage 1. Single-Entry Ledgers
 
-Some of the earliest surviving records are accounts. The Kushim tablet, unearthed in 1929 on the right bank of the lower Euphrates in present-day Iraq, dates to around 3500–3000 BCE. It comes from Uruk, a Sumerian city in southwestern Mesopotamia. One reading of the inscription records the receipt of 29,086 units of barley over 37 months, signed off by Kushim.
+Some of the earliest surviving records are accounts. The Kushim tablet dates to around 3400–3000 BCE and comes from Uruk, a Sumerian city in southern Mesopotamia. The inscription is usually read as recording the receipt of 29,086 units of barley over 37 months, signed off by Kushim. Some scholars calculate 28,086 units. “Kushim” may be a person’s name, an official title, or an institution.
 
 ![The Kushim tablet from Uruk](_images/kushim.jpg)
 
-The tablet is among the oldest known examples of writing. Archaeologists have also found evidence of bookkeeping in ancient China, Egypt, Greece, and Rome.
+Archaeologists have also found evidence of bookkeeping in ancient China, Egypt, Greece, and Rome.
 
 Recording each transaction once is known as *single-entry bookkeeping*. The medium has varied from clay tablets and knotted cords to paper ledgers, but the method has endured.
 
@@ -39,13 +39,13 @@ As trade expanded, more people took part in each transaction. Owners increasingl
 
 Fourteenth-century Italy was a center of world trade. Merchants, scholars, artists, and artisans gathered there from many countries as the Renaissance began. Over the next three centuries, Europe saw far-reaching changes in commerce, culture, science, and the arts. Three developments in particular are worth considering together.
 
-* **The Reformation.** Martin Luther challenged the hierarchy of the Church and argued that believers could approach God without an intermediary.
-* **A new view of the universe.** The shift from a geocentric to a heliocentric model eventually gave way to the idea that no location occupies a privileged place at the center of the universe.
+* **The Reformation.** Martin Luther criticized abuses in the Catholic Church and argued that believers were equal before God and needed no priest as intermediary.
+* **Heliocentrism.** Astronomers abandoned the geocentric model for a heliocentric one. The Earth no longer stood at the center of the universe.
 * **Double-entry bookkeeping.** As trade flourished, merchants began recording a transaction in multiple accounts. This made their books more reliable and made errors easier to trace.
 
 These developments in religion, astronomy, and finance shared an unexpected theme. Each challenged the assumption that a single authority, location, or record had to occupy the center.
 
-In 1494 the Italian mathematician Luca Pacioli published an early account of double-entry bookkeeping in his *Summa de arithmetica, geometria, proportioni et proportionalita*. The book covered arithmetic and its applications, Italian weights and measures, commercial bookkeeping, and elementary geometry.
+Surviving double-entry ledgers date back to the end of the 13th century. In 1494 the Italian mathematician Luca Pacioli published his *Summa de arithmetica, geometria, proportioni et proportionalita* in Venice. It was the first printed book to set out the method systematically. The book also covered arithmetic and its applications, Italian weights and measures, and elementary geometry.
 
 The method drew on centuries of trade and mathematics. As early as 1202, Fibonacci of Pisa had introduced his readers to mathematical ideas from the East in *Liber Abaci*. He explained the decimal Hindu-Arabic numeral system and fractions, then showed how to apply them to bookkeeping and interest calculations. These methods helped finance develop.
 
@@ -53,15 +53,15 @@ Forms of double-entry bookkeeping include systems based on increases and decreas
 
 A transaction transfers value from a source to a destination. In a simple transfer, the bookkeeper credits one account and debits another. Total debits must always equal total credits.
 
-Suppose Kushim had used double-entry bookkeeping. On receiving barley owed to the storehouse, he would have debited barley inventory and credited barley receivable by the same amount. An auditor could total the entries in each account independently and compare the results. The entries show where the barley came from and where it went, and provide a check on the arithmetic. Bitcoin’s transaction model draws on a similar idea.
+Suppose Kushim had used double-entry bookkeeping. On receiving barley owed to the storehouse, he would have debited barley inventory and credited barley receivable by the same amount. An auditor could total the entries in each account independently and compare the results. The entries show where the barley came from and where it went, and provide a check on the arithmetic. Bitcoin’s transaction model resembles it in this respect.
 
-Double entry helps one bookkeeper maintain internally consistent records. It does little to settle disputes between parties who keep separate books. How can investors tell whether a business has falsified its accounts? If two merchants disagree about a transaction, whose ledger should prevail? These questions would persist for centuries.
+Double entry makes one bookkeeper’s records more reliable. It does little to settle disputes between parties who keep separate books. How can investors tell whether a business has falsified its accounts? If two merchants disagree about a transaction, whose ledger should prevail? These questions would persist for centuries.
 
-*In the barley example, the debit records value entering the inventory account and the credit records value leaving the receivables account.*
+*Debit and credit are bookkeeping labels. In the barley example, the debit records value entering the inventory account and the credit records value leaving the receivables account.*
 
 ### Stage 3. Digital Ledgers
 
-The digital computer was one of the most consequential inventions of the 20th century. It created a new medium for human activity, and one of its earliest uses was processing large sets of records. In 1951 the US Census Bureau put UNIVAC, one of the first commercial computers, to work.
+The digital computer was one of the most consequential inventions of the 20th century. It created a new medium for human activity, and one of its earliest uses was processing large sets of records. In 1951 the [US Census Bureau](https://www.census.gov/about/history/bureau-history/census-innovations/technology/univac-i.html) dedicated UNIVAC I, one of the first commercial computers, and soon used it to tabulate part of the 1950 census.
 
 Computers accelerated large-scale bookkeeping and reduced manual errors. The need to manage growing collections of records also drove the development of databases. Early network and hierarchical databases gave way to relational systems. The internet later created new demands that led to large-scale data processing and NoSQL databases.
 
@@ -81,11 +81,11 @@ In January 2009 the Bitcoin network went live. It combined a blockchain with mod
 
 From 2014 onward, specialists in finance and technology began putting distributed ledgers to commercial use. Demand grew for an open platform that could meet the needs of businesses.
 
-In late 2015, some 30 financial and technology firms, including IBM, Accenture, Intel, J.P. Morgan, DTCC, SWIFT, and Cisco, launched Hyperledger. The Linux Foundation provided neutral governance. The project adopted the commercially permissive Apache License 2.0 to support an open ecosystem of enterprise ledger software. In September 2024 the projects and communities of the Hyperledger Foundation joined Linux Foundation Decentralized Trust. Projects such as Fabric retained the Hyperledger name. The roster of projects and members continues to change.
+In December 2015 the [Linux Foundation and 20 organizations](https://www.linuxfoundation.org/press/press-release/linux-foundation-unites-industry-leaders-to-advance-blockchain-technology), including IBM, Accenture, Intel, J.P. Morgan, DTCC, SWIFT, and Cisco, launched Hyperledger. The list of founding members announced the following February had grown to 30. The project adopted the commercially permissive Apache License 2.0 to support an open ecosystem of enterprise ledger software. In September 2024 its projects and communities joined [Linux Foundation Decentralized Trust](https://www.linuxfoundation.org/press/linux-foundation-decentralized-trust-launches-with-17-projects-100-founding-members) (LFDT). Fabric and several other projects kept the Hyperledger name.
 
-Distributed ledgers are already in use in finance, supply chains, and health care. In my view, the field is still at a stage comparable to the early internet. Access control, privacy, performance, and interoperability remain open problems. Progress on these fronts could allow businesses to transfer value directly across a shared network.
+Distributed ledgers are already in use in finance, supply chains, and health care. In my view, the field is still at a stage comparable to the early internet. Access control, privacy, performance, and interoperability remain open problems.
 
-*An earlier example of checking records over time comes from Ming China. In 1371 the government began a nationwide household survey. Registers recorded the number of people in each household and, at ten-year intervals, the additions and losses since the previous survey. Comparing successive records helped identify counting errors.*
+*Checking data by comparing successive records has a long history. Early in the Ming dynasty, China introduced household certificates that recorded each person’s name, age, and place of residence, and officials tallied the changes every year. In 1381 the government began compiling the Yellow Registers, which were revised every ten years (see the [economic treatise in the History of Ming](https://zh.wikisource.org/wiki/%E6%98%8E%E5%8F%B2/%E5%8D%B777), in Chinese).*
 
 ### The Future of Bookkeeping
 

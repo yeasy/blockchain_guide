@@ -1,21 +1,21 @@
 ## Common Attack Vectors
 
-In addition to vulnerabilities in smart contract code, blockchain networks themselves face a range of threats. This section covers some of the most common attack vectors.
+In addition to vulnerabilities in smart contract code, blockchain networks themselves face a range of attacks. This section covers some of the most common.
 
 ### 1. 51% Attack
 
 **Definition**:
-An attacker controls more than 50% of the network’s computing power (PoW) or stake (PoS), gaining a degree of control over the ledger.
+In a PoW network, an attacker who controls more than 50% of the computing power can keep producing a chain with more accumulated work than the honest nodes. In a PoS network, the threshold depends on the protocol. On [Ethereum](https://ethereum.org/developers/docs/consensus-mechanisms/pos/attack-and-defense/), for example, more than 1/3 of the stake is enough to prevent blocks from being finalized, more than 1/2 lets the attacker dominate the fork choice, and 2/3 lets the attacker finalize a chain of their choice alone.
 
 **Consequences**:
-*   **Double spending**: The attacker can build a private chain on which the funds remain unspent. Once the main chain confirms the payment and the attacker receives the goods or services, the attacker broadcasts the longer private chain. It supersedes the main chain, invalidating the original payment and allowing the attacker to spend the same assets twice.
-*   **Denial of service**: The attacker can refuse to include transactions from specific addresses in blocks or prevent the network from confirming new blocks.
-*   **Rewriting history**: The attacker can roll back recent blocks. For an attacker with more than half the network’s computing power, the cost of rewriting N blocks of history grows roughly linearly with N. However, the absolute cost of catching up with and surpassing the work accumulated over a long period remains prohibitively high. Only for an attacker with less than half the computing power does the probability of success decrease exponentially with depth.
+*   **Double spending**: The attacker pays a merchant while secretly building a chain that omits the payment. After the merchant sees the payment confirmed and delivers the goods, the attacker publishes the private chain, which has more accumulated work. The original payment becomes invalid, and the same assets can be spent again.
+*   **Transaction censorship**: The attacker can refuse to include transactions from specific addresses or refuse to build on blocks produced by other nodes.
+*   **Rewriting history**: The attacker can roll back recent blocks. With more than half the computing power, the cost grows roughly linearly with the number of blocks, although overturning work accumulated over a long period remains extremely expensive. With less than half, the probability of success falls exponentially with depth.
 
 **Limitations**:
-*   The attacker **cannot** create assets out of thin air.
-*   The attacker **cannot** steal other users’ private keys or transfer their assets.
-*   A 51% attack is extremely expensive on large public blockchains such as Bitcoin, but relatively common on small altcoin networks.
+*   The attacker **cannot** create assets out of thin air. Full nodes reject blocks that break the protocol rules.
+*   The attacker **cannot** steal other users’ private keys or forge signatures to transfer their assets.
+*   Attacking a large public blockchain such as Bitcoin is extremely expensive, but PoW chains with little computing power have been attacked repeatedly. The [MIT Digital Currency Initiative](https://www.dci.mit.edu/projects/51-percent-attacks) has documented cases such as Vertcoin (December 2019) and Bitcoin Gold (January 2020). Some of the attacks used rented computing power.
 
 ### 2. Double-Spending Attack
 
@@ -23,35 +23,35 @@ An attacker controls more than 50% of the network’s computing power (PoW) or s
 Double spending occurs when someone spends the same units of digital currency twice.
 
 **Methods**:
-*   **51% attack**: The most comprehensive form of double spending.
-*   **Race attack**: The attacker broadcasts two conflicting transactions to the network almost simultaneously, one paying the merchant and the other paying the attacker. If the merchant ships the goods without waiting for enough confirmations, the network may ultimately confirm the payment to the attacker.
-*   **Finney attack**: The attacker is a miner who mines a block containing a payment to themselves but withholds the block. The attacker then initiates a payment to a merchant. Once the merchant ships the goods, the attacker broadcasts the previously mined block, invalidating the payment to the merchant.
+*   **51% attack**: The attacker replaces the main chain with one that has more accumulated work. Even payments with multiple confirmations can become invalid.
+*   **Race attack**: The attacker broadcasts two conflicting transactions almost simultaneously, one paying the merchant and the other paying the attacker. If the merchant ships the goods without waiting for confirmation, the transaction that reaches the chain may be the one paying the attacker.
+*   **Finney attack**: The attacker is a miner who mines a block containing a payment to themselves but withholds it, then uses the same funds to pay a merchant. Once the merchant ships the goods before the payment is confirmed, the attacker broadcasts the withheld block, invalidating the payment to the merchant.
 
 **Prevention**:
-*   **Wait for multiple confirmations**: Merchants should wait for enough block confirmations before delivering goods or services. For Bitcoin, the recommended wait is 6 confirmations.
+*   **Wait for multiple confirmations**: The [Bitcoin developer documentation](https://developer.bitcoin.org/devguide/payment_processing.html) recommends waiting for at least 6 confirmations for high-value transactions. On PoS chains with finality, such as Ethereum, merchants can wait for the block to be finalized.
 
 ### 3. Replay Attack
 
 **Definition**:
-An attacker intercepts a signed transaction valid on one chain and replays it on another, usually a chain created by a hard fork. The transaction then executes on the second chain as well.
+An attacker takes a signed transaction that is valid on one chain and submits it unchanged to another, usually a chain created by a hard fork, so that it executes again.
 
 **Scenario**:
-Replay attacks are common around hard forks. For example, when ETH and ETC split, without replay protection, a transfer on the ETH chain could also have transferred the equivalent assets on the ETC chain.
+Replay attacks are common after hard forks. For example, the hard fork prompted by the 2016 attack on The DAO split Ethereum into ETH and ETC. Transactions had no replay protection at the time, so a transfer on one chain could also move the corresponding assets on the other.
 
 **Prevention**:
-*   **Chain ID**: Include a unique chain identifier in the transaction data covered by the signature, as in EIP-155, so the transaction is valid only on the intended chain.
+*   **Chain ID**: Include a chain identifier in the signed data, as in [EIP-155](https://eips.ethereum.org/EIPS/eip-155), so the transaction is valid only on the intended chain.
 
 ### 4. Eclipse Attack
 
 **Definition**:
-An attacker controls all of a victim node’s connections to peers, isolating it from the rest of the network.
+An attacker controls all of a victim node’s peer connections, isolating it from the rest of the network.
 
 **Consequences**:
-*   The victim sees only a false view of the blockchain that the attacker creates.
-*   The attacker can trick the victim into confirming invalid transactions or double spends.
+*   The victim sees only the transactions and blocks that the attacker lets through.
+*   The attacker can [use this to double-spend](https://eprint.iacr.org/2015/263) or make a victim miner waste computing power on an isolated fork. A full node still validates blocks, so the attacker cannot make it accept transactions that break the protocol rules.
 
 **Prevention**:
-*   Maintain a diverse list of peers on each node.
+*   Choose peers from many network ranges and limit the number of connections from any one range.
 *   Introduce randomness when establishing connections.
 
 ### 5. Sybil Attack
@@ -60,4 +60,4 @@ An attacker controls all of a victim node’s connections to peers, isolating it
 An attacker creates many fake identities (nodes) to gain disproportionate influence over the network or undermine a reputation system.
 
 **Prevention**:
-*   **Consensus mechanisms**: PoW requires computing power, and PoS requires capital. Both substantially increase the cost of creating nodes that can influence consensus.
+*   **Consensus mechanisms**: PoW and PoS allocate the right to produce blocks by computing power or stake, not by the number of nodes. Adding identities alone does not increase influence over consensus.

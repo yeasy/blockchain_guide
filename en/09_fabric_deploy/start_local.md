@@ -1,19 +1,15 @@
 ## Starting a Local Fabric Network
 
-These instructions start each network component manually. For a shorter introduction, complete the [container exercise](start_docker.md) first.
+These instructions, based on Fabric 2.5.17, start each network component manually. For a shorter introduction, complete the [container exercise](start_docker.md) first.
 
-Fabric 2.3 introduced the Channel Participation API for creating application channels. Fabric 3.x removed the system channel. The steps below use the Channel Participation API.
+Fabric 2.3 introduced the Channel Participation API, which creates application channels without a system channel. Fabric 3.x removed the system channel. This section uses the API in the following steps:
 
 * **Plan the network topology**. Identify the consortium members, the orderers in the cluster, and the initial member organizations of each application channel.
-* **Prepare the configuration**. Define the organizations and issue identity certificates. Use Fabric CA or an enterprise PKI in production and `cryptogen` for testing. Prepare each channel’s genesis block and the files needed for later configuration updates.
+* **Prepare the configuration**. Define the organizations, issue identity certificates, generate the application channel’s genesis block, and prepare the files needed for later configuration updates.
 * **Start the orderers**. Start each orderer with `BootstrapMethod: none`. Orderers no longer depend on a system channel genesis block.
 * **Start the peers**. Each organization starts its peers according to their assigned roles.
-* **Create the channel**. Use `configtxgen` to generate the application channel’s genesis block, then use `osnadmin channel join` to join the orderers to the channel.
-* **Join the channel**. Peers use the application channel’s genesis block to join the channel.
-
-<!--
-* **Use chaincode**. Users deploy chaincode to the network through a client. Once the chaincode container starts, users can invoke the chaincode and submit transactions to the channel.
--->
+* **Create the channel**. Use `osnadmin channel join` to submit the application channel’s genesis block and join the orderers to the channel.
+* **Join the channel**. Peers use the same genesis block to join the channel.
 
 The diagram below shows the legacy startup sequence for comparison.
 
@@ -42,9 +38,7 @@ Startup configuration | Used by | Required files | Main purpose
 MSP files `msp/*` | Peers, orderers, clients | crypto-config.yaml | Contain certificates, private signing keys, and other information that identifies an entity
 TLS files `tls/*` | Peers, orderers, clients | crypto-config.yaml | Provide authentication when TLS is enabled
 Application channel genesis block file `businesschannel.genesis.block` | Orderers, peers | configtx.yaml | Used to create the application channel through `osnadmin` and to join peers to the channel
-Channel configuration update envelope | Clients | configtx.yaml, current channel configuration block | Used for subsequent updates to anchor peers, organizations, policies, and other channel settings
-
-This section focuses on generating these files. Later sections explain their functions in detail.
+Channel configuration update envelope | Clients | Current channel configuration block | Used for subsequent updates to anchor peers, organizations, policies, and other channel settings
 
 #### Defining the Organizational Structure and Generating Identity Certificates
 
@@ -101,7 +95,7 @@ $ cryptogen generate \
     --output ./crypto-config
 ```
 
-After editing the configuration, run `extend` to add identities to `crypto-config`.
+After editing the configuration, run `extend` to generate the added identities.
 
 ```bash
 $ cryptogen extend \
@@ -109,7 +103,7 @@ $ cryptogen extend \
     --input ./crypto-config
 ```
 
-The generated `crypto-config` directory mirrors the organization structure.
+The generated directory has the following structure. The contents of org2.example.com match those of org1.example.com and are omitted here.
 
 ```bash
 $ tree -L 4 crypto-config
@@ -117,59 +111,47 @@ crypto-config
 |-- ordererOrganizations
 |   `-- example.com
 |       |-- ca
-|       |   |-- 293def0fc6d07aab625308a3499cd97f8ffccbf9e9769bf4107d6781f5e8072b_sk
-|       |   `-- ca.example.com-cert.pem
+|       |   |-- ca.example.com-cert.pem
+|       |   `-- priv_sk
 |       |-- msp
-|       |   |-- admincerts/
-|       |   |-- cacerts/
-|       |   `-- tlscacerts/
+|       |   |-- admincerts
+|       |   |-- cacerts
+|       |   `-- tlscacerts
 |       |-- orderers
-|       |   `-- orderer0.example.com/
-|       |   `-- orderer1.example.com/
-|       |   `-- orderer2.example.com/
+|       |   |-- orderer0.example.com
+|       |   |-- orderer1.example.com
+|       |   `-- orderer2.example.com
 |       |-- tlsca
-|       |   |-- 2be5353baec06ca695f7c3b04ca0932912601a4411939bfcfd44af18274d5a65_sk
+|       |   |-- priv_sk
 |       |   `-- tlsca.example.com-cert.pem
 |       `-- users
-|           `-- Admin@example.com/
+|           `-- Admin@example.com
 `-- peerOrganizations
     |-- org1.example.com
     |   |-- ca
-    |   |   |-- 501c5f828f58dfa3f7ee844ea4cdd26318256c9b66369727afe8437c08370aee_sk
-    |   |   `-- ca.org1.example.com-cert.pem
+    |   |   |-- ca.org1.example.com-cert.pem
+    |   |   `-- priv_sk
     |   |-- msp
-    |   |   |-- admincerts/
-    |   |   |-- cacerts/
-    |   |   `-- tlscacerts/
+    |   |   |-- admincerts
+    |   |   |-- cacerts
+    |   |   |-- config.yaml
+    |   |   `-- tlscacerts
     |   |-- peers
-    |   |   |-- peer0.org1.example.com/
-    |   |   `-- peer1.org1.example.com/
+    |   |   |-- peer0.org1.example.com
+    |   |   `-- peer1.org1.example.com
     |   |-- tlsca
-    |   |   |-- 592a08f84c99d6f083b3c5b9898b2ca4eb5fbb9d1e255f67df1fa14c123e4368_sk
+    |   |   |-- priv_sk
     |   |   `-- tlsca.org1.example.com-cert.pem
     |   `-- users
-    |       |-- Admin@org1.example.com/
-    |       `-- User1@org1.example.com/
+    |       |-- Admin@org1.example.com
+    |       `-- User1@org1.example.com
     `-- org2.example.com
-        |-- ca
-        |   |-- 86d97f9eb601868611eab5dc7df88b1f6e91e129160651e683162b958a728162_sk
-        |   `-- ca.org2.example.com-cert.pem
-        |-- msp
-        |   |-- admincerts/
-        |   |-- cacerts/
-        |   `-- tlscacerts/
-        |-- peers
-        |   |-- peer0.org2.example.com/
-        |   `-- peer1.org2.example.com/
-        |-- tlsca
-        |   |-- 4b87c416978970948dffadd0639a64a2b03bc89f910cb6d087583f210fb2929d_sk
-        |   `-- tlsca.org2.example.com-cert.pem
-        `-- users
-            |-- Admin@org2.example.com/
-            `-- User1@org2.example.com/
+        `-- ...
 ```
 
 `ordererOrganizations` contains credentials for the ordering organization and its three orderers. `peerOrganizations` contains credentials for both peer organizations and their four peers. Each entity has an `msp` directory for identity credentials and a `tls` directory for TLS certificates and private keys.
+
+Each node and user directory contains an `msp` subdirectory for identity materials and a `tls` subdirectory for TLS certificates and private keys. Organizations with NodeOUs enabled use `config.yaml` to recognize administrators, peers, and clients from the organizational unit in their certificates, so their `admincerts` directories are empty.
 
 For each orderer, copy the contents of `ordererOrganizations/example.com/orderers/ordererX.example.com`, including `msp` and `tls`, to the orderer’s configuration directory (default `/etc/hyperledger/fabric`).
 
@@ -179,11 +161,9 @@ On the client, copy the directory for the intended user identity. For Org1’s a
 
 #### Generating the Application Channel Genesis Block
 
-Without a system channel, each application channel has its own initial configuration block. After startup, each orderer receives this block through `osnadmin channel join` and joins the channel.
+Each application channel has its own genesis block. It contains the channel configuration, including the ordering service, application organizations, policies, and capabilities. The `configtxgen` tool generates the block from `configtx.yaml`.
 
-The genesis block contains the channel configuration, including the ordering service, application organizations, policies, and capabilities. You can generate it with `configtxgen`, which reads the `configtx.yaml` file.
-
-`configtx.yaml` defines the network topology and configuration. Use `sampleconfig/configtx.yaml` as a reference. The example below illustrates the fields discussed later in this chapter.
+The following configuration is based on the official `sampleconfig/configtx.yaml`. Relative paths in `MSPDir` and the certificate fields are resolved from the directory containing `configtx.yaml`, so keep this file in the same directory as `crypto-config`.
 
 ```yaml
 Organizations:
@@ -191,7 +171,7 @@ Organizations:
         Name: OrdererOrg
         SkipAsForeign: false
         ID: OrdererMSP
-        MSPDir: msp
+        MSPDir: crypto-config/ordererOrganizations/example.com/msp
         Policies:
             Readers:
                 Type: Signature
@@ -211,7 +191,7 @@ Organizations:
         Name: Org1MSP
         SkipAsForeign: false
         ID: Org1MSP
-        MSPDir: msp
+        MSPDir: crypto-config/peerOrganizations/org1.example.com/msp
         Policies:
             Readers:
                 Type: Signature
@@ -232,7 +212,7 @@ Organizations:
         Name: Org2MSP
         SkipAsForeign: false
         ID: Org2MSP
-        MSPDir: msp
+        MSPDir: crypto-config/peerOrganizations/org2.example.com/msp
         Policies:
             Readers:
                 Type: Signature
@@ -255,12 +235,13 @@ Capabilities:
     Orderer: &OrdererCapabilities
         V2_0: true
     Application: &ApplicationCapabilities
-        V2_0: true
+        V2_5: true
 Application: &ApplicationDefaults
     ACLs: &ACLsDefault
+        _lifecycle/CheckCommitReadiness: /Channel/Application/Writers
         _lifecycle/CommitChaincodeDefinition: /Channel/Application/Writers
-        _lifecycle/QueryChaincodeDefinition: /Channel/Application/Readers
-        _lifecycle/QueryNamespaceDefinitions: /Channel/Application/Readers
+        _lifecycle/QueryChaincodeDefinition: /Channel/Application/Writers
+        _lifecycle/QueryChaincodeDefinitions: /Channel/Application/Writers
         lscc/ChaincodeExists: /Channel/Application/Readers
         lscc/GetDeploymentSpec: /Channel/Application/Readers
         lscc/GetChaincodeData: /Channel/Application/Readers
@@ -271,8 +252,9 @@ Application: &ApplicationDefaults
         qscc/GetTransactionByID: /Channel/Application/Readers
         qscc/GetBlockByTxID: /Channel/Application/Readers
         cscc/GetConfigBlock: /Channel/Application/Readers
+        cscc/GetChannelConfig: /Channel/Application/Readers
         peer/Propose: /Channel/Application/Writers
-        peer/ChaincodeToChaincode: /Channel/Application/Readers
+        peer/ChaincodeToChaincode: /Channel/Application/Writers
         event/Block: /Channel/Application/Readers
         event/FilteredBlock: /Channel/Application/Readers
     Organizations:
@@ -296,10 +278,6 @@ Application: &ApplicationDefaults
         <<: *ApplicationCapabilities
 Orderer: &OrdererDefaults
     OrdererType: etcdraft
-    Addresses:
-        - orderer0.example.com:7050
-        - orderer1.example.com:7050
-        - orderer2.example.com:7050
     BatchTimeout: 2s
     BatchSize:
         MaxMessageCount: 500
@@ -375,9 +353,9 @@ Profiles:
                 <<: *ApplicationCapabilities
 ```
 
-This configuration file defines the `TwoOrgsApplicationGenesis` profile, which you can use to generate the application channel’s initial configuration block directly. The ordering service uses Raft for consensus.
+The `V2_5` application capability requires every peer on the channel to run Fabric 2.5 or later. Orderer addresses belong in the ordering organization’s `OrdererEndpoints`. The older global `Orderer.Addresses` setting is no longer the preferred method and cannot be used once the `V3_0` channel capability is enabled.
 
-Run the following commands to generate the application channel’s genesis block.
+Use the `TwoOrgsApplicationGenesis` profile to generate the application channel’s genesis block.
 
 ```bash
 $ export APP_CHANNEL=businesschannel
@@ -390,17 +368,13 @@ $ configtxgen \
     -outputBlock ${APP_CHANNEL_GENESIS_BLOCK}
 ```
 
-Distribute the generated genesis block file to the orderer administrators and the administrators of the peers that need to join the channel. Orderers no longer load this file at startup through `ORDERER_GENERAL_BOOTSTRAPFILE`. They join the channel after startup through `osnadmin channel join`.
+Distribute the genesis block to the orderer administrators and the administrators of the peers that need to join the channel. Orderers do not load this file at startup. They join the channel afterward through `osnadmin channel join`.
 
-*Note: If you use CouchDB as the state database, application channel names may contain only lowercase ASCII characters, periods, and hyphens. Names must begin with a letter and be no longer than 249 characters. See FAB-2487 for details.*
+*Note: Channel names may contain only lowercase ASCII letters, digits, periods, and hyphens. Names must begin with a letter and be no longer than 249 characters.*
 
 #### Preparing an Anchor Peer Configuration Update
 
-Anchor peers help peers discover one another across organizations on a channel. You can declare the initial anchor peers directly in `AnchorPeers` in the original `configtx.yaml` file. To change anchor peers later, follow the standard channel configuration update procedure to generate a configuration update envelope, then submit it with `peer channel update`.
-
-Fabric 2.5 deprecated `configtxgen --outputAnchorPeersUpdate`, and Fabric 3.x removed it. New procedures should not depend on it.
-
-Once all configuration files are ready, start the network. Start the orderers first, then the peers.
+Anchor peers help peers discover one another across organizations on a channel. Declare the initial anchor peers under `AnchorPeers` in `configtx.yaml`. To change them later, generate a configuration update envelope and submit it with `peer channel update`, as described at the end of this section. Fabric 3.x removed `configtxgen --outputAnchorPeersUpdate`, so new procedures should not depend on it.
 
 ### Starting the Orderers
 
@@ -415,15 +389,15 @@ You can configure an orderer through a configuration file or environment variabl
 Setting (environment variable example) | Purpose | Notes
 -- | -- | --
 `FABRIC_LOGGING_SPEC=info:orderer.common.blockcutter,orderer.operations=warning:orderer.common.cluster=debug`  | Log level | At least INFO is recommended. Separate module-specific settings with colons
-ORDERER_GENERAL_LISTENADDRESS=0.0.0.0 | Service listen address | Specify a network address when possible
+ORDERER_GENERAL_LISTENADDRESS=0.0.0.0 | Service listen address | Defaults to 127.0.0.1, which accepts only local connections
 ORDERER_GENERAL_LISTENPORT=7050 | Service listen port | Defaults to 7050
-ORDERER_GENERAL_BOOTSTRAPMETHOD=none | How the orderer obtains the genesis block | Must be set to none when operating without a system channel
-ORDERER_CHANNELPARTICIPATION_ENABLED=true | Whether to enable the channel participation API | `osnadmin channel join` requires this API
-ORDERER_ADMIN_LISTENADDRESS=0.0.0.0:7053 | Admin endpoint listen address | `osnadmin` connects to this endpoint. Avoid conflicts with the application port
+ORDERER_GENERAL_BOOTSTRAPMETHOD=none | How the orderer obtains the genesis block | Defaults to file in 2.5, so set it to none explicitly. Defaults to none in 3.x
+ORDERER_CHANNELPARTICIPATION_ENABLED=true | Whether to enable the channel participation API | Disabled by default in 2.5. Enable it before using `osnadmin`. Enabled by default in 3.x
+ORDERER_ADMIN_LISTENADDRESS=0.0.0.0:7053 | Admin endpoint listen address | `osnadmin` connects to this endpoint. Defaults to 127.0.0.1:9443. Avoid conflicts with the application port
 ORDERER_ADMIN_TLS_ENABLED=true | Whether to enable TLS for the admin endpoint | Enabling TLS is recommended
 ORDERER_ADMIN_TLS_PRIVATEKEY=/etc/hyperledger/fabric/admin-tls/server.key | Admin endpoint TLS private key | Use a dedicated certificate for the admin endpoint when possible
 ORDERER_ADMIN_TLS_CERTIFICATE=/etc/hyperledger/fabric/admin-tls/server.crt | Admin endpoint TLS certificate | Must match the chain of trust specified by `--ca-file`
-ORDERER_ADMIN_TLS_CLIENTAUTHREQUIRED=true | Whether to require a client certificate | `osnadmin` typically uses mutual TLS
+ORDERER_ADMIN_TLS_CLIENTAUTHREQUIRED=true | Whether to require a client certificate | Must be true when TLS is enabled for the admin endpoint
 ORDERER_ADMIN_TLS_CLIENTROOTCAS=[/etc/hyperledger/fabric/admin-tls/client-ca.crt] | TLS root certificate for admin clients | Used to verify the `osnadmin` client certificate
 ORDERER_GENERAL_LOCALMSPID=OrdererMSP | MSP ID | Adjust to match your deployment
 ORDERER_GENERAL_LOCALMSPDIR=/etc/hyperledger/fabric/msp | MSP directory path | Must match the path to the files generated by Fabric CA, an enterprise PKI, or cryptogen for testing
@@ -431,22 +405,22 @@ ORDERER_GENERAL_TLS_ENABLED=true | Whether to enable TLS | Enable TLS for better
 ORDERER_GENERAL_TLS_PRIVATEKEY=/etc/hyperledger/fabric/tls/server.key | Path to the private signing key when TLS is enabled | Must match the actual file path
 ORDERER_GENERAL_TLS_CERTIFICATE=/etc/hyperledger/fabric/tls/server.crt| Path to the identity certificate when TLS is enabled | Must match the actual certificate path
 ORDERER_GENERAL_TLS_ROOTCAS=[/etc/hyperledger/fabric/tls/ca.crt] | Path to the trusted root CA certificate when TLS is enabled | Must match the actual certificate path
-ORDERER_GENERAL_CLUSTER_CLIENTPRIVATEKEY=/var/hyperledger/orderer/tls/server.key | Client private key for mutual TLS authentication with other orderers | Used only with Raft
-ORDERER_GENERAL_CLUSTER_CLIENTCERTIFICATE=/var/hyperledger/orderer/tls/server.crt | Client certificate for mutual TLS authentication with other orderers | Used only with Raft
-ORDERER_GENERAL_CLUSTER_ROOTCAS=[/var/hyperledger/orderer/tls/ca.crt] | Trusted server root certificate for mutual TLS authentication with other orderers | Used only with Raft
+ORDERER_GENERAL_CLUSTER_CLIENTPRIVATEKEY=/etc/hyperledger/fabric/tls/server.key | Client private key for mutual TLS authentication with other orderers | Used by cluster consensus such as Raft and BFT
+ORDERER_GENERAL_CLUSTER_CLIENTCERTIFICATE=/etc/hyperledger/fabric/tls/server.crt | Client certificate for mutual TLS authentication with other orderers | Must match `ClientTLSCert` in `configtx.yaml`
+ORDERER_GENERAL_CLUSTER_ROOTCAS=[/etc/hyperledger/fabric/tls/ca.crt] | Trusted server root certificate for mutual TLS authentication with other orderers | Used by cluster consensus such as Raft and BFT
 ORDERER_OPERATIONS_LISTENADDRESS=127.0.0.1:8443 | Listen address for the operations REST service | This setting is suitable for local debugging. For remote monitoring, bind to a restricted internal network address and enable TLS and client certificates for the operations service
 ORDERER_METRICS_PROVIDER=prometheus | Metrics collection mechanism | statsd, prometheus, or disabled
 
-The operations service and metrics use a separate operations endpoint. When TLS is enabled, the logging and metrics APIs require a valid client certificate. In production, use a separate CA to issue certificates for the operations endpoint.
+The operations service listens on a separate port and provides endpoints for log levels, metrics, and health checks. When TLS is enabled, the logging and metrics endpoints require a valid client certificate. In production, use a separate CA to issue these certificates.
 
-Run the following command to start the orderer. Once the orderer starts without a system channel, it waits for an administrator to join it to an application channel through `osnadmin`.
+Run the following command to start the orderer. After startup, it waits for an administrator to join it to an application channel through `osnadmin`.
 
 ```bash
 $ orderer start
 ...
-Registrar initializing without a system channel, number of application channels: 0
-Starting orderer
+... Registrar initializing without a system channel, number of application channels: 0, with 0 consensus.Chain(s) and 0 follower.Chain(s)
 ...
+... Beginning to serve requests
 ```
 
 ### Starting the Peers
@@ -463,13 +437,14 @@ Setting (environment variable example) | Purpose | Notes
 `FABRIC_LOGGING_SPEC=info:msp,gossip=warning:chaincode=debug` | Log level | At least INFO is recommended. Separate module-specific settings with colons
 CORE_PEER_ID=peer0.org1.example.com | Peer ID | Assign each peer a unique ID
 CORE_PEER_LISTENADDRESS=0.0.0.0:7051 | Local service listen address | You can restrict the service to a specific network address
-CORE_PEER_GOSSIP_EXTERNALENDPOINT=peer0.org1.example.com:7051 | Address advertised to peers outside the organization | Set this address separately for each peer. Without it, peers outside the organization cannot connect to this peer
-CORE_PEER_GOSSIP_USELEADERELECTION=true | Whether to elect a leader peer automatically | Automatic election is recommended
-CORE_PEER_GOSSIP_ORGLEADER= false | Whether this peer acts as the organization’s leader and pulls blocks from the ordering service | Leave this disabled to allow automatic election
+CORE_PEER_ADDRESS=peer0.org1.example.com:7051 | Address used by other peers in the organization | Defaults to 0.0.0.0:7051. Change it for each peer
+CORE_PEER_GOSSIP_EXTERNALENDPOINT=peer0.org1.example.com:7051 | Address advertised to peers outside the organization | Set this address separately for each peer. Without it, peers outside the organization cannot discover this peer
+CORE_PEER_GOSSIP_USELEADERELECTION=false | Whether to elect a leader peer automatically | Disabled by default. If this and `ORGLEADER` are both true, the peer exits
+CORE_PEER_GOSSIP_ORGLEADER=true | Whether this peer acts as the organization’s leader and pulls blocks from the ordering service | Enabled by default. Have each peer receive blocks directly from the ordering service
 CORE_PEER_LOCALMSPID=Org1MSP | MSP ID of the peer’s organization | Set this for each peer to match your deployment
 CORE_PEER_MSPCONFIGPATH=msp | Relative path to the msp directory | Must match the path to the files generated by Fabric CA, an enterprise PKI, or cryptogen for testing
 CORE_VM_ENDPOINT=unix:///var/run/docker.sock | Docker service address | Set this to match your deployment
-CORE_VM_DOCKER_HOSTCONFIG_NETWORKMODE=host | Network mode for chaincode containers | If set, place the containers on the same network as the peer so they can communicate
+CORE_VM_DOCKER_HOSTCONFIG_NETWORKMODE=host | Network mode for chaincode containers | Chaincode containers must be able to reach the peer
 CORE_PEER_TLS_ENABLED=true | Whether to enable server-side TLS | Enable TLS for better security
 CORE_PEER_TLS_CERT_FILE=/etc/hyperledger/fabric/tls/server.crt | Path to the server identity certificate when TLS is enabled | Must match the actual certificate path
 CORE_PEER_TLS_KEY_FILE=/etc/hyperledger/fabric/tls/server.key | Path to the server’s private signing key when TLS is enabled | Must match the actual file path
@@ -477,33 +452,29 @@ CORE_PEER_TLS_ROOTCERT_FILE=/etc/hyperledger/fabric/tls/ca.crt | Path to the tru
 CORE_OPERATIONS_LISTENADDRESS=127.0.0.1:9443 | Listen address for the operations REST service | This setting is suitable for local debugging. For remote monitoring, bind to a restricted internal network address and enable TLS and client certificates for the operations service
 CORE_METRICS_PROVIDER=prometheus | Metrics collection mechanism | statsd, prometheus, or disabled
 
-The peer’s operations endpoint also uses a separate port from the application service. It does not use the channel MSP for access control. When Prometheus is enabled, the operations service exposes metrics at `/metrics`. If TLS is enabled for the operations service, accessing metrics requires a valid client certificate.
+The peer’s operations service also uses a separate port and does not use the channel MSP for access control. When Prometheus is enabled, the service exposes metrics at `/metrics`.
 
-Once configuration is complete, run the following command on each server to start its peer service. After a successful startup, the local logs show messages like these.
+Once configuration is complete, run the following command on each server to start its peer. After a successful startup, the logs contain messages like these.
 
 ```bash
 $ peer node start
-UTC [ledgermgmt] initialize -> INFO 002 Starting peer:
- Version: 2.5.16
- Commit SHA: 83c7930
- Go version: go1.26.4
+... Starting peer:
+ Version: v2.5.17
+ Commit SHA: 432ca1e
+ Go version: go1.27.5
  OS/Arch: linux/amd64
  Chaincode:
-  Base Docker Namespace: hyperledger
   Base Docker Label: org.hyperledger.fabric
-  Docker Namespace: hyperledger"
+  Docker Namespace: hyperledger
 ...
-UTC [nodeCmd] serve -> INFO 01e Started peer with ID=[name:"peer0.org1.example.com" ], network ID=[dev], address=[peer0.org1.example.com:7051]
-...
+... Started peer with ID=[peer0.org1.example.com], network ID=[dev], address=[peer0.org1.example.com:7051]
 ```
 
-The peer is now running and attempts to discover neighboring peers through gossip.
+The peer now attempts to discover neighboring peers through gossip, but it has yet to join the application channel.
 
 ### Creating a Channel
 
-The peers are running but have yet to join the application channel.
-
-Without a system channel, the key step in creating a channel is to join the orderers to the application channel through their admin endpoints. Clients no longer use `peer channel create` to submit a channel creation transaction to the system channel. Recent versions of the command reference mark `peer channel create` as deprecated. It applies only to older Fabric 2.x networks that still use a system channel.
+To create a channel, join the orderers to it through their admin endpoints. The older `peer channel create` command submits a creation transaction to the system channel. It works only on Fabric 2.x networks that still use a system channel and is deprecated in 3.x.
 
 Each orderer administrator uses `osnadmin channel join` to join the orderer to the channel. The following example joins `orderer0` first. Repeat the procedure for the other orderers.
 
@@ -536,29 +507,40 @@ $ osnadmin channel list \
 
 ### Joining a Channel
 
-Any peer belonging to a member organization of the application channel can join the channel.
-
-On the client, use the appropriate administrator identity to join all peers in Org1 and Org2 to the new application channel, one at a time. For each operation, specify the target peer’s address and the application channel’s genesis block.
-
-For example, run the following command for peer0 in Org1.
+On the client, use the Org1 and Org2 administrator identities to join each organization’s peers to the channel, one at a time. For each operation, specify the target peer’s address and the application channel’s genesis block. For example, run the following command for peer0 in Org1.
 
 ```bash
 $ CORE_PEER_LOCALMSPID="Org1MSP" \
     CORE_PEER_MSPCONFIGPATH=/etc/hyperledger/fabric/crypto-config/peerOrganizations/org1.example.com/users/Admin@org1.example.com/msp \
     CORE_PEER_ADDRESS=peer0.org1.example.com:7051 \
+    CORE_PEER_TLS_ENABLED=true \
+    CORE_PEER_TLS_ROOTCERT_FILE=/etc/hyperledger/fabric/crypto-config/peerOrganizations/org1.example.com/peers/peer0.org1.example.com/tls/ca.crt \
     peer channel join \
     -b ${APP_CHANNEL_GENESIS_BLOCK}
-
-Peer joined the channel!
+...
+... Successfully submitted proposal to join channel
 ```
 
-The peer now connects to the ordering service specified in the application channel configuration and starts receiving blocks. Since version 2.5, Fabric has warned that support for block dissemination through gossip may be removed in a future release. In production, configure peers to receive blocks directly from the ordering service.
+The peer now connects to the ordering service specified in the channel configuration and starts receiving blocks. Block dissemination through gossip is deprecated and may be removed in a future release. In production, configure each peer to receive blocks directly from the ordering service with these settings in `core.yaml`:
+
+```yaml
+peer:
+  gossip:
+    useLeaderElection: false
+    orgLeader: true
+    state:
+      enabled: false
+  deliveryclient:
+    blockGossipEnabled: false
+```
+
+`blockGossipEnabled` defaults to true in 2.5, so disable it explicitly.
 
 ### Updating the Anchor Peer Configuration
 
-Anchor peers represent their organizations and exchange information with peers in other organizations. The channel configuration lists each organization’s anchor peers. Peers contact other organizations’ anchor peers to discover peers in those organizations.
+The channel configuration lists each organization’s anchor peers. Peers contact other organizations’ anchor peers to discover peers in those organizations.
 
-Organization administrators can change anchor peers through a channel configuration update. The usual procedure is to retrieve the latest configuration block, decode it to JSON, modify `AnchorPeers` for the relevant organization in the `Application` group, compute the configuration update, wrap it in an envelope, and submit it with `peer channel update`. For example, after generating `${UPDATE_ANCHOR_ORG1_TX}`, submit it with the following command.
+To change its anchor peers, an organization’s administrator retrieves the latest configuration block, decodes it to JSON, and modifies the organization’s `AnchorPeers` in the `Application` group. The administrator then computes the configuration update, wraps it in an envelope, and submits it. For example, after generating `${UPDATE_ANCHOR_ORG1_TX}`, run the following command.
 
 ```bash
 $ CORE_PEER_LOCALMSPID="Org1MSP" \
@@ -571,4 +553,4 @@ $ CORE_PEER_LOCALMSPID="Org1MSP" \
     --cafile /etc/hyperledger/fabric/crypto-config/ordererOrganizations/example.com/orderers/orderer0.example.com/msp/tlscacerts/tlsca.example.com-cert.pem
 ```
 
-Once the anchor peer configuration is updated, peers from different organizations on the same channel can communicate through gossip and jointly maintain the channel ledger. Users can then update ledger records through smart contracts on the channel.
+Once the update takes effect, peers from different organizations on the same channel can discover and communicate with one another through gossip.

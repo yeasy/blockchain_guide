@@ -4,34 +4,38 @@
 
 When users broadcast transactions, who decides which ones to include in the next block? In Bitcoin, miners compete to propose a block, and full nodes independently check that it follows the rules.
 
-Bitcoin targets an average interval of ten minutes between blocks. Since SegWit, a block can contain up to 4,000,000 weight units of data. Nodes follow the valid chain with the most cumulative work.
+Bitcoin targets an average interval of ten minutes between blocks. The coinbase transaction in each block pays the miner the block subsidy plus the included transaction fees. The miner cannot spend those outputs until another 100 blocks have been added. A block with no other transactions can still earn the subsidy.
 
-The first transaction in each block, the coinbase transaction, lets the miner claim the block subsidy plus the included transaction fees. The miner must wait for those outputs to mature before spending them. A block with no other transactions can still earn the subsidy.
+The subsidy started at 50 BTC and halves every 210,000 blocks, or roughly every four years. It fell to 25 BTC in 2012, 12.5 in 2016, 6.25 in 2020, and 3.125 in April 2024. The subsidy is rounded down to a whole number of satoshis and reaches zero at the 33rd halving, at block 6,930,000 (around 2140). Under these rules, issuance can total at most 20,999,999.9769 BTC, commonly described as the 21 million cap. After that, transaction fees will be miners' only revenue.
 
-*The subsidy halves every 210,000 blocks, or roughly every four years. It fell from 50 BTC in 2009 to 25 in 2012, 12.5 in 2016, 6.25 in 2020, and 3.125 in April 2024.*
+The schedule determines how quickly the supply grows. Changes in purchasing power also depend on demand, so the schedule alone does not make bitcoin deflationary.
 
-New issuance eventually stops as the supply approaches 21 million bitcoins. The schedule determines how quickly the supply grows. Changes in purchasing power also depend on demand.
-
-### The Mining Process
+### Hashing and Difficulty Adjustment
 
 A miner selects transactions and builds a candidate block that references the previous block’s hash. The miner varies the nonce and other inputs until the header hash falls at or below the network target. The lower the target, the harder the puzzle.
 
-Every 2,016 blocks, or roughly two weeks, the network adjusts the target based on how long the preceding period took. Each adjustment is limited to a factor of four in either direction. Individual block intervals vary widely, from less than ten seconds to more than an hour.
+Every 2,016 blocks, or roughly two weeks, the network adjusts the target based on how long the preceding period took:
 
-Mining a block often requires a considerable investment of time and computing power. Hash rate measures computing power in hashes per second, written as h/s. As of September 2026, the Bitcoin network's peak hash rate over the preceding year exceeded 1,300 EH/s, or about 1.3×10^21 hashes per second, in October 2025. Typical daily rates were on the order of 900–1,000 EH/s.
+```text
+new target = old target × actual time for the preceding period ÷ two weeks
+```
 
-In a 2016 client report, HSBC analysts Anton Tonev and Davy Jose described the Bitcoin blockchain, through mining, as offering a locally optimal solution, the best to date, to the problem of verifying trust in a decentralized system. In their view, blockchain fundamentally addressed a problem that had traditionally required a third party. The protocol met centralized institutions' need to track transactions while also enabling strangers to trust one another. Blockchain technology and its security procedures made that trust possible without a trusted third party.
+An actual time below 3.5 days counts as 3.5 days, and one above 8 weeks counts as 8 weeks. Each adjustment is therefore limited to a factor of four in either direction. Individual block intervals vary widely, from less than ten seconds to more than an hour.
+
+Difficulty is the ratio of the maximum target to the current target. The network's total hash rate cannot be measured directly. It is estimated from the difficulty and the rate at which blocks arrive:
+
+```text
+network hash rate ≈ difficulty × 2^32 ÷ 600 seconds
+```
+
+For example, the difficulty set on December 12, 2026, was about 1.347×10^14, which corresponds to about 964 EH/s. One EH/s is 10^18 hashes per second. Daily estimates exceeded 1,300 EH/s in October 2025 and mostly ranged from 850 to 1,100 EH/s in 2026.
 
 ### Assessing Mining
 
 In Bitcoin’s early years, individuals could mine with ordinary computers. As specialized mining hardware spread, the chances of finding a block with a personal computer or virtual machine became negligible.
 
-Mining hardware evolved from ordinary CPUs (2009) to GPUs (2010), FPGAs (late 2011), and ASIC miners (early 2013). A single ASIC miner can now perform hundreds of trillions of hashes per second, or hundreds of TH/s. Today, large numbers of miners combine their resources in mining pools. Well-known pools include Foundry USA, AntPool, and F2Pool. In just a few years, Bitcoin mining hardware went through an evolution that had taken the integrated circuit industry decades, introducing several innovations along the way. High returns spurred rapid technological advances. A few mining pools coordinate much of the network’s computing power, and the network's total hash rate exceeds 9×10^20 hashes per second (900+ EH/s as of September 2026). A direct comparison with supercomputers can be misleading because the SHA-256 operations ASIC miners perform are not equivalent to the general-purpose floating-point operations supercomputers perform.
+Mining hardware moved from CPUs (2009) to GPUs (2010), FPGAs (2011), and application-specific integrated circuits (ASICs, 2013). A single ASIC miner can now perform hundreds of trillions of hashes per second, or hundreds of TH/s. Many miners combine their machines in mining pools such as Foundry USA, AntPool, and F2Pool. Over one month ending in December 2026, these three pools produced about 60% of all blocks. ASIC miners perform only SHA-256 operations, so their hash rate should not be compared directly with the general-purpose floating-point performance of supercomputers.
 
-Can a large miner dictate which transactions the network accepts? A miner with a substantial share of the hash rate can disrupt block production. With a sustained majority, it can generally outpace other miners and influence which valid transactions enter the chain. It still cannot force full nodes to accept invalid blocks.
+Can a large miner control the network? Research shows that a pool with more than one-third of the total hash rate can always earn more than its fair share through [selfish mining](https://arxiv.org/abs/1311.0243). A smaller pool may also succeed if it is well connected. A miner with a sustained majority can generally outpace all other miners, influence which valid transactions enter the chain, and even reverse confirmed transactions. It still cannot force full nodes to accept invalid blocks. Beyond keeping computing power from becoming concentrated in a single organization, PoW itself offers few effective defenses.
 
-Can the network defend against this? Beyond keeping computing power from becoming concentrated in a single organization, few effective options exist. This limitation is inherent in the current PoW mechanism.
-
-Some argue that most of the computing power used to reach consensus on new blocks goes to waste, particularly the work that fails to produce a block. Proposed alternatives include proof of stake (PoS) and DPoS, which use measures of stake, such as the age of coins held, to determine voting power. These protocols can save substantial amounts of energy compared with PoW. PoS may encourage currency hoarding. Other mechanisms use different metrics, including proof of activity (PoA), proof of burn (PoB), proof of capacity (PoC), proof of elapsed time, and proof of stake velocity (PoSV).
-
-No single mechanism can solve every problem. One possible improvement is to introduce randomly selected delegates. An algorithm would ensure that only a subset of nodes could submit consensus proposals during a given period, while all online nodes that contribute to the network would receive a share of the rewards.
+Mining is also criticized for its energy use, since most of the computation never produces a block. PoS, DPoS, and similar mechanisms replace computing power with stake and use far less energy. The section on consensus mechanisms discusses them. Other proposals include proof of activity, proof of burn, proof of capacity, proof of elapsed time, and proof of stake velocity.

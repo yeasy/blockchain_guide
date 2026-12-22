@@ -1,97 +1,79 @@
-## Other Technologies
+## Other Techniques
 
-Cryptography encompasses many other technologies. This section surveys several topics still under development and discussion.
-
-### Zero-Knowledge Proofs
-
-A zero-knowledge proof is a process in which a prover convinces a verifier that a statement is true without revealing any additional information.
-
-Proofs can be interactive or noninteractive.
-
-Research on zero-knowledge proofs began with the seminal paper “The Knowledge Complexity of Interactive Proof-Systems,” submitted by Shafi Goldwasser, Silvio Micali, and Charles Rackoff in 1985. The three authors received the inaugural Gödel Prize in 1993 for this work.
-
-The paper identified three requirements for a zero-knowledge proof:
-
-* Completeness: A valid proof allows the verifier to verify the statement successfully.
-* Soundness: A false proof cannot reliably pass verification, although in theory it may do so with a small probability.
-* Zero knowledge: If the proof succeeds, learning anything from the process beyond the statement proved is impossible or very difficult. The two forms are perfect zero knowledge and statistical zero knowledge.
-
-Interactive zero-knowledge proofs are relatively easy to construct. They require a series of exchanges between the prover and the verifier. Typically, the verifier asks a series of questions. If the prover answers all of them correctly, the verifier can be reasonably confident that the prover knows the statement to be true.
-
-For example, Alice, the prover, wants to prove to Bob, the verifier, that two seemingly identical images differ and that she can tell them apart. While Alice cannot see the images, Bob either swaps them or leaves them in place. He then asks Alice whether the order has changed. If Alice answers correctly every time, Bob can accept her proof with a high degree of confidence. All Bob learns is that Alice can tell the images apart. He cannot learn or infer anything else, including what the difference is. Nor can he use Alice’s proof, such as a video of the process, to convince anyone else. Note that Alice could cheat if she could predict when Bob would swap the images.
-
-Noninteractive zero-knowledge proofs (NIZKs) are much more complex. In fact, no general-purpose noninteractive proof system offers perfect or statistical zero knowledge. It is possible, however, to design computationally secure noninteractive zero-knowledge argument systems, which have a wide range of practical applications.
-
-In their 1991 paper “Noninteractive Zero-Knowledge,” Manuel Blum, Alfredo De Santis, Silvio Micali, and Giuseppe Persiano proposed the first noninteractive perfect zero-knowledge (NIPZK) proof system for the quadratic nonresiduosity problem.
-
-In 2012, Nir Bitansky, Ran Canetti, and colleagues proposed a practical noninteractive zero-knowledge argument scheme called zk-SNARKs in their paper “From extractable collision resistance to succinct non-interactive arguments of knowledge, and back again.” Projects such as Zcash later adopted zk-SNARKs widely. The main approach to noninteractive zero-knowledge arguments today is to construct a hard problem from the statement to be proved. This is typically an NP-complete problem such as SAT. Some cases require random numbers generated in advance or supplied by a third party as parameters. A prover who knows why the statement holds can solve the problem within a given time. Otherwise, the problem is difficult to solve. The verifier checks the solution to determine whether the prover has the requisite knowledge.
-
-Widespread adoption of zero-knowledge proofs will require further testing in practice. Other challenges include reducing or eliminating setup computations, improving scalability, and resisting attacks by quantum computers.
+Several cryptographic techniques beyond those covered so far are common in blockchain and privacy work. Security does not depend on technology alone, so this section ends with social engineering, which targets people.
 
 ### Cryptographic Commitment Schemes
 
-The committer (sender) commits to a value and sends the commitment in encrypted form to the recipient (verifier). Later, the committer reveals the value so the recipient can verify it. Cryptographic commitment schemes have two key properties. **Hiding** means that during the commitment phase, the recipient learns nothing about the actual value from the commitment. The value remains hidden until the committer reveals it. **Binding** means that once the committer makes a commitment, its contents cannot change. The original commitment prevents the committer from revealing a different value in the opening phase. Common cryptographic commitment schemes include hash-based commitments and Pedersen commitments.
+A commitment scheme has two phases. The committer first commits to a value and sends the commitment to the recipient. Later, the committer reveals the value so the recipient can verify it. The scheme has two key properties:
 
-Pedersen commitments rely on the discrete logarithm problem. Choose two public generators $G$ and $H$ in a cyclic group of large prime order, such as an elliptic curve group. Ensure that no one knows the discrete logarithm of $H$ with respect to $G$. In other words, no one knows a scalar $h$ such that $H = hG$. Given the actual value $v$ to commit to, such as a transaction amount, and a random **blinding factor** $r$, the Pedersen commitment is $C=r⋅G+v⋅H$. **Commitment phase**: The sender chooses $r$ at random, computes $C$, and sends it to the recipient. **Verification phase**: The sender reveals $v$ and $r$, and the recipient checks whether $C$ equals $r⋅G+v⋅H$. If the check succeeds, the commitment is valid.
+* **Hiding**: Before the value is revealed, the recipient cannot learn it from the commitment.
+* **Binding**: Once the commitment is made, the committer cannot reveal a different value.
 
-In addition to hiding and binding, Pedersen commitments are additively homomorphic. Blockchains such as Monero, Zcash, and Grin use this property to check and audit whether transaction inputs and outputs balance. A Pedersen commitment alone cannot constrain the range of the plaintext value, for example, to rule out negative numbers. Other techniques, such as Bulletproofs, are needed to prove that transaction amounts fall within a reasonable range.
+The simplest scheme hashes the value concatenated with a random string. The random string is essential. Without it, a recipient could find a value drawn from a small range by trying every possibility.
+
+Pedersen commitments rely on the discrete logarithm problem. Choose two public generators $$G$$ and $$H$$ in a cyclic group of large prime order, such as an elliptic curve group, and ensure that no one knows the discrete logarithm between them. To commit to a value $$v$$, such as a transaction amount, the committer picks a random **blinding factor** $$r$$ and computes the following:
+
+$$C = r \cdot G + v \cdot H$$
+
+In the reveal phase, the committer discloses $$v$$ and $$r$$, and the recipient checks that the equation holds.
+
+Pedersen commitments are also additively homomorphic. Blockchains such as Monero, Zcash, and Grin use this property to check that transaction inputs and outputs balance without revealing the amounts. A Pedersen commitment alone cannot constrain the range of the value, for example, to rule out negative numbers. It must be combined with a range proof such as Bulletproofs.
 
 ### Verifiable Random Functions
 
-Silvio Micali (MIT), Michael Rabin (Harvard University), and Salil Vadhan (MIT) first proposed verifiable random functions (VRFs) in their 1999 paper “Verifiable Random Functions.”
+Silvio Micali, Michael Rabin, and Salil Vadhan proposed verifiable random functions (VRFs) in their 1999 paper “Verifiable Random Functions.” The current standard is [RFC 9381](https://www.rfc-editor.org/info/rfc9381/).
 
-A VRF is a special kind of pseudorandom function whose output can be verified under certain conditions. VRFs can generally be constructed using digital signatures and hashing.
+A VRF is a special kind of pseudorandom function. Only the holder of the private key can compute the output, but anyone can verify it.
 
-For example, Alice has a public key Pk and a corresponding private key Sk. She announces a verifiable random function F and an input x, then computes y = F(Sk, x). Bob can use Alice’s public key Pk with the same x and F to verify that the output is indeed y. Because F is pseudorandom, no one can predict the value of y in advance.
+For example, Alice has a public key Pk and a private key Sk. For an input x, she computes an output y and a proof π and publishes both. Using Pk, x, and π, Bob can confirm that y is the only correct output for x. Until Alice publishes y, no one without Sk can predict it, and Alice cannot pick an output that favors her.
 
-A VRF thus provides a random sequence that everyone can agree on and verify. One application is voting in distributed systems.
+VRFs are well suited to randomly selecting block proposers or committees in a distributed system. Algorand nodes, for example, use a VRF to draw lots locally and in secret, and publish the proof only if they are selected.
 
 ### Secure Multiparty Computation
 
-Andrew Chi-Chih Yao introduced secure multiparty computation (SMPC or SMC) in his 1986 paper “How to generate and exchange secrets.” In this setting, each party holds part of the data. The parties jointly perform a computation on their combined data without revealing their own inputs. This is particularly useful when parties that do not trust one another need to cooperate, for example, to analyze data jointly while protecting privacy. It is sometimes called privacy-preserving computation.
+Secure multiparty computation (MPC) began with the Millionaires' Problem, which Andrew Chi-Chih Yao posed in 1982. How can two people find out who is richer without disclosing their wealth? In his 1986 paper “How to generate and exchange secrets,” Yao gave a method that works for any two-party computation.
 
-By number of participants, protocols fall into two categories, two-party and multiparty computation. By implementation, they fall into four categories, based on noise (such as differential privacy), secret sharing, garbled circuits, or homomorphic encryption.
+More generally, several parties each hold part of the data and want to compute something together. Beyond the result itself, no party reveals its input to the others. MPC suits data collaboration among parties that do not trust one another. In blockchains, a common application is threshold signing, in which several parties hold shares of a private key and sign without ever reconstructing the full key.
 
-Noise-based schemes are generally easy to implement but have limited applications. Cryptographic schemes are more versatile but often computationally expensive.
+The main techniques include secret sharing, garbled circuits, and homomorphic encryption. They are versatile but costly in computation or communication. The result itself may still leak information about the parties' inputs. Where this matters, MPC can be combined with differential privacy, described below.
 
 ### Oblivious Transfer
 
-M. O. Rabin introduced the concept of oblivious transfer (OT) in 1981. S. Even, O. Goldreich, and A. Lempel described the more widely applicable 1-out-of-2 oblivious transfer in “A Randomized Protocol for Signing Contracts” (CRYPTO'82, published in 1983). Oblivious transfer later found applications in secure multiparty computation and other areas.
+M. O. Rabin introduced the concept of oblivious transfer (OT) in 1981. S. Even, O. Goldreich, and A. Lempel described the more widely applicable 1-out-of-2 oblivious transfer in “A Randomized Protocol for Signing Contracts” (CRYPTO'82, published in 1983). OT is an important building block for secure multiparty computation.
 
-The protocol lets a sender transmit information to a recipient while protecting both parties’ privacy. The sender cannot learn which information the recipient ultimately receives. The recipient learns only the information requested.
+The protocol protects the privacy of both parties. The sender cannot learn which items the recipient chose, and the recipient learns nothing beyond those items.
 
-For example, a bank asks a credit bureau for a customer’s credit history to decide whether to approve a loan. To protect the customer’s privacy, the bank does not want the credit bureau to know that the customer applied for a loan at that bank. The credit bureau, in turn, does not want the bank to obtain other customers’ credit records.
+For example, a bank asks a credit bureau for a customer's credit history to decide whether to approve a loan. The bank does not want the bureau to know which customer applied, and the bureau does not want the bank to obtain other customers' records.
 
-In one simple implementation, the sender sends N public keys to the recipient. The recipient randomly selects one public key, uses it to encrypt a symmetric key, and returns the result to the sender. The sender decrypts the result with each of the N private keys. One result is the symmetric key, and the other N-1 results are random strings. The sender cannot tell them apart. The sender uses each of the N decryption results to encrypt one message, for a total of N messages, and sends them back to the recipient. The recipient can decrypt only 1 message. If the parties agree in advance on N pairs of random strings to blind the results, the recipient can also choose to receive a specific message.
+Assuming that both parties follow the protocol, a simple implementation works as follows:
 
-In another simple implementation, the recipient supplies N random strings as public keys and proves knowledge of the private keys corresponding to only K of those strings. The sender uses the random strings to encrypt N messages and sends them to the recipient. The recipient can decrypt only K of the messages.
+1. The sender generates N key pairs and sends the N public keys to the recipient.
+2. To obtain message i, the recipient encrypts a random symmetric key with public key i and returns the result.
+3. The sender decrypts the result with each of the N private keys, obtaining the real symmetric key and N-1 random strings. The sender cannot tell which is which.
+4. The sender uses the N results in order to encrypt the N messages and sends them to the recipient, who can decrypt only message i.
 
 ### Differential Privacy
 
-Differential privacy is a relatively practical mechanism for protecting privacy.
+Cynthia Dwork, Frank McSherry, Kobbi Nissim, and Adam Smith introduced differential privacy in their 2006 paper “Calibrating Noise to Sensitivity in Private Data Analysis.” It protects individuals' privacy when statistical results are published.
 
-The original research question was how to share a dataset while protecting the privacy of the individuals it represents. Cynthia Dwork, Frank McSherry, Kobbi Nissim, and Adam Smith introduced differential privacy in their 2006 paper “Calibrating Noise to Sensitivity in Private Data Analysis.” Its potential applications in privacy protection have made it an active area of research in recent years.
+The main idea is to add calibrated random noise to query results so that the probability distribution of the output is almost the same whether or not any one person's record is in the dataset. The results then reveal little about that person, while the overall statistics remain useful.
 
-The main idea is to add carefully calibrated noise to a dataset so that computations on the modified data yield much the same statistics while preventing anyone from tracing an individual record back to the original personal information. For example, removing any one record from the dataset would leave the query results unaffected.
-
-The main practical approaches today include adding Laplace noise for numerical data and exponential noise for nonnumerical data.
+Common methods include the Laplace mechanism, for numerical results, and the exponential mechanism, for nonnumerical results chosen from a set of candidates. More noise gives stronger privacy but less accurate results. Leakage also accumulates over repeated queries, so a total privacy budget is needed.
 
 ### Quantum Cryptography
 
-As research on quantum computing and quantum communication advances, quantum cryptography has attracted increasing attention. It is expected to have a substantial impact on existing cryptographic security mechanisms.
+Quantum technology affects cryptography in two ways. Quantum computing threatens existing algorithms, while quantum communication offers a new way to distribute keys.
 
-Physicist Richard Feynman first proposed the concept of quantum computing in 1981. The basic principle is that quantum bits, or qubits, can exist in a coherent superposition of multiple states. In theory, a small number of qubits can represent and process large amounts of information simultaneously, greatly accelerating computation. Quantum computing has already shown the potential to outperform classical computing in certain fields. For example, Shor’s quantum algorithm, proposed in 1994, can theoretically factor large integers much faster than classical algorithms. In March 2016, researchers used a scalable implementation of Shor’s algorithm to factor 15 into primes for the first time.
+Quantum computing exploits the superposition and interference of qubits to solve certain problems far faster than classical computing. Shor's algorithm, proposed in 1994, efficiently solves integer factorization and discrete logarithms, which threatens asymmetric algorithms such as RSA and ECC. Existing devices fall far short of the scale required, but resource estimates keep falling. [A March 2026 study](https://arxiv.org/abs/2603.28846) estimates that breaking a 256-bit elliptic curve would take fewer than 1,200 logical qubits. On superconducting hardware, that corresponds to fewer than half a million physical qubits and a running time of minutes. Symmetric encryption and hash algorithms are less affected. For countermeasures, see post-quantum cryptography in [Encryption and Decryption Algorithms](algorithm.md).
 
-This means that widely used asymmetric cryptographic algorithms could eventually become easy to break. Examples include RSA, which relies on the difficulty of factoring large integers, and ECC, which relies on the elliptic curve discrete logarithm problem. Quantum computing will not, however, bring down modern cryptography. For one thing, quantum devices are still far from practical, general-purpose computers, giving cryptographers time to explore more secure algorithms. For another, no quantum algorithm is yet known to break many security mechanisms, including hash-based digital signatures, lattice-based cryptography, code-based cryptography, random number generation, and key derivation.
+Quantum key distribution (QKD) lets two parties establish a shared key. An unknown quantum state cannot be copied, and eavesdropping necessarily disturbs it, so the parties can detect an eavesdropper and discard the key. The BB84 protocol, proposed in 1984, uses single-photon polarization states and two conjugate bases, while the E91 protocol, proposed in 1991, uses quantum entanglement. The resulting key can be used with a one-time pad, which Shannon proved to be unconditionally secure, provided that the key is truly random, as long as the plaintext, and used only once.
 
-Quantum communication can provide a mechanism for secure key agreement and may make unconditionally secure one-time pads practical. Quantum key distribution derives its security from fundamental properties of quantum states. An unknown quantum state cannot be copied. Eavesdropping on a channel necessarily disturbs the quantum state, allowing the communicating parties to detect the interference and discard the information transmitted during that exchange. This property is particularly useful for distributing large quantities of key material. For example, the BB84 protocol, proposed in 1984, uses single-photon polarization states and two conjugate bases for preparation and measurement. It does not rely on quantum entanglement. By combining a quantum channel with a public channel, BB84 enables secure key distribution. Other schemes, such as the E91 protocol proposed in 1991, rely on quantum entanglement. Quantum communication cannot, however, prevent protocol-level attacks. In a classic man-in-the-middle attack, for example, an attacker can send different quantum pairs to the two parties and eavesdrop without detection. Quantum channels are also highly susceptible to interference and require tightly controlled transmission conditions.
-
-*Note: The one-time pad, first proposed by Shannon, is a theoretically unconditionally secure form of symmetric encryption. The key is truly random, is used only once, and has the same length as the plaintext. Encryption applies a bitwise exclusive OR (XOR) to the key and the plaintext.*
+QKD does not establish who the other party is. It still needs an authenticated classical channel, without which it cannot resist man-in-the-middle attacks. It also depends on specialized equipment, and interference in the quantum channel limits distance and operating conditions.
 
 ### Social Engineering
 
-Cryptography and security have long been major concerns in both academia and industry, and the technologies continue to evolve and improve. Yet **even if a technology is theoretically perfect, no system is perfect**. Countless breaches of seemingly well-designed systems have had little to do with deep design flaws. The cause often seems obvious in hindsight.
+**Even if a technology is theoretically perfect, no system is perfect**. Many seemingly well-designed systems have been breached because of human carelessness and not technical flaws.
 
-For example, a system administrator sticks a login password on the front of a computer. A finance employee discloses a user’s sensitive personal information over the phone. An employee casually runs an attachment from an unknown email sender. Strangers enter an office under the pretext of making a sales call or conducting a survey and steal information.
+For example, a system administrator sticks a login password on the front of a computer. A finance employee discloses a user's sensitive personal information over the phone. An employee casually runs an attachment from an unknown email sender. Strangers enter an office under the pretext of making a sales call or conducting a survey and steal information.
 
-Early in his career, the well-known hacker and security consultant Kevin David Mitnick used social engineering to gain access to the systems of several companies and telecommunications carriers. The widely repeated claim that he broke into the North American Aerospace Defense Command at age 15 originated in media reports. Mitnick repeatedly denied it, and no firsthand evidence supports it. In his book *The Art of Deception*, he documented numerous cases in which people used social engineering to obtain sensitive security information with little effort.
+Early in his career, the well-known hacker and security consultant Kevin David Mitnick used social engineering to gain access to the systems of several companies and telecommunications carriers. In his book *The Art of Deception*, he documented numerous cases in which people used social engineering to obtain sensitive information with little effort. In the blockchain world, stealing seed phrases and tricking users into signing malicious approvals are attacks of the same kind.

@@ -1,6 +1,6 @@
 ## 容器方式启动 Fabric 网络
 
-跟着本节启动一个 Fabric 3.1.4 Raft 实验网络，把三个排序节点和两个组织的四个 Peer 加入 `businesschannel`。然后在[链码生命周期](../10_fabric_op/chaincode_v2.md)中部署 `exp02`，观察两个组织查询到相同的账本余额。
+本节启动一个 Fabric 3.1.4 Raft 实验网络，将 3 个排序节点和两个组织的 4 个 Peer 加入 `businesschannel`。随后可在[链码生命周期](../10_fabric_op/chaincode_v2.md)中部署 `exp02`，并验证两个组织查询到相同的账本余额。
 
 ### 准备实验环境
 
@@ -79,4 +79,4 @@ docker network rm "$NETWORK"
 ### 选做实验
 
 - 这个 Raft 实验直接使用预生成的身份。要观察 Fabric CA 的 HTTPS 服务，可查看[同一示例仓库的 Fabric 2.5 CA 配置](https://github.com/yeasy/docker-compose-files/blob/e9003ad54ef000d39f9c9c0e8d154dbc0e4d5e32/hyperledger_fabric/v2.5.0/base-raft.yaml)。该目录固定使用独立发布的 Fabric CA 1.5.24。
-- 若要单独体验使用 CA 注册身份、CouchDB 或 BFT 排序，可另开实验环境，按对应版本的[官方 Fabric 测试网络](https://hyperledger-fabric.readthedocs.io/en/latest/test_network.html)操作。官方示例使用 `fabric-samples`，其 `network.sh` 与本节的 Compose 项目是两套环境。
+- 要尝试用 CA 注册身份、使用 CouchDB 或 BFT 排序，应另建实验环境，按对应版本的[官方 Fabric 测试网络](https://hyperledger-fabric.readthedocs.io/en/latest/test_network.html)操作。官方示例使用 `fabric-samples`，其 `network.sh` 与本节的 Compose 项目是两套环境。
