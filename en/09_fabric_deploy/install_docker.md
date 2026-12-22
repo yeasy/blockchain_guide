@@ -30,7 +30,7 @@ Most Fabric deployments run nodes in containers. The table lists the core images
 | :--- | :--- |
 | `hyperledger/fabric-peer` | A peer that maintains the ledger, validates transactions, and invokes chaincode. |
 | `hyperledger/fabric-orderer` | An ordering node that sequences transactions and groups them into blocks. |
-| `hyperledger/fabric-tools` | A command-line environment that includes `peer`, `osnadmin`, `configtxgen`, and other tools. It is published only for Fabric 2.x. For Fabric 3.x, use the release binaries instead. |
+| `hyperledger/fabric-tools` | A command-line environment that includes `peer`, `osnadmin`, `configtxgen`, and other tools. It is published for Fabric 1.x and 2.x. Stable 3.x releases no longer include it, so use the release binaries instead. |
 | `hyperledger/fabric-ccenv` | The build environment for Go chaincode. Java and Node.js chaincode use `fabric-javaenv` and `fabric-nodeenv`, respectively. |
 | `hyperledger/fabric-baseos` | The base image for running Go chaincode. |
 | `hyperledger/fabric-ca` | A certificate authority (CA) service for identity management. |

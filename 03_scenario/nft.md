@@ -22,7 +22,7 @@ NFT 用链上记录证明特定 Token 归谁所有以及如何流转，但不能
 
 #### 3. 爆发与泡沫（2021）
 
-2021 年 3 月，艺术家 Beeple 的数字作品《Everydays: The First 5000 Days》在佳士得以约 6934 万美元[成交](https://www.christies.com/en/lot/lot-6316969)。4 月发行的 Bored Ape Yacht Club（BAYC）授予持有者一定的商业使用权，并围绕头像组织社区活动。大量仿效项目随之出现，价格主要由投机推动。
+2021 年 3 月，艺术家 Beeple 的数字作品《Everydays: The First 5000 Days》在佳士得以约 6934 万美元[成交](https://onlineonly.christies.com/s/beeple-first-5000-days/beeple-b-1981-1/112924)。4 月发行的 Bored Ape Yacht Club（BAYC）授予持有者一定的商业使用权，并围绕头像组织社区活动。大量仿效项目随之出现，价格主要由投机推动。
 
 #### 4. 调整期（2022 年以后）
 

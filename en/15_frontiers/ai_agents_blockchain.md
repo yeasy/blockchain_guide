@@ -2,7 +2,7 @@
 
 ### Overview
 
-[“The Convergence of AI and Web3”](ai_web3.md) and [“AI and Web3 Integration: In-Depth Case Studies and Practical Analysis”](ai_web3_deep_cases.md) introduced the ecosystem and its main mechanisms. This section examines the infrastructure AI agents need to use a blockchain directly: where inference runs, how agents are identified, how they pay, and how their access to assets is limited. Many of the protocols discussed are drafts or at an early stage, so check their current status before using them.
+[“AI and Web3”](ai_web3.md) and [“AI and Web3 in Practice”](ai_web3_deep_cases.md) introduced the ecosystem and its main mechanisms. This section examines the infrastructure AI agents need to use a blockchain directly: where inference runs, how agents are identified, how they pay, and how their access to assets is limited. Many of the protocols discussed are drafts or at an early stage, so check their current status before using them.
 
 ---
 
@@ -74,7 +74,7 @@ sequenceDiagram
     S-->>C: 200, resource and PAYMENT-RESPONSE
 ```
 
-All three headers carry Base64-encoded structured data. The facilitator verifies signatures and submits on-chain transactions for the server, although the server can perform these steps itself. The `exact` scheme pays a fixed amount. The `upto` scheme settles actual usage within a limit. On EVM chains, the `batch-settlement` scheme combines many small payments into one settlement.
+All three headers carry Base64-encoded structured data. The facilitator verifies signatures and submits on-chain transactions for the server, although the server can perform these steps itself. The `exact` scheme pays a fixed amount. The `upto` scheme settles actual usage within a limit. The `batch-settlement` scheme combines many small payments into one settlement.
 
 A client must not pay automatically just because it receives a 402 response. Before signing, it should check the recipient, network, asset, and amount, and enforce limits on individual and cumulative spending. Retries must not cause duplicate payments.
 
@@ -95,7 +95,7 @@ Stripe helped create two protocols with different purposes. The [Agentic Commerc
 
 In ACP, the merchant remains the merchant of record and is responsible for fulfillment, refunds, and customer service. MPP places payment within the HTTP authentication flow. The server uses `WWW-Authenticate: Payment` to state the price and payment methods, the client submits a credential with `Authorization: Payment`, and the server returns a receipt in `Payment-Receipt`.
 
-MPP and x402 both use HTTP 402 but differ in the payments they cover. [x402’s current schemes settle on blockchain networks, while MPP’s framework is not tied to a payment method](https://mpp.dev/mpp-vs-x402). One service can support both. The “ACP” used by Virtuals stands for Agent Commerce Protocol and is unrelated to the ACP described here. See Section 5.2.
+MPP and x402 both use HTTP 402 but differ in the payments they cover. x402 mainly settles on-chain today, although its [specification](https://github.com/x402-foundation/x402/blob/main/specs/schemes/batch-settlement/scheme_batch_settlement_cloudflare.md) also includes a scheme in which Cloudflare handles billing and settles in fiat. MPP is designed to be [independent of any payment method](https://mpp.dev/mpp-vs-x402). One service can support both. The “ACP” used by Virtuals stands for Agent Commerce Protocol and is unrelated to the ACP described here. See Section 5.2.
 
 ---
 
@@ -113,7 +113,7 @@ MPP and x402 both use HTTP 402 but differ in the payments they cover. [x402’s 
 
 #### 3.2 ASI Alliance (Fetch.ai + SingularityNET + CUDOS)
 
-The [ASI Alliance](https://docs.superintelligence.io/) combines agents, AI services, and compute from three projects. It offers products including Agentverse and ASI:Cloud. ASI:Chain, its L1 blockchain for AI, is available as a public testnet. Ocean Protocol was a founding participant but later left. When evaluating an alliance like this, check whether each component is live. Do not treat its roadmap as existing capability.
+The [ASI Alliance](https://docs.superintelligence.io/) combines agents, AI services, and compute from three projects. It offers products including Agentverse and ASI:Cloud. ASI:Chain, its L1 blockchain for AI, is available as a [public testnet](https://superintelligence.io/). Ocean Protocol was a founding participant but later left. When evaluating an alliance like this, check whether each component is live. Do not treat its roadmap as existing capability.
 
 #### 3.3 Morpheus: Fair Launch and Proof of Capital
 

@@ -28,7 +28,7 @@ Fabric 节点通常运行在容器中，涉及的核心镜像如下：
 | :--- | :--- |
 | `hyperledger/fabric-peer` | Peer 节点，负责维护账本、验证交易和调用链码。 |
 | `hyperledger/fabric-orderer` | 排序节点，负责交易排序和打包区块。 |
-| `hyperledger/fabric-tools` | 包含 `peer`、`osnadmin`、`configtxgen` 等工具的命令行环境，仅随 Fabric 2.x 发布；Fabric 3.x 应改用发布的二进制文件。 |
+| `hyperledger/fabric-tools` | 包含 `peer`、`osnadmin`、`configtxgen` 等工具的命令行环境，随 Fabric 1.x 和 2.x 发布；3.x 正式版不再提供，应改用发布的二进制文件。 |
 | `hyperledger/fabric-ccenv` | Go 链码的编译环境。Java 和 Node.js 链码分别使用 `fabric-javaenv` 和 `fabric-nodeenv`。 |
 | `hyperledger/fabric-baseos` | Go 链码运行时的基础镜像。 |
 | `hyperledger/fabric-ca` | 证书授权服务（CA），用于身份管理。 |

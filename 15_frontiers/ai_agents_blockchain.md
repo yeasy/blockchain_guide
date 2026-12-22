@@ -74,7 +74,7 @@ sequenceDiagram
     S-->>C: 200，资源与 PAYMENT-RESPONSE
 ```
 
-三个头部都携带 Base64 编码的结构化数据。支付协助方（facilitator）代替服务器验证签名并提交链上交易，服务器也可以自行完成这些步骤。`exact` 方案按固定金额付款，`upto` 方案允许按实际用量在上限内结算，EVM 链上的 `batch-settlement` 方案可以把多笔小额付款合并结算。
+三个头部都携带 Base64 编码的结构化数据。支付协助方（facilitator）代替服务器验证签名并提交链上交易，服务器也可以自行完成这些步骤。`exact` 方案按固定金额付款，`upto` 方案允许按实际用量在上限内结算，`batch-settlement` 方案可以把多笔小额付款合并结算。
 
 客户端不能看到 402 就自动付款。签名前应检查收款地址、网络、资产和金额，并限制单次与累计支出；重试时要避免重复付款。
 
@@ -95,7 +95,7 @@ Stripe 参与制定了两种用途不同的协议。[代理商务协议](https:/
 
 在 ACP 中，商户仍是交易的责任主体，负责履约、退款和客户服务。MPP 则把付款放进 HTTP 认证流程：服务器用 `WWW-Authenticate: Payment` 说明价格和支付方式，客户端用 `Authorization: Payment` 提交凭证，服务器再用 `Payment-Receipt` 返回收据。
 
-MPP 与 x402 都使用 HTTP 402，区别在支付范围：[x402 的现有方案通过区块链网络结算，MPP 的框架不限定支付方式](https://mpp.dev/mpp-vs-x402)。同一服务可以同时支持两者。Virtuals 的“ACP”是 Agent Commerce Protocol 的缩写，与这里的 ACP 无关，见 5.2。
+MPP 与 x402 都使用 HTTP 402，区别在支付范围：x402 目前以链上结算为主，[规范](https://github.com/x402-foundation/x402/blob/main/specs/schemes/batch-settlement/scheme_batch_settlement_cloudflare.md)也已纳入由 Cloudflare 记账、用法币结算的方案；MPP 从设计上[不限定支付方式](https://mpp.dev/mpp-vs-x402)。同一服务可以同时支持两者。Virtuals 的“ACP”是 Agent Commerce Protocol 的缩写，与这里的 ACP 无关，见 5.2。
 
 ---
 
@@ -113,7 +113,7 @@ MPP 与 x402 都使用 HTTP 402，区别在支付范围：[x402 的现有方案�
 
 #### 3.2 ASI 联盟（Fetch.ai + SingularityNET + CUDOS）
 
-[ASI 联盟](https://docs.superintelligence.io/)整合三个项目的智能体、AI 服务和算力资源，提供 Agentverse、ASI:Cloud 等产品；面向 AI 的 L1 公链 ASI:Chain 已开放公共测试网。Ocean Protocol 曾参与发起，后来退出。评估这类联盟时，应逐一检查组件的上线状态，不能把路线图视为已有能力。
+[ASI 联盟](https://docs.superintelligence.io/)整合三个项目的智能体、AI 服务和算力资源，提供 Agentverse、ASI:Cloud 等产品；面向 AI 的 L1 公链 ASI:Chain [已开放公共测试网](https://superintelligence.io/)。Ocean Protocol 曾参与发起，后来退出。评估这类联盟时，应逐一检查组件的上线状态，不能把路线图视为已有能力。
 
 #### 3.3 Morpheus：公平启动与资本证明
 

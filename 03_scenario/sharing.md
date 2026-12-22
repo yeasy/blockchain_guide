@@ -10,7 +10,7 @@ Uber、Airbnb 等平台让个人可以通过互联网共享闲置资源，但仍
 
 ### 短租共享
 
-高盛 2016 年的一份[区块链报告](https://econotimes.com/Goldman-Sachs-examines-seven-real-world-applications-of-blockchain-technology-213492)认为，区块链可以为 Airbnb 这类平台提供身份和信誉管理，让用户证明自己的身份和过往行为，从而减轻人们对人身和财产安全的担忧。这一设想没有成为主流，短租平台仍主要自行审核身份、管理评价并处理纠纷。
+高盛 2016 年的一份[区块链报告](https://econotimes.com/Goldman-Sachs-examines-seven-real-world-applications-of-blockchain-technology-213492)认为，区块链可以为点对点住宿平台提供身份和信誉管理，让用户证明自己的身份和过往行为，使房东和房客使用起来更方便、更安全。这一设想没有成为主流，短租平台仍主要自行审核身份、管理评价并处理纠纷。
 
 ### 社区能源共享
 
@@ -32,4 +32,4 @@ Uber、Airbnb 等平台让个人可以通过互联网共享闲置资源，但仍
 
 ### 减小共享风险
 
-共享平台通常还要调解纠纷。线下交易难以完整数字化，因此除信誉评分和多方评估外，也有人尝试引入保险。2016 年 7 月，德勤、Stratumn 和支付公司 LemonWay 推出[概念验证项目](https://econotimes.com/Stratumn-Deloitte-LemonWay-team-up-for-LenderBot-a-micro-insurance-POC-for-sharing-economy-235886) LenderBot，让用户通过聊天机器人为借出的相机、手机、电脑等物品投保，并把合同各步骤记录到比特币区块链上，供各方核验。
+共享平台通常还要调解纠纷。线下交易难以完整数字化，因此除信誉评分和多方评估外，也有人尝试引入保险。2016 年 7 月，德勤、Stratumn 和支付公司 LemonWay 推出[概念验证项目](https://econotimes.com/Stratumn-Deloitte-LemonWay-team-up-for-LenderBot-a-micro-insurance-POC-for-sharing-economy-235886) LenderBot，让用户通过聊天机器人为借出的相机、手机、平板电脑等物品投保，并把合同各步骤记录到比特币区块链上，供各方核验。

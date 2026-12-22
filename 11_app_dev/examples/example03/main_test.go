@@ -37,6 +37,9 @@ func TestSupplyConservationIncrementalIDsAndRejections(t *testing.T) {
 	if tx0.ID != 0 || tx1.ID != 1 || tx2.ID != 2 {
 		t.Fatalf("transaction IDs are not incremental: %d,%d,%d", tx0.ID, tx1.ID, tx2.ID)
 	}
+	if _, err := contract.InitLedger(ctx, "central", "100"); err == nil {
+		t.Fatal("a second InitLedger call must be rejected")
+	}
 	central, _ := contract.GetCenterBank(ctx)
 	bank, _ := contract.GetBankByID(ctx, "0")
 	left, _ := contract.GetCompanyByID(ctx, "0")

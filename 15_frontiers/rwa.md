@@ -22,7 +22,7 @@
 
 * **BlackRock BUIDL**：2024 年与 Securitize 合作推出，首个份额类别部署在以太坊，[以数字资产证券代币表示基金份额](https://www.sec.gov/Archives/edgar/data/2094496/000121390026042685/ea026411904ex10-9.htm)。它只面向美国合格购买者，[规模约 23 亿美元，持有人约 100 个](https://app.rwa.xyz/assets/BUIDL)。
 * **Ondo OUSG**：面向完成准入审查的合格投资者，[投资于贝莱德、富兰克林邓普顿等机构的基金](https://docs.ondo.finance/qualified-access-products/ousg/overview)，另持有银行存款和 USDC 以满足流动性需要。
-* **Ondo USDY**：由英属维尔京群岛公司发行的[代币化票据](https://docs.ondo.finance/general-access-products/usdy/overview)，以短期美国国债和银行存款作担保，只向美国境外的合格投资者提供。
+* **Ondo USDY**：由英属维尔京群岛公司发行的[代币化票据](https://docs.ondo.finance/general-access-products/usdy/overview)，以短期美国国债和银行存款作担保，只向美国境外符合条件的投资者提供。
 
 #### 2. 私募信贷
 
@@ -53,7 +53,7 @@
 * **欧盟**：属于金融工具的代币适用 MiFID II 等证券法规，不适用 MiCA。
 * **英国**：适用《2000 年金融服务与市场法》和金融行为监管局规则。
 * **新加坡**：属于资本市场产品的代币适用《证券及期货法》，见金融管理局的[代币化指南](https://www.mas.gov.sg/regulation/guidelines/guide-on-tokenisation-of-cmps)。
-* **中国香港**：适用《证券及期货条例》。证监会于 2026 年 4 月[允许代币化认可基金进行二级市场交易](https://www.sfc.hk/en/Welcome-to-the-Fintech-Contact-Point/Important-links)，首批产品同年 10 月开始交易。
+* **中国香港**：适用《证券及期货条例》。证监会于 2026 年 4 月[允许代币化认可基金进行二级市场交易](https://apps.sfc.hk/edistributionWeb/gateway/EN/news-and-announcements/news/doc?refNo=26PR174)，首批产品同年 10 月开始交易。
 * **日本**：证券型代币适用《金融商品交易法》。
 * **中国内地**：2026 年 2 月的[八部门通知](https://www.pbc.gov.cn/tiaofasi/144941/3581332/2026020619591971323/index.html)禁止在境内开展 RWA 代币化及相关中介、信息技术服务，经同意并依托特定金融基础设施开展的除外；以境内权益在境外开展的，须经相关部门同意或备案。
 

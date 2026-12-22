@@ -53,7 +53,7 @@ Most major jurisdictions apply existing law according to a token’s economic su
 * **European Union**: Tokens that qualify as financial instruments fall under securities rules such as MiFID II, not MiCA.
 * **United Kingdom**: The Financial Services and Markets Act 2000 and Financial Conduct Authority rules apply.
 * **Singapore**: Tokens that are capital markets products fall under the Securities and Futures Act, as set out in the Monetary Authority of Singapore’s [tokenization guide](https://www.mas.gov.sg/regulation/guidelines/guide-on-tokenisation-of-cmps).
-* **Hong Kong, China**: The Securities and Futures Ordinance applies. In April 2026, the Securities and Futures Commission [allowed secondary trading of tokenized authorized funds](https://www.sfc.hk/en/Welcome-to-the-Fintech-Contact-Point/Important-links), and the first products began trading in October.
+* **Hong Kong, China**: The Securities and Futures Ordinance applies. In April 2026, the Securities and Futures Commission [allowed secondary trading of tokenized authorized funds](https://apps.sfc.hk/edistributionWeb/gateway/EN/news-and-announcements/news/doc?refNo=26PR174), and the first products began trading in October.
 * **Japan**: Security tokens fall under the Financial Instruments and Exchange Act.
 * **Mainland China**: A February 2026 [notice from eight agencies](https://www.pbc.gov.cn/tiaofasi/144941/3581332/2026020619591971323/index.html) prohibits RWA tokenization and related intermediary and IT services within mainland China, except for approved activity on designated financial infrastructure. Overseas tokenization based on domestic assets requires approval from, or filing with, the relevant authorities.
 

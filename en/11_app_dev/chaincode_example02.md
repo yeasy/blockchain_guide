@@ -4,7 +4,7 @@
 
 ### Main Transaction Functions
 
-* `InitAccounts` initializes two accounts and their balances, rejecting duplicate names and negative balances.
+* `InitAccounts` initializes two accounts and their balances, rejecting duplicate names and negative balances. Calling it again overwrites existing balances.
 * `Transfer` transfers funds from one account to another.
 * `ReadAccount` reads an account balance.
 * `Delete` deletes an account.

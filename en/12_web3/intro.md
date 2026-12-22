@@ -8,7 +8,7 @@ Web3 aims to give users greater control over their digital assets and data. The 
 
 Web1 consisted largely of static pages. Early examples include the Yahoo and Sina portals.
 
-*   **Characteristics** — The early internet relied on decentralized protocols such as HTTP and SMTP. Companies produced much of the content, and users generally read it.
+*   **Characteristics** — The early internet relied on open protocols such as HTTP and SMTP. Companies produced much of the content, and users generally read it.
 *   **Model** — Platform → User.
 
 #### Web2 (2005–2020) — Read and Write

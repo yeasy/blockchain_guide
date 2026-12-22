@@ -176,7 +176,7 @@ contract AtomicSwap {
 
 | 事件 | 金额 | 直接原因 |
 |------|------|----------|
-| Poly Network（2021 年） | 约 6.1 亿美元，大部分后来归还 | 跨链调用可触及管理合约，攻击者[借此替换了验证者公钥](https://dedaub.com/blog/poly-chain-hack-postmortem) |
+| Poly Network（2021 年） | 约 6.1 亿美元，大部分后来归还 | 跨链调用可触及管理合约，攻击者[借此替换了验证者公钥](https://kudelskisecurity.com/research/the-poly-network-hack-explained) |
 | Wormhole（2022 年） | 约 3.2 亿美元 | Solana 合约[没有核对指令系统账户的地址](https://kudelskisecurity.com/research/quick-analysis-of-the-wormhole-attack)，攻击者用假账户绕过签名检查 |
 | Ronin（2022 年） | 约 6.2 亿美元 | 9 个验证者中 5 个的签名能力被攻击者掌握 |
 | KelpDAO（2026 年） | 约 2.92 亿美元 | 只配置一个 DVN，且其数据源被篡改 |
@@ -189,9 +189,9 @@ contract AtomicSwap {
 
 #### 4.2 KelpDAO 案例分析
 
-2026 年 4 月 18 日，KelpDAO 使用 LayerZero 的跨链桥被转走 116,500 枚 rsETH。按 [LayerZero 的说明](https://layerzero.network/blog/kelpdao-incident-statement)，攻击者篡改了 LayerZero Labs DVN 所用的两个 RPC 节点，又对其余节点发动拒绝服务攻击，使 DVN 转而依赖被篡改的节点，为一条并不存在的源链消息签名。KelpDAO 只要求这一个 DVN 确认，没有第二个验证方可以发现错误。
+2026 年 4 月 18 日，KelpDAO 使用 LayerZero 的跨链桥被转走 116,500 枚 rsETH。按 [LayerZero 的事件报告](https://layerzero.network/blog/layerzero-labs-kelpdao-incident-report)，攻击者先以社会工程手段取得一名 LayerZero Labs 开发者的会话密钥，进入其 RPC 云环境，篡改了两个内部 RPC 节点，再对外部 RPC 服务商发动拒绝服务攻击，使 DVN 只能依赖被篡改的节点，为一条并不存在的源链消息签名。KelpDAO 只要求这一个 DVN 确认，没有第二个验证方可以发现错误。
 
-双方对责任有分歧：LayerZero 称曾建议采用多个 DVN，[KelpDAO 则认为](https://cointelegraph.com/news/kelp-dao-to-migrate-rseth-to-chainlink-as-it-continues-to-blame-layerzero-infrastructure-failure)问题出在 LayerZero 的基础设施，随后宣布改用 Chainlink CCIP。对应用开发者来说，应当核对实际生效的验证者数量和它们的数据来源，不能只看协议名称。被盗的 rsETH 又被存入借贷协议作抵押，说明包装资产的风险会传到其他协议。
+LayerZero 起初归因于 KelpDAO 只配置了一个 DVN，[KelpDAO 则认为](https://cointelegraph.com/news/kelp-dao-to-migrate-rseth-to-chainlink-as-it-continues-to-blame-layerzero-infrastructure-failure)问题出在 LayerZero 的基础设施，随后宣布改用 Chainlink CCIP。2026 年 5 月，LayerZero [承认](https://www.theblock.co/news/ecosystems/2026-05-09-layerzero-issues-public-apology-for-kelp-dao-exploit-response-admits-fault-in-single-verifier-setup-400629)不应让自己的 DVN 单独验证高价值交易，此后不再为只有一个验证方的通道签名。对应用开发者来说，应当核对实际生效的验证者数量和它们的数据来源，不能只看协议名称。被盗的 rsETH 又被存入借贷协议作抵押，说明包装资产的风险会传到其他协议。
 
 #### 4.3 设计要点与示例
 
@@ -272,7 +272,7 @@ contract MessageReceiver is EIP712 {
 
 ### 5. 跨链的未来方向
 
-**零知识轻客户端**：在以太坊上直接验证另一条链的大量共识签名，费用很高。零知识证明可以把验证过程压缩成一个较小的证明，IBC v2 与以太坊的连接就[采用这种方式](https://cosmos.network/blog/ibc-eureka-technical-walkthrough)。它减少了对外部签名者的依赖，但电路、轻客户端和合约升级权限仍需要审计。
+**零知识轻客户端**：在以太坊上直接验证另一条链的大量共识签名，费用很高。零知识证明可以把验证过程压缩成一个较小的证明，IBC v2 与以太坊的连接就[采用这种方式](https://cosmos.network/blog/ibc-eureka-technical-walkthrough)。它减少了对外部签名者的依赖，但电路、轻客户端和合约升级权限仍需要审计，所用曲线的安全强度也要评估，见[零知识证明](../05_crypto/zkp.md)。
 
 **意图与求解者**：用户签名说明想在目标链得到什么，由求解者先行垫付，再从源链取回资金。用户到账更快，等待最终性的风险由求解者承担。[ERC-7683](https://eips.ethereum.org/EIPS/eip-7683) 正在为这类协议定义通用接口，目前仍是草案。
 

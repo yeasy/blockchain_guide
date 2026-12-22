@@ -1,6 +1,6 @@
 ## AI and Web3 in Practice
 
-Building on [“The Convergence of AI and Web3,”](ai_web3.md) this section uses four cases to show how work can be divided between on-chain and off-chain systems. Bittensor uses token incentives for off-chain model services. ZKML verifies off-chain inference on-chain. AI agents manage liquidity positions on decentralized exchanges (DEXs). Gensyn verifies outsourced machine learning computation. Prices, market capitalizations, and yields change quickly and say little about whether a mechanism works, so they are omitted here. All worked examples are hypothetical and include formulas you can apply to your own data.
+Building on [“AI and Web3,”](ai_web3.md) this section uses four cases to show how work can be divided between on-chain and off-chain systems. Bittensor uses token incentives for off-chain model services. ZKML verifies off-chain inference on-chain. AI agents manage liquidity positions on decentralized exchanges (DEXs). Gensyn verifies outsourced machine learning computation. Prices, market capitalizations, and yields change quickly and say little about whether a mechanism works, so they are omitted here. All worked examples are hypothetical and include formulas you can apply to your own data.
 
 ---
 

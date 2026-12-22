@@ -4,6 +4,7 @@
 
 * Blockchain（区块链）：以密码学方法保证数据可信、难以篡改的数据结构，以及基于它的分布式记账技术；
 * Byzantine Failure（拜占庭错误）：节点出现任意行为的错误，包括篡改消息、不按协议处理、向不同节点发送矛盾信息等，不限于宕机或消息延迟、丢失；
+* CBDC：Central Bank Digital Currency，央行数字货币，由中央银行发行的数字形式的法定货币；
 * CDN：Content Delivery Network，内容分发网络。在多个地理位置预先配置缓存服务器，由距离较近的服务器响应请求，以加快资源分发；
 * Consensus（共识）：分布式系统中多个参与方对某个信息达成一致，多数情况下是对事件发生的顺序达成一致；
 * Decentralization（去中心化）：不依赖独立的第三方中心机构，有时也叫多中心化；
@@ -12,6 +13,7 @@
 * DLT：Distributed Ledger Technology，分布式账本技术。实现分布式账本所用的技术，包括区块链、权限管理等；
 * DTCC：Depository Trust and Clearing Corporation，美国证券集中保管结算公司，为美国证券市场提供清算、结算和托管等交易后服务；
 * Fintech：Financial Technology，金融科技，即应用于金融领域的信息技术；
+* Genesis Block（创世区块）：区块链的第一个区块，用于初始化。通常不含用户交易，但带有 coinbase 交易或配置交易，如比特币创世区块的 coinbase 交易中写入了《泰晤士报》的标题；
 * Gossip：P2P 网络中节点之间同步数据的一类协议，例如随机选择邻居节点进行转发；
 * LDAP：Lightweight Directory Access Protocol，轻量级目录访问协议，用于访问目录服务，常用来集中管理用户、组织等信息。目录服务通常针对查询优化，适合读多写少的场景；
 * Market Depth（市场深度）：衡量市场承受大额交易而价格不出现大幅波动的能力；
@@ -29,11 +31,9 @@
 
 * ASN.1：Abstract Syntax Notation One，用于描述数据结构及其编码、传输和解码方式的一套标准，广泛应用于计算机、通信和安全领域；
 * CA：Certification Authority，证书颁发机构，负责证书的签发和撤销，是 PKI 体系的核心角色；
-* CBDC：Central Bank Digital Currency，央行数字货币，由中央银行发行的数字形式的法定货币；
 * CRL：Certificate Revocation List，证书吊销列表，列出已被撤销的证书；
 * CSR：Certificate Signing Request，证书签名申请，包含申请者的名称、公钥和可选的扩展属性，并用对应的私钥签名，提交给 CA 以获取证书；
 * DER：Distinguished Encoding Rules，ASN.1 的一种二进制编码规则，可用于保存证书或密钥；
-* Genesis Block（创世区块）：区块链的第一个区块，用于初始化。通常不含用户交易，但带有 coinbase 交易或配置交易，如比特币创世区块的 coinbase 交易中写入了《泰晤士报》的标题；
 * Hash：将任意长度的二进制值映射为较短的固定长度二进制值的算法；
 * IES：Integrated Encryption Scheme，集成加密机制，一种混合加密机制，可以抵御选择明文攻击和选择密文攻击。常见变体包括 DLIES（基于离散对数）和 ECIES（基于椭圆曲线）；
 * Nonce：只使用一次的数，用于防止重放或保证结果不重复，可以是随机数，也可以是计数器。在比特币区块头中，它是矿工不断尝试的字段；在以太坊账户中，它是交易计数；
@@ -89,7 +89,7 @@
 * Committer（提交节点）：Peer 节点的一种角色，检查排序后交易的背书策略和读集版本，将区块写入账本，并用其中的有效交易更新世界状态。它不重新执行链码；
 * Confidentiality（保密）：交易内容只对相关方可见，其他人未经授权无法查看；
 * Consenter Set（共识组）：参与某个通道共识的排序节点集合，由通道配置指定；
-* Endorsement（背书）：背书节点模拟执行交易提案，并对结果签名的过程。收集到满足背书策略的签名后，客户端才能构造正式交易并提交排序；
+* Endorsement（背书）：背书节点模拟执行交易提案，并对结果签名的过程。收集到满足背书策略的签名后，才能组装交易（通常由 Gateway 完成），经客户端签名后提交排序；
 * Endorser（背书节点）：Peer 节点的一种角色，负责检查和模拟执行交易提案，并对结果签名；
 * Invoke（调用）：一种交易类型，调用链码中的某个方法，一般需要指定方法名和参数；
 * Ledger（账本）：由区块链（包含所有交易信息）和当前的世界状态（World State）组成；

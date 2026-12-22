@@ -156,7 +156,7 @@ Foundry 的 `forge test` 也支持模糊测试和[不变量测试](https://www.g
 npx hardhat --init
 
 # 安装 OpenZeppelin 合约库和升级插件
-npm install --save-dev @openzeppelin/contracts @openzeppelin/hardhat-upgrades
+npm install --save-dev @openzeppelin/contracts @openzeppelin/contracts-upgradeable @openzeppelin/hardhat-upgrades
 ```
 
 ```typescript

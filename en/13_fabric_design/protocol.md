@@ -19,7 +19,7 @@ As peers join, leave, or reconnect, each peer needs an up-to-date view of the ne
 #### b. Block Dissemination
 
 After an orderer packages transactions into a block, peers pull it through the Deliver service. By default, every peer pulls blocks directly from the ordering service.
-- To reduce the number of connections to the ordering service, an organization can let only one or more **leader peers** pull blocks and enable `peer.deliveryclient.blockGossipEnabled` so that they distribute blocks to its other peers through gossip.
+- To reduce the number of connections to the ordering service, an organization can let only one or more **leader peers** pull blocks and enable `peer.deliveryclient.blockGossipEnabled` so that they distribute blocks to its other peers through gossip. This setting is on by default in v2.5 and off by default in v3.x.
 - A peer that falls behind can retrieve missing blocks from the ordering service. When `peer.gossip.state.enabled` is set, it can also pull them from other peers.
 
 #### c. Secure Distribution of Private Data

@@ -176,7 +176,7 @@ Bridge contracts hold large amounts of assets or have the right to mint them, so
 
 | Incident | Amount | Direct cause |
 |----------|--------|--------------|
-| Poly Network (2021) | About $610 million, most later returned | A cross-chain call could reach the management contract, and the attacker [used it to replace the validators’ public key](https://dedaub.com/blog/poly-chain-hack-postmortem) |
+| Poly Network (2021) | About $610 million, most later returned | A cross-chain call could reach the management contract, and the attacker [used it to replace the validators’ public key](https://kudelskisecurity.com/research/the-poly-network-hack-explained) |
 | Wormhole (2022) | About $320 million | The Solana contract [did not check the address of the instructions sysvar account](https://kudelskisecurity.com/research/quick-analysis-of-the-wormhole-attack), so the attacker used a fake account to bypass signature checks |
 | Ronin (2022) | About $620 million | The attacker could sign for five of nine validators |
 | KelpDAO (2026) | About $292 million | Only one DVN was configured, and its data sources were tampered with |
@@ -189,9 +189,9 @@ The main failures were in key and permission management. There were nominally ni
 
 #### 4.2 KelpDAO
 
-On April 18, 2026, attackers took 116,500 rsETH from KelpDAO’s cross-chain bridge, which used LayerZero. According to [LayerZero’s statement](https://layerzero.network/blog/kelpdao-incident-statement), the attackers tampered with two RPC nodes used by the LayerZero Labs DVN and launched a denial-of-service attack on the others. The DVN then relied on the compromised nodes and signed a message for which there was no source transaction. KelpDAO required confirmation only from this DVN, so no second verifier could catch the error.
+On April 18, 2026, attackers took 116,500 rsETH from KelpDAO’s cross-chain bridge, which used LayerZero. According to [LayerZero’s incident report](https://layerzero.network/blog/layerzero-labs-kelpdao-incident-report), the attackers used social engineering to obtain a LayerZero Labs developer’s session keys, entered its RPC cloud environment, and tampered with two internal RPC nodes. They then launched a denial-of-service attack on an external RPC provider, so the DVN relied only on the compromised nodes and signed a message for which there was no source transaction. KelpDAO required confirmation only from this DVN, so no second verifier could catch the error.
 
-The two sides disagree about responsibility. LayerZero says it had recommended using several DVNs. [KelpDAO blames](https://cointelegraph.com/news/kelp-dao-to-migrate-rseth-to-chainlink-as-it-continues-to-blame-layerzero-infrastructure-failure) LayerZero’s infrastructure and announced a move to Chainlink CCIP. Developers should check how many verifiers are actually in effect and where they get their data, rather than rely on a protocol’s name. The stolen rsETH was then used as collateral in a lending protocol, showing how the risk of a bridged asset spreads to other protocols.
+LayerZero at first blamed KelpDAO’s single-DVN configuration. [KelpDAO blamed](https://cointelegraph.com/news/kelp-dao-to-migrate-rseth-to-chainlink-as-it-continues-to-blame-layerzero-infrastructure-failure) LayerZero’s infrastructure and announced a move to Chainlink CCIP. In May 2026, LayerZero [acknowledged](https://www.theblock.co/news/ecosystems/2026-05-09-layerzero-issues-public-apology-for-kelp-dao-exploit-response-admits-fault-in-single-verifier-setup-400629) that it should not have let its DVN act as the only verifier for high-value transactions, and it no longer signs for channels with a single verifier. Developers should check how many verifiers are actually in effect and where they get their data, rather than rely on a protocol’s name. The stolen rsETH was then used as collateral in a lending protocol, showing how the risk of a bridged asset spreads to other protocols.
 
 #### 4.3 Design Points and Example
 
@@ -273,7 +273,7 @@ The handler contract must also check that the caller is `MessageReceiver` and th
 
 ### 5. Future Directions for Cross-Chain Technology
 
-**Zero-knowledge light clients**: Verifying another chain’s many consensus signatures directly on Ethereum is expensive. A zero-knowledge proof can compress the verification into one small proof, and [IBC v2 uses this approach](https://cosmos.network/blog/ibc-eureka-technical-walkthrough) to connect to Ethereum. It reduces reliance on external signers, but the circuits, light clients, and contract upgrade permissions still need to be audited.
+**Zero-knowledge light clients**: Verifying another chain’s many consensus signatures directly on Ethereum is expensive. A zero-knowledge proof can compress the verification into one small proof, and [IBC v2 uses this approach](https://cosmos.network/blog/ibc-eureka-technical-walkthrough) to connect to Ethereum. It reduces reliance on external signers, but the circuits, light clients, and contract upgrade permissions still need to be audited. The security of the underlying curve also has to be assessed; see [Zero-Knowledge Proofs](../05_crypto/zkp.md).
 
 **Intents and solvers**: The user signs a statement of what they want on the destination chain. A solver pays first and later recovers the funds from the source chain. The user is paid sooner, and the solver bears the risk of waiting for finality. [ERC-7683](https://eips.ethereum.org/EIPS/eip-7683), still a draft, defines a common interface for such protocols.
 

@@ -55,5 +55,5 @@ Agents need to tell others who they are, what they can do, and how to reach them
 
 ### Further Reading
 
-* [“AI and Web3 Integration: In-Depth Case Studies and Practical Analysis”](ai_web3_deep_cases.md): Bittensor’s incentives, ZKML proof scales, AI market making, and Gensyn’s verification of computation.
-* [“Integrating Agentic AI and Blockchain: Infrastructure, Autonomous Economies, and Systemic Effects”](ai_agents_blockchain.md): Execution layers, identity and payment protocols, agent networks, and the design of permissions and security.
+* [“AI and Web3 in Practice”](ai_web3_deep_cases.md): Bittensor’s incentives, ZKML proof scales, AI market making, and Gensyn’s verification of computation.
+* [“AI Agents and Blockchains, from Infrastructure to Autonomous Economies and Systemic Effects”](ai_agents_blockchain.md): Execution layers, identity and payment protocols, agent networks, and the design of permissions and security.

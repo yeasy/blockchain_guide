@@ -10,7 +10,7 @@ Blockchain-based models aim to let providers and users trade more directly and r
 
 ### Short-Term Rentals
 
-A 2016 Goldman Sachs [report on blockchain](https://econotimes.com/Goldman-Sachs-examines-seven-real-world-applications-of-blockchain-technology-213492) argued that it could support identity and reputation management on platforms such as Airbnb. Users could prove who they are and how they have behaved in the past, easing concerns about personal safety and property damage. The idea never became mainstream. Short-term rental platforms still mostly verify identities, manage reviews, and handle disputes themselves.
+A 2016 Goldman Sachs [report on blockchain](https://econotimes.com/Goldman-Sachs-examines-seven-real-world-applications-of-blockchain-technology-213492) argued that it could support identity and reputation management for peer-to-peer lodging. Users could prove who they are and how they have behaved in the past, making the service easier and safer for guests and hosts. The idea never became mainstream. Short-term rental platforms still mostly verify identities, manage reviews, and handle disputes themselves.
 
 ### Community Energy Sharing
 
@@ -32,4 +32,4 @@ Blockchain can record how data are authorized, used, and paid for, so that the p
 
 ### Reducing the Risks of Sharing
 
-Sharing platforms also have to mediate disputes. Offline transactions are hard to digitize fully, so besides reputation scores and multiparty assessments, some have tried insurance. In July 2016, Deloitte, Stratumn, and the payment company LemonWay unveiled LenderBot, a [proof of concept](https://econotimes.com/Stratumn-Deloitte-LemonWay-team-up-for-LenderBot-a-micro-insurance-POC-for-sharing-economy-235886). Users could insure items they lent out, such as cameras, phones, and computers, through a chatbot. Each step of the contract was recorded on the Bitcoin blockchain for the parties to verify.
+Sharing platforms also have to mediate disputes. Offline transactions are hard to digitize fully, so besides reputation scores and multiparty assessments, some have tried insurance. In July 2016, Deloitte, Stratumn, and the payment company LemonWay unveiled LenderBot, a [proof of concept](https://econotimes.com/Stratumn-Deloitte-LemonWay-team-up-for-LenderBot-a-micro-insurance-POC-for-sharing-economy-235886). Users could insure items they lent out, such as cameras, phones, and tablets, through a chatbot. Each step of the contract was recorded on the Bitcoin blockchain for the parties to verify.

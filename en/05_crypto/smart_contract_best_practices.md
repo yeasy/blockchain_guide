@@ -64,7 +64,7 @@ contract SafeAuction {
     uint256 public endTime;
     address public highestBidder;
     uint256 public highestBid;
-    mapping(address => uint256) public refunds;
+    mapping(address => uint256) public pendingWithdrawals;
 
     constructor() {
         seller = msg.sender;
@@ -84,25 +84,24 @@ contract SafeAuction {
     function placeBid() external payable atState(State.Active) {
         require(block.timestamp < endTime, "Auction has ended");
         require(msg.value > highestBid, "Bid too low");
-        // Only record the refund. The previous bidder withdraws it, so refusing payment cannot block the auction
-        refunds[highestBidder] += highestBid;
+        // Only record the amount. The payee withdraws it, so refusing payment cannot block the auction
+        pendingWithdrawals[highestBidder] += highestBid;
         highestBidder = msg.sender;
         highestBid = msg.value;
     }
 
-    function withdrawRefund() external {
-        uint256 amount = refunds[msg.sender];
-        require(amount > 0, "No refund");
-        refunds[msg.sender] = 0;
+    function withdraw() external {
+        uint256 amount = pendingWithdrawals[msg.sender];
+        require(amount > 0, "Nothing to withdraw");
+        pendingWithdrawals[msg.sender] = 0;
         (bool success, ) = msg.sender.call{value: amount}("");
-        require(success, "Refund failed");
+        require(success, "Withdrawal failed");
     }
 
     function settle() external atState(State.Active) {
         require(block.timestamp >= endTime, "Auction not ended");
         state = State.Settled;
-        (bool success, ) = seller.call{value: highestBid}("");
-        require(success, "Settlement failed");
+        pendingWithdrawals[seller] += highestBid;
     }
 }
 ```
@@ -118,7 +117,7 @@ pragma solidity ^0.8.24;
  * @title CappedVault
  * @notice Ether custody contract
  * @dev Business constraints:
- *  1. Each withdrawal is limited to 50% of the account balance
+ *  1. Each withdrawal is limited to 50% of the account balance, so one withdrawal cannot empty it
  *  2. An account must wait at least 1 day between withdrawals
  */
 contract CappedVault {
@@ -181,7 +180,7 @@ contract GuardedVault is ReentrancyGuard {
 }
 ```
 
-A reentrancy guard protects only the functions that carry the modifier. If a function that shares the balances, such as `transfer`, is left out, an attacker may still exploit it during a callback. Functions marked `nonReentrant` also cannot call one another. On chains that support transient storage (EIP-1153), `ReentrancyGuardTransient` can be used instead. OpenZeppelin plans to replace `ReentrancyGuard` with it in v6.
+A reentrancy guard protects only the functions that carry the modifier. If a function that shares the balances, such as `transfer`, is left out, an attacker may still exploit it during a callback. It does not protect view functions either: another protocol that reads `balances` during a callback may see a partly updated state (read-only reentrancy). Functions marked `nonReentrant` cannot call one another. On chains that support transient storage (EIP-1153), `ReentrancyGuardTransient` can be used instead. OpenZeppelin plans to replace `ReentrancyGuard` with it in v6.
 
 #### 2.3 Explicitly Handle Return Values from Low-Level Calls
 
@@ -354,7 +353,7 @@ describe("SafeAuction", function () {
         const { auction, bidder1, bidder2 } = await networkHelpers.loadFixture(startAuction);
         await auction.connect(bidder1).placeBid({ value: 100 });
         await auction.connect(bidder2).placeBid({ value: 200 });
-        await expect(auction.connect(bidder1).withdrawRefund())
+        await expect(auction.connect(bidder1).withdraw())
             .to.changeEtherBalance(ethers, bidder1, 100);
     });
 
@@ -373,7 +372,7 @@ For a reentrancy test, see [Smart Contract Auditing Tools](security_tools.md).
 
 #### 3.2 Coverage Targets
 
-`npx hardhat test --coverage` prints coverage in the terminal and generates an HTML report in the `coverage` directory. A project can require at least 90% statement and branch coverage. Coverage shows only that code was executed, not that the assertions are sufficient. Key properties still need fuzzing or invariant tests.
+`npx hardhat test --coverage` prints coverage in the terminal and generates an HTML report in the `coverage` directory. A project can require at least 90% line and statement coverage. Hardhat 3 does not report branch coverage; use Foundry’s `forge coverage` if you need it. Coverage shows only that code was executed, not that the assertions are sufficient. Key properties still need fuzzing or invariant tests.
 
 ### 4. Auditing Best Practices
 
@@ -414,8 +413,9 @@ For the commands and uses of tools such as Slither, Mythril, and Echidna, see [S
 Publish and verify the source code so that users can check that it matches the on-chain bytecode:
 
 ```bash
-# First configure the mainnet network and an Etherscan API key in hardhat.config.ts
-npx hardhat verify --network mainnet --constructor-args-path constructor-args.ts 0xContractAddress
+# First configure the mainnet network and an Etherscan API key in hardhat.config.ts.
+# The build profile must match the one used for deployment
+npx hardhat verify --network mainnet --build-profile production --constructor-args-path constructor-args.ts 0xContractAddress
 ```
 
 #### 5.2 Monitoring and Alerts
@@ -450,6 +450,8 @@ def monitor(from_block):
             from_block = latest + 1
         time.sleep(12)
 ```
+
+The script reads the latest block, so alerts are prompt, but a reorganization can replace that block. Read the `finalized` block when you need a final result.
 
 #### 5.3 Upgrade Mechanisms
 

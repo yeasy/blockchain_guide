@@ -37,7 +37,7 @@ Progress differs by agency:
 | Treasury | What counts as issuing and selling; recognition of state regimes | [Issuance, offer, and sale rule](https://www.federalregister.gov/documents/2026/08/18/2026-16796/genius-act-regulations-on-payment-stablecoin-issuance-offer-and-sale) proposed; [state certification procedures](https://www.federalregister.gov/documents/2026/09/30/2026-19966/forms-and-procedures-for-review-of-state-certifications-by-the-stablecoin-certification-review) issued as an interim final rule |
 | FinCEN, OFAC, and others | Anti-money laundering, sanctions compliance, customer identification | [Proposals](https://www.federalregister.gov/documents/2026/04/10/2026-06963/permitted-payment-stablecoin-issuer-anti-money-launderingcountering-the-financing-of-terrorism) from April to June 2026, not yet final |
 
-Once the Act is in effect, issuing a payment stablecoin in the United States without approval will generally carry criminal penalties. The OCC is [accepting applications and waiver requests](https://occ.gov/news-issuances/news-releases/2026/nr-occ-2026-115.html). An issuer with an application pending on the effective date may ask for relief from the Act’s requirements for up to 12 months. Regulators must decide within 120 days of receiving a substantially complete application; if they do not, the application is deemed approved.
+Once the Act is in effect, issuing a payment stablecoin in the United States without approval will generally carry criminal penalties. The OCC is [accepting applications and waiver requests](https://occ.gov/news-issuances/news-releases/2026/nr-occ-2026-115.html). An issuer with an application pending on the effective date may apply for a waiver of up to 12 months. The OCC generally expects to waive only the prior approval requirement, and only for issuers already operating in the United States; it has found no general reason to waive other requirements. Regulators must decide within 120 days of receiving a substantially complete application; if they do not, the application is deemed approved.
 
 ---
 
@@ -99,7 +99,7 @@ A public company whose main business is not financial also needs a unanimous vot
 
 ##### 3.2 Capital and Liquidity Requirements
 
-The Act authorizes regulators to set capital requirements that reflect an issuer’s business model and risk profile. The OCC and FDIC final rules both set a $5 million minimum and require a separate operational backstop equal to 12 months of total expenses.
+The Act authorizes regulators to set capital requirements that reflect an issuer’s business model and risk profile. The OCC and FDIC final rules both require minimum capital of at least $5 million and require a separate operational backstop equal to 12 months of total expenses.
 
 ##### 3.3 Disqualification Criteria
 
@@ -118,11 +118,11 @@ A **payment stablecoin** is a digital asset used for payment or settlement. Its 
 | Issuer insolvency | Handled under deposit insurance and bank resolution rules | Holders have a priority claim on the reserves |
 | Supervisor | Federal or state banking regulator | Federal or state stablecoin regulator, depending on the issuer |
 
-The interest ban applies to issuers. The Act does not say whether trading platforms may offer rewards to their users. The OCC’s proposal would have presumed that certain arrangements between issuers and their affiliates or related third parties violated the ban; the final rule drops that presumption in favor of case-by-case supervision. Stablecoin yield was also one of the disputes behind the [Senate defeat](https://www.orrick.com/en/Insights/2026/10/The-CLARITY-Act-Stalls-in-the-Senate-Whats-Next-for-Digital-Asset-Regulation) of the CLARITY Act, a digital asset market structure bill.
+The interest ban applies to issuers. The Act does not say whether trading platforms may offer rewards to their users. The OCC’s proposal would have presumed that certain arrangements between issuers and their affiliates or related third parties violated the ban; the final rule drops that presumption in favor of case-by-case supervision. Stablecoin yield was also one of the disputes behind the CLARITY Act, a digital asset market structure bill that has [stalled in the Senate](https://www.orrick.com/en/Insights/2026/10/The-CLARITY-Act-Stalls-in-the-Senate-Whats-Next-for-Digital-Asset-Regulation).
 
 ##### 4.2 Holder Rights
 
-- **Redemption**: An issuer must publish its redemption policy and fees, and give at least seven days’ notice of fee changes. OCC and FDIC rules require redemption within two business days of a request, although the issuer may complete customer checks first.
+- **Redemption**: An issuer must publish its redemption policy and fees, and give at least seven days’ notice of fee changes. OCC and FDIC rules require redemption within two business days of a request, although the issuer may complete customer checks first. If redemption requests exceed 10% of the outstanding amount within 24 hours, the issuer must notify its regulator and may request an extension.
 - **Priority in insolvency**: Holders’ claims on the required reserves rank ahead of those of other creditors. If the reserves fall short, the unpaid part also has priority against the bankruptcy estate. This does not guarantee full repayment.
 - **Disclosure**: Holders can review the monthly reserve reports, redemption policy, and fees.
 
@@ -162,7 +162,7 @@ Fiat-backed stablecoins such as PYUSD, USDG, and RLUSD need an issuer that has o
 | **Supervisor** | OCC, FDIC, Federal Reserve, NCUA, or a state, depending on the issuer | National competent authorities, with the European Banking Authority involved for significant tokens |
 | **Issuer** | Subsidiaries of depository institutions, federal or state qualified issuers, registered foreign issuers | EMTs only from credit institutions or electronic money institutions; ART issuers need authorization |
 | **Reserves** | Only listed assets such as cash, deposits, and Treasuries of 93 days or less | For EMTs, at least 30% in separate accounts at credit institutions, with the rest in low-risk, highly liquid assets |
-| **Redemption** | Timely; no more than two business days under OCC and FDIC rules | EMT holders may redeem at par at any time |
+| **Redemption** | Timely; generally no more than two business days under OCC and FDIC rules | EMT holders may redeem at par at any time |
 | **Interest** | Issuers may not pay it | EMT issuers and crypto-asset service providers may not pay it |
 | **Cross-border** | Foreign issuers must register and come from a comparable regime | Authorization allows business across EU member states |
 | **Application** | Takes effect on January 18, 2027 | Stablecoin provisions since June 30, 2024, the rest since December 30, 2024; transition for service providers ended by July 1, 2026 |

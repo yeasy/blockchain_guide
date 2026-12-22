@@ -68,7 +68,7 @@
 
 最常见的应用是安全超文本传输协议（Hypertext Transfer Protocol Secure，HTTPS）。HTTP 以明文传输数据，HTTPS 则用传输层安全协议（Transport Layer Security，TLS）加密 HTTP 通信，TLS 的前身是安全套接层协议（Secure Sockets Layer，SSL）。
 
-SSL 由 Netscape 于 1994 年设计，v2.0 和 v3.0 曾得到大量应用，后因 DROWN、POODLE 等攻击暴露出缺陷，IETF 分别在 2011 年和 2015 年将两者废弃。IETF 在 SSL 3.0 的基础上制定了 TLS：2008 年 8 月发布 TLS 1.2（RFC 5246），2018 年 8 月发布 TLS 1.3（RFC 8446，2026 年 7 月由 [RFC 9846](https://www.rfc-editor.org/info/rfc9846/) 取代，协议版本不变）。TLS 1.3 减少了握手往返，并删去了不安全的算法。除 Web 服务外，TLS 也用于电子邮件、实时消息、音视频通话等场景。
+SSL 由 Netscape 于 1994 年设计，v2.0 和 v3.0 曾得到大量应用，但都存在严重缺陷，IETF 分别在 2011 年和 2015 年将两者废弃。2014 年公开的 POODLE 攻击针对 SSL 3.0；2016 年公开的 DROWN 攻击则表明，服务器只要仍支持 SSL 2.0，使用同一私钥的 TLS 连接也会受到威胁。IETF 在 SSL 3.0 的基础上制定了 TLS：2008 年 8 月发布 TLS 1.2（RFC 5246），2018 年 8 月发布 TLS 1.3（RFC 8446，2026 年 7 月由 [RFC 9846](https://www.rfc-editor.org/info/rfc9846/) 取代，协议版本不变）。TLS 1.3 减少了握手往返，并删去了不安全的算法。除 Web 服务外，TLS 也用于电子邮件、实时消息、音视频通话等场景。
 
 早期版本的 TLS 支持 RSA 密钥传输（TLS_RSA），其握手过程可以简化为如下步骤：
 

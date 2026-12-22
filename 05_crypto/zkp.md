@@ -70,7 +70,7 @@ ZK Rollups 在链下批量处理交易，然后将一个简洁的有效性证明
 | 排序器/证明者 | 排序器、证明者和升级权限是否中心化，是否有强制退出路径 |
 | 指标来源 | TPS、TVL、费用和证明延迟是否来自官方仪表盘或链上浏览器的最新数据 |
 
-例如，Polygon zkEVM Mainnet Beta 的排序器已[于 2026 年 7 月 3 日停止运行](https://polygon.technology/polygon-zkevm)，不再处理交易。钱包中持有的资产可以通过官方入口认领，截止到 2027 年 12 月 31 日；锁定在 DeFi 等合约中的资产无法由此取回。
+例如，Polygon zkEVM Mainnet Beta 的排序器已[于 2026 年 7 月 3 日停止运行](https://www.polygon.technology/polygon-zkevm)，不再处理交易。钱包中持有的资产可以通过官方入口认领，截止到 2027 年 12 月 31 日；锁定在 DeFi 等合约中的资产无法由此取回。
 
 #### 2. 隐私保护
 

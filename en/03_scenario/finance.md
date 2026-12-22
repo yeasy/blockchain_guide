@@ -16,7 +16,7 @@ When clearing and settlement involve multiple institutions, each keeps its own b
 
 #### SWIFT’s Distributed Ledger Trial
 
-In March 2018, SWIFT and 34 banks completed a proof of concept that used Hyperledger Fabric 1.0 to reconcile the banks’ accounts with overseas correspondents in real time and improve liquidity management. The trial showed that Fabric could meet requirements for governance, security, and data privacy. SWIFT also [noted](https://treasurytoday.com/insight-and-analysis/press-release-swift-completes-landmark-dlt-poc/) that the technology needed further progress before it could support large-scale, mission-critical financial infrastructure and that banks would first have to upgrade their back-office systems.
+In March 2018, SWIFT and 34 banks completed a proof of concept that used Hyperledger Fabric 1.0 to reconcile the banks’ accounts with overseas correspondents in real time and improve liquidity management. SWIFT concluded that Fabric could meet requirements for governance, security, and data privacy. It also [noted](https://treasurytoday.com/insight-and-analysis/press-release-swift-completes-landmark-dlt-poc/) that the technology needed further progress before it could support large-scale, mission-critical financial infrastructure and that banks would first have to upgrade their back-office systems.
 
 #### IBM’s Cross-Border Payment Network
 
@@ -26,7 +26,7 @@ In 2018, IBM launched World Wire, a cross-border payment network that used the S
 
 In international trade, buyers and sellers often use letters of credit to make up for a lack of mutual trust, but preparing, checking, and mailing the documents takes time.
 
-In September 2016, Barclays and the startup Wave used a blockchain to transfer the documents for a letter-of-credit transaction. The exporter was the Irish dairy company Ornua, the importer was a trading company in Seychelles, and the goods were cheese and butter worth about $100,000. The documents were processed in under four hours, compared with the usual 7 to 10 days. The letter of credit itself was still issued through SWIFT, and [funds were released in the traditional way](https://www.gtreview.com/news/global/first-live-blockchain-trade-transaction-conducted/). The blockchain shortened only the document process.
+In September 2016, Barclays and the startup Wave used a blockchain to transfer the documents for a letter-of-credit transaction. The exporter was the Irish dairy company Ornua, the importer was a trading company in Seychelles, and the goods were cheese and butter worth just under $100,000. The documents were processed in under four hours, compared with the usual 7 to 10 days. The letter of credit itself was still issued through SWIFT, and [funds were released in the traditional way](https://www.gtreview.com/news/global/first-live-blockchain-trade-transaction-conducted/). The blockchain shortened only the document process.
 
 #### Banking Applications in China
 
@@ -74,13 +74,13 @@ A common consortium blockchain approach is for the core company to issue electro
 
 Blockchain cannot guarantee that the underlying trade was genuine. Yijian (Easy Visible) launched a blockchain supply chain finance platform in 2017 that served multiple industries. The China Securities Regulatory Commission later [found](https://www.csrc.gov.cn/csrc/c101928/c7402396/content.shtml) false statements in the company’s annual reports for 2015 through 2020. The company had forged contracts and corporate seals and fabricated payment-agency and factoring business. Its shares were delisted in June 2022.
 
-In April 2025, the PBOC and five other authorities issued [new rules for supply chain finance](https://www.gov.cn/zhengce/zhengceku/202505/content_7022105.htm) that took effect on June 15. Electronic receivables certificates should generally be payable within six months and must be payable within one year. They must be based on genuine trade. Platforms that provide information services may not offer payment settlement, guarantees, factoring, or loans without a license, nor may they pool funds.
+In April 2025, the PBOC and five other authorities issued [new rules for supply chain finance](https://www.gov.cn/zhengce/zhengceku/202505/content_7022105.htm) that took effect on June 15. Electronic receivables certificates should generally be payable within six months and must be payable within one year. They must be based on genuine trade. Platforms that provide information services may not offer payment settlement, guarantees, factoring, or loans without a license, nor may they pool funds. The provisions on electronic receivables certificates have a two-year transition period.
 
 ### Tax Services
 
 Value-added tax invoices are prone to false issuance and duplicate reimbursement, and tax authorities, companies, and banks lack shared information. Recording the issuance, transfer, and reimbursement of invoices on a shared ledger helps confirm that an invoice is unique and has not already been claimed.
 
-On August 10, 2018, a restaurant in Shenzhen’s Guomao Building issued the city’s first blockchain-based electronic invoice in a project led by the Shenzhen tax authority with technology from Tencent. By 2021, Shenzhen had issued more than 47 million. In December 2024, China began nationwide use of fully digital electronic invoices issued through the tax authority’s unified platform.
+On August 10, 2018, a restaurant in Shenzhen’s Guomao Building issued China’s first blockchain-based electronic invoice in a project led by the Shenzhen tax authority with technology from Tencent. By 2021, Shenzhen had issued more than 47 million. In December 2024, China began nationwide use of fully digital electronic invoices issued through the tax authority’s unified platform.
 
 ### Crowdfunding
 

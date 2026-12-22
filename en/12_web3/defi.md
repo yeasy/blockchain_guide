@@ -26,7 +26,18 @@ An order book matches buyers with sellers. In the **automated market maker (AMM)
 *   **Liquidity pool**: Users known as liquidity providers (LPs) deposit two tokens, such as ETH and USDC, into a smart contract in a specified ratio to form a pool.
 *   **Constant product formula.** In a simple pool, `x * y = k`, where `x` and `y` are the reserves of ETH and USDC. A trader buying ETH reduces `x` and increases `y`. The price of ETH rises while the product of the reserves stays constant, ignoring fees and rounding.
 *   **Concentrated liquidity (Uniswap v3).** LPs choose the price range in which their liquidity is available. This improves capital efficiency while the market price stays in range. Once the price leaves the range, the position stops earning fees.
-*   **Hooks (Uniswap V4)**: On 2025-01-31, the [Uniswap Foundation](https://www.uniswapfoundation.org/blog/uniswap-v4-supercharging-defi-across-chains) announced the launch of Uniswap v4 on 12 chains. V4 Hooks allow developers to add custom logic to pools, swaps, fees, and LP positions. The security and compliance of each Hook depend on its implementation. Its risk profile cannot be assumed to match that of the core Uniswap protocol.
+*   **Hooks (Uniswap v4)**: On 2025-01-31, the [Uniswap Foundation](https://www.uniswapfoundation.org/blog/uniswap-v4-supercharging-defi-across-chains) announced the launch of Uniswap v4 on 12 chains. v4 Hooks allow developers to add custom logic to pools, swaps, fees, and LP positions. The security and compliance of each Hook depend on its implementation. Its risk profile cannot be assumed to match that of the core Uniswap protocol.
+
+#### Maximal Extractable Value (MEV)
+
+**Maximal extractable value (MEV)**, originally called *miner extractable value*, is the additional value available from including, excluding, or reordering transactions in a block. Miners, validators, block builders, and the searchers who pay them can all watch pending transactions in the mempool and profit from them.
+
+Estimates differ because some measure searcher profits and others measure validator revenue. Coverage may also be limited to particular chains or relays. When comparing dashboards from Flashbots, EigenPhi, or Dune, check what each one measures.
+
+*   **Front-running**: Someone spots a profitable pending transaction, such as a large Uniswap swap that will drive up the price, and gets their own buy order executed first.
+*   **Sandwich attack**: An attacker inserts one transaction before the target transaction and another after it. For example, the attacker buys before a user’s swap and sells afterward, forcing the user to incur greater slippage.
+*   **Risks and countermeasures**: MEV is a hidden cost for DeFi users. Users can reduce the likelihood of sandwich attacks with tools such as batch auctions, intent-based trading, private transaction pools, or limit orders. These tools cannot eliminate all execution risk.
+*   **Risks under proof of stake**: Since Ethereum’s transition from proof of work (PoW) to proof of stake (PoS), validators and block builders have participated in transaction ordering. The distribution of MEV revenue may create pressure toward centralization. The specific risks depend on validator concentration, the market for block builders, and protocol-level mitigations.
 
 ### 2. Decentralized Lending
 
@@ -38,25 +49,14 @@ Key lending protocol metrics include total assets supplied, total assets borrowe
 
 | Protocol | Classification | How to Interpret the Data |
 |-----|------|---------------|
-| Aave | Lending / noncustodial liquidity protocol | In V3, check supply rates, borrowing rates, and collateral parameters for individual markets, such as USDC on Ethereum or WETH on Arbitrum. [V4](https://aave.com/blog/aave-v4-live-ethereum), launched on Ethereum mainnet on 2026-03-30, pools liquidity in Hubs, while each Spoke sets its own collateral and liquidation rules. |
-| Compound V3 | Lending protocol | Each Comet market has its own base asset, collateral assets, and liquidation parameters. |
+| Aave | Lending / noncustodial liquidity protocol | In v3, check supply rates, borrowing rates, and collateral parameters for individual markets, such as USDC on Ethereum or WETH on Arbitrum. [v4](https://aave.com/blog/aave-v4-live-ethereum), launched on Ethereum mainnet on 2026-03-30, pools liquidity in Hubs, while each Spoke sets its own collateral and liquidation rules. |
+| Compound v3 | Lending protocol | Each Comet market has its own base asset, collateral assets, and liquidation parameters. |
 | Lido | Liquid staking | Most TVL comes from staked ETH. It should not be compared directly with total borrowing on lending protocols. |
 | Curve | DEX / stable asset AMM | Can generate yield for LPs but is not a lending protocol. |
 
 *   **Overcollateralization**: Because off-chain credit data is generally unavailable, DeFi lending protocols typically require collateral worth more than the amount borrowed. For example, a user might post $150 worth of ETH to borrow $100 worth of USDC.
 *   **Liquidation**: When the price of collateral falls and the position reaches the liquidation threshold, a liquidator can repay some or all of the debt on the borrower’s behalf and receive the corresponding collateral at a discount. Liquidation reduces the risk of bad debt, but losses can still occur during extreme market moves, oracle failures, or liquidity shortages.
 *   **Flash loans**: Developers can borrow without collateral and repay the principal and fees within **a single transaction**. If the loan remains unpaid at the end of the transaction, the entire transaction reverts. Flash loans support arbitrage, liquidation, and rebalancing. They also amplify attacks that exploit flaws in oracles, governance mechanisms, or contracts.
-
-#### 2.1 Maximal Extractable Value (MEV)
-
-**Maximal extractable value (MEV)**, originally called *miner extractable value*, is the additional value available from including, excluding, or reordering transactions in a block. Miners, validators, block builders, and the searchers who pay them can all watch pending transactions in the mempool and profit from them.
-
-Estimates differ because some measure searcher profits and others measure validator revenue. Coverage may also be limited to particular chains or relays. When comparing dashboards from Flashbots, EigenPhi, or Dune, check what each one measures.
-
-*   **Front-running**: Someone spots a profitable pending transaction, such as a large Uniswap swap that will drive up the price, and gets their own buy order executed first.
-*   **Sandwich attack**: An attacker inserts one transaction before the target transaction and another after it. For example, the attacker buys before a user’s swap and sells afterward, forcing the user to incur greater slippage.
-*   **Risks and countermeasures**: MEV is a hidden cost for DeFi users. Users can reduce the likelihood of sandwich attacks with tools such as batch auctions, intent-based trading, private transaction pools, or limit orders. These tools cannot eliminate all execution risk.
-*   **Risks under proof of stake**: Since Ethereum’s transition from proof of work (PoW) to proof of stake (PoS), validators and block builders have participated in transaction ordering. The distribution of MEV revenue may create pressure toward centralization. The specific risks depend on validator concentration, the market for block builders, and protocol-level mitigations.
 
 ### 3. Stablecoins and Minting Protocols
 

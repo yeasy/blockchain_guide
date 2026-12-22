@@ -19,7 +19,7 @@ Peer 需要及时知道通道中有哪些节点在线。
 #### b. 区块数据分发（Data Dissemination）
 
 排序节点打包出新区块后，Peer 通过 Deliver 服务拉取。默认配置下，每个 Peer 都直接从排序服务拉取区块。
-- 为减少与排序服务的连接数，可以只配置一个或多个 **领导节点（Leader Peer）** 拉取区块，并启用 `peer.deliveryclient.blockGossipEnabled`，由它们通过 Gossip 向组织内其他 Peer 分发。
+- 为减少与排序服务的连接数，可以只配置一个或多个 **领导节点（Leader Peer）** 拉取区块，并启用 `peer.deliveryclient.blockGossipEnabled`，由它们通过 Gossip 向组织内其他 Peer 分发。该选项在 v2.5 中默认开启，v3.x 默认关闭。
 - 落后的 Peer 可以直接从排序服务补齐区块；启用 `peer.gossip.state.enabled` 后，也可以从其他 Peer 拉取。
 
 #### c. 私有数据（Private Data）分发

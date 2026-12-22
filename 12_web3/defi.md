@@ -25,8 +25,19 @@ DEX 排名因指标（交易量、TVL、手续费）、时间窗口和所在链�
 
 *   **流动性池（Liquidity Pool）**：用户（流动性提供者，LP）将两种代币（如 ETH/USDC）按一定比例存入智能合约，形成资金池。
 *   **常数乘积公式**：`x * y = k`，其中 x、y 分别是池中 ETH 和 USDC 的数量。买入 ETH 会使 x 减少、y 增加，从而推高 ETH 价格；不计手续费和舍入时，k 保持不变。
-*   **集中流动性（Uniswap V3）**：LP 可以只在选定的价格区间内提供流动性。市场价格处于区间内时，资金利用率（Capital Efficiency）更高；超出区间后，头寸不再赚取手续费。
-*   **Hooks (Uniswap V4)**：[Uniswap Foundation](https://www.uniswapfoundation.org/blog/uniswap-v4-supercharging-defi-across-chains) 于 2025-01-31 宣布 Uniswap v4 在 12 条链上线。V4 的 Hooks 允许开发者为池子、交易、手续费和 LP 头寸插入自定义逻辑。每个 Hook 的安全性与合规性取决于自身实现，不能按 Uniswap 核心协议的风险水平来判断。
+*   **集中流动性（Uniswap v3）**：LP 可以只在选定的价格区间内提供流动性。市场价格处于区间内时，资金利用率（Capital Efficiency）更高；超出区间后，头寸不再赚取手续费。
+*   **Hooks (Uniswap v4)**：[Uniswap Foundation](https://www.uniswapfoundation.org/blog/uniswap-v4-supercharging-defi-across-chains) 于 2025-01-31 宣布 Uniswap v4 在 12 条链上线。v4 的 Hooks 允许开发者为池子、交易、手续费和 LP 头寸插入自定义逻辑。每个 Hook 的安全性与合规性取决于自身实现，不能按 Uniswap 核心协议的风险水平来判断。
+
+#### 最大可提取价值（MEV）
+
+**最大可提取价值（Maximal Extractable Value，MEV）** 原称矿工可提取价值（Miner Extractable Value），指通过在区块中纳入、排除或重新排序交易而获得的额外价值。矿工、验证者、区块构建者以及向其付费的搜索者（searcher）都可以观察内存池中的待处理交易，从中获利。
+
+MEV 的度量口径差异很大：有的统计搜索者利润，有的统计验证者收入，有的只覆盖特定链或特定中继。比较 Flashbots、EigenPhi、Dune 等仪表盘的数据时，应先核对各自的统计范围。
+
+*   **抢先交易（Front-running）**：发现有利可图的待处理交易（如会推高价格的大额 Uniswap 兑换）后，抢先执行自己的买单。
+*   **三明治攻击（Sandwich Attack）**：攻击者在目标交易前后各插入一笔交易，例如在用户兑换前买入、兑换后卖出，使用户承受更大的滑点（Slippage）。
+*   **风险与对策**：MEV 是 DeFi 用户的隐性成本。用户可以使用批量拍卖、意图交易、私有交易池或限价单等工具降低被三明治攻击的概率，但无法消除全部执行风险。
+*   **权益证明中的风险**：以太坊从 PoW 迁移到 PoS 后，验证者和构建者参与交易排序，MEV 收益分配可能带来中心化压力。具体风险取决于验证者集中度、构建者市场和协议级缓解方案。
 
 ### 2. 去中心化借贷 （Lending）
 
@@ -38,25 +49,14 @@ DEX 排名因指标（交易量、TVL、手续费）、时间窗口和所在链�
 
 | 协议 | 分类 | 应如何阅读数据 |
 |-----|------|---------------|
-| Aave | 借贷 / 非托管流动性协议 | V3 按市场（如 Ethereum USDC、Arbitrum WETH）查看存款利率、借款利率和抵押参数；[V4](https://aave.com/blog/aave-v4-live-ethereum) 于 2026-03-30 在以太坊主网上线，流动性集中在 Hub，抵押品与清算规则由各 Spoke 设定。 |
-| Compound V3 | 借贷协议 | 每个 Comet 市场的基础资产、抵押资产和清算参数不同。 |
+| Aave | 借贷 / 非托管流动性协议 | v3 按市场（如 Ethereum USDC、Arbitrum WETH）查看存款利率、借款利率和抵押参数；[v4](https://aave.com/blog/aave-v4-live-ethereum) 于 2026-03-30 在以太坊主网上线，流动性集中在 Hub，抵押品与清算规则由各 Spoke 设定。 |
+| Compound v3 | 借贷协议 | 每个 Comet 市场的基础资产、抵押资产和清算参数不同。 |
 | Lido | 流动性质押 | TVL 主要来自质押 ETH，不应与借贷协议的借款总额直接比较。 |
 | Curve | DEX / 稳定资产 AMM | 可产生 LP 收益，但不是借贷协议。 |
 
 *   **超额抵押（Over-Collateralization）**：由于缺乏链下征信数据，DeFi 借贷通常要求抵押品价值高于借出价值。例如，抵押价值 $150 的 ETH，借入 $100 的 USDC。
 *   **清算（Liquidation）**：抵押品价格下跌并触及清算阈值时，清算人可以代借款人偿还部分或全部债务，并折价取得相应抵押品。清算能降低坏账风险，但在极端行情、预言机异常或流动性枯竭时仍可能出现损失。
 *   **闪电贷（Flash Loan）**：开发者可以在**同一笔交易**内无抵押借入资金，并在交易结束前归还本金和手续费；未能归还时，整笔交易回滚。闪电贷可用于套利、清算和再平衡，也会放大预言机、治理或合约漏洞的危害。
-
-#### 2.1 矿工/验证者可提取价值（MEV）
-
-**最大可提取价值（Maximal Extractable Value，MEV）** 原称矿工可提取价值（Miner Extractable Value），指通过在区块中纳入、排除或重新排序交易而获得的额外价值。矿工、验证者、区块构建者以及向其付费的搜索者（searcher）都可以观察内存池中的待处理交易，从中获利。
-
-MEV 的度量口径差异很大：有的统计搜索者利润，有的统计验证者收入，有的只覆盖特定链或特定中继。比较 Flashbots、EigenPhi、Dune 等仪表盘的数据时，应先核对各自的统计范围。
-
-*   **抢先交易（Front-running）**：发现有利可图的待处理交易（如会推高价格的大额 Uniswap 兑换）后，抢先执行自己的买单。
-*   **三明治攻击（Sandwich Attack）**：攻击者在目标交易前后各插入一笔交易，例如在用户兑换前买入、兑换后卖出，使用户承受更大的滑点（Slippage）。
-*   **风险与对策**：MEV 是 DeFi 用户的隐性成本。用户可以使用批量拍卖、意图交易、私有交易池或限价单等工具降低被三明治攻击的概率，但无法消除全部执行风险。
-*   **权益证明中的风险**：以太坊从 PoW 迁移到 PoS 后，验证者和构建者参与交易排序，MEV 收益分配可能带来中心化压力。具体风险取决于验证者集中度、构建者市场和协议级缓解方案。
 
 ### 3. 稳定币与铸币协议
 
@@ -181,7 +181,7 @@ ETH 下跌 20%，至 $1,600:
 
 ##### 5.5 监管风险（Regulatory Risk）
 
-监管对协议的影响因司法辖区而异。以美国为例，[GENIUS Act](https://www.govinfo.gov/content/pkg/PLAW-119publ27/html/PLAW-119publ27.htm) 于 2025-07-18 签署成为法律（Public Law 119-27），建立支付型稳定币监管框架，并规定持牌发行人发行的支付稳定币不属于证券，详见[前沿章节](../15_frontiers/genius_act.md)。各司法辖区对稳定币、质押、前端访问、KYC/AML、证券属性和税务申报的要求不同，具体影响取决于协议结构、用户所在地和资产类型。
+监管对协议的影响因司法辖区而异。以美国为例，[GENIUS Act](https://www.govinfo.gov/content/pkg/PLAW-119publ27/html/PLAW-119publ27.htm) 于 2025-07-18 签署成为法律（Public Law 119-27），建立支付型稳定币监管框架，并规定持牌发行人发行的支付型稳定币不属于证券，详见[前沿章节](../15_frontiers/genius_act.md)。各司法辖区对稳定币、质押、前端访问、KYC/AML、证券属性和税务申报的要求不同，具体影响取决于协议结构、用户所在地和资产类型。
 
 **应对策略**：
 - 阅读协议服务条款、地区限制和风险披露。

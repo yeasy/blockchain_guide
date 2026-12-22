@@ -44,7 +44,7 @@ A: A hash function maps a larger set to a smaller one, so by the pigeonhole prin
 
 Random collisions are extremely rare in practice for two reasons. First, the output space is enormous. SHA-1 has 2^160 possible outputs, and SHA-256 has 2^256. Second, a well-designed hash function distributes inputs as evenly as possible across the output space. By the birthday bound, finding a random collision takes on the order of 2^(n/2) attempts, or about 2^128 for SHA-256. That far exceeds the computing power available in practice.
 
-If an algorithm has a weakness, however, an attacker can construct a collision at a cost far below the birthday bound. In 2017, for example, the SHAttered project produced an actual SHA-1 collision with about 2^63.1 computations (see “Hash Algorithms and Digital Digests”). SHA-1 should no longer be used where collision resistance is required.
+If an algorithm has a weakness, however, an attacker can construct a collision at a cost far below the birthday bound. In 2017, for example, the SHAttered project produced an actual SHA-1 collision with about 2^63.1 computations (see “Hash Functions and Message Digests”). SHA-1 should no longer be used where collision resistance is required.
 
 ### Bitcoin and Ethereum
 
@@ -56,7 +56,7 @@ A: The interval is a compromise between confirmation speed and network stability
 
 A: This is another compromise. Blocks arrive every 10 minutes on average, so larger blocks would increase transaction throughput. They would also cost more for nodes to transmit, validate, and store, making it harder for ordinary users to run full nodes. Under the original 1 MB limit, the network could record about 1.7 KB of transaction data per second on average. A transaction typically takes up 0.2–1 KB, so that amounts to a few transactions per second.
 
-The “1 MB per block” limit predates SegWit. Since SegWit was activated in August 2017, the consensus rules have limited block weight to 4,000,000 weight units. The part of a block that excludes witness data is still limited to roughly 1 MB, so actual blocks can exceed 1 MB (see “Basic Principles and Design”).
+The “1 MB per block” limit predates SegWit. Since SegWit was activated in August 2017, the consensus rules have limited block weight to 4,000,000 weight units. The part of a block that excludes witness data is still limited to roughly 1 MB, so actual blocks can exceed 1 MB (see “How Bitcoin Works”).
 
 The Bitcoin community debated scaling for years. Several proposals to increase the block size directly failed to gain consensus, and some of their supporters chose to fork the chain. SegWit was eventually activated and increased capacity indirectly.
 
@@ -68,7 +68,7 @@ A: Ethereum is a separate blockchain network. It borrowed Bitcoin’s blockchain
 
 **Q: How does Hyperledger differ from traditional public blockchains?**
 
-A: Hyperledger is a group of open-source projects for enterprise use. The Linux Foundation launched it in 2015, and it became part of LF Decentralized Trust in 2024. One of its projects, Fabric, is used mainly for consortium blockchains. Participants are known to one another and share a baseline level of trust, so Fabric can use faster consensus mechanisms. It also provides permission management, auditing, data isolation, and other features that enterprises need. Public blockchains let anyone join anonymously and usually rely on token incentives to keep the network running.
+A: Hyperledger is a group of open-source projects for enterprise use. The Linux Foundation launched it in 2015, and it became part of LF Decentralized Trust in 2024. One of its projects, Fabric, is used mainly for consortium blockchains. Participants are known to one another and share a baseline level of trust, so Fabric can use faster consensus mechanisms. It also provides permission management, auditing, data isolation, and other features that enterprises need. Public blockchains let anyone join without permission under a pseudonym, and they usually rely on token incentives to keep the network running.
 
 **Q: Blockchains began as public networks. Why do many enterprises choose consortium blockchains?**
 

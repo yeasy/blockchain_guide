@@ -16,7 +16,7 @@
 
 ### 防伪与溯源
 
-共享且难以篡改的记录也可用于打击造假。Everledger 把钻石的颜色、清晰度、切割和重量等 40 多项特征作为数字指纹记录在区块链上，并于 2017 年宣布与 IBM 合作，让生产商、加工商、运送方和零售商共享记录。该公司因资金耗尽，2023 年其澳大利亚子公司[进入清算](https://www.jewellermagazine.com/Article/12354/Thats-all-folks-Everledgers-19-million-liquidation)，英国子公司也停业清算。
+共享且难以篡改的记录也可用于打击造假。Everledger 把钻石的颜色、清晰度、切割和重量等 40 多项特征作为数字指纹记录在区块链上，并于 2017 年宣布与 IBM 合作，让生产商、加工商、运送方和零售商共享记录。该公司因资金耗尽，2023 年其英国母公司和澳大利亚子公司先后[进入清算](https://www.jewellermagazine.com/Article/12354/Thats-all-folks-Everledgers-19-million-liquidation)。
 
 在食品领域，沃尔玛、IBM 与清华大学 2016 年 10 月宣布合作，试点用区块链追踪中国门店销售的猪肉；沃尔玛与 IBM 还同时试点追踪美国门店销售的芒果。据[项目案例](https://www.lfdecentralizedtrust.org/case-studies/walmart-case-study)介绍，基于超级账本 Fabric 的系统把芒果的溯源时间从 7 天缩短到 2.2 秒，沃尔玛随后要求新鲜绿叶蔬菜供应商接入。
 

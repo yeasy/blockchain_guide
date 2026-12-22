@@ -2,7 +2,7 @@
 
 *Fabric has retained the core transaction model introduced in 1.x. Later releases refined the components and their implementation. For changes to chaincode lifecycle management in 2.x and 3.x, see [The Chaincode Lifecycle](../10_fabric_op/chaincode_v2.md).*
 
-In an **order–execute** architecture, as used by Bitcoin and early Ethereum, validating nodes process transactions in an agreed order. Repeating the computation at each node can limit throughput. The results must also be deterministic. A local clock or an independent random draw could produce different results at different nodes.
+In an **order–execute** architecture, as used by Bitcoin and Ethereum, validating nodes process transactions in an agreed order. Repeating the computation at each node can limit throughput. The results must also be deterministic. A local clock or an independent random draw could produce different results at different nodes.
 
 Fabric separates these tasks into three phases, **execute**, **order**, and **validate**. Designated peers simulate a transaction before the network agrees on its place in a block.
 

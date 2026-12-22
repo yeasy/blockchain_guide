@@ -156,7 +156,7 @@ The following examples use Hardhat 3. Its configuration and assertions differ fr
 npx hardhat --init
 
 # Install the OpenZeppelin contract library and upgrades plugin
-npm install --save-dev @openzeppelin/contracts @openzeppelin/hardhat-upgrades
+npm install --save-dev @openzeppelin/contracts @openzeppelin/contracts-upgradeable @openzeppelin/hardhat-upgrades
 ```
 
 ```typescript

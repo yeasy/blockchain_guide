@@ -70,7 +70,7 @@ ZK rollup and zkEVM implementations each have their own trade-offs, and their st
 | Sequencer/prover | Is control over sequencing, proving, and upgrades centralized? Is there a forced exit mechanism? |
 | Metric sources | Do TPS, TVL, fees, and proof latency reflect the latest data from official dashboards or block explorers? |
 
-For example, the Polygon zkEVM Mainnet Beta sequencer [shut down on July 3, 2026](https://polygon.technology/polygon-zkevm), and the network no longer processes transactions. Assets held in wallets can be claimed through an official portal until December 31, 2027. Assets locked in DeFi and other contracts cannot be recovered this way.
+For example, the Polygon zkEVM Mainnet Beta sequencer [shut down on July 3, 2026](https://www.polygon.technology/polygon-zkevm), and the network no longer processes transactions. Assets held in wallets can be claimed through an official portal until December 31, 2027. Assets locked in DeFi and other contracts cannot be recovered this way.
 
 #### 2. Privacy
 

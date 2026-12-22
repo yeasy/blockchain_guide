@@ -27,7 +27,7 @@ CFT algorithms include Paxos (1990), Raft (2014), and their variants. They proce
 
 The best-known BFT algorithm is Practical Byzantine Fault Tolerance (PBFT, 1999). In a partially synchronous network, such algorithms tolerate Byzantine faults in fewer than 1/3 of the nodes, so they need at least 3f+1 nodes. Once made, a decision is irreversible, which gives these algorithms deterministic finality.
 
-The proof-of-work (PoW) protocol used by Bitcoin (2008) also withstands malicious nodes, but its finality is probabilistic. The more work accumulates after a block, the less likely the block is to be overturned. Its security depends on computing power, not the number of nodes, and requires honest participants to control a majority of that power. The idea of PoW goes back to Hashcash in 1997.
+The proof-of-work (PoW) protocol used by Bitcoin (2008) also withstands malicious nodes, but its finality is probabilistic. The more work accumulates after a block, the less likely the block is to be overturned. Its security depends on computing power, not the number of nodes, and requires honest participants to control a majority of that power. The idea of PoW goes back to a 1993 paper by Dwork and Naor; Hashcash applied it to spam in 1997.
 
 [XFT](https://arxiv.org/abs/1502.05831) (Cross Fault Tolerance), proposed in 2015, uses the same number of nodes as CFT. As long as a majority of replicas are correct and can communicate with one another in time, it provides correct service even if the others exhibit Byzantine faults.
 
@@ -41,7 +41,7 @@ In proof of stake (PoS), nodes do not spend computing power to compete for the r
 * Cosmos and other networks use BFT algorithms such as Tendermint, in which validators’ votes are weighted by stake.
 * In delegated proof of stake (DPoS), token holders elect a small number of delegates who take turns producing blocks. Examples include EOS (later renamed Vaulta) and [TRON](https://developers.tron.network/docs/concensus). Throughput is relatively high, but the degree of decentralization is disputed.
 
-BFT algorithms such as Tendermint and HotStuff are covered later in this chapter, in “The Byzantine Generals Problem and Its Algorithms.”
+BFT algorithms such as Tendermint and HotStuff are covered later in this chapter, in “Byzantine Fault Tolerance.”
 
 ### Theoretical Limits
 

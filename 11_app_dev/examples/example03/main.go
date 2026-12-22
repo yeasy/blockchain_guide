@@ -49,11 +49,19 @@ type Transaction struct {
 	Number   int   `json:"number"`
 }
 
-// InitLedger creates the central bank and its initial issued balance.
+// InitLedger creates the central bank and its initial issued balance. It can run only once.
 func (s *SmartContract) InitLedger(ctx contractapi.TransactionContextInterface, name string, total string) (*CenterBank, error) {
 	amount, err := parsePositiveAmount(total)
 	if err != nil {
 		return nil, err
+	}
+
+	existing, err := ctx.GetStub().GetState(centerBankKey)
+	if err != nil {
+		return nil, fmt.Errorf("failed to read %s: %w", centerBankKey, err)
+	}
+	if existing != nil {
+		return nil, fmt.Errorf("ledger is already initialized")
 	}
 
 	centerBank := &CenterBank{Name: name, TotalNumber: amount, RestNumber: amount}

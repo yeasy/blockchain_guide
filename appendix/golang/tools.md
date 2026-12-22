@@ -278,10 +278,10 @@ func main() {
 }
 ```
 
-编译并运行程序，当前目录下会生成 cpu.prof 和 mem.prof 文件。随后用 `go tool pprof` 列出 CPU 消耗最多的函数：
+将代码保存为 main.go，编译并运行，当前目录下会生成 cpu.prof 和 mem.prof 文件。随后用 `go tool pprof` 列出 CPU 消耗最多的函数：
 
 ```bash
-$ go build -o main .
+$ go build -o main main.go
 $ ./main
 $ go tool pprof -top main cpu.prof
 ```

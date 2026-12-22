@@ -278,10 +278,10 @@ func main() {
 }
 ```
 
-Build and run the program to create cpu.prof and mem.prof in the current directory. Then use `go tool pprof` to list the functions that use the most CPU time:
+Save the code as main.go, then build and run it to create cpu.prof and mem.prof in the current directory. Then use `go tool pprof` to list the functions that use the most CPU time:
 
 ```bash
-$ go build -o main .
+$ go build -o main main.go
 $ ./main
 $ go tool pprof -top main cpu.prof
 ```

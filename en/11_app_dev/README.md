@@ -2,7 +2,7 @@
 
 **Code is law.**
 
-Smart contracts extend the use of distributed ledgers to large-scale business applications.
+Smart contracts extend the use of distributed ledgers to a wide range of business applications.
 
 Developing a blockchain application involves translating business rules into smart contracts and building the client software that invokes them. Hyperledger Fabric provides a chaincode development framework for Go, Java, and Node.js.
 

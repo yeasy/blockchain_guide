@@ -2,7 +2,7 @@
 
 DePIN（Decentralized Physical Infrastructure Networks，去中心化物理基础设施网络）用代币奖励分散的参与者，由他们出资部署无线热点、传感器、显卡、硬盘等设备，再把汇集起来的服务卖给用户。区块链负责记录贡献、结算费用和发放奖励，设备和服务本身都在链下。
 
-据 [Cointelegraph 转述的 Messari 报告](https://cointelegraph.com/news/depin-revenues-grow-despite-token-losses)，2025 年 DePIN 代币的流通市值约 100 亿美元，全年链上收入约 7200 万美元。两者的差距说明，多数网络的付费需求仍远小于代币估值所反映的预期。
+据 [Cointelegraph 转述的 Messari 报告](https://cointelegraph.com/news/depin-revenues-grow-despite-token-losses)，2025 年 DePIN 代币的市值约 100 亿美元，全年链上收入约 7200 万美元。两者的差距说明，多数网络的付费需求仍远小于代币估值所反映的预期。
 
 ### 核心逻辑与代币飞轮
 
@@ -44,7 +44,7 @@ DePIN（Decentralized Physical Infrastructure Networks，去中心化物理基�
 
 #### 主要风险
 
-* **收入不足以支撑奖励**：Helium 的数据说明了奖励与收入的关系。2026 年 6 月，运营商的结算价格从每 GB 0.50 美元降到约 0.10 美元。[第三季度](https://solanacompass.com/news/helium-q3-2026-tokenholder-report-data-credits-fall-to-718k-as-venue-wi-fi-lifts-access-points-33-and-hnt-issuance-hits-1358m)的付费流量比上季度减少 21%，数据积分收入从 335 万美元降到约 72 万美元；同期 HNT 发行量从 202 万枚增至 1358 万枚，而用于生成数据积分的销毁量只有约 300 万枚。评估一个网络，应分别查看付费收入、代币发行量和设备运营者的实际收益。
+* **收入不足以支撑奖励**：Helium 的数据说明了奖励与收入的关系。2026 年 6 月，运营商的结算价格从每 GB 0.50 美元降到约 0.10 美元。[第三季度](https://solanacompass.com/news/helium-q3-2026-tokenholder-report-data-credits-fall-to-718k-as-venue-wi-fi-lifts-access-points-33-and-hnt-issuance-hits-1358m)的付费流量比上季度减少 21%，数据积分收入从 335 万美元降到约 72 万美元；同期 HNT 发行量从 202 万枚增至 1358 万枚，其中约 1084 万枚拨入由 Nova Labs 管理的运营与增长资金，发给设备部署者的约 203 万枚；用于生成数据积分的销毁量只有约 300 万枚。评估一个网络，应分别查看付费收入、代币发行量和设备运营者的实际收益。
 * **虚报贡献**：设备由参与者控制，可能伪造位置、流量或硬件型号。2024 年 4 月，io.net 称约 [180 万个伪造的 GPU](https://www.theblock.co/post/291315/solana-based-depin-io-net-ceo-claims-network-was-attacked-in-detailed-postmortem) 试图接入网络、骗取奖励。常见对策有硬件证明、随机抽查、邻近设备互证和质押罚没，但都不能完全排除作弊。
 * **服务质量不一**：设备、网络和维护水平各不相同，需要冗余和质量评分，才能向企业承诺服务等级。
 * **监管要求**：无线电频谱、电信、电力交易、地图测绘和个人数据分别受不同法律约束。代币发行也可能涉及证券法。SEC 工作人员 2025 年 9 月向 [DoubleZero 出具不采取行动函](https://www.mofo.com/resources/insights/251020-sec-staff-issues-no-action-relief-for-depin-doublezero-foundation)，但只适用于该项目所述的代币分配方式，不能推广到所有 DePIN 代币。

@@ -22,7 +22,7 @@ Early attempts were built on Bitcoin. Colored Coins tagged particular bitcoins t
 
 #### 3. Boom and Bubble (2021)
 
-In March 2021, *Everydays: The First 5000 Days*, a digital work by the artist Beeple, [sold](https://www.christies.com/en/lot/lot-6316969) at Christie’s for about $69.34 million. Bored Ape Yacht Club (BAYC), launched in April, granted holders certain commercial rights and organized community events around its avatars. Many imitators followed, with prices driven largely by speculation.
+In March 2021, *Everydays: The First 5000 Days*, a digital work by the artist Beeple, [sold](https://onlineonly.christies.com/s/beeple-first-5000-days/beeple-b-1981-1/112924) at Christie’s for about $69.34 million. Bored Ape Yacht Club (BAYC), launched in April, granted holders certain commercial rights and organized community events around its avatars. Many imitators followed, with prices driven largely by speculation.
 
 #### 4. Contraction (Since 2022)
 

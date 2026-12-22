@@ -4,6 +4,7 @@
 
 * Blockchain: A data structure that uses cryptography to make records trustworthy and hard to alter, and the distributed ledger technology built on it.
 * Byzantine Failure: A failure in which nodes behave arbitrarily, for example by altering messages, violating the protocol, or sending conflicting information to different nodes. It goes beyond crashes and delayed or lost messages.
+* CBDC: Central Bank Digital Currency. Fiat currency issued by a central bank in digital form.
 * CDN: Content Delivery Network. A network of cache servers deployed in advance at multiple geographic locations. It automatically serves requests from nearby cache servers to speed up content delivery.
 * Consensus: Agreement among multiple participants in a distributed system on a particular piece of information, most often the order in which events occurred.
 * Decentralization: An arrangement that requires no independent third party to act as a central authority. Sometimes also called polycentricity.
@@ -12,6 +13,7 @@
 * DLT: Distributed Ledger Technology. The technologies used to implement distributed ledgers, including blockchain and permission management.
 * DTCC: Depository Trust and Clearing Corporation. It provides clearing, settlement, custody, and other post-trade services for the U.S. securities market.
 * Fintech: Financial Technology. Information technology used in finance.
+* Genesis Block: The first block in a blockchain, used for initialization. It usually contains no user transactions but includes a coinbase or configuration transaction. For example, the coinbase transaction in Bitcoin’s genesis block contains a headline from The Times.
 * Gossip: A protocol for synchronizing data among nodes in a P2P network, for example by forwarding data to randomly selected neighbors.
 * LDAP: Lightweight Directory Access Protocol. A protocol for accessing directory services, which are often used to manage information about users and organizations in one place. Directory services are usually optimized for queries and suit data that is read far more often than it is written.
 * Market Depth: A measure of how well a market can absorb large trades without large price movements.
@@ -29,11 +31,9 @@
 
 * ASN.1: Abstract Syntax Notation One. A set of standards for describing how to represent, encode, transmit, and decode data. It is widely used in computing, communications, and security.
 * CA: Certification Authority. The central authority in a PKI, responsible for issuing and revoking certificates.
-* CBDC: Central Bank Digital Currency. Fiat currency issued by a central bank in digital form.
 * CRL: Certificate Revocation List. A list of revoked certificates.
 * CSR: Certificate Signing Request. A request sent to a CA to obtain a certificate. It contains the applicant’s name, public key, and optional attributes, and is signed with the corresponding private key.
 * DER: Distinguished Encoding Rules. A set of binary encoding rules for ASN.1 that can be used to store certificates or keys.
-* Genesis Block: The first block in a blockchain, used for initialization. It usually contains no user transactions but includes a coinbase or configuration transaction. For example, the coinbase transaction in Bitcoin’s genesis block contains a headline from The Times.
 * Hash: An algorithm that maps a binary value of arbitrary length to a shorter, fixed-length binary value.
 * IES: Integrated Encryption Scheme. A hybrid encryption scheme that withstands chosen-plaintext and chosen-ciphertext attacks. Common variants are DLIES, based on discrete logarithms, and ECIES, based on elliptic curves.
 * Nonce: A number used only once, either to prevent replay or to keep results from repeating. It can be a random number or a counter. In a Bitcoin block header, it is the field that miners vary. In an Ethereum account, it is a count of transactions.
@@ -89,7 +89,7 @@
 * Committer: A peer role that checks ordered transactions against the endorsement policy and the versions in their read sets, writes the block to the ledger, and updates the world state with the valid transactions. It does not execute the chaincode again.
 * Confidentiality: Only parties to a transaction can see its contents. Others need authorization to view them.
 * Consenter Set: The set of ordering nodes that take part in consensus for a channel, as specified in the channel configuration.
-* Endorsement: The process in which endorsing peers simulate a transaction proposal and sign the results. The client can assemble a transaction and submit it for ordering only after it has collected signatures that satisfy the endorsement policy.
+* Endorsement: The process in which endorsing peers simulate a transaction proposal and sign the results. Once enough signatures have been collected to satisfy the endorsement policy, the transaction can be assembled (usually by the Gateway), signed by the client, and submitted for ordering.
 * Endorser: A peer role that checks and simulates transaction proposals and signs the results.
 * Invoke: A transaction type that calls a chaincode method. It generally specifies the method and its arguments.
 * Ledger: The blockchain, which contains all transaction information, together with the current world state.

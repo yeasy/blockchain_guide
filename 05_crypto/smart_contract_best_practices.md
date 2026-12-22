@@ -64,7 +64,7 @@ contract SafeAuction {
     uint256 public endTime;
     address public highestBidder;
     uint256 public highestBid;
-    mapping(address => uint256) public refunds;
+    mapping(address => uint256) public pendingWithdrawals;
 
     constructor() {
         seller = msg.sender;
@@ -84,25 +84,24 @@ contract SafeAuction {
     function placeBid() external payable atState(State.Active) {
         require(block.timestamp < endTime, "Auction has ended");
         require(msg.value > highestBid, "Bid too low");
-        // 只记账，由前一位出价者自行提取，避免其拒绝收款而阻塞拍卖
-        refunds[highestBidder] += highestBid;
+        // 只记账，由收款人自行提取，避免其拒绝收款而阻塞拍卖
+        pendingWithdrawals[highestBidder] += highestBid;
         highestBidder = msg.sender;
         highestBid = msg.value;
     }
 
-    function withdrawRefund() external {
-        uint256 amount = refunds[msg.sender];
-        require(amount > 0, "No refund");
-        refunds[msg.sender] = 0;
+    function withdraw() external {
+        uint256 amount = pendingWithdrawals[msg.sender];
+        require(amount > 0, "Nothing to withdraw");
+        pendingWithdrawals[msg.sender] = 0;
         (bool success, ) = msg.sender.call{value: amount}("");
-        require(success, "Refund failed");
+        require(success, "Withdrawal failed");
     }
 
     function settle() external atState(State.Active) {
         require(block.timestamp >= endTime, "Auction not ended");
         state = State.Settled;
-        (bool success, ) = seller.call{value: highestBid}("");
-        require(success, "Settlement failed");
+        pendingWithdrawals[seller] += highestBid;
     }
 }
 ```
@@ -118,7 +117,7 @@ pragma solidity ^0.8.24;
  * @title CappedVault
  * @notice 以太币保管合约
  * @dev 业务约束：
- *  1. 每次最多提取账户余额的 50%
+ *  1. 每次最多提取账户余额的 50%，因此无法一次提空
  *  2. 同一账户两次提取至少间隔 1 天
  */
 contract CappedVault {
@@ -181,7 +180,7 @@ contract GuardedVault is ReentrancyGuard {
 }
 ```
 
-重入锁只保护加了修饰符的函数，漏掉 `transfer` 这类共享余额的函数，攻击者仍可能在回调中利用。标记为 `nonReentrant` 的函数之间也不能互相调用。在支持瞬态存储（EIP-1153）的链上，可改用 `ReentrancyGuardTransient`，OpenZeppelin 计划在 v6 中以它取代 `ReentrancyGuard`。
+重入锁只保护加了修饰符的函数，漏掉 `transfer` 这类共享余额的函数，攻击者仍可能在回调中利用。它也不保护 view 函数，其他协议在回调期间读取 `balances`，可能得到尚未更新完的状态（只读重入）。标记为 `nonReentrant` 的函数之间不能互相调用。在支持瞬态存储（EIP-1153）的链上，可改用 `ReentrancyGuardTransient`，OpenZeppelin 计划在 v6 中以它取代 `ReentrancyGuard`。
 
 #### 2.3 显式处理低级调用的返回值
 
@@ -354,7 +353,7 @@ describe("SafeAuction", function () {
         const { auction, bidder1, bidder2 } = await networkHelpers.loadFixture(startAuction);
         await auction.connect(bidder1).placeBid({ value: 100 });
         await auction.connect(bidder2).placeBid({ value: 200 });
-        await expect(auction.connect(bidder1).withdrawRefund())
+        await expect(auction.connect(bidder1).withdraw())
             .to.changeEtherBalance(ethers, bidder1, 100);
     });
 
@@ -373,7 +372,7 @@ describe("SafeAuction", function () {
 
 #### 3.2 覆盖率目标
 
-`npx hardhat test --coverage` 会在终端输出覆盖率，并在 `coverage` 目录生成 HTML 报告。可要求语句和分支覆盖率均在 90% 以上，但覆盖率只说明代码执行过，不说明断言充分，关键属性仍需模糊测试或不变量测试检验。
+`npx hardhat test --coverage` 会在终端输出覆盖率，并在 `coverage` 目录生成 HTML 报告。可要求行覆盖率和语句覆盖率均在 90% 以上。Hardhat 3 不统计分支覆盖率，需要时可用 Foundry 的 `forge coverage`。覆盖率只说明代码执行过，不说明断言充分，关键属性仍需模糊测试或不变量测试检验。
 
 ### 4. 审计阶段最佳实践
 
@@ -414,8 +413,8 @@ Slither、Mythril、Echidna 等工具的命令和适用范围见[智能合约安
 公开并验证源码，用户才能核对链上字节码与源码是否一致：
 
 ```bash
-# 需先在 hardhat.config.ts 中配置 mainnet 网络和 Etherscan API 密钥
-npx hardhat verify --network mainnet --constructor-args-path constructor-args.ts 0xContractAddress
+# 需先在 hardhat.config.ts 中配置 mainnet 网络和 Etherscan API 密钥，构建配置须与部署时一致
+npx hardhat verify --network mainnet --build-profile production --constructor-args-path constructor-args.ts 0xContractAddress
 ```
 
 #### 5.2 监控和告警
@@ -450,6 +449,8 @@ def monitor(from_block):
             from_block = latest + 1
         time.sleep(12)
 ```
+
+脚本读取最新区块，告警及时，但最新区块可能因重组被替换。需要最终结果时，应改读 `finalized` 区块。
 
 #### 5.3 升级机制
 

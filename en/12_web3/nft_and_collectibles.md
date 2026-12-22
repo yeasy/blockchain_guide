@@ -229,7 +229,7 @@ contract RoyaltyCollectible is ERC721Royalty, Ownable {
 }
 ```
 
-ERC-2981 lets a marketplace query `royaltyInfo(tokenId, salePrice)` for the recipient and royalty amount. The standard does not transfer funds or require a sale callback. The marketplace handles royalty payments at settlement.
+ERC-2981 lets a marketplace query `royaltyInfo(tokenId, salePrice)` for the recipient and royalty amount. The standard neither transfers funds nor makes payment mandatory. Marketplaces that support it pay the royalty at settlement.
 
 #### 4.2 Game Assets
 
