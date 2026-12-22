@@ -24,7 +24,7 @@ In 1998 [Wei Dai](http://www.weidai.com/) proposed [b-money](http://www.weidai.c
 
 All participants, or a subset of them, would maintain copies of the ledger on a rudimentary peer-to-peer (P2P) network. Users would broadcast signed messages to transfer money. Dai acknowledged two weaknesses. A ledger kept by everyone would need a synchronous broadcast channel that no one could jam, which was impractical. Agreeing on the cost of a computation, and hence on how much money to issue, was also difficult. The system was never implemented, but it is the first reference in the Bitcoin white paper.
 
-![Nick Szabo](_images/Nick_Szabo.jpg)
+<div align="center"><img src="_images/Nick_Szabo.jpg" width="311" alt="Nick Szabo"></div>
 
 That same year, [Nick Szabo](https://unenumerated.blogspot.com/) proposed another decentralized currency, [Bit Gold](https://unenumerated.blogspot.com/2005/12/bit-gold.html). To create a unit, a participant had to produce a proof of work from a public challenge string. The result would be timestamped, recorded in a distributed registry of property titles, and used to derive the next challenge string. This design, too, remained a proposal.
 

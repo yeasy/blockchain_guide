@@ -13,10 +13,16 @@
 智能合约要求所有节点得到相同结果，而大模型推理计算量大，输出也可能不同。常见做法是把合约与推理分开：合约提交请求，链下节点完成推理，再把结果和证明送回链上。
 
 ```mermaid
-graph LR
-    A["智能合约"] -->|提交请求| B["执行节点"]
-    B -->|运行模型| C["结果与证明"]
-    C -->|验证后写入| A
+%%{init: {"look": "classic", "theme": "base", "themeVariables": {"fontSize": "14px", "primaryColor": "#FFFFFF", "primaryBorderColor": "#A8A8A8", "primaryTextColor": "#161616", "lineColor": "#8D8D8D", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F7F8FA", "clusterBorder": "#DDE1E6", "titleColor": "#525252", "actorBkg": "#FFFFFF", "actorBorder": "#A8A8A8", "actorTextColor": "#161616", "actorLineColor": "#C6C6C6", "signalColor": "#525252", "signalTextColor": "#161616", "labelBoxBkgColor": "#F7F8FA", "labelBoxBorderColor": "#DDE1E6", "noteBkgColor": "#F7F8FA", "noteBorderColor": "#A8A8A8", "activationBkgColor": "#D0E2FF", "activationBorderColor": "#4589FF"}, "sequence": {"mirrorActors": false, "actorMargin": 150, "messageMargin": 34, "width": 210, "height": 40, "diagramMarginX": 10, "diagramMarginY": 8, "messageFontSize": 14, "actorFontSize": 14, "noteFontSize": 14}}}%%
+sequenceDiagram
+    accTitle: 合约请求链下推理的过程
+    accDescr: 智能合约向链下执行节点提交推理请求。执行节点运行模型，把结果与证明送回链上。合约验证证明，通过后写入结果。
+    participant A as 智能合约（链上）
+    participant B as 执行节点（链下）
+    A->>B: 提交推理请求
+    Note over B: 运行模型<br/>生成证明
+    B->>A: 返回结果与证明
+    Note over A: 验证证明<br/>通过后写入结果
 ```
 
 [Ritual 链](https://docs.ritualfoundation.org/)把这种能力做成原生预编译合约，取代了早期独立部署的 Infernet 协议。确定性操作可由多个节点重复执行；推理等操作交给单个节点在可信执行环境（TEE）中运行，再用 TEE 远程证明、零知识证明或两者一起验证。TEE 依赖硬件厂商和安全实现，零知识证明依赖密码学假设，计算成本也更高。
@@ -59,13 +65,16 @@ graph LR
 [x402](https://github.com/x402-foundation/x402) 利用 HTTP 状态码 `402 Payment Required`，让客户端在请求 API 时完成链上付款，无需事先注册账户。协议由 Coinbase 发起，后移交 Linux 基金会，由 2026 年 7 月正式运作的 [x402 基金会](https://www.linuxfoundation.org/press/linux-foundation-announces-operational-launch-of-x402-foundation-to-standardize-internet-native-payments-for-ai-agents-and-applications)管理。
 
 ```mermaid
+%%{init: {"look": "classic", "theme": "base", "themeVariables": {"fontSize": "14px", "primaryColor": "#FFFFFF", "primaryBorderColor": "#A8A8A8", "primaryTextColor": "#161616", "lineColor": "#8D8D8D", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F7F8FA", "clusterBorder": "#DDE1E6", "titleColor": "#525252", "actorBkg": "#FFFFFF", "actorBorder": "#A8A8A8", "actorTextColor": "#161616", "actorLineColor": "#C6C6C6", "signalColor": "#525252", "signalTextColor": "#161616", "labelBoxBkgColor": "#F7F8FA", "labelBoxBorderColor": "#DDE1E6", "noteBkgColor": "#EDF5FF", "noteBorderColor": "#4589FF", "activationBkgColor": "#D0E2FF", "activationBorderColor": "#4589FF"}, "sequence": {"mirrorActors": false, "actorMargin": 20, "messageMargin": 34, "width": 190, "height": 40, "diagramMarginX": 10, "diagramMarginY": 8, "messageFontSize": 14, "actorFontSize": 14, "noteFontSize": 14}}}%%
 sequenceDiagram
+    accTitle: x402 的付款流程
+    accDescr: 客户端请求资源，服务器返回 402 和付款要求。客户端检查金额与收款方并签名，带着付款签名重新请求。服务器请支付协助方验证支付信息，再提交结算，最后返回 200、资源和付款结果。
     participant C as 客户端
     participant S as 资源服务器
     participant F as 支付协助方
     C->>S: 请求资源
     S-->>C: 402，PAYMENT-REQUIRED
-    C->>C: 检查金额与收款方并签名
+    Note over C: 检查金额与收款方<br/>签名授权付款
     C->>S: 重新请求，PAYMENT-SIGNATURE
     S->>F: /verify 验证支付信息
     F-->>S: 验证结果
@@ -256,14 +265,7 @@ AI 适合为 DAO 汇总提案、比较代码差异、模拟参数变化和检查
 
 [Virtuals Protocol](https://whitepaper.virtuals.io/) 为智能体发行代币，并与 VIRTUAL 组成交易对。它的 Agent Commerce Protocol 把服务交易分为请求、协商、交易和评估四个阶段：付款和交付物先进入托管，评估者确认结果符合约定后再放款。
 
-```mermaid
-graph LR
-    A["请求"] --> B["协商并签署约定"]
-    B --> C["付款与交付物托管"]
-    C --> D["评估者检查"]
-    D -->|符合约定| E["放款"]
-    D -->|不符合| F["退款或进入争议处理"]
-```
+![智能体服务交易的四个阶段：请求、协商、交易和评估；付款与交付物先托管，评估符合约定后放款，否则退款或进入争议处理](_images/agent_escrow_flow.svg)
 
 托管解决了先付款还是先交付的问题，评估者则成为新的信任点，需要考虑其能力、利益冲突和申诉办法。
 

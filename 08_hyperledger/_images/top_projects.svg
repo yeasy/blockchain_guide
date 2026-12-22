@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 476" width="720" height="476" role="img" aria-labelledby="bc-top-projects-t bc-top-projects-d" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#161616">
+<title id="bc-top-projects-t">Hyperledger 项目的分类与现状</title>
+<desc id="bc-top-projects-d">平台框架：Fabric、Iroha、Indy、Besu 已毕业，Sawtooth、Burrow 已归档。工具：Cello、Caliper、Explorer 转入 Labs，Composer、Avalon 已归档。类库：Aries、Quilt、Transact、Ursa、Grid 全部归档。LFDT 的其他代表性项目：Cacti、FireFly、Hiero 已毕业，AnonCreds、Identus、Web3j、Paladin、Chaguar 处于孵化。</desc>
+<rect width="720" height="476" fill="#FFFFFF"/>
+<rect x="108" y="10" width="196" height="360" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="206.0" y="33" font-weight="600" text-anchor="middle">已毕业</text>
+<rect x="311" y="10" width="196" height="360" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="409.0" y="33" font-weight="600" text-anchor="middle">转入 Labs</text>
+<rect x="514" y="10" width="196" height="360" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="612.0" y="33" font-weight="600" text-anchor="middle">已归档</text>
+<path d="M10 46H710" stroke="#DDE1E6" stroke-width="1"/>
+<text x="12" y="100" font-weight="600">平台框架</text>
+<rect x="117" y="61.0" width="86" height="30" rx="4" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="160.0" y="80.8" text-anchor="middle">Fabric</text>
+<rect x="209" y="61.0" width="86" height="30" rx="4" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="252.0" y="80.8" text-anchor="middle">Iroha</text>
+<rect x="117" y="99.0" width="86" height="30" rx="4" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="160.0" y="118.8" text-anchor="middle">Indy</text>
+<rect x="209" y="99.0" width="86" height="30" rx="4" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="252.0" y="118.8" text-anchor="middle">Besu</text>
+<text x="409.0" y="100" text-anchor="middle" fill="#6F6F6F">—</text>
+<rect x="523" y="80.0" width="86" height="30" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="566.0" y="99.8" text-anchor="middle">Sawtooth</text>
+<rect x="615" y="80.0" width="86" height="30" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="658.0" y="99.8" text-anchor="middle">Burrow</text>
+<path d="M10 144H710" stroke="#DDE1E6" stroke-width="1"/>
+<text x="12" y="198" font-weight="600">工具</text>
+<text x="206.0" y="198" text-anchor="middle" fill="#6F6F6F">—</text>
+<rect x="320" y="159.0" width="86" height="30" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="363.0" y="178.8" text-anchor="middle">Cello</text>
+<rect x="412" y="159.0" width="86" height="30" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="455.0" y="178.8" text-anchor="middle">Caliper</text>
+<rect x="320" y="197.0" width="86" height="30" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="363.0" y="216.8" text-anchor="middle">Explorer</text>
+<text x="415" y="216.5" font-size="12.5" fill="#525252">仓库已归档</text>
+<rect x="523" y="178.0" width="86" height="30" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="566.0" y="197.8" text-anchor="middle">Composer</text>
+<rect x="615" y="178.0" width="86" height="30" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="658.0" y="197.8" text-anchor="middle">Avalon</text>
+<path d="M10 242H710" stroke="#DDE1E6" stroke-width="1"/>
+<text x="12" y="311" font-weight="600">类库</text>
+<text x="206.0" y="311" text-anchor="middle" fill="#6F6F6F">—</text>
+<text x="409.0" y="311" text-anchor="middle" fill="#6F6F6F">—</text>
+<rect x="523" y="253.0" width="86" height="30" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="566.0" y="272.8" text-anchor="middle">Aries</text>
+<rect x="615" y="253.0" width="86" height="30" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="658.0" y="272.8" text-anchor="middle">Quilt</text>
+<rect x="523" y="291.0" width="86" height="30" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="566.0" y="310.8" text-anchor="middle">Transact</text>
+<rect x="615" y="291.0" width="86" height="30" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="658.0" y="310.8" text-anchor="middle">Ursa</text>
+<rect x="523" y="329.0" width="86" height="30" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="566.0" y="348.8" text-anchor="middle">Grid</text>
+<rect x="10" y="386" width="700" height="80" rx="8" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="26" y="409" font-size="13.5" font-weight="600">LFDT 的其他代表性项目</text>
+<text x="26" y="431" font-size="12.5" fill="#525252">已毕业：Cacti、FireFly、Hiero</text>
+<text x="26" y="451" font-size="12.5" fill="#525252">孵化中：AnonCreds、Identus、Web3j、Paladin、Chaguar（原 Fabric-X）</text>
+</svg>

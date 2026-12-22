@@ -22,7 +22,7 @@
 
 Wei Dai 在文中承认，由全体参与者维护账本的方案依赖同步且不可干扰的广播信道，并不实用；而如何就计算代价达成一致，也是协议中较棘手的部分。B-money 最终未能实现，但比特币白皮书引用了它，将其列为第一篇参考文献。
 
-![Nick Szabo](_images/Nick_Szabo.jpg)
+<div align="center"><img src="_images/Nick_Szabo.jpg" width="311" alt="Nick Szabo"></div>
 
 同年，[Nick Szabo](https://unenumerated.blogspot.com/) 也提出了名为 [Bit Gold](https://unenumerated.blogspot.com/2005/12/bit-gold.html) 的去中心化数字货币设计。参与者要发行货币，必须先根据公开的随机串（challenge string）完成工作量证明；结果加上时间戳后，登记到分布式的产权登记系统中，并用来生成下一个随机串。该方案最终也未实现。
 

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" role="img" aria-labelledby="chaincode_lifecycle-t chaincode_lifecycle-d" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#161616">
+<title id="chaincode_lifecycle-t">旧链码生命周期</title>
+<desc id="chaincode_lifecycle-d">链码可以从源码直接安装，也可以先打包，再由其他组织追加签名后安装。安装只影响目标 Peer。首次用 instantiate 在通道内启用，新版本安装后用 upgrade 启用。容器停止后，Peer 在下次调用时重新启动它。</desc>
+<defs><marker id="chaincode_lifecycle-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#6F6F6F"/></marker><marker id="chaincode_lifecycle-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="300" fill="#FFFFFF"/>
+<rect x="8" y="8" width="176" height="284" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="96" y="30" font-weight="600" text-anchor="middle">客户端本地</text>
+<text x="96" y="49" font-size="12.5" text-anchor="middle" fill="#525252">不访问网络</text>
+<rect x="264" y="8" width="158" height="284" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="343" y="30" font-weight="600" text-anchor="middle">目标 Peer</text>
+<text x="343" y="49" font-size="12.5" text-anchor="middle" fill="#525252">只影响这个 Peer</text>
+<rect x="554" y="8" width="158" height="284" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="633" y="30" font-weight="600" text-anchor="middle">通道</text>
+<text x="633" y="49" font-size="12.5" text-anchor="middle" fill="#525252">对整个通道生效</text>
+<rect x="20" y="68" width="152" height="42" rx="21" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="96" y="94" text-anchor="middle">链码源码</text>
+<rect x="20" y="150" width="152" height="42" rx="21" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="96" y="176" text-anchor="middle">打包文件</text>
+<rect x="20" y="232" width="152" height="42" rx="21" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="96" y="258" text-anchor="middle">多方签名的打包文件</text>
+<rect x="276" y="140" width="134" height="62" rx="22" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="343" y="167" text-anchor="middle">已安装</text>
+<text x="343" y="185" font-size="12.5" text-anchor="middle" fill="#525252">可装多个版本</text>
+<rect x="566" y="140" width="134" height="62" rx="22" fill="#EDF5FF" stroke="#4589FF" stroke-width="1.5"/>
+<text x="633" y="167" text-anchor="middle">运行中</text>
+<text x="633" y="185" font-size="12.5" text-anchor="middle" fill="#525252">接受 invoke、query</text>
+<rect x="566" y="232" width="134" height="42" rx="21" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="633" y="258" text-anchor="middle">容器已停止</text>
+<path d="M96 110V149" fill="none" stroke="#6F6F6F" stroke-width="1.3" marker-end="url(#chaincode_lifecycle-a)"/>
+<text x="104" y="134" font-size="12.5" fill="#393939">package</text>
+<path d="M96 192V231" fill="none" stroke="#6F6F6F" stroke-width="1.3" marker-end="url(#chaincode_lifecycle-a)"/>
+<text x="104" y="216" font-size="12.5" fill="#393939">signpackage</text>
+<path d="M172 89H232Q240 89 240 97V150Q240 158 248 158H275" fill="none" stroke="#6F6F6F" stroke-width="1.3" marker-end="url(#chaincode_lifecycle-a)"/>
+<path d="M172 171H275" fill="none" stroke="#6F6F6F" stroke-width="1.3" marker-end="url(#chaincode_lifecycle-a)"/>
+<path d="M172 253H232Q240 253 240 245V192Q240 184 248 184H275" fill="none" stroke="#6F6F6F" stroke-width="1.3" marker-end="url(#chaincode_lifecycle-a)"/>
+<rect x="188" y="79" width="44" height="20" fill="#FFFFFF"/><rect x="188" y="161" width="44" height="20" fill="#FFFFFF"/><rect x="188" y="243" width="44" height="20" fill="#FFFFFF"/>
+<text x="210" y="93" font-size="12.5" text-anchor="middle" fill="#393939">install</text>
+<text x="210" y="175" font-size="12.5" text-anchor="middle" fill="#393939">install</text>
+<text x="210" y="257" font-size="12.5" text-anchor="middle" fill="#393939">install</text>
+<path d="M410 171H565" fill="none" stroke="#6F6F6F" stroke-width="1.3" marker-end="url(#chaincode_lifecycle-a)"/>
+<text x="488" y="161" font-size="12.5" text-anchor="middle" fill="#393939">首次：instantiate</text>
+<text x="488" y="189" font-size="12.5" text-anchor="middle" fill="#393939">新版本：upgrade</text>
+<path d="M590 202V231" fill="none" stroke="#6F6F6F" stroke-width="1.3" marker-end="url(#chaincode_lifecycle-a)"/>
+<path d="M676 232V203" fill="none" stroke="#6F6F6F" stroke-width="1.3" marker-end="url(#chaincode_lifecycle-a)"/>
+<rect x="612" y="208" width="58" height="18" fill="#F7F8FA"/>
+<text x="669" y="221" font-size="12.5" text-anchor="end" fill="#393939">下次调用</text>
+</svg>

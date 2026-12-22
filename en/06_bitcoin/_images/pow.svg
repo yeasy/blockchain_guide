@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="332" viewBox="0 0 720 332" id="pow" role="img" aria-labelledby="pow-title pow-desc">
+  <title id="pow-title">Shoppers choosing a line and miners choosing a branch</title>
+  <desc id="pow-desc">The upper panel shows a supermarket checkout. Line A has five shoppers and line B has two. The manager honors only the line with the most waiting time in total, so a newcomer joins line A. The lower panel shows a fork in the chain. After two shared blocks there are two branches, A with three blocks and B with two. Branch A has more cumulative work, so miners extend A and abandon B.</desc>
+  <style>
+    #pow { max-width: 100%; height: auto }
+    #pow text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
+    #pow .c { text-anchor: middle }
+    #pow .r { text-anchor: end }
+    #pow .s { font-size: 13px }
+    #pow .g { font-size: 12px; fill: #525252 }
+    #pow .t { font-weight: bold }
+    #pow .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #pow .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #pow .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #pow .b { fill: #EDF5FF; stroke: #4589FF }
+    #pow .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #pow .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #pow .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #pow .d { stroke-dasharray: 4 3 }
+    #pow .er { stroke: #FA4D56 }
+    #pow .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="pow-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="pow-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="pow-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="332" fill="#FFFFFF"/>
+  <rect class="p" x="10" y="8" width="700" height="154" rx="6"/>
+  <text class="t" x="24" y="32">At the checkout</text>
+  <text class="g" x="174" y="32">only the line with the most total waiting time counts</text>
+  <rect class="n" x="24" y="76" width="76" height="44" rx="5"/>
+  <text class="c s" x="62" y="103">Checkout</text>
+  <text class="c s t" x="128" y="75">Line A</text>
+  <text class="c s t" x="128" y="131">Line B</text>
+  <circle class="b" cx="176" cy="70" r="15"/>
+  <circle class="b" cx="222" cy="70" r="15"/>
+  <circle class="b" cx="268" cy="70" r="15"/>
+  <circle class="b" cx="314" cy="70" r="15"/>
+  <circle class="b" cx="360" cy="70" r="15"/>
+  <circle class="n" cx="176" cy="126" r="15"/>
+  <circle class="n" cx="222" cy="126" r="15"/>
+  <rect class="n" x="491" y="52" width="206" height="68" rx="5"/>
+  <text class="c s t" x="594" y="73">A newcomer</text>
+  <text class="c g" x="594" y="91">sees more waiting time in A</text>
+  <text class="c g" x="594" y="109">and joins line A</text>
+  <path class="e eb" d="M491 70L378 70" marker-end="url(#pow-ab)"/>
+  <rect class="p" x="10" y="170" width="700" height="154" rx="6"/>
+  <text class="t" x="24" y="194">A fork in the chain</text>
+  <text class="g" x="174" y="194">nodes follow the valid branch with the most work</text>
+  <path style="stroke:#8D8D8D;stroke-width:1.2" d="M62 260L114 260"/>
+  <path class="e" d="M129 260L140 260Q146 260 146 254L146 238Q146 232 152 232L253 232"/>
+  <path class="e" d="M129 260L140 260Q146 260 146 266L146 282Q146 288 152 288L253 288"/>
+  <path style="stroke:#8D8D8D;stroke-width:1.2" d="M268 232L314 232"/>
+  <path style="stroke:#8D8D8D;stroke-width:1.2" d="M314 232L360 232"/>
+  <path style="stroke:#8D8D8D;stroke-width:1.2" d="M268 288L314 288"/>
+  <rect class="n" x="47" y="245" width="30" height="30" rx="3"/>
+  <rect class="n" x="99" y="245" width="30" height="30" rx="3"/>
+  <rect class="b" x="253" y="217" width="30" height="30" rx="3"/>
+  <rect class="b" x="299" y="217" width="30" height="30" rx="3"/>
+  <rect class="b" x="345" y="217" width="30" height="30" rx="3"/>
+  <rect class="n" x="253" y="273" width="30" height="30" rx="3"/>
+  <rect class="n" x="299" y="273" width="30" height="30" rx="3"/>
+  <text class="c g" x="88" y="294">shared</text>
+  <rect x="166" y="222.5" width="60" height="19" fill="#F7F8FA"/>
+  <text class="c s t" x="196" y="236.5">Branch A</text>
+  <rect x="166" y="278.5" width="60" height="19" fill="#F7F8FA"/>
+  <text class="c s t" x="196" y="292.5">Branch B</text>
+  <rect class="n" x="491" y="214" width="206" height="68" rx="5"/>
+  <text class="c s t" x="594" y="235">A miner</text>
+  <text class="c g" x="594" y="253">sees more work in branch A</text>
+  <text class="c g" x="594" y="271">and extends it</text>
+  <path class="e eb" d="M491 232L378 232" marker-end="url(#pow-ab)"/>
+</svg>

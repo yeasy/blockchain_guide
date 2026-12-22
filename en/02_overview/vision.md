@@ -2,7 +2,7 @@
 
 Debate over the future of blockchain technology has continued since its inception. The history of modern computing may offer some clues.
 
-![The evolution of modern computing, as presented by the author at a technical meeting](_images/computing_history.png)
+![The evolution of modern computing, from ARPANET in 1969 to generative AI in 2023](_images/computing_history.svg)
 
 The rise of cloud computing illustrates how new technologies build on earlier work.
 
@@ -22,8 +22,6 @@ First, **innovation often comes in waves.** The milestones in this timeline fall
 Second, **timing matters.** Even a promising idea can fail if the market is unprepared. DigiCash, founded in 1989, was among the first to offer electronic cash, but it went bankrupt in 1998. Its founder, David Chaum, [later said](https://en.wikipedia.org/wiki/DigiCash) that it had entered the market before e-commerce was fully integrated with the internet.
 
 Finally, **innovation is cumulative.** New technologies often solve problems that earlier approaches left open. Blockchain projects are now exploring the **AI agent economy**, **decentralized physical infrastructure networks (DePIN)**, and the tokenization of **real-world assets (RWAs)**.
-
-![Keep going or give up?](_images/near_dream.jpg)
 
 Blockchain applications in finance are relatively mature. Most applications in other fields are still in the early stages of practical use. Even in finance, moving from validation to production takes time. In March 2018, the Society for Worldwide Interbank Financial Telecommunication (SWIFT) published the results of a distributed ledger technology (DLT) proof of concept for nostro account reconciliation based on Hyperledger Fabric 1.0. The proof of concept involved 34 banks. It showed that the proposed solution could provide some of the business functions and data detail needed for automated, real-time liquidity monitoring and reconciliation. The report also identified prerequisites for supporting large-scale, mission-critical global financial infrastructure, including real-time liquidity reporting, standard interfaces, channel scalability, and technological maturity. In July 2026, SWIFT [launched a blockchain-based shared ledger](https://www.theblock.co/post/407687/swift-launches-blockchain-ledger-for-tokenized-deposit-pilot-with-17-banks) for 17 banks to pilot cross-border payments with tokenized deposits. Final settlement still takes place through existing systems.
 

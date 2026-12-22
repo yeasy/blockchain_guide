@@ -1,39 +1,71 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="920" height="487" viewBox="0 0 920 487" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title">
-  <title id="title">Bitcoin sidechain</title>
-  <rect x="0" y="0" width="920" height="487" rx="0" fill="#fff" stroke="none" stroke-width="1.6"/>
-  <circle cx="104" cy="180" r="79" fill="#fff" stroke="#245aa5" stroke-width="2"/>
-  <circle cx="104" cy="180" r="71" fill="#fff" stroke="#245aa5" stroke-width="2"/>
-  <circle cx="347" cy="242" r="172" fill="#fff" stroke="#162f49" stroke-width="2"/>
-  <circle cx="347" cy="242" r="164" fill="#fff" stroke="#162f49" stroke-width="2"/>
-  <text x="347" y="251.0" font-size="26" font-weight="700" fill="#162f49" text-anchor="middle">Main chain</text>
-  <circle cx="649" cy="242" r="119" fill="#fff" stroke="#08786f" stroke-width="2"/>
-  <circle cx="649" cy="242" r="111" fill="#fff" stroke="#08786f" stroke-width="2"/>
-  <text x="649" y="251.0" font-size="26" font-weight="700" fill="#08786f" text-anchor="middle">Sidechain</text>
-  <circle cx="793" cy="89" r="65" fill="#fff" stroke="#984f0e" stroke-width="2"/>
-  <circle cx="793" cy="89" r="57" fill="#fff" stroke="#984f0e" stroke-width="2"/>
-  <circle cx="790" cy="401" r="65" fill="#fff" stroke="#245aa5" stroke-width="2"/>
-  <circle cx="790" cy="401" r="57" fill="#fff" stroke="#245aa5" stroke-width="2"/>
-  <circle cx="180" cy="195" r="22" fill="#fff" stroke="#475e76" stroke-width="2"/>
-  <path d="M166 189 L185 189" stroke="#475e76" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(194 189) rotate(0.00)" fill="#475e76"/>
-  <path d="M194 201 L175 201" stroke="#475e76" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(166 201) rotate(180.00)" fill="#475e76"/>
-  <circle cx="525" cy="242" r="22" fill="#fff" stroke="#475e76" stroke-width="2"/>
-  <path d="M511 236 L530 236" stroke="#475e76" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(539 236) rotate(0.00)" fill="#475e76"/>
-  <path d="M539 248 L520 248" stroke="#475e76" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(511 248) rotate(180.00)" fill="#475e76"/>
-  <circle cx="729" cy="154" r="22" fill="#fff" stroke="#475e76" stroke-width="2"/>
-  <path d="M715 148 L734 148" stroke="#475e76" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(743 148) rotate(0.00)" fill="#475e76"/>
-  <path d="M743 160 L724 160" stroke="#475e76" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(715 160) rotate(180.00)" fill="#475e76"/>
-  <circle cx="727" cy="334" r="22" fill="#fff" stroke="#475e76" stroke-width="2"/>
-  <path d="M713 328 L732 328" stroke="#475e76" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(741 328) rotate(0.00)" fill="#475e76"/>
-  <path d="M741 340 L722 340" stroke="#475e76" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(713 340) rotate(180.00)" fill="#475e76"/>
-  <text x="528" y="54.3" font-size="24" font-weight="700" fill="#162f49" text-anchor="middle">Two-way peg</text>
-  <path d="M528 67 L526.1 204.6" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(526 214) rotate(90.78)" fill="#475e76"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="196" viewBox="0 0 720 196" id="sidechain" role="img" aria-labelledby="sidechain-title sidechain-desc">
+  <title id="sidechain-title">The parent chain and sidechains linked by two-way pegs</title>
+  <desc id="sidechain-desc">The Bitcoin parent chain is in the middle. Two-way pegs link it to sidechain A and sidechain B, and another peg links sidechain B to a further chain. BTC is locked on the parent chain while an equivalent asset circulates on a sidechain. Each sidechain has its own ledger, consensus rules, transaction types, and scripts.</desc>
+  <style>
+    #sidechain { max-width: 100%; height: auto }
+    #sidechain text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
+    #sidechain .c { text-anchor: middle }
+    #sidechain .r { text-anchor: end }
+    #sidechain .s { font-size: 13px }
+    #sidechain .g { font-size: 12px; fill: #525252 }
+    #sidechain .t { font-weight: bold }
+    #sidechain .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #sidechain .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #sidechain .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #sidechain .b { fill: #EDF5FF; stroke: #4589FF }
+    #sidechain .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #sidechain .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #sidechain .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #sidechain .d { stroke-dasharray: 4 3 }
+    #sidechain .er { stroke: #FA4D56 }
+    #sidechain .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="sidechain-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="sidechain-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="sidechain-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="196" fill="#FFFFFF"/>
+  <rect class="p" x="4" y="20" width="148" height="156" rx="6"/>
+  <text class="c t" x="78" y="46">Sidechain A</text>
+  <path style="stroke:#8D8D8D;stroke-width:1.2" d="M27 84L129 84"/>
+  <rect class="n" x="27" y="75" width="18" height="18" rx="2"/>
+  <rect class="n" x="55" y="75" width="18" height="18" rx="2"/>
+  <rect class="n" x="83" y="75" width="18" height="18" rx="2"/>
+  <rect class="n" x="111" y="75" width="18" height="18" rx="2"/>
+  <text class="c g" x="78" y="133">own ledger, consensus</text>
+  <text class="c g" x="78" y="153">equivalent asset</text>
+  <rect class="b" x="208" y="20" width="156" height="156" rx="6"/>
+  <text class="c t" x="286" y="46">Parent (Bitcoin)</text>
+  <path style="stroke:#8D8D8D;stroke-width:1.2" d="M221 84L351 84"/>
+  <rect class="n" x="221" y="75" width="18" height="18" rx="2"/>
+  <rect class="n" x="249" y="75" width="18" height="18" rx="2"/>
+  <rect class="n" x="277" y="75" width="18" height="18" rx="2"/>
+  <rect class="n" x="305" y="75" width="18" height="18" rx="2"/>
+  <rect class="n" x="333" y="75" width="18" height="18" rx="2"/>
+  <text class="c g" x="286" y="133">BTC is locked here</text>
+  <text class="c g" x="286" y="153">released on return</text>
+  <path class="e" d="M153 84L207 84" marker-start="url(#sidechain-a)" marker-end="url(#sidechain-a)"/>
+  <text class="c g" x="180" y="55">two-way</text>
+  <text class="c g" x="180" y="71">peg</text>
+  <rect class="p" x="420" y="20" width="148" height="156" rx="6"/>
+  <text class="c t" x="494" y="46">Sidechain B</text>
+  <path style="stroke:#8D8D8D;stroke-width:1.2" d="M443 84L545 84"/>
+  <rect class="n" x="443" y="75" width="18" height="18" rx="2"/>
+  <rect class="n" x="471" y="75" width="18" height="18" rx="2"/>
+  <rect class="n" x="499" y="75" width="18" height="18" rx="2"/>
+  <rect class="n" x="527" y="75" width="18" height="18" rx="2"/>
+  <text class="c g" x="494" y="133">own ledger, consensus</text>
+  <text class="c g" x="494" y="153">equivalent asset</text>
+  <path class="e" d="M365 84L419 84" marker-start="url(#sidechain-a)" marker-end="url(#sidechain-a)"/>
+  <text class="c g" x="392" y="55">two-way</text>
+  <text class="c g" x="392" y="71">peg</text>
+  <rect class="p" x="624" y="20" width="92" height="156" rx="6"/>
+  <text class="c t" x="670" y="46">Other chain</text>
+  <path style="stroke:#8D8D8D;stroke-width:1.2" d="M647 84L693 84"/>
+  <rect class="n" x="647" y="75" width="18" height="18" rx="2"/>
+  <rect class="n" x="675" y="75" width="18" height="18" rx="2"/>
+  <path class="e" d="M569 84L623 84" marker-start="url(#sidechain-a)" marker-end="url(#sidechain-a)"/>
+  <text class="c g" x="596" y="55">two-way</text>
+  <text class="c g" x="596" y="71">peg</text>
 </svg>

@@ -1,6 +1,6 @@
 ## Development Tools
 
-Hyperledger contributors use GitHub to track issues and review code, Discord for real-time discussions, and mailing lists for longer exchanges. The Jira and Rocket.Chat screenshots in this section document earlier workflows; both tools have been retired.
+Hyperledger contributors use GitHub to track issues and review code, Discord for real-time discussions, and mailing lists for longer exchanges. Jira, once used to track tasks, and Rocket.Chat, once used for chat, have both been retired.
 
 ### Linux Foundation ID
 
@@ -8,17 +8,11 @@ A Linux Foundation ID (LF ID) gives access to some Linux Foundation community re
 
 ### GitHub Issues - Task and Progress Tracking
 
-![Historical Fabric sprint board in Jira](_images/jira.png)
-
-*Fabric once used Jira to track work across three columns—To Do, In Progress, and Done.*
-
 Open a repository from the [Hyperledger organization page on GitHub](https://github.com/hyperledger) and select **Issues**. After signing in, you can report a bug, propose an improvement, or ask to take on an existing task.
 
 Contributors can comment on an issue or link a pull request (PR). Maintainers can assign issues and track progress with labels, milestones, and project boards. Check each repository’s contribution guidelines for local conventions.
 
 ### GitHub - Code Hosting and Review
-
-![GitHub’s Octocat mascot](_images/github.png)
 
 GitHub hosts open source repositories and provides tools for code review. Microsoft completed its $7.5 billion acquisition of GitHub in October 2018.
 
@@ -27,10 +21,6 @@ Fabric, Cello, Explorer, and other early Hyperledger projects originally used a 
 Each pull request records the proposed changes and their revision history. Reviewers can comment on individual lines, request changes, or approve the proposal.
 
 ### Discord - Real-Time Communication
-
-![The former Cello channel in Rocket.Chat](_images/rocket_chat.png)
-
-*The screenshot shows the Cello team sharing Gerrit review links in February 2019. The community later moved its real-time discussions to Discord.*
 
 Follow the instructions on the [Hyperledger Chat page](https://chat.hyperledger.org/) to join the Discord server. Select the channel for your project or working group and check its posting guidelines. The community recommends the desktop or mobile client; running Discord in a browser is the most common cause of help requests.
 

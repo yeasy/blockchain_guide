@@ -13,15 +13,15 @@ The history of bookkeeping falls into four broad periods.
 | 3. Digital ledgers | Mid-20th to early 21st century | Electronic records replaced physical ledgers. |
 | 4. Distributed ledgers | 2009 onward | Blockchains gave participants a way to maintain a shared ledger. |
 
-Developments in trade, computing, and data processing shaped each stage of this history.
+Developments in trade, computing, and data processing shaped each stage of this history, as shown below.
 
-![The evolution of bookkeeping](_images/ledger_history.svg)
+![Four stages of bookkeeping and their milestones](_images/ledger_history.svg)
 
 ### Stage 1. Single-Entry Ledgers
 
 Some of the earliest surviving records are accounts. The Kushim tablet dates to around 3400–3000 BCE and comes from Uruk, a Sumerian city in southern Mesopotamia. The inscription is usually read as recording the receipt of 29,086 units of barley over 37 months, signed off by Kushim. Some scholars calculate 28,086 units. “Kushim” may be a person’s name, an official title, or an institution.
 
-![The Kushim tablet from Uruk](_images/kushim.jpg)
+![The Kushim tablet from Uruk (right) and a reading of its signs (left)](_images/kushim.jpg)
 
 Archaeologists have also found evidence of bookkeeping in ancient China, Egypt, Greece, and Rome.
 

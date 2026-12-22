@@ -133,6 +133,8 @@ Both orderers and peers report Go runtime, gRPC request, and process resource me
 
 Prometheus uses a pull model and queries `/metrics` directly. StatsD uses a push model in which peers or orderers send metrics to a StatsD service.
 
-The following graph shows the `chaincode_shim_request_duration_bucket` metric in Prometheus. The vertical axis is a cumulative count of requests. Each line counts the chaincode shim requests whose latency did not exceed a given upper bound.
+When you query `chaincode_shim_request_duration_bucket` in Prometheus, each line corresponds to a latency upper bound, given by the `le` label. Its value is the cumulative number of chaincode shim requests whose latency did not exceed that bound. The following figure uses five requests to show how to read these values.
 
-![Prometheus graph of cumulative chaincode shim request counts by latency](_images/prometheus.png)
+![Reading histogram metrics. Each count includes the requests under smaller bounds, so the difference between adjacent rows is the number of requests in that interval](_images/prometheus.svg)
+
+*Illustrative data. Only some of the bounds are shown.*

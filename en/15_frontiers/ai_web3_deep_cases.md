@@ -20,15 +20,9 @@ Two different kinds of consensus are involved. The underlying Subtensor chain pr
 
 #### 1.2 Subnet Architecture and Token Economics
 
-```mermaid
-graph LR
-    V["Validators<br/>send tasks and score results"] -->|Tasks| M["Miners<br/>work off-chain"]
-    M -->|Results| V
-    V -->|Submit weights| Y["Yuma Consensus<br/>clips outliers"]
-    Y -->|Settles every tempo| R["Subnet token rewards"]
-    R --> M
-    R --> V
-```
+The figure shows one round of scoring and rewards in a subnet. Tasks and evaluation take place off-chain, and settlement takes place on-chain.
+
+![Scoring and rewards in a Bittensor subnet. Validators assign tasks and score results off-chain, submit weights on-chain, and Yuma Consensus clips them before subnet tokens are paid out each period.](_images/bittensor_subnet.svg)
 
 Yuma Consensus settles once per period, called a tempo. The default is 360 blocks, or about 72 minutes. For each miner, the chain finds the highest score supported by roughly half of the stake, clips any higher score to that level, and then calculates a stake-weighted total:
 
@@ -72,13 +66,7 @@ Stake concentration also affects the outcome. An [empirical study of 64 subnets]
 
 Zero-knowledge machine learning (ZKML) converts model inference into constraints that can be proved, such as an arithmetic circuit. A prover performs the computation and generates a proof off-chain, and a contract verifies only the proof.
 
-```mermaid
-graph LR
-    A["Model and input"] --> B["Quantize and compile to a circuit"]
-    B --> C["Run inference and generate a proof off-chain"]
-    C --> D["Contract verifies the proof"]
-    D --> E["Use the inference result"]
-```
+![The ZKML process. Off-chain, a prover compiles the model to a circuit, runs inference, and generates a proof. On-chain, a contract verifies only the proof, and the result is used only if the proof is valid.](_images/zkml_pipeline.svg)
 
 The proof can show that a committed model produced a given output from a given input. It cannot show that the model is accurate, the input is truthful, or the training data complies with applicable rules. There are three main engineering challenges. Floating-point operations must be quantized into finite field operations, which may reduce accuracy. Nonlinear operations such as Softmax and ReLU require many constraints. Generating a proof takes far more time and memory than running inference directly.
 
@@ -112,16 +100,9 @@ In [concentrated liquidity](https://developers.uniswap.org/docs/get-started/conc
 
 #### 3.2 Decision and Execution Architecture
 
-```mermaid
-graph TD
-    A["Prices, volatility, pool liquidity"] --> B["Model forecasts<br/>volatility and volume"]
-    B --> C["Optimizer<br/>evaluates candidate ranges"]
-    C --> D{"Expected added return<br/>exceeds adjustment cost?"}
-    D -->|No| E["Keep the position"]
-    D -->|Yes| F["Policy contract checks<br/>slippage, limits, frequency"]
-    F -->|Pass| G["Withdraw and redeploy liquidity"]
-    F -->|Reject| E
-```
+An adjustment must pass two decisions, as the figure shows.
+
+![Decision flow for adjusting liquidity. Liquidity is redeployed only if the expected added return exceeds the adjustment cost and the policy contract’s checks on slippage, limits, and frequency pass. Otherwise the position is kept.](_images/defi_rebalance_flow.svg)
 
 The model only makes recommendations. A policy contract limits what it can do with the funds. The contract should restrict the pools, maximum slippage, amount per operation, and adjustment frequency, and it should let a person pause the strategy. Losses then remain bounded even if the model is wrong or its inputs are manipulated.
 

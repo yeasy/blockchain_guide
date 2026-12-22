@@ -1,54 +1,213 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="872" height="384" viewBox="0 0 872 384" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title">
-  <title id="title">Bloom filter</title>
-  <rect x="0" y="0" width="872" height="384" rx="0" fill="#fff" stroke="none" stroke-width="1.6"/>
-  <rect x="331" y="15.5" width="210" height="61" rx="10" fill="#162f49" stroke="#162f49" stroke-width="1.6"/>
-  <text x="436" y="54.3" font-size="24" font-weight="700" fill="#fff" text-anchor="middle">Input item</text>
-  <path d="M436 77 L175.1 141.7" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(166 144) rotate(166.06)" fill="#475e76"/>
-  <rect x="87.5" y="145.5" width="157" height="61" rx="10" fill="#e7f7f3" stroke="#08786f" stroke-width="1.6"/>
-  <text x="166" y="183.9" font-size="23" font-weight="600" fill="#08786f" text-anchor="middle">Hash 1</text>
-  <path d="M166 207 L166 270.6" stroke="#08786f" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(166 280) rotate(90.00)" fill="#08786f"/>
-  <path d="M436 77 L436 134.6" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(436 144) rotate(90.00)" fill="#475e76"/>
-  <rect x="357.5" y="145.5" width="157" height="61" rx="10" fill="#e7f7f3" stroke="#08786f" stroke-width="1.6"/>
-  <text x="436" y="183.9" font-size="23" font-weight="600" fill="#08786f" text-anchor="middle">Hash 2</text>
-  <path d="M436 207 L436 270.6" stroke="#08786f" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(436 280) rotate(90.00)" fill="#08786f"/>
-  <path d="M436 77 L750.8 142.1" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(760 144) rotate(11.68)" fill="#475e76"/>
-  <rect x="681.5" y="145.5" width="157" height="61" rx="10" fill="#e7f7f3" stroke="#08786f" stroke-width="1.6"/>
-  <text x="760" y="183.9" font-size="23" font-weight="600" fill="#08786f" text-anchor="middle">Hash 3</text>
-  <path d="M760 207 L760 270.6" stroke="#08786f" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(760 280) rotate(90.00)" fill="#08786f"/>
-  <rect x="32" y="280" width="52" height="57" rx="4" fill="#f4f6fa" stroke="#fff" stroke-width="1.6"/>
-  <text x="58" y="318.0" font-size="26" font-weight="400" fill="#162f49" text-anchor="middle">0</text>
-  <rect x="86" y="280" width="52" height="57" rx="4" fill="#f4f6fa" stroke="#fff" stroke-width="1.6"/>
-  <text x="112" y="318.0" font-size="26" font-weight="400" fill="#162f49" text-anchor="middle">0</text>
-  <rect x="140" y="280" width="52" height="57" rx="4" fill="#08786f" stroke="#fff" stroke-width="1.6"/>
-  <text x="166" y="318.0" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">1</text>
-  <rect x="194" y="280" width="52" height="57" rx="4" fill="#f4f6fa" stroke="#fff" stroke-width="1.6"/>
-  <text x="220" y="318.0" font-size="26" font-weight="400" fill="#162f49" text-anchor="middle">0</text>
-  <rect x="248" y="280" width="52" height="57" rx="4" fill="#f4f6fa" stroke="#fff" stroke-width="1.6"/>
-  <text x="274" y="318.0" font-size="26" font-weight="400" fill="#162f49" text-anchor="middle">0</text>
-  <rect x="302" y="280" width="52" height="57" rx="4" fill="#f4f6fa" stroke="#fff" stroke-width="1.6"/>
-  <text x="328" y="318.0" font-size="26" font-weight="400" fill="#162f49" text-anchor="middle">0</text>
-  <rect x="356" y="280" width="52" height="57" rx="4" fill="#f4f6fa" stroke="#fff" stroke-width="1.6"/>
-  <text x="382" y="318.0" font-size="26" font-weight="400" fill="#162f49" text-anchor="middle">0</text>
-  <rect x="410" y="280" width="52" height="57" rx="4" fill="#08786f" stroke="#fff" stroke-width="1.6"/>
-  <text x="436" y="318.0" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">1</text>
-  <rect x="464" y="280" width="52" height="57" rx="4" fill="#f4f6fa" stroke="#fff" stroke-width="1.6"/>
-  <text x="490" y="318.0" font-size="26" font-weight="400" fill="#162f49" text-anchor="middle">0</text>
-  <rect x="518" y="280" width="52" height="57" rx="4" fill="#f4f6fa" stroke="#fff" stroke-width="1.6"/>
-  <text x="544" y="318.0" font-size="26" font-weight="400" fill="#162f49" text-anchor="middle">0</text>
-  <rect x="572" y="280" width="52" height="57" rx="4" fill="#f4f6fa" stroke="#fff" stroke-width="1.6"/>
-  <text x="598" y="318.0" font-size="26" font-weight="400" fill="#162f49" text-anchor="middle">0</text>
-  <rect x="626" y="280" width="52" height="57" rx="4" fill="#f4f6fa" stroke="#fff" stroke-width="1.6"/>
-  <text x="652" y="318.0" font-size="26" font-weight="400" fill="#162f49" text-anchor="middle">0</text>
-  <rect x="680" y="280" width="52" height="57" rx="4" fill="#f4f6fa" stroke="#fff" stroke-width="1.6"/>
-  <text x="706" y="318.0" font-size="26" font-weight="400" fill="#162f49" text-anchor="middle">0</text>
-  <rect x="734" y="280" width="52" height="57" rx="4" fill="#08786f" stroke="#fff" stroke-width="1.6"/>
-  <text x="760" y="318.0" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">1</text>
-  <rect x="788" y="280" width="52" height="57" rx="4" fill="#f4f6fa" stroke="#fff" stroke-width="1.6"/>
-  <text x="814" y="318.0" font-size="26" font-weight="400" fill="#162f49" text-anchor="middle">0</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="428" viewBox="0 0 720 428" id="bloom_filter" role="img" aria-labelledby="bloom_filter-title bloom_filter-desc">
+  <title id="bloom_filter-title">Inserting into and querying a Bloom filter</title>
+  <desc id="bloom_filter-desc">The bit array has 14 positions, all 0 at first. Inserting x sets the positions given by three hash functions, 1, 4, and 7, to 1. Inserting y sets positions 7, 10, and 12. A query checks its three positions. All three bits for x are 1, so x may be present, and it was in fact inserted. w was never inserted, but positions 4, 7, and 10 were already set by x and y, which gives a false positive. Position 5 for z is 0, so z is definitely absent.</desc>
+  <style>
+    #bloom_filter { max-width: 100%; height: auto }
+    #bloom_filter text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
+    #bloom_filter .c { text-anchor: middle }
+    #bloom_filter .r { text-anchor: end }
+    #bloom_filter .s { font-size: 13px }
+    #bloom_filter .g { font-size: 12px; fill: #525252 }
+    #bloom_filter .t { font-weight: bold }
+    #bloom_filter .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #bloom_filter .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #bloom_filter .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #bloom_filter .b { fill: #EDF5FF; stroke: #4589FF }
+    #bloom_filter .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #bloom_filter .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #bloom_filter .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #bloom_filter .d { stroke-dasharray: 4 3 }
+    #bloom_filter .er { stroke: #FA4D56 }
+    #bloom_filter .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="bloom_filter-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="bloom_filter-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="bloom_filter-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="428" fill="#FFFFFF"/>
+  <rect class="p" x="10" y="8" width="700" height="176" rx="6"/>
+  <text class="t" x="24" y="32">Insert</text>
+  <path class="e" d="M224 58L154 125" marker-end="url(#bloom_filter-a)"/>
+  <rect x="179" y="83.5" width="20" height="16" fill="#F7F8FA"/>
+  <text class="c g" x="189" y="96">H1</text>
+  <path class="e" d="M238 58L238 125" marker-end="url(#bloom_filter-a)"/>
+  <rect x="228" y="83.5" width="20" height="16" fill="#F7F8FA"/>
+  <text class="c g" x="238" y="96">H2</text>
+  <path class="e" d="M252 58L317 125" marker-end="url(#bloom_filter-a)"/>
+  <rect x="274.5" y="83.5" width="20" height="16" fill="#F7F8FA"/>
+  <text class="c g" x="284.5" y="96">H3</text>
+  <path class="e" d="M392 58L327 125" marker-end="url(#bloom_filter-a)"/>
+  <rect x="349.5" y="83.5" width="20" height="16" fill="#F7F8FA"/>
+  <text class="c g" x="359.5" y="96">H1</text>
+  <path class="e" d="M406 58L406 125" marker-end="url(#bloom_filter-a)"/>
+  <rect x="396" y="83.5" width="20" height="16" fill="#F7F8FA"/>
+  <text class="c g" x="406" y="96">H2</text>
+  <path class="e" d="M420 58L462 125" marker-end="url(#bloom_filter-a)"/>
+  <rect x="431" y="83.5" width="20" height="16" fill="#F7F8FA"/>
+  <text class="c g" x="441" y="96">H3</text>
+  <rect class="n" x="178" y="22" width="120" height="36" rx="18"/>
+  <text class="c" x="238" y="45">Item x</text>
+  <rect class="n" x="346" y="22" width="120" height="36" rx="18"/>
+  <text class="c" x="406" y="45">Item y</text>
+  <rect class="n" x="112" y="126" width="28" height="28"/>
+  <rect class="b" x="140" y="126" width="28" height="28"/>
+  <rect class="n" x="168" y="126" width="28" height="28"/>
+  <rect class="n" x="196" y="126" width="28" height="28"/>
+  <rect class="b" x="224" y="126" width="28" height="28"/>
+  <rect class="n" x="252" y="126" width="28" height="28"/>
+  <rect class="n" x="280" y="126" width="28" height="28"/>
+  <rect class="b" x="308" y="126" width="28" height="28"/>
+  <rect class="n" x="336" y="126" width="28" height="28"/>
+  <rect class="n" x="364" y="126" width="28" height="28"/>
+  <rect class="b" x="392" y="126" width="28" height="28"/>
+  <rect class="n" x="420" y="126" width="28" height="28"/>
+  <rect class="b" x="448" y="126" width="28" height="28"/>
+  <rect class="n" x="476" y="126" width="28" height="28"/>
+  <text class="c" x="126" y="145">0</text>
+  <text class="c" x="154" y="145">1</text>
+  <text class="c" x="182" y="145">0</text>
+  <text class="c" x="210" y="145">0</text>
+  <text class="c" x="238" y="145">1</text>
+  <text class="c" x="266" y="145">0</text>
+  <text class="c" x="294" y="145">0</text>
+  <text class="c" x="322" y="145">1</text>
+  <text class="c" x="350" y="145">0</text>
+  <text class="c" x="378" y="145">0</text>
+  <text class="c" x="406" y="145">1</text>
+  <text class="c" x="434" y="145">0</text>
+  <text class="c" x="462" y="145">1</text>
+  <text class="c" x="490" y="145">0</text>
+  <text class="c g" x="126" y="170">0</text>
+  <text class="c g" x="154" y="170">1</text>
+  <text class="c g" x="182" y="170">2</text>
+  <text class="c g" x="210" y="170">3</text>
+  <text class="c g" x="238" y="170">4</text>
+  <text class="c g" x="266" y="170">5</text>
+  <text class="c g" x="294" y="170">6</text>
+  <text class="c g" x="322" y="170">7</text>
+  <text class="c g" x="350" y="170">8</text>
+  <text class="c g" x="378" y="170">9</text>
+  <text class="c g" x="406" y="170">10</text>
+  <text class="c g" x="434" y="170">11</text>
+  <text class="c g" x="462" y="170">12</text>
+  <text class="c g" x="490" y="170">13</text>
+  <text class="s" x="24" y="145">Bits</text>
+  <text class="s" x="522" y="136">Each of 3 hash functions</text>
+  <text class="s" x="522" y="154">gives a position to set to 1</text>
+  <rect class="p" x="10" y="196" width="700" height="222" rx="6"/>
+  <text class="t" x="24" y="220">Query</text>
+  <rect style="fill:none;stroke:#0F62FE;stroke-width:2.6" x="112" y="207" width="18" height="18" rx="2"/>
+  <text class="s" x="138" y="221">The three positions checked</text>
+  <text class="s t" x="24" y="259">Item x</text>
+  <text class="g" x="24" y="276">inserted</text>
+  <rect class="n" x="112" y="248" width="28" height="28"/>
+  <rect class="b" x="140" y="248" width="28" height="28"/>
+  <rect class="n" x="168" y="248" width="28" height="28"/>
+  <rect class="n" x="196" y="248" width="28" height="28"/>
+  <rect class="b" x="224" y="248" width="28" height="28"/>
+  <rect class="n" x="252" y="248" width="28" height="28"/>
+  <rect class="n" x="280" y="248" width="28" height="28"/>
+  <rect class="b" x="308" y="248" width="28" height="28"/>
+  <rect class="n" x="336" y="248" width="28" height="28"/>
+  <rect class="n" x="364" y="248" width="28" height="28"/>
+  <rect class="b" x="392" y="248" width="28" height="28"/>
+  <rect class="n" x="420" y="248" width="28" height="28"/>
+  <rect class="b" x="448" y="248" width="28" height="28"/>
+  <rect class="n" x="476" y="248" width="28" height="28"/>
+  <text class="c" x="126" y="267">0</text>
+  <text class="c" x="154" y="267">1</text>
+  <text class="c" x="182" y="267">0</text>
+  <text class="c" x="210" y="267">0</text>
+  <text class="c" x="238" y="267">1</text>
+  <text class="c" x="266" y="267">0</text>
+  <text class="c" x="294" y="267">0</text>
+  <text class="c" x="322" y="267">1</text>
+  <text class="c" x="350" y="267">0</text>
+  <text class="c" x="378" y="267">0</text>
+  <text class="c" x="406" y="267">1</text>
+  <text class="c" x="434" y="267">0</text>
+  <text class="c" x="462" y="267">1</text>
+  <text class="c" x="490" y="267">0</text>
+  <rect style="fill:none;stroke:#0F62FE;stroke-width:2.6" x="140" y="248" width="28" height="28" rx="2"/>
+  <rect style="fill:none;stroke:#0F62FE;stroke-width:2.6" x="224" y="248" width="28" height="28" rx="2"/>
+  <rect style="fill:none;stroke:#0F62FE;stroke-width:2.6" x="308" y="248" width="28" height="28" rx="2"/>
+  <path class="e" d="M504 262L524 262" marker-end="url(#bloom_filter-a)"/>
+  <rect class="n" x="525" y="240" width="168" height="44" rx="5"/>
+  <text class="c g" x="609" y="258">All three are 1</text>
+  <text class="c s" x="609" y="276">May be present: a hit</text>
+  <text class="s t" x="24" y="317">Item w</text>
+  <text class="g" x="24" y="334">not inserted</text>
+  <rect class="n" x="112" y="306" width="28" height="28"/>
+  <rect class="b" x="140" y="306" width="28" height="28"/>
+  <rect class="n" x="168" y="306" width="28" height="28"/>
+  <rect class="n" x="196" y="306" width="28" height="28"/>
+  <rect class="b" x="224" y="306" width="28" height="28"/>
+  <rect class="n" x="252" y="306" width="28" height="28"/>
+  <rect class="n" x="280" y="306" width="28" height="28"/>
+  <rect class="b" x="308" y="306" width="28" height="28"/>
+  <rect class="n" x="336" y="306" width="28" height="28"/>
+  <rect class="n" x="364" y="306" width="28" height="28"/>
+  <rect class="b" x="392" y="306" width="28" height="28"/>
+  <rect class="n" x="420" y="306" width="28" height="28"/>
+  <rect class="b" x="448" y="306" width="28" height="28"/>
+  <rect class="n" x="476" y="306" width="28" height="28"/>
+  <text class="c" x="126" y="325">0</text>
+  <text class="c" x="154" y="325">1</text>
+  <text class="c" x="182" y="325">0</text>
+  <text class="c" x="210" y="325">0</text>
+  <text class="c" x="238" y="325">1</text>
+  <text class="c" x="266" y="325">0</text>
+  <text class="c" x="294" y="325">0</text>
+  <text class="c" x="322" y="325">1</text>
+  <text class="c" x="350" y="325">0</text>
+  <text class="c" x="378" y="325">0</text>
+  <text class="c" x="406" y="325">1</text>
+  <text class="c" x="434" y="325">0</text>
+  <text class="c" x="462" y="325">1</text>
+  <text class="c" x="490" y="325">0</text>
+  <rect style="fill:none;stroke:#0F62FE;stroke-width:2.6" x="224" y="306" width="28" height="28" rx="2"/>
+  <rect style="fill:none;stroke:#0F62FE;stroke-width:2.6" x="308" y="306" width="28" height="28" rx="2"/>
+  <rect style="fill:none;stroke:#0F62FE;stroke-width:2.6" x="392" y="306" width="28" height="28" rx="2"/>
+  <path class="e er" d="M504 320L524 320" marker-end="url(#bloom_filter-ar)"/>
+  <rect class="x" x="525" y="298" width="168" height="44" rx="5"/>
+  <text class="c g" x="609" y="316">All three are 1</text>
+  <text class="c s" x="609" y="334">A false positive</text>
+  <text class="s t" x="24" y="375">Item z</text>
+  <text class="g" x="24" y="392">not inserted</text>
+  <rect class="n" x="112" y="364" width="28" height="28"/>
+  <rect class="b" x="140" y="364" width="28" height="28"/>
+  <rect class="n" x="168" y="364" width="28" height="28"/>
+  <rect class="n" x="196" y="364" width="28" height="28"/>
+  <rect class="b" x="224" y="364" width="28" height="28"/>
+  <rect class="n" x="252" y="364" width="28" height="28"/>
+  <rect class="n" x="280" y="364" width="28" height="28"/>
+  <rect class="b" x="308" y="364" width="28" height="28"/>
+  <rect class="n" x="336" y="364" width="28" height="28"/>
+  <rect class="n" x="364" y="364" width="28" height="28"/>
+  <rect class="b" x="392" y="364" width="28" height="28"/>
+  <rect class="n" x="420" y="364" width="28" height="28"/>
+  <rect class="b" x="448" y="364" width="28" height="28"/>
+  <rect class="n" x="476" y="364" width="28" height="28"/>
+  <text class="c" x="126" y="383">0</text>
+  <text class="c" x="154" y="383">1</text>
+  <text class="c" x="182" y="383">0</text>
+  <text class="c" x="210" y="383">0</text>
+  <text class="c" x="238" y="383">1</text>
+  <text class="c" x="266" y="383">0</text>
+  <text class="c" x="294" y="383">0</text>
+  <text class="c" x="322" y="383">1</text>
+  <text class="c" x="350" y="383">0</text>
+  <text class="c" x="378" y="383">0</text>
+  <text class="c" x="406" y="383">1</text>
+  <text class="c" x="434" y="383">0</text>
+  <text class="c" x="462" y="383">1</text>
+  <text class="c" x="490" y="383">0</text>
+  <rect style="fill:none;stroke:#0F62FE;stroke-width:2.6" x="140" y="364" width="28" height="28" rx="2"/>
+  <rect style="fill:none;stroke:#0F62FE;stroke-width:2.6" x="252" y="364" width="28" height="28" rx="2"/>
+  <rect style="fill:none;stroke:#0F62FE;stroke-width:2.6" x="448" y="364" width="28" height="28" rx="2"/>
+  <path class="e" d="M504 378L524 378" marker-end="url(#bloom_filter-a)"/>
+  <rect class="n" x="525" y="356" width="168" height="44" rx="5"/>
+  <text class="c g" x="609" y="374">Position 5 is 0</text>
+  <text class="c s" x="609" y="392">Definitely absent</text>
 </svg>

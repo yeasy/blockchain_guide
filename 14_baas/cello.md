@@ -1,16 +1,16 @@
 ## 使用超级账本 Cello 搭建区块链服务
 
-前两节介绍的都是云厂商的商业服务。超级账本的 Cello 项目提供了开源方案，可以在自有基础设施上搭建区块链服务平台，管理区块链网络的生命周期。
+前两节介绍的都是云厂商的商业服务。超级账本的 Cello 项目提供了开源方案，可以在自有基础设施上搭建区块链服务平台，管理区块链网络的生命周期。在下图所示的典型用法中，管理员通过 Cello 在底层资源上创建和管理多条区块链，供用户使用。
 
-![Cello 典型应用场景](_images/cello.png)
+![Cello 的典型用法：管理员操作 Cello，Cello 在底层资源上创建和管理多条区块链，用户使用这些区块链](_images/cello.svg)
 
 项目名取自大提琴（cello），琴弦代表它所管理的多条区块链。
 
 ### 基本架构和特性
 
-Cello 项目由笔者领导的 IBM 技术团队于 2017 年 1 月贡献到超级账本社区，主要用 Python 和 JavaScript 编写。2025 年 5 月，项目转入 LFDT Labs。其基本架构如下图所示。
+Cello 项目由笔者领导的 IBM 技术团队于 2017 年 1 月贡献到超级账本社区，主要用 Python 和 JavaScript 编写。2025 年 5 月，项目转入 LFDT Labs。v1.2.0 的基本架构如下图所示：各组织共用一个服务端，由各台节点主机上的 Agent 通过 Docker 创建节点。
 
-![Cello 基本架构](_images/cello_arch.png)
+![Cello v1.2.0 的基本架构：服务端包括 Dashboard、API Engine 和 PostgreSQL，API Engine 向节点主机上的 Agent 下发操作](_images/cello_arch.svg)
 
 Cello 的设计目标包括：
 
@@ -56,7 +56,11 @@ $ make local
 
 如果有容器未能启动，可用 `docker logs` 查看日志。镜像构建完成后，`make start` 和 `make stop` 用于启动和停止服务，`make clean` 停止服务并删除容器，`make help` 列出全部命令。
 
-这套默认配置只适合在隔离环境中测试。上述端口默认监听主机的所有网络地址，数据库使用固定的弱密码。Agent 挂载了主机的 Docker 套接字，其 API 又没有身份验证，任何能访问 5001 端口的人都能在主机上创建容器，相当于取得 root 权限。部署到共享网络之前，应修改默认密码，并用防火墙限制这些端口的访问来源，其中 Agent 端口只向服务端开放。
+这套默认配置只适合在隔离环境中测试。上述端口默认监听主机的所有网络地址，数据库使用固定的弱密码。Agent 挂载了主机的 Docker 套接字，其 API 又没有身份验证，任何能访问 5001 端口的人都能在主机上创建容器，相当于取得 root 权限。部署到共享网络之前，应修改默认密码，并用防火墙限制这些端口的访问来源，其中 Agent 端口只向服务端开放。下图是服务端与 Agent 分开部署时的端口和访问关系。
+
+![Cello v1.2.0 的部署与端口：浏览器访问 8081，API Engine 访问各节点主机的 5001，防火墙拦截其他来源对 Agent 的访问](_images/cello_deployment_topo.svg)
+
+*v1.2.0 只有在服务端和 Agent 位于同一台主机时才能创建通道，见下一小节第 5 步。*
 
 ### 创建 Fabric 网络
 
@@ -73,13 +77,9 @@ $ make local
 
 v0.9 及更早版本采用主从（Master-Worker）架构。Master 节点统一管理多个 Worker 节点，预先在其上创建区块链，再分配给提出申请的用户。下面的界面已不适用于当前版本，但可以说明 BaaS 平台如何管理主机和区块链两级资源池。
 
-![Cello 早期版本的部署拓扑](_images/cello_deployment_topo.png)
-
-图中的 Master 通过 2375 端口访问各 Worker 的 Docker 服务。这种未加密、无认证的访问方式相当于开放主机的 root 权限，不应再使用。远程管理 Docker 应优先采用 SSH；必须开放 API 时，应使用 2376 端口并启用 TLS 双向认证，同时限制来源地址。
+Master 通过 2375 端口访问各 Worker 的 Docker 服务。这种未加密、无认证的访问方式相当于开放主机的 root 权限，不应再使用。远程管理 Docker 应优先采用 SSH；必须开放 API 时，应使用 2376 端口并启用 TLS 双向认证，同时限制来源地址。
 
 管理员的 Dashboard 包含以下页面。
-
-![Cello 早期版本的 Dashboard](_images/cello_dashboard.png)
 
 | 页面 | 功能 |
 | --- | --- |
@@ -94,7 +94,9 @@ v0.9 及更早版本采用主从（Master-Worker）架构。Master 节点统一�
 
 Hosts 页面列出主机的类型、状态、正在运行的区块链数量和数量上限。灰色背景表示该主机不参与自动分配（non-schedulable）。
 
-![Hosts 页面](_images/cello_dashboard_hosts.png)
+![Hosts 页面：每台主机有链数量上限，灰色行不参与自动分配](_images/cello_dashboard_hosts_table.png)
+
+*Cello 早期版本（2017 年前后）的 Hosts 页面。*
 
 主机的 Actions 下拉菜单包含以下操作。
 
@@ -106,13 +108,13 @@ Hosts 页面列出主机的类型、状态、正在运行的区块链数量和�
 
 点击 Add Host 按钮可以向资源池中添加主机，需要填写主机名称、Docker 服务地址（Daemon URL）、链数量上限和日志配置，并选择是否参与自动分配、是否始终保持满额。
 
-![添加主机](_images/cello_dashboard_addhost.png)
-
 #### Active Chains 页面
 
 Active Chains 页面列出每条链的名称、类型、状态、健康状况、规模和所属主机。灰色背景表示该链正被用户占用。
 
-![Active Chains 页面](_images/cello_dashboard_activechains.png)
+![Active Chains 页面：灰色行是正被用户占用的链，展开的菜单列出可执行的操作](_images/cello_dashboard_activechains_table.png)
+
+*Cello 早期版本（2017 年前后）的 Active Chains 页面。*
 
 链的 Actions 下拉菜单包含以下操作。
 
@@ -124,37 +126,18 @@ Active Chains 页面列出每条链的名称、类型、状态、健康状况、
 
 主机尚有余量时，点击 Add Chain 按钮，设置名称、主机、规模和共识插件，即可向资源池中添加链。
 
-![添加链](_images/cello_dashboard_addcluster.png)
-
 #### 用户控制台
 
-用户登录 User Dashboard 申请和使用链。
+用户登录 User Dashboard 申请和使用链，其中包含以下页面。
 
-![登录页面](_images/cello_user_dashboard_login.png)
-
-Chain 列表页面显示用户已经申请的链。
-
-![Chain 列表页面](_images/cello_user_dashboard_chain_list.png)
-
-Chain 详情页面显示区块高度、通道数、链码的安装和实例化数量、最近的区块和交易，以及操作历史。
-
-![Chain 详情页面](_images/cello_user_dashboard_chain_info.png)
-
-智能合约模板列表页面列出用户上传的合约代码模板，支持管理多个版本。
-
-![智能合约模板列表页面](_images/cello_user_dashboard_chain_code_template.png)
-
-模板详情页面列出合约的各个版本和部署记录，用户也可以在此部署合约。
-
-![智能合约模板详情页面](_images/cello_user_dashboard_chain_code_template_info.png)
-
-智能合约操作页面用于调用（invoke）和查询（query）已部署的合约。
-
-![智能合约操作页面](_images/cello_user_dashboard_chain_code_operate.png)
-
-智能合约运行列表页面显示所有合约的部署结果，包括成功和失败的部署。
-
-![智能合约运行列表页面](_images/cello_user_dashboard_chain_code_running.png)
+| 页面 | 功能 |
+| --- | --- |
+| Chain 列表 | 显示用户已经申请的链 |
+| Chain 详情 | 显示区块高度、通道数、链码的安装和实例化数量、最近的区块和交易，以及操作历史 |
+| 智能合约模板列表 | 列出用户上传的合约代码模板，支持管理多个版本 |
+| 智能合约模板详情 | 列出合约的各个版本和部署记录，也可以在此部署合约 |
+| 智能合约操作 | 调用（invoke）和查询（query）已部署的合约 |
+| 智能合约运行列表 | 显示所有合约的部署结果，包括成功和失败的部署 |
 
 ### 基于 Cello 进行功能扩展
 

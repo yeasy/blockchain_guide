@@ -11,17 +11,17 @@ Fabric 2.3 引入通道参与（channel participation）API，可以在没有系
 * **创建通道**：用 `osnadmin channel join` 提交应用通道的初始区块，将排序节点加入该通道；
 * **加入通道**：Peer 节点使用同一个初始区块加入通道。
 
-下图是使用系统通道的旧流程，供对照。
+下图给出从准备网络配置到加入通道各步的先后和所用文件。
 
-![使用系统通道的旧版网络启动步骤](_images/network_bootup.png)
+![不使用系统通道的网络启动步骤：身份文件用于启动节点，同一个初始区块先后用于创建通道和加入通道](_images/network_bootup.svg)
 
-*旧流程在启动节点前要生成系统通道初始区块、新建通道的交易和锚节点更新交易。现在只需为每个应用通道生成初始区块，再由排序节点和 Peer 分别加入。*
+*适用于 Fabric 2.3 及以上版本。使用系统通道的旧流程还要在启动节点前生成系统通道初始区块、新建通道的交易和锚节点更新交易。*
 
 ### 规划初始网络拓扑
 
 示例网络包括 3 个 Orderer 节点、4 个 Peer 节点和 1 个客户端节点。客户端负责生成启动文件，并在网络启动后执行管理命令。
 
-![网络拓扑结构](_images/network_topology.png)
+![示例网络的拓扑：3 个排序节点两两互联，两个组织各有 2 个 Peer，都加入 businesschannel](_images/network_topology.svg)
 
 排序服务采用 Raft，所有节点都加入 `businesschannel`。4 个 Peer 分属 Org1 和 Org2，每个组织的 peer0 担任锚节点（Anchor Peer），供其他组织的节点发现本组织的 Peer。
 

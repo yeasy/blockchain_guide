@@ -11,9 +11,9 @@ Asymmetric encryption | Uses different keys for encryption and decryption | No n
 
 Encryption algorithms are generally public. Their security depends on protecting the secret keys, sometimes with dedicated hardware. Key generation requires a secure source of randomness. Within a given algorithm, longer keys generally increase resistance to brute-force attacks.
 
-![Basic encryption and decryption process](_images/basic_flow.svg)
+![Encryption turns plaintext into ciphertext, and decryption recovers the plaintext. Each step takes an algorithm and a key.](_images/basic_flow.svg)
 
-*The upper arrow shows encryption, which turns plaintext on the left into ciphertext on the right. The lower arrow shows decryption, which recovers the plaintext.*
+*Encryption turns plaintext into ciphertext, and decryption recovers the plaintext.*
 
 Symmetric cryptography uses a shared key. Asymmetric cryptography uses a public key and a private key. Hybrid schemes combine the two approaches.
 
@@ -70,9 +70,9 @@ Netscape designed SSL in 1994. Versions 2.0 and 3.0 were once widely used, but b
 
 Earlier versions of TLS supported RSA key transport (TLS_RSA). The diagram illustrates a simplified handshake using that method.
 
-![TLS handshake and negotiation](_images/tls_handshake.svg)
+![TLS handshake with RSA key transport. R1 and R2 are sent in the clear, R3 is encrypted with the server’s public key, and both sides derive the same master secret.](_images/tls_handshake.svg)
 
-*R1 and R2 are random values sent in the clear. The client encrypts the premaster secret R3 with the server’s public key.*
+*This handshake applies to TLS 1.2 and earlier; TLS 1.3 removed it. The numbers match the steps below, and the blue arrow carries the encrypted R3.*
 
 1. The browser sends R1, the protocol version, and the cipher suites and compression methods it supports.
 2. The server replies with R2, the selected cipher suite and protocol version, and its certificate.

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 204" width="720" height="204" role="img" aria-labelledby="f-blockchain-t f-blockchain-d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="f-blockchain-t">Structure of a blockchain</title>
+<desc id="f-blockchain-d">Four blocks are linked in order. Each holds transactions and the hash of the previous block; the first has no predecessor. Altering a transaction in Block 2 changes its hash, which no longer matches the value stored in Block 3. Recomputing Block 3 to hide the change only breaks the link from Block 4.</desc>
+<defs><marker id="f-blockchain-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#8D8D8D"/></marker><marker id="f-blockchain-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="204" fill="#FFFFFF"/>
+<rect x="10" y="10" width="148" height="116" rx="8" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="84" y="32" font-weight="600" text-anchor="middle">Block 1</text>
+<rect x="20" y="42" width="128" height="34" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="84" y="64" font-size="13.5" text-anchor="middle">No predecessor</text>
+<rect x="20" y="82" width="128" height="34" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="84" y="104" font-size="13.5" text-anchor="middle">Transactions</text>
+<rect x="194" y="10" width="148" height="116" rx="8" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="268" y="32" font-weight="600" text-anchor="middle">Block 2</text>
+<rect x="204" y="42" width="128" height="34" rx="5" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="268" y="64" font-size="13.5" text-anchor="middle">Previous hash</text>
+<rect x="204" y="82" width="128" height="34" rx="5" fill="#FFF1F1" stroke="#FA4D56" stroke-width="1"/>
+<text x="268" y="104" font-size="13.5" text-anchor="middle">Altered</text>
+<path d="M204 59L159 59" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#f-blockchain-a)"/>
+<rect x="378" y="10" width="148" height="116" rx="8" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="452" y="32" font-weight="600" text-anchor="middle">Block 3</text>
+<rect x="388" y="42" width="128" height="34" rx="5" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="452" y="64" font-size="13.5" text-anchor="middle">Previous hash</text>
+<rect x="388" y="82" width="128" height="34" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="452" y="104" font-size="13.5" text-anchor="middle">Transactions</text>
+<path d="M388 59L343 59" fill="none" stroke="#FA4D56" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#f-blockchain-r)"/>
+<path d="M355.0 31L365.0 41M365.0 31L355.0 41" stroke="#FA4D56" stroke-width="2.4" stroke-linecap="round"/>
+<rect x="562" y="10" width="148" height="116" rx="8" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="636" y="32" font-weight="600" text-anchor="middle">Block 4</text>
+<rect x="572" y="42" width="128" height="34" rx="5" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="636" y="64" font-size="13.5" text-anchor="middle">Previous hash</text>
+<rect x="572" y="82" width="128" height="34" rx="5" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="636" y="104" font-size="13.5" text-anchor="middle">Transactions</text>
+<path d="M572 59L527 59" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#f-blockchain-a)"/>
+<text x="268" y="160" font-size="13" text-anchor="middle">The hash of Block 2</text>
+<text x="268" y="178" font-size="13" text-anchor="middle">changes with it</text>
+<text x="452" y="160" font-size="13" text-anchor="middle">The stored hash no</text>
+<text x="452" y="178" font-size="13" text-anchor="middle">longer matches Block 2</text>
+<text x="636" y="160" font-size="13" text-anchor="middle">If Block 3 is recomputed,</text>
+<text x="636" y="178" font-size="13" text-anchor="middle">Block 4 fails to match</text>
+<path d="M194 138H710" stroke="#DDE1E6"/>
+</svg>

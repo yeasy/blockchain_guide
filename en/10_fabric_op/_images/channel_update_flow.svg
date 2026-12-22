@@ -1,54 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="615" viewBox="0 0 1100 615" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title">
-  <title id="title">Updating the channel configuration</title>
-  <rect x="0" y="0" width="1100" height="615" rx="0" fill="#fff" stroke="none" stroke-width="1.6"/>
-  <rect x="16" y="8.5" width="438" height="55" rx="10" fill="#162f49" stroke="#162f49" stroke-width="1.6"/>
-  <text x="235" y="43.9" font-size="23" font-weight="700" fill="#fff" text-anchor="middle">Messages</text>
-  <rect x="16" y="84" width="438" height="169" rx="11" fill="#edf4ff" stroke="none" stroke-width="1.6"/>
-  <rect x="16" y="84" width="5" height="169" rx="2" fill="#245aa5" stroke="none" stroke-width="1.6"/>
-  <text x="37" y="119.6" font-size="22" font-weight="700" fill="#245aa5" text-anchor="start">Client → orderer</text>
-  <text x="37" y="171.2" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Broadcast(signed Envelope)</text>
-  <text x="37" y="197.2" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">CONFIG_UPDATE</text>
-  <text x="37" y="223.3" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">ConfigUpdateEnvelope</text>
-  <path d="M235 256 L235 268.6" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(235 278) rotate(90.00)" fill="#475e76"/>
-  <rect x="16" y="281" width="438" height="143" rx="11" fill="#e7f7f3" stroke="none" stroke-width="1.6"/>
-  <rect x="16" y="281" width="5" height="143" rx="2" fill="#08786f" stroke="none" stroke-width="1.6"/>
-  <text x="37" y="316.6" font-size="22" font-weight="700" fill="#08786f" text-anchor="start">Orderer → client</text>
-  <text x="37" y="368.2" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">BroadcastResponse</text>
-  <text x="37" y="394.3" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Submission status</text>
-  <path d="M235 427 L235 439.6" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(235 449) rotate(90.00)" fill="#475e76"/>
-  <rect x="16" y="452" width="438" height="143" rx="11" fill="#e7f7f3" stroke="none" stroke-width="1.6"/>
-  <rect x="16" y="452" width="5" height="143" rx="2" fill="#08786f" stroke="none" stroke-width="1.6"/>
-  <text x="37" y="487.6" font-size="22" font-weight="700" fill="#08786f" text-anchor="start">Orderer → peers</text>
-  <text x="37" y="539.2" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Configuration block</text>
-  <text x="37" y="565.3" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">New channel configuration</text>
-  <rect x="484" y="8.5" width="600" height="55" rx="10" fill="#162f49" stroke="#162f49" stroke-width="1.6"/>
-  <text x="784" y="43.9" font-size="23" font-weight="700" fill="#fff" text-anchor="middle">Processing</text>
-  <rect x="484" y="84" width="600" height="107" rx="11" fill="#edf4ff" stroke="none" stroke-width="1.6"/>
-  <rect x="484" y="84" width="5" height="107" rx="2" fill="#245aa5" stroke="none" stroke-width="1.6"/>
-  <text x="505" y="119.6" font-size="22" font-weight="700" fill="#245aa5" text-anchor="start">Read and check the update file</text>
-  <text x="505" y="153.2" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Verify the CONFIG_UPDATE type and channel ID.</text>
-  <text x="505" y="179.3" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Reject a missing or mismatched ID.</text>
-  <path d="M784 194 L784 206.6" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(784 216) rotate(90.00)" fill="#475e76"/>
-  <rect x="484" y="219" width="600" height="107" rx="11" fill="#edf4ff" stroke="none" stroke-width="1.6"/>
-  <rect x="484" y="219" width="5" height="107" rx="2" fill="#245aa5" stroke="none" stroke-width="1.6"/>
-  <text x="505" y="254.6" font-size="22" font-weight="700" fill="#245aa5" text-anchor="start">Sign the configuration update</text>
-  <text x="505" y="288.2" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Collect the required signatures, then sign the outer</text>
-  <text x="505" y="314.3" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Envelope and submit it directly to the orderer.</text>
-  <path d="M784 329 L784 341.6" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(784 351) rotate(90.00)" fill="#475e76"/>
-  <rect x="484" y="354" width="600" height="107" rx="11" fill="#edf4ff" stroke="none" stroke-width="1.6"/>
-  <rect x="484" y="354" width="5" height="107" rx="2" fill="#245aa5" stroke="none" stroke-width="1.6"/>
-  <text x="505" y="389.6" font-size="22" font-weight="700" fill="#245aa5" text-anchor="start">Validate the proposed configuration</text>
-  <text x="505" y="423.2" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">ProcessConfigUpdateMsg() checks the update and</text>
-  <text x="505" y="449.3" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">builds a CONFIG envelope.</text>
-  <path d="M784 464 L784 476.6" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(784 486) rotate(90.00)" fill="#475e76"/>
-  <rect x="484" y="489" width="600" height="107" rx="11" fill="#e7f7f3" stroke="none" stroke-width="1.6"/>
-  <rect x="484" y="489" width="5" height="107" rx="2" fill="#08786f" stroke="none" stroke-width="1.6"/>
-  <text x="505" y="524.6" font-size="22" font-weight="700" fill="#08786f" text-anchor="start">Order and commit the change</text>
-  <text x="505" y="558.2" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">The orderer acknowledges submission. After consensus,</text>
-  <text x="505" y="584.3" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">it records the new configuration in the ledger.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 578" width="720" height="578" role="img" aria-labelledby="channel_update_flow-t channel_update_flow-d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="channel_update_flow-t">Updating the channel configuration</title>
+<desc id="channel_update_flow-d">The client submits a signed CONFIG_UPDATE envelope directly to the orderer. The orderer validates the update, computes the new configuration, hands it to consensus and acknowledges the client. After ordering, the new configuration is written to the ledger and peers retrieve the configuration block.</desc>
+<defs><marker id="channel_update_flow-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#6F6F6F"/></marker><marker id="channel_update_flow-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="578" fill="#FFFFFF"/>
+<path d="M118 64V568" stroke="#C6C6C6" stroke-width="1.2"/>
+<path d="M360 64V568" stroke="#C6C6C6" stroke-width="1.2"/>
+<path d="M602 64V568" stroke="#C6C6C6" stroke-width="1.2"/>
+<rect x="16" y="14" width="204" height="50" rx="6" fill="#F7F8FA" stroke="#8D8D8D" stroke-width="1"/>
+<text x="118" y="34" font-weight="600" text-anchor="middle">Client</text>
+<text x="118" y="53" font-size="12.5" text-anchor="middle" fill="#525252">peer channel update</text>
+<rect x="258" y="14" width="204" height="50" rx="6" fill="#F7F8FA" stroke="#8D8D8D" stroke-width="1"/>
+<text x="360" y="34" font-weight="600" text-anchor="middle">Peer</text>
+<text x="360" y="53" font-size="12.5" text-anchor="middle" fill="#525252">all peers on the channel</text>
+<rect x="500" y="14" width="204" height="50" rx="6" fill="#F7F8FA" stroke="#8D8D8D" stroke-width="1"/>
+<text x="602" y="34" font-weight="600" text-anchor="middle">Orderer</text>
+<text x="602" y="53" font-size="12.5" text-anchor="middle" fill="#525252">Raft or BFT consensus</text>
+<rect x="16" y="78" width="204" height="50" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="118" y="98.5" text-anchor="middle">Read the transaction file</text>
+<text x="118" y="116.5" font-size="12.5" text-anchor="middle" fill="#525252">check type and channel ID</text>
+<rect x="16" y="142" width="204" height="32" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="118" y="162.5" text-anchor="middle">Sign and rebuild the Envelope</text>
+<rect x="285.84" y="187" width="148.32" height="35" fill="#FFFFFF"/>
+<text x="360" y="200" font-size="13" text-anchor="middle">Broadcast(Envelope)</text>
+<text x="360" y="216" font-size="12.5" text-anchor="middle" fill="#525252">CONFIG_UPDATE</text>
+<path d="M118 227H602" fill="none" stroke="#6F6F6F" stroke-width="1.3" marker-end="url(#channel_update_flow-a)"/>
+<rect x="500" y="241" width="204" height="50" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="602" y="261.5" text-anchor="middle">Validate, compute new config</text>
+<text x="602" y="279.5" font-size="12.5" text-anchor="middle" fill="#525252">ProcessConfigUpdateMsg()</text>
+<rect x="234.88" y="304" width="250.24" height="19" fill="#FFFFFF"/>
+<text x="360" y="317" font-size="13" text-anchor="middle">Validation fails: return an error</text>
+<path d="M602 328H118" fill="none" stroke="#FA4D56" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#channel_update_flow-r)"/>
+<rect x="500" y="342" width="204" height="50" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="602" y="362.5" text-anchor="middle">Submit it for consensus</text>
+<text x="602" y="380.5" font-size="12.5" text-anchor="middle" fill="#525252">wrapped in a CONFIG envelope</text>
+<rect x="253.08" y="405" width="213.84" height="19" fill="#FFFFFF"/>
+<text x="360" y="418" font-size="13" text-anchor="middle">Accepted, ordering continues</text>
+<path d="M602 429H118" fill="none" stroke="#6F6F6F" stroke-width="1.3" marker-end="url(#channel_update_flow-a)"/>
+<rect x="500" y="443" width="204" height="32" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1.5"/>
+<text x="602" y="463.5" text-anchor="middle">Ordered and written to ledger</text>
+<text x="481" y="501" font-size="13" text-anchor="middle">Configuration block</text>
+<path d="M602 512H360" fill="none" stroke="#6F6F6F" stroke-width="1.3" marker-end="url(#channel_update_flow-a)"/>
+<rect x="258" y="526" width="204" height="32" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="360" y="546.5" text-anchor="middle">Validate, apply new config</text>
 </svg>

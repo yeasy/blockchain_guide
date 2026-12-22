@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 552" width="720" height="552" role="img" aria-labelledby="f-pbft_phases-t f-pbft_phases-d" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#161616">
+<title id="f-pbft_phases-t">PBFT 的三个阶段</title>
+<desc id="f-pbft_phases-d">以 4 个节点、f 等于 1 为例，节点 0 是主节点，从节点 3 故障，不发送消息。客户端把请求发给主节点。预准备阶段，主节点分配序号 n，向三个从节点发送预准备消息。准备阶段，从节点 1 和 2 分别向其他副本发送准备消息；集齐 2 个匹配的准备消息的节点进入已准备状态。提交阶段，节点 0、1、2 广播提交消息；集齐 3 个匹配的提交消息，并且执行完序号更小的请求后，执行该请求。最后三个节点把结果直接答复客户端，客户端收到 2 个相同结果即采信。</desc>
+<defs><marker id="f-pbft_phases-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#8D8D8D"/></marker><marker id="f-pbft_phases-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="552" fill="#FFFFFF"/>
+<rect x="10" y="54" width="700" height="48" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="20" y="76" font-weight="600">请求</text>
+<text x="20" y="94" font-size="12" fill="#525252">REQUEST</text>
+<rect x="10" y="110" width="700" height="66" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="20" y="132" font-weight="600">预准备</text>
+<text x="20" y="150" font-size="12" fill="#525252">PRE-PREPARE</text>
+<rect x="10" y="184" width="700" height="110" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="20" y="206" font-weight="600">准备</text>
+<text x="20" y="224" font-size="12" fill="#525252">PREPARE</text>
+<rect x="10" y="302" width="700" height="128" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="20" y="324" font-weight="600">提交</text>
+<text x="20" y="342" font-size="12" fill="#525252">COMMIT</text>
+<rect x="10" y="438" width="700" height="104" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="20" y="460" font-weight="600">答复</text>
+<text x="20" y="478" font-size="12" fill="#525252">REPLY</text>
+<path d="M166 44V542" stroke="#C6C6C6" stroke-width="1.2"/>
+<path d="M296 44V542" stroke="#C6C6C6" stroke-width="1.2"/>
+<path d="M416 44V542" stroke="#C6C6C6" stroke-width="1.2"/>
+<path d="M536 44V542" stroke="#C6C6C6" stroke-width="1.2"/>
+<path d="M656 44V542" stroke="#FA4D56" stroke-width="1.2" stroke-dasharray="4 4"/>
+<rect x="114" y="10" width="104" height="34" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="166" y="32" font-weight="600" text-anchor="middle">客户端</text>
+<rect x="244" y="10" width="104" height="34" rx="6" fill="#D0E2FF" stroke="#0F62FE" stroke-width="2"/>
+<text x="296" y="32" font-weight="600" text-anchor="middle">主节点 0</text>
+<rect x="364" y="10" width="104" height="34" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="416" y="32" font-weight="600" text-anchor="middle">从节点 1</text>
+<rect x="484" y="10" width="104" height="34" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="536" y="32" font-weight="600" text-anchor="middle">从节点 2</text>
+<rect x="604" y="6" width="104" height="40" rx="6" fill="#FFF1F1" stroke="#FA4D56" stroke-width="1"/>
+<text x="656" y="23" font-weight="600" text-anchor="middle">从节点 3</text>
+<text x="656" y="39" font-size="12" text-anchor="middle" fill="#A2191F">故障</text>
+<path d="M166 70L295 88" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#f-pbft_phases-a)"/>
+<text x="288" y="129" font-size="12.5" text-anchor="end">分配序号 n</text>
+<path d="M296 124L416 164" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#f-pbft_phases-a)"/>
+<path d="M296 124L536 164" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#f-pbft_phases-a)"/>
+<path d="M296 124L656 164" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#f-pbft_phases-a)"/>
+<path d="M416 196L296 246" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#f-pbft_phases-a)"/>
+<path d="M416 196L536 246" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#f-pbft_phases-a)"/>
+<path d="M416 196L656 246" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#f-pbft_phases-a)"/>
+<path d="M536 196L296 246" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#f-pbft_phases-a)"/>
+<path d="M536 196L416 246" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#f-pbft_phases-a)"/>
+<path d="M536 196L656 246" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#f-pbft_phases-a)"/>
+<rect x="234" y="254" width="364" height="32" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="416" y="274.5" font-size="13" text-anchor="middle">集齐 2f = 2 个匹配的准备消息，进入已准备状态</text>
+<path d="M296 314L416 364" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#f-pbft_phases-a)"/>
+<path d="M296 314L536 364" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#f-pbft_phases-a)"/>
+<path d="M296 314L656 364" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#f-pbft_phases-a)"/>
+<path d="M416 314L296 364" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#f-pbft_phases-a)"/>
+<path d="M416 314L536 364" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#f-pbft_phases-a)"/>
+<path d="M416 314L656 364" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#f-pbft_phases-a)"/>
+<path d="M536 314L296 364" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#f-pbft_phases-a)"/>
+<path d="M536 314L416 364" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#f-pbft_phases-a)"/>
+<path d="M536 314L656 364" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#f-pbft_phases-a)"/>
+<rect x="234" y="372" width="364" height="48" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="416" y="392" font-size="13" text-anchor="middle">集齐 2f+1 = 3 个匹配的提交消息，</text>
+<text x="416" y="409" font-size="13" text-anchor="middle">并执行完序号更小的请求后，执行该请求</text>
+<path d="M296 450L167 494" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#f-pbft_phases-a)"/>
+<path d="M416 450L167 494" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#f-pbft_phases-a)"/>
+<path d="M536 450L167 494" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#f-pbft_phases-a)"/>
+<rect x="106" y="502" width="224" height="32" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="218" y="522.5" font-size="13" text-anchor="middle">收到 f+1 = 2 个相同结果，采信</text>
+</svg>

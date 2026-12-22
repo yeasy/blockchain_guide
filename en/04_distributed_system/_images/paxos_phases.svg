@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 530" width="720" height="530" role="img" aria-labelledby="f-paxos_phases-t f-paxos_phases-d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="f-paxos_phases-t">The two phases of Paxos</title>
+<desc id="f-paxos_phases-d">One proposer and three acceptors, of which Acceptor 3 does not respond. In the prepare phase, the proposer sends a prepare request numbered n. Acceptors 1 and 2 find n greater than M_i, set M_i to n, store it, and reply with a promise and any accepted proposal. In the accept phase, two promises form a majority, so the proposer fixes the value v: the value of the highest-numbered proposal in the replies, or any value if there is none. Without a majority it picks a higher number and starts the prepare phase again. It then sends an accept request. An acceptor accepts and stores the proposal if n is at least M_i, and otherwise rejects or ignores it. Once a majority accepts, v is chosen.</desc>
+<defs><marker id="f-paxos_phases-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#8D8D8D"/></marker><marker id="f-paxos_phases-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="530" fill="#FFFFFF"/>
+<rect x="10" y="54" width="700" height="174" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="20" y="76" font-weight="600">Prepare</text>
+<rect x="10" y="236" width="700" height="284" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="20" y="258" font-weight="600">Accept</text>
+<path d="M246 44V510" stroke="#C6C6C6" stroke-width="1.2"/>
+<path d="M420 44V510" stroke="#C6C6C6" stroke-width="1.2"/>
+<path d="M540 44V510" stroke="#C6C6C6" stroke-width="1.2"/>
+<path d="M656 44V510" stroke="#C6C6C6" stroke-width="1.2" stroke-dasharray="4 4"/>
+<rect x="192" y="10" width="108" height="34" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="246" y="32" font-weight="600" text-anchor="middle">Proposer</text>
+<rect x="366" y="10" width="108" height="34" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="420" y="32" font-weight="600" text-anchor="middle">Acceptor 1</text>
+<rect x="486" y="10" width="108" height="34" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="540" y="32" font-weight="600" text-anchor="middle">Acceptor 2</text>
+<rect x="606" y="8" width="100" height="38" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="656" y="24" font-size="13" text-anchor="middle">Acceptor 3</text>
+<text x="656" y="40" font-size="12" text-anchor="middle" fill="#525252">No response</text>
+<path d="M246 84L420 118" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#f-paxos_phases-a)"/>
+<path d="M246 84L540 118" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#f-paxos_phases-a)"/>
+<path d="M246 84L656 118" fill="none" stroke="#8D8D8D" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#f-paxos_phases-a)"/>
+<text x="256" y="79" font-size="13">Prepare: n</text>
+<rect x="356" y="124" width="248" height="50" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="480" y="144.5" font-size="13" text-anchor="middle">If n &gt; M_i: set M_i = n</text>
+<text x="480" y="162.5" font-size="13" text-anchor="middle">and store it</text>
+<path d="M420 182L247 212" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#f-paxos_phases-a)"/>
+<path d="M540 182L247 212" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#f-paxos_phases-a)"/>
+<text x="256" y="188" font-size="13">Promise and P_i</text>
+<rect x="124" y="250" width="256" height="68" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="252" y="270.5" font-size="13" font-weight="600" text-anchor="middle">2 of 3 promised, a majority: set v</text>
+<text x="252" y="288.5" font-size="13" text-anchor="middle">Proposals in replies: highest one’s value</text>
+<text x="252" y="306.5" font-size="13" text-anchor="middle">None: any value</text>
+<path d="M124 284L116 284Q108 284 108 276L108 92Q108 84 116 84L245 84" fill="none" stroke="#FA4D56" stroke-width="1.2" marker-end="url(#f-paxos_phases-r)"/>
+<rect x="64.25" y="141" width="87.5" height="38" fill="#F7F8FA"/>
+<text x="108" y="156" font-size="12.5" text-anchor="middle" fill="#393939">No majority:</text>
+<text x="108" y="173" font-size="12.5" text-anchor="middle" fill="#393939">higher n</text>
+<path d="M246 344L420 378" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#f-paxos_phases-a)"/>
+<path d="M246 344L540 378" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#f-paxos_phases-a)"/>
+<path d="M246 344L656 378" fill="none" stroke="#8D8D8D" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#f-paxos_phases-a)"/>
+<text x="256" y="339" font-size="13">Accept: n, v</text>
+<rect x="356" y="384" width="248" height="50" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="480" y="404.5" font-size="13" text-anchor="middle">If n &gt;= M_i: accept and store</text>
+<text x="480" y="422.5" font-size="13" text-anchor="middle">Otherwise reject or ignore</text>
+<path d="M420 442L247 472" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#f-paxos_phases-a)"/>
+<path d="M540 442L247 472" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#f-paxos_phases-a)"/>
+<text x="256" y="448" font-size="13">Accepted</text>
+<rect x="142" y="478" width="208" height="32" rx="4" fill="#D0E2FF" stroke="#0F62FE" stroke-width="2"/>
+<text x="246" y="498.5" font-size="13" font-weight="600" text-anchor="middle">Majority accepts: v is chosen</text>
+</svg>

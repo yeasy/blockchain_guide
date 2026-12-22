@@ -1,27 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="474" viewBox="0 0 1000 474" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title">
-  <title id="title">Three waves of interest in blockchain technology</title>
-  <rect x="0" y="0" width="1000" height="474" rx="0" fill="#fff" stroke="none" stroke-width="1.6"/>
-  <path d="M56 126 L56 405" stroke="#dce5ee" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 6"/>
-  <text x="56" y="441.6" font-size="22" font-weight="400" fill="#162f49" text-anchor="middle">2009</text>
-  <path d="M475 126 L475 405" stroke="#dce5ee" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 6"/>
-  <text x="475" y="441.6" font-size="22" font-weight="400" fill="#162f49" text-anchor="middle">2014</text>
-  <path d="M640 126 L640 405" stroke="#dce5ee" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 6"/>
-  <text x="640" y="441.6" font-size="22" font-weight="400" fill="#162f49" text-anchor="middle">2016</text>
-  <path d="M790 126 L790 405" stroke="#dce5ee" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 6"/>
-  <text x="790" y="441.6" font-size="22" font-weight="400" fill="#162f49" text-anchor="middle">2018</text>
-  <path d="M944 126 L944 405" stroke="#dce5ee" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 6"/>
-  <text x="944" y="441.6" font-size="22" font-weight="400" fill="#162f49" text-anchor="middle">2020</text>
-  <path d="M43 405 L958.6 405" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(968 405) rotate(0.00)" fill="#475e76"/>
-  <path d="M56 392 C190 388 226 232 333 232 S442 354 499 257 C548 162 566 146 623 146 S687 272 735 207 S831 89 931 89" stroke="#08786f" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <circle cx="333" cy="232" r="8" fill="#08786f" stroke="none" stroke-width="2"/>
-  <text x="333" y="175.2" font-size="21" font-weight="700" fill="#162f49" text-anchor="middle">Bitcoin and other</text>
-  <text x="333" y="201.3" font-size="21" font-weight="700" fill="#162f49" text-anchor="middle">cryptocurrencies</text>
-  <circle cx="623" cy="146" r="8" fill="#08786f" stroke="none" stroke-width="2"/>
-  <text x="623" y="89.2" font-size="21" font-weight="700" fill="#162f49" text-anchor="middle">Distributed ledgers</text>
-  <text x="623" y="115.3" font-size="21" font-weight="700" fill="#162f49" text-anchor="middle">for business</text>
-  <circle cx="897" cy="91" r="8" fill="#08786f" stroke="none" stroke-width="2"/>
-  <text x="897" y="34.2" font-size="21" font-weight="700" fill="#162f49" text-anchor="middle">Investment and</text>
-  <text x="897" y="60.3" font-size="21" font-weight="700" fill="#162f49" text-anchor="middle">adoption</text>
-  <text x="60" y="64.2" font-size="21" font-weight="400" fill="#475e76" text-anchor="start">Public interest</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 284" width="720" height="284" role="img" aria-labelledby="f-3-hops-t f-3-hops-d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="f-3-hops-t">Three waves of interest in blockchains</title>
+<desc id="f-3-hops-d">The axis runs from 2009 to 2018. Bitcoin launched in 2009 and drew little attention at first. The first wave came around 2013, as the price of Bitcoin rose and other cryptocurrencies appeared; the word blockchain became common from 2014. The second came around 2016, as businesses tested distributed ledgers: Ethereum launched in July 2015, The Economist ran its cover story in October, Hyperledger followed in December, and ICOs gained momentum in the second half of 2016. The third began in 2017, with more commercial projects, internet investors, and a shortage of specialists.</desc>
+<defs><marker id="f-3-hops-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#8D8D8D"/></marker><marker id="f-3-hops-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="284" fill="#FFFFFF"/>
+<rect x="26" y="16" width="260" height="36" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="156" y="39" font-size="13" text-anchor="middle" fill="#525252">Bitcoin launches, little attention</text>
+<rect x="294" y="16" width="126" height="36" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="357" y="39" font-weight="600" text-anchor="middle">Wave 1</text>
+<rect x="461.5" y="16" width="92.5" height="36" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="507.75" y="39" font-weight="600" text-anchor="middle">Wave 2</text>
+<path d="M568 16H686L702 34L686 52H568A6 6 0 0 1 562 46V22A6 6 0 0 1 568 16Z" fill="#EDF5FF" stroke="#4589FF"/>
+<text x="625" y="39" font-weight="600" text-anchor="middle">Wave 3</text>
+<path d="M22 66L708 66" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#f-3-hops-a)"/>
+<path d="M22 62V70" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="55.5" y="86" font-size="12.5" text-anchor="middle" fill="#525252">2009</text>
+<path d="M89 62V70" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="122.5" y="86" font-size="12.5" text-anchor="middle" fill="#525252">2010</text>
+<path d="M156 62V70" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="189.5" y="86" font-size="12.5" text-anchor="middle" fill="#525252">2011</text>
+<path d="M223 62V70" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="256.5" y="86" font-size="12.5" text-anchor="middle" fill="#525252">2012</text>
+<path d="M290 62V70" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="323.5" y="86" font-size="12.5" text-anchor="middle" fill="#525252">2013</text>
+<path d="M357 62V70" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="390.5" y="86" font-size="12.5" text-anchor="middle" fill="#525252">2014</text>
+<path d="M424 62V70" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="457.5" y="86" font-size="12.5" text-anchor="middle" fill="#525252">2015</text>
+<path d="M491 62V70" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="524.5" y="86" font-size="12.5" text-anchor="middle" fill="#525252">2016</text>
+<path d="M558 62V70" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="591.5" y="86" font-size="12.5" text-anchor="middle" fill="#525252">2017</text>
+<path d="M625 62V70" stroke="#8D8D8D" stroke-width="1.2"/>
+<text x="658.5" y="86" font-size="12.5" text-anchor="middle" fill="#525252">2018</text>
+<rect x="10" y="108" width="238" height="166" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="24" y="133" font-weight="600">Wave 1: Cryptocurrencies</text>
+<text x="24" y="153" font-size="12.5" fill="#525252">Around 2013</text>
+<path d="M24 163H234" stroke="#DDE1E6"/>
+<text x="24" y="184" font-size="13">Bitcoin’s price rises</text>
+<text x="24" y="209" font-size="13">Other cryptocurrencies appear</text>
+<text x="24" y="234" font-size="12.5" fill="#525252">2014 on</text>
+<text x="76" y="234" font-size="13">“Blockchain” in wider use</text>
+<rect x="259" y="108" width="246" height="166" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="273" y="133" font-weight="600">Wave 2: Business trials</text>
+<text x="273" y="153" font-size="12.5" fill="#525252">Around 2016</text>
+<path d="M273 163H491" stroke="#DDE1E6"/>
+<text x="273" y="184" font-size="12.5" fill="#525252">Jul 2015</text>
+<text x="347" y="184" font-size="13">Ethereum launches</text>
+<text x="273" y="209" font-size="12.5" fill="#525252">Oct 2015</text>
+<text x="347" y="209" font-size="13">Economist cover story</text>
+<text x="273" y="234" font-size="12.5" fill="#525252">Dec 2015</text>
+<text x="347" y="234" font-size="13">Hyperledger launches</text>
+<text x="273" y="259" font-size="12.5" fill="#525252">H2 2016</text>
+<text x="347" y="259" font-size="13">ICOs gain momentum</text>
+<rect x="516" y="108" width="194" height="166" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="530" y="133" font-weight="600">Wave 3: Investment</text>
+<text x="530" y="153" font-size="12.5" fill="#525252">From 2017</text>
+<path d="M530 163H696" stroke="#DDE1E6"/>
+<text x="530" y="184" font-size="13">More commercial projects</text>
+<text x="530" y="209" font-size="13">Internet investors move in</text>
+<text x="530" y="234" font-size="13">Shortage of specialists</text>
 </svg>

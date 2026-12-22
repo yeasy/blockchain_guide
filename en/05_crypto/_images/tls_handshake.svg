@@ -1,46 +1,73 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="721" viewBox="0 0 1080 721" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title">
-  <title id="title">TLS handshake and negotiation</title>
-  <rect x="0" y="0" width="1080" height="721" rx="0" fill="#fff" stroke="none" stroke-width="1.6"/>
-  <rect x="138" y="13.5" width="190" height="55" rx="10" fill="#162f49" stroke="#162f49" stroke-width="1.6"/>
-  <text x="233" y="49.3" font-size="24" font-weight="700" fill="#fff" text-anchor="middle">Client</text>
-  <path d="M233 69 L233 695.6" stroke="#162f49" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(233 705) rotate(90.00)" fill="#162f49"/>
-  <rect x="752" y="13.5" width="190" height="55" rx="10" fill="#162f49" stroke="#162f49" stroke-width="1.6"/>
-  <text x="847" y="49.3" font-size="24" font-weight="700" fill="#fff" text-anchor="middle">Server</text>
-  <path d="M847 69 L847 695.6" stroke="#162f49" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(847 705) rotate(90.00)" fill="#162f49"/>
-  <text x="540" y="118.3" font-size="24" font-weight="700" fill="#245aa5" text-anchor="middle">ClientHello</text>
-  <text x="540" y="149.2" font-size="21" font-weight="400" fill="#162f49" text-anchor="middle">R1, supported versions, ciphers and compression</text>
-  <path d="M235 163 L835.5 163" stroke="#245aa5" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12.6 5.67 V-5.67 Z" transform="translate(845 163) rotate(0.00)" fill="#245aa5"/>
-  <text x="114" y="152.6" font-size="19" font-weight="400" fill="#475e76" text-anchor="middle">Generate R1.</text>
-  <text x="540" y="239.3" font-size="24" font-weight="700" fill="#08786f" text-anchor="middle">ServerHello and certificate</text>
-  <text x="540" y="270.2" font-size="21" font-weight="400" fill="#162f49" text-anchor="middle">R2, selected version, cipher and compression</text>
-  <path d="M845 284 L244.4 284" stroke="#08786f" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12.6 5.67 V-5.67 Z" transform="translate(235 284) rotate(180.00)" fill="#08786f"/>
-  <text x="114" y="261.8" font-size="19" font-weight="400" fill="#475e76" text-anchor="middle">Verify the server’s</text>
-  <text x="114" y="285.3" font-size="19" font-weight="400" fill="#475e76" text-anchor="middle">certificate.</text>
-  <text x="969" y="261.8" font-size="19" font-weight="400" fill="#475e76" text-anchor="middle">Generate R2.</text>
-  <text x="969" y="285.3" font-size="19" font-weight="400" fill="#475e76" text-anchor="middle">Keep R1 and R2.</text>
-  <text x="540" y="360.3" font-size="24" font-weight="700" fill="#245aa5" text-anchor="middle">ClientKeyExchange</text>
-  <text x="540" y="391.2" font-size="21" font-weight="400" fill="#162f49" text-anchor="middle">Encrypt R3 with the server’s RSA public key.</text>
-  <path d="M235 405 L835.5 405" stroke="#245aa5" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12.6 5.67 V-5.67 Z" transform="translate(845 405) rotate(0.00)" fill="#245aa5"/>
-  <text x="114" y="382.8" font-size="19" font-weight="400" fill="#475e76" text-anchor="middle">Generate R3,</text>
-  <text x="114" y="406.3" font-size="19" font-weight="400" fill="#475e76" text-anchor="middle">the premaster secret.</text>
-  <text x="969" y="394.6" font-size="19" font-weight="400" fill="#475e76" text-anchor="middle">Decrypt R3.</text>
-  <text x="540" y="481.3" font-size="24" font-weight="700" fill="#245aa5" text-anchor="middle">ChangeCipherSpec, then Finished</text>
-  <text x="540" y="512.2" font-size="21" font-weight="400" fill="#162f49" text-anchor="middle">Protect the handshake verification data.</text>
-  <path d="M235 526 L835.5 526" stroke="#245aa5" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12.6 5.67 V-5.67 Z" transform="translate(845 526) rotate(0.00)" fill="#245aa5"/>
-  <text x="114" y="503.8" font-size="19" font-weight="400" fill="#475e76" text-anchor="middle">Derive session keys</text>
-  <text x="114" y="527.3" font-size="19" font-weight="400" fill="#475e76" text-anchor="middle">from R1, R2 and R3.</text>
-  <text x="969" y="492.0" font-size="19" font-weight="400" fill="#475e76" text-anchor="middle">Derive session keys</text>
-  <text x="969" y="515.6" font-size="19" font-weight="400" fill="#475e76" text-anchor="middle">from R1, R2 and R3.</text>
-  <text x="969" y="539.1" font-size="19" font-weight="400" fill="#475e76" text-anchor="middle">Verify Finished.</text>
-  <text x="540" y="602.3" font-size="24" font-weight="700" fill="#08786f" text-anchor="middle">ChangeCipherSpec, then Finished</text>
-  <text x="540" y="633.2" font-size="21" font-weight="400" fill="#162f49" text-anchor="middle">Send the server’s protected verification data.</text>
-  <path d="M845 647 L244.4 647" stroke="#08786f" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12.6 5.67 V-5.67 Z" transform="translate(235 647) rotate(180.00)" fill="#08786f"/>
-  <text x="114" y="636.6" font-size="19" font-weight="400" fill="#475e76" text-anchor="middle">Verify Finished.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="618" viewBox="0 0 720 618" id="tls_handshake" role="img" aria-labelledby="tls_handshake-title tls_handshake-desc">
+  <title id="tls_handshake-title">TLS handshake with RSA key transport</title>
+  <desc id="tls_handshake-desc">Step 1: the client sends ClientHello in the clear with random value R1, the protocol version, and the cipher suites and compression methods it supports. Step 2: the server replies in the clear with ServerHello and its certificate, carrying random value R2 and the selected version and cipher suite. Step 3: the client verifies the certificate chain against a trusted root and checks the hostname. Step 4: the client generates R3, encrypts it with the public key in the certificate, and sends it in ClientKeyExchange. The server decrypts it with its private key, and both sides compute the same master secret from R1, R2, and R3. Step 5: both sides derive session keys from the master secret, exchange ChangeCipherSpec and Finished to verify the handshake, and protect application data with symmetric encryption.</desc>
+  <style>
+    #tls_handshake { max-width: 100%; height: auto }
+    #tls_handshake text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
+    #tls_handshake .c { text-anchor: middle }
+    #tls_handshake .r { text-anchor: end }
+    #tls_handshake .s { font-size: 13px }
+    #tls_handshake .g { font-size: 12px; fill: #525252 }
+    #tls_handshake .t { font-weight: bold }
+    #tls_handshake .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #tls_handshake .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #tls_handshake .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #tls_handshake .b { fill: #EDF5FF; stroke: #4589FF }
+    #tls_handshake .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #tls_handshake .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #tls_handshake .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #tls_handshake .d { stroke-dasharray: 4 3 }
+    #tls_handshake .er { stroke: #FA4D56 }
+    #tls_handshake .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="tls_handshake-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="tls_handshake-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="tls_handshake-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="618" fill="#FFFFFF"/>
+  <rect class="p" x="10" y="52" width="700" height="68" rx="6"/>
+  <circle class="n" cx="32" cy="72" r="10"/>
+  <text class="c s" x="32" y="76.5">1</text>
+  <rect class="p" x="10" y="128" width="700" height="68" rx="6"/>
+  <circle class="n" cx="32" cy="148" r="10"/>
+  <text class="c s" x="32" y="152.5">2</text>
+  <rect class="p" x="10" y="204" width="700" height="52" rx="6"/>
+  <circle class="n" cx="32" cy="224" r="10"/>
+  <text class="c s" x="32" y="228.5">3</text>
+  <rect class="p" x="10" y="264" width="700" height="160" rx="6"/>
+  <circle class="n" cx="32" cy="284" r="10"/>
+  <text class="c s" x="32" y="288.5">4</text>
+  <rect class="p" x="10" y="432" width="700" height="178" rx="6"/>
+  <circle class="n" cx="32" cy="452" r="10"/>
+  <text class="c s" x="32" y="456.5">5</text>
+  <path style="stroke:#C6C6C6;stroke-width:1.2;fill:none" d="M170 40L170 612"/>
+  <path style="stroke:#C6C6C6;stroke-width:1.2;fill:none" d="M560 40L560 612"/>
+  <rect class="n" x="105" y="6" width="130" height="36" rx="5"/>
+  <text class="c t" x="170" y="29">Client</text>
+  <rect class="n" x="495" y="6" width="130" height="36" rx="5"/>
+  <text class="c t" x="560" y="29">Server</text>
+  <path class="e" d="M170 108L559 108" marker-end="url(#tls_handshake-a)"/>
+  <text class="c t" x="365" y="82">ClientHello</text>
+  <text class="c g" x="365" y="100">R1, version, cipher suites, compression (in the clear)</text>
+  <path class="e" d="M560 184L171 184" marker-end="url(#tls_handshake-a)"/>
+  <text class="c t" x="365" y="158">ServerHello, Certificate</text>
+  <text class="c g" x="365" y="176">R2, chosen version and suite, certificate (in the clear)</text>
+  <rect class="n" x="53" y="214" width="262" height="32" rx="5"/>
+  <text class="c s" x="184" y="235">Verify certificate chain and hostname</text>
+  <path class="e eb" d="M170 320L559 320" marker-end="url(#tls_handshake-ab)"/>
+  <text class="c t" x="365" y="294">ClientKeyExchange</text>
+  <text class="c g" x="365" y="312">R3, encrypted with the server’s public key</text>
+  <rect class="n" x="450" y="334" width="220" height="32" rx="5"/>
+  <text class="c s" x="560" y="355">Decrypt R3 with the private key</text>
+  <rect class="n" x="105" y="382" width="520" height="32" rx="5"/>
+  <text class="c s" x="365" y="403">Both sides compute the same master secret from R1, R2, and R3</text>
+  <rect class="n" x="105" y="444" width="520" height="32" rx="5"/>
+  <text class="c s" x="365" y="465">Both sides derive session keys from the master secret</text>
+  <path class="e" d="M171 528L559 528" marker-start="url(#tls_handshake-a)" marker-end="url(#tls_handshake-a)"/>
+  <text class="c t" x="365" y="502">ChangeCipherSpec, Finished</text>
+  <text class="c g" x="365" y="520">Switch to the session keys and verify the handshake</text>
+  <path class="e" d="M171 590L559 590" marker-start="url(#tls_handshake-a)" marker-end="url(#tls_handshake-a)"/>
+  <text class="c t" x="365" y="564">Application data</text>
+  <text class="c g" x="365" y="582">Encrypted with the session keys, for example with AES</text>
 </svg>

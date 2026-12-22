@@ -13,10 +13,16 @@
 Smart contracts require every node to reach the same result, but large model inference is computationally expensive and can produce different outputs. The usual solution is to separate the contract from inference. The contract submits a request, an off-chain node runs the model, and the result and proof are returned on-chain.
 
 ```mermaid
-graph LR
-    A["Smart contract"] -->|Submit request| B["Execution node"]
-    B -->|Run model| C["Result and proof"]
-    C -->|Verify and write| A
+%%{init: {"look": "classic", "theme": "base", "themeVariables": {"fontSize": "14px", "primaryColor": "#FFFFFF", "primaryBorderColor": "#A8A8A8", "primaryTextColor": "#161616", "lineColor": "#8D8D8D", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F7F8FA", "clusterBorder": "#DDE1E6", "titleColor": "#525252", "actorBkg": "#FFFFFF", "actorBorder": "#A8A8A8", "actorTextColor": "#161616", "actorLineColor": "#C6C6C6", "signalColor": "#525252", "signalTextColor": "#161616", "labelBoxBkgColor": "#F7F8FA", "labelBoxBorderColor": "#DDE1E6", "noteBkgColor": "#F7F8FA", "noteBorderColor": "#A8A8A8", "activationBkgColor": "#D0E2FF", "activationBorderColor": "#4589FF"}, "sequence": {"mirrorActors": false, "actorMargin": 150, "messageMargin": 34, "width": 210, "height": 40, "diagramMarginX": 10, "diagramMarginY": 8, "messageFontSize": 14, "actorFontSize": 14, "noteFontSize": 14}}}%%
+sequenceDiagram
+    accTitle: How a contract requests off-chain inference
+    accDescr: The smart contract sends an inference request to an off-chain execution node. The node runs the model and returns the result with a proof. The contract verifies the proof and then writes the result.
+    participant A as Smart contract (on-chain)
+    participant B as Execution node (off-chain)
+    A->>B: Request inference
+    Note over B: Run the model,<br/>generate a proof
+    B->>A: Return the result and proof
+    Note over A: Verify the proof,<br/>then write the result
 ```
 
 [Ritual Chain](https://docs.ritualfoundation.org/) provides this capability through native precompiled contracts, replacing the earlier standalone Infernet protocol. Multiple nodes can re-execute deterministic operations. Operations such as inference run once on a single node inside a trusted execution environment (TEE) and are then verified through TEE attestation, a zero-knowledge proof, or both. A TEE depends on the hardware vendor and a secure implementation. A zero-knowledge proof depends on cryptographic assumptions and costs more to compute.
@@ -59,13 +65,16 @@ The protocol makes evaluation signals public but does not guarantee that they ar
 [x402](https://github.com/x402-foundation/x402) uses the HTTP status code `402 Payment Required` to let a client make an on-chain payment while requesting an API. The client does not need to register an account first. Coinbase created the protocol and contributed it to the Linux Foundation, where the [x402 Foundation](https://www.linuxfoundation.org/press/linux-foundation-announces-operational-launch-of-x402-foundation-to-standardize-internet-native-payments-for-ai-agents-and-applications) has governed it since beginning operations in July 2026.
 
 ```mermaid
+%%{init: {"look": "classic", "theme": "base", "themeVariables": {"fontSize": "14px", "primaryColor": "#FFFFFF", "primaryBorderColor": "#A8A8A8", "primaryTextColor": "#161616", "lineColor": "#8D8D8D", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F7F8FA", "clusterBorder": "#DDE1E6", "titleColor": "#525252", "actorBkg": "#FFFFFF", "actorBorder": "#A8A8A8", "actorTextColor": "#161616", "actorLineColor": "#C6C6C6", "signalColor": "#525252", "signalTextColor": "#161616", "labelBoxBkgColor": "#F7F8FA", "labelBoxBorderColor": "#DDE1E6", "noteBkgColor": "#EDF5FF", "noteBorderColor": "#4589FF", "activationBkgColor": "#D0E2FF", "activationBorderColor": "#4589FF"}, "sequence": {"mirrorActors": false, "actorMargin": 20, "messageMargin": 34, "width": 190, "height": 40, "diagramMarginX": 10, "diagramMarginY": 8, "messageFontSize": 14, "actorFontSize": 14, "noteFontSize": 14}}}%%
 sequenceDiagram
+    accTitle: The x402 payment flow
+    accDescr: The client requests a resource and the server answers with 402 and the payment terms. The client checks the amount and recipient, signs, and repeats the request with a payment signature. The server asks the facilitator to verify the payment and then settle it, and finally returns 200 with the resource and the payment response.
     participant C as Client
     participant S as Resource server
     participant F as Facilitator
     C->>S: Request resource
     S-->>C: 402, PAYMENT-REQUIRED
-    C->>C: Check amount and recipient, then sign
+    Note over C: Check amount and<br/>recipient, then sign
     C->>S: Repeat request, PAYMENT-SIGNATURE
     S->>F: /verify the payment
     F-->>S: Verification result
@@ -256,14 +265,7 @@ A smart contract does not automatically give AI legal personhood. If an agent ca
 
 [Virtuals Protocol](https://whitepaper.virtuals.io/) issues tokens for agents and pairs them with VIRTUAL for trading. Its Agent Commerce Protocol divides a service transaction into four phases: request, negotiation, transaction, and evaluation. Payment and deliverables first go into escrow. Funds are released after an evaluator confirms that the result meets the agreement.
 
-```mermaid
-graph LR
-    A["Request"] --> B["Negotiate and sign agreement"]
-    B --> C["Payment and deliverables in escrow"]
-    C --> D["Evaluator checks result"]
-    D -->|Meets agreement| E["Release payment"]
-    D -->|Does not meet agreement| F["Refund or handle dispute"]
-```
+![Four phases of an agent service transaction: request, negotiation, transaction, and evaluation. Payment and deliverables are held in escrow, and payment is released only if the result meets the agreement.](_images/agent_escrow_flow.svg)
 
 Escrow resolves whether payment or delivery comes first. The evaluator then becomes a new point of trust, so consider its competence, conflicts of interest, and appeals process.
 

@@ -13,7 +13,7 @@
 
 加解密的典型过程如下图所示。加密算法用加密密钥把明文变成密文，解密算法用解密密钥把密文恢复为明文。
 
-![加解密的基本过程](_images/basic_flow.png)
+![加解密的基本过程：加密算法用加密密钥把明文变成密文，解密算法用解密密钥恢复明文](_images/basic_flow.svg)
 
 对称加密（Symmetric Cryptography，又称共有密钥加密，Common-key Cryptography）和非对称加密（Asymmetric Cryptography，又称公钥加密，Public-key Cryptography）适用于不同的需求，也可以组合使用，形成混合加密机制。
 
@@ -72,7 +72,9 @@ SSL 由 Netscape 于 1994 年设计，v2.0 和 v3.0 曾得到大量应用，但�
 
 早期版本的 TLS 支持 RSA 密钥传输（TLS_RSA），其握手过程可以简化为如下步骤：
 
-![TLS 握手协商过程](_images/tls_handshake.png)
+![RSA 密钥传输方式的 TLS 握手：R1、R2 以明文交换，R3 用服务器公钥加密后传送，双方由三者算出相同的主密钥](_images/tls_handshake.svg)
+
+*此图适用于 TLS 1.2 及更早版本，TLS 1.3 已移除这种方式。编号对应下面的步骤，蓝线为加密传送的 R3。*
 
 1. 客户端浏览器向服务器发送随机数 R1、支持的加密算法套件（Cipher Suite）、协议版本、压缩算法等，内容为明文。
 2. 服务器返回随机数 R2、选定的加密算法套件和协议版本，以及服务器证书，内容同样为明文。

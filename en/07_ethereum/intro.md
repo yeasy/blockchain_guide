@@ -1,6 +1,6 @@
 ## The Ethereum Project
 
-![The Ethereum project](_images/ethereum_logo.png)
+<img src="_images/ethereum_logo.png" width="240" alt="Ethereum logo">
 
 Ethereum was conceived as a shared platform for running smart contracts. Its designers wanted applications to execute as written, with minimal risk of downtime, censorship, fraud, or outside interference.
 

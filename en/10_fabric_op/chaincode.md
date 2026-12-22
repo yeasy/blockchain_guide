@@ -35,9 +35,9 @@ signpackage | Local operation | Adds a signature to a specified chaincode packag
 
 Run `peer chaincode <subcommand> --help` for instructions on using a specific command.
 
-![Legacy chaincode lifecycle](_images/chaincode_lifecycle.svg)
+![Legacy chaincode lifecycle. Source code or a package is installed on a peer, then instantiated or upgraded on the channel, and a stopped container restarts on the next call](_images/chaincode_lifecycle.svg)
 
-*Chaincode can be installed directly or packaged and signed first. Instantiation starts the chaincode. If the container stops, the peer restarts it on the next request. A legacy upgrade requires installing the new version first.*
+*Chaincode can be installed directly or packaged and signed first. Instantiation starts the chaincode. If the container stops, the peer restarts it on the next request. A legacy upgrade requires installing the new version first. Applies to Fabric 1.x and to 2.x channels where the `V2_0` application capability is disabled.*
 
 The legacy lifecycle installs chaincode on a peer and instantiates it on a channel that the peer has joined. Applications then use `invoke` or `query`.
 
@@ -119,9 +119,9 @@ A CIP file contains the following main items.
 
 The central structure is ChaincodeDeploymentSpec (CDS). Its main components are the ChaincodeSpec (CS) data structure, which contains chaincode deployment information, and CodePackage, which contains the chaincode source code and related data. The instantiate and upgrade commands also use both structures.
 
-![Installing chaincode on a peer](_images/chaincode_install_flow.svg)
+![Installing chaincode. The client sends the deployment specification to LSCC in a signed proposal, and the peer stores it locally without involving the orderer](_images/chaincode_install_flow.svg)
 
-*The client reads an existing package or builds one from source, signs an installation proposal, and sends it to the peer. Installation is local to the peer.*
+*The client reads an existing package or builds one from source, signs an installation proposal, and sends it to the peer. Installation is local to the peer. Applies to Fabric 1.x and to 2.x channels where the `V2_0` application capability is disabled.*
 
 * First, construct a signed proposal (SignedProposal).
     * Call `InitCmdFactory()` to initialize helper structures such as EndorserClient (for communicating with peers), BroadcastClient (for communicating with orderers), and Signer (for signing). All chaincode subcommands perform this step, initializing the structures they need.
@@ -133,9 +133,22 @@ The central structure is ChaincodeDeploymentSpec (CDS). Its main components are 
 * Use EndorserClient to send the signed proposal over gRPC to the peer's `ProcessProposal()` method.
 * The peer runs the LSCC installation logic and checks the format, signature, and permissions. If the checks pass, the peer saves the package to its local file system.
 
-The installation request carries a `SignedProposal`. Most chaincode commands use the same outer structure.
+The installation request carries a `SignedProposal`. Most chaincode commands use the same structure and differ only in the blue parts of the figure. In each frame, bold text names the structure and gray text names the field that holds it.
 
-![Data structures used in chaincode installation](_images/chaincode_install_structure.png)
+![Nested SignedProposal structure for install. The channel ID, chaincode name and arguments vary by command](_images/chaincode_install_structure.svg)
+
+*Applies to Fabric 1.x and to 2.x channels where the `V2_0` application capability is disabled.*
+
+The following table lists the values for each command. The header type is always ENDORSER_TRANSACTION.
+
+Command | Channel ID | Chaincode name | Arguments
+-- | -- | -- | --
+install | Empty | lscc | install, CDS
+instantiate | Target channel | lscc | deploy, channel ID, CDS, endorsement policy, escc, vscc, collection configuration
+upgrade | Target channel | lscc | upgrade, with the rest as for instantiate
+`list --installed` | Empty | lscc | getinstalledchaincodes
+`list --instantiated` | Target channel | lscc | getchaincodes
+invoke, query | Target channel | User chaincode | Arguments supplied with `-c`
 
 ### Instantiating Chaincode
 
@@ -172,22 +185,20 @@ The following example shows a collection configuration file. The comments are fo
 
 The collection named `public` includes Org1 and Org2. The `private` collection includes only Org1. Only peers of the member organizations store the private data itself. Other peers on the channel store hashes. The policy supports only `OR` syntax. When `memberOnlyRead` is `false`, the peer does not restrict client reads, so the chaincode must enforce any required restrictions.
 
-![Instantiating chaincode on a channel](_images/chaincode_instantiate_flow.svg)
+![Instantiating chaincode. One peer starts the chaincode and endorses, the client submits the transaction for ordering, and the chaincode takes effect once peers commit the block](_images/chaincode_instantiate_flow.svg)
 
-*The client sends an instantiation proposal to a peer, uses the endorsement to assemble a signed transaction, and submits it to the ordering service.*
+*The client sends an instantiation proposal to a peer, uses the endorsement to assemble a signed transaction, and submits it to the ordering service. Applies to Fabric 1.x and to 2.x channels where the `V2_0` application capability is disabled.*
 
 * First, create a SignedProposal message, much as you would for installation. In the LSCC ChaincodeSpec, Input includes the operation type (“deploy”), channel ID, ChaincodeDeploymentSpec, endorsement policy, escc, vscc, and collection configuration.
 * Use EndorserClient to send the signed Proposal to the `ProcessProposal()` method of the specified peer (the endorser). The peer simulates the transaction that invokes LSCC and starts the chaincode container. If instantiation succeeds, it returns a ProposalResponse message containing the endorsement signature.
 * Use the ProposalResponse message from the peer to create a SignedTX (a signed transaction in an Envelope structure).
 * Send the transaction to an orderer over gRPC with `BroadcastClient`. The ordering service sequences transactions for this channel and creates blocks. Peers retrieve, validate, and commit the blocks.
 
-The proposal contains the arguments for the LSCC deployment request.
+The proposal contains the arguments for the LSCC deployment request. See the figure and table under “Installing Chaincode”.
 
-![SignedProposal structure for chaincode instantiation](_images/chaincode_instantiate_signedproposal.png)
+The transaction envelope includes the endorsed action and its proposal response. The blue part comes from the peer’s ProposalResponse, while the header and proposal payload come from the original proposal. Transactions submitted by `invoke` use the same structure.
 
-The transaction envelope includes the endorsed action and its proposal response.
-
-![Transaction Envelope structure](_images/chaincode_instantiate_Envelope.png)
+![Transaction Envelope. The header and proposal payload come from the original proposal, and the execution result and endorsements come from the ProposalResponse](_images/chaincode_instantiate_Envelope.svg)
 
 The ProposalResponse message returned by the peer is defined as follows.
 
@@ -226,22 +237,16 @@ $ peer chaincode invoke \
 
 The current chaincode definition on the channel determines which version runs. The `invoke` command has no version argument.
 
-![Invoking chaincode and submitting a transaction](_images/chaincode_invoke_flow.svg)
+![Invoking chaincode. A peer simulates and endorses, and a query ends there. An invoke goes on to submit a transaction for ordering, and peers validate it before updating the world state](_images/chaincode_invoke_flow.svg)
 
-*The client sends a proposal to the endorsing peer, checks the response, and submits the signed transaction to the orderer.*
+*The client sends a proposal to the endorsing peer, checks the response, and submits the signed transaction to the orderer. The `peer chaincode invoke` and `query` commands in Fabric 2.x and 3.x follow the same flow.*
 
 * First, create a SignedProposal message. Construct a ChaincodeSpec from the supplied arguments, setting Input to the invocation arguments, and wrap it in a ChaincodeInvocationSpec. Combine this with the channel ID and the signer's identity to create a Proposal with the channel header type set to ENDORSER_TRANSACTION, and sign it.
 * Use EndorserClient to send the signed Proposal to the `ProcessProposal()` method of the specified peer (the endorser). The peer simulates the invocation and, on success, returns a ProposalResponse message with the endorsement signature. When several peers are specified, the client checks that their response payloads match.
 * Use the ProposalResponse message from the peer to create a SignedTX (a signed transaction in an Envelope structure).
 * Submit the transaction over gRPC with `BroadcastClient`. The ordering service sequences it within the channel. Peers retrieve the resulting block, validate its transactions, and commit it.
 
-The signed proposal sent to the peer contains the chaincode name and invocation arguments.
-
-![Transaction proposal sent to the peer during chaincode invocation](_images/chaincode_invoke_signedproposal.png)
-
-The envelope sent to the orderer carries the endorsed transaction.
-
-![Transaction structure sent to the ordering service during chaincode invocation](_images/chaincode_invoke_Envelope.png)
+The signed proposal sent to the peer follows the structure shown under “Installing Chaincode”, and the envelope sent to the orderer follows the one shown under “Instantiating Chaincode”. Only the ChaincodeSpec changes. It contains the user chaincode name and invocation arguments.
 
 By default, `invoke` returns after the ordering service accepts the transaction and does not wait for peers to validate it. Invalid transactions remain in the block but do not update the world state. To confirm that a transaction took effect, add the `--waitForEvent` flag or query the resulting state afterward.
 
@@ -267,9 +272,7 @@ To fix vulnerabilities or add functionality, you can upgrade chaincode to a new 
 
 In Fabric 2.5 LTS and 3.x, repackage and install the chaincode, have each organization approve a new definition with an incremented sequence number, and commit it to the channel. See [Upgrade the Chaincode](chaincode_v2.md).
 
-![Upgrading chaincode under the legacy lifecycle](_images/chaincode_upgrade_flow.svg)
-
-*An upgrade follows the same proposal, endorsement, and submission sequence as instantiation. In the LSCC ChaincodeSpec, the operation type in Input is “upgrade”.*
+An upgrade follows the same proposal, endorsement, and submission sequence as instantiation. See the figure under “Instantiating Chaincode”. In the LSCC ChaincodeSpec, the operation type in Input is “upgrade”.
 
 ### Listing Installed and Instantiated Chaincode (Legacy Lifecycle)
 
@@ -296,9 +299,9 @@ Get instantiated chaincodes on channel businesschannel:
 Name: exp02, Version: 1.0, Path: examples/chaincode/go/chaincode_example02, Escc: escc, Vscc: vscc
 ```
 
-![Listing installed or instantiated chaincode](_images/chaincode_list_flow.svg)
+![Listing chaincode. Depending on the option, LSCC returns the chaincode installed on the peer or instantiated on the channel, without involving the orderer](_images/chaincode_list_flow.svg)
 
-*The client queries LSCC on the target peer. The installed list is local to that peer, while the instantiated list belongs to a particular channel.*
+*The client queries LSCC on the target peer. The installed list is local to that peer, while the instantiated list belongs to a particular channel. Applies to Fabric 1.x and to 2.x channels where the `V2_0` application capability is disabled.*
 
 * First, create a chaincode invocation spec for LSCC from the supplied arguments. In the LSCC ChaincodeSpec, set Input to getinstalledchaincodes or getchaincodes, depending on the query type.
 * Wrap the LSCC chaincode invocation spec in a Proposal with the header type set to ENDORSER_TRANSACTION. Leave the channel ID empty for installation queries or set it to the specified channel for instantiation queries.
@@ -355,4 +358,6 @@ The overall implementation proceeds as follows.
 
 The envelope wraps the signed deployment specification, including the instantiation policy and owner endorsements.
 
-![Envelope structure used in packaging](_images/chaincode_package_Envelope.png)
+![Envelope of a chaincode package file, with the deployment specification, instantiation policy and list of owner signatures](_images/chaincode_package_Envelope.svg)
+
+*Applies to Fabric 1.x and to 2.x channels where the `V2_0` application capability is disabled.*

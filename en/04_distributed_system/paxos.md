@@ -74,6 +74,10 @@ An acceptor must write M_i and P_i to durable storage before it replies. Otherwi
 
 When a majority of acceptors accept proposals with the same number, the value of that proposal is chosen. Any two majorities share at least one acceptor, so a proposer with a higher number always learns of a chosen value during the prepare phase and proposes the same value.
 
+The figure below shows one proposer and three acceptors. Acceptor 3 does not respond, but the other two form a majority, so the outcome is unaffected.
+
+![The two phases of Paxos: obtain promises from a majority, then ask a majority to accept](_images/paxos_phases.svg)
+
 ### Raft
 
 The Paxos papers mainly describe how to reach consensus on a single value. Extending the algorithm to a series of values is known as Multi-Paxos, but the papers leave out many implementation details. Later algorithms, including Fast Paxos, ZooKeeper Atomic Broadcast (ZAB), and Raft, focus on efficiency and ease of implementation.

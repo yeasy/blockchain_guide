@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="236" viewBox="0 0 720 236" id="agent_escrow_flow" role="img" aria-labelledby="agent_escrow_flow-title agent_escrow_flow-desc">
+  <title id="agent_escrow_flow-title">智能体服务交易的四个阶段</title>
+  <desc id="agent_escrow_flow-desc">交易依次经过请求、协商、交易和评估四个阶段。双方协商并签署约定后，付款和交付物进入托管。评估者检查结果：符合约定则放款，不符合则退款或进入争议处理。</desc>
+  <style>
+    #agent_escrow_flow { max-width: 100%; height: auto }
+    #agent_escrow_flow text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
+    #agent_escrow_flow .c { text-anchor: middle }
+    #agent_escrow_flow .r { text-anchor: end }
+    #agent_escrow_flow .s { font-size: 13px }
+    #agent_escrow_flow .g { font-size: 12px; fill: #525252 }
+    #agent_escrow_flow .t { font-weight: bold }
+    #agent_escrow_flow .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #agent_escrow_flow .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #agent_escrow_flow .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #agent_escrow_flow .b { fill: #EDF5FF; stroke: #4589FF }
+    #agent_escrow_flow .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #agent_escrow_flow .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #agent_escrow_flow .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #agent_escrow_flow .d { stroke-dasharray: 4 3 }
+    #agent_escrow_flow .er { stroke: #FA4D56 }
+    #agent_escrow_flow .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="agent_escrow_flow-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="agent_escrow_flow-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="agent_escrow_flow-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="236" fill="#FFFFFF"/>
+  <text class="c t" x="74" y="24">1  请求</text>
+  <text class="c t" x="238" y="24">2  协商</text>
+  <text class="c t" x="420" y="24">3  交易</text>
+  <text class="c t" x="618" y="24">4  评估</text>
+  <rect class="n" x="12" y="47" width="124" height="62" rx="5"/>
+  <text class="c s" x="74" y="83">提出请求</text>
+  <rect class="n" x="172" y="47" width="132" height="62" rx="5"/>
+  <text class="c s" x="238" y="73.5">协商并</text>
+  <text class="c s" x="238" y="92.5">签署约定</text>
+  <rect class="k" x="340" y="47" width="160" height="62" rx="5"/>
+  <text class="c s" x="420" y="73.5">付款与交付物</text>
+  <text class="c s" x="420" y="92.5">进入托管</text>
+  <path class="n" d="M555.412 45H680.588L700 78L680.588 111H555.412L536 78Z"/>
+  <text class="c s" x="618" y="73.5">评估者检查</text>
+  <text class="c s" x="618" y="92.5">是否符合约定？</text>
+  <path class="e" d="M136 78L171 78" marker-end="url(#agent_escrow_flow-a)"/>
+  <path class="e" d="M304 78L339 78" marker-end="url(#agent_escrow_flow-a)"/>
+  <path class="e" d="M500 78L535 78" marker-end="url(#agent_escrow_flow-a)"/>
+  <rect class="n" x="548" y="177" width="140" height="46" rx="23"/>
+  <text class="c s" x="618" y="205">放款</text>
+  <rect class="x" x="340" y="177" width="160" height="46" rx="5"/>
+  <text class="c s" x="420" y="205">退款或进入争议处理</text>
+  <path class="e" d="M632 111L632 176" marker-end="url(#agent_escrow_flow-a)"/>
+  <rect x="615" y="140.5" width="34" height="19" fill="#FFFFFF"/>
+  <text class="c s" x="632" y="154.5">符合</text>
+  <path class="e er" d="M584 111L584 132Q584 138 578 138L426 138Q420 138 420 144L420 176" marker-end="url(#agent_escrow_flow-ar)"/>
+  <rect x="480.5" y="128.5" width="47" height="19" fill="#FFFFFF"/>
+  <text class="c s" x="504" y="142.5">不符合</text>
+</svg>

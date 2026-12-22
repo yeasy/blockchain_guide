@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="372" viewBox="0 0 720 372" id="transaction_example" role="img" aria-labelledby="transaction_example-title transaction_example-desc">
+  <title id="transaction_example-title">一笔 2017 年的比特币交易</title>
+  <desc id="transaction_example-desc">交易大小为 374 字节，有两个输入和两个输出。每个输入引用一笔此前的输出，解锁脚本 scriptSig 由签名和公钥组成。每个输出的锁定脚本 scriptPubKey 为 P2PKH，锁定到一个公钥 Hash。输入总额 28.83346565 BTC，等于输出总额 28.83265792 BTC 加交易费 0.00080773 BTC。</desc>
+  <style>
+    #transaction_example { max-width: 100%; height: auto }
+    #transaction_example text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
+    #transaction_example .c { text-anchor: middle }
+    #transaction_example .r { text-anchor: end }
+    #transaction_example .s { font-size: 13px }
+    #transaction_example .g { font-size: 12px; fill: #525252 }
+    #transaction_example .t { font-weight: bold }
+    #transaction_example .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #transaction_example .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #transaction_example .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #transaction_example .b { fill: #EDF5FF; stroke: #4589FF }
+    #transaction_example .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #transaction_example .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #transaction_example .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #transaction_example .d { stroke-dasharray: 4 3 }
+    #transaction_example .er { stroke: #FA4D56 }
+    #transaction_example .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="transaction_example-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="transaction_example-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="transaction_example-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="372" fill="#FFFFFF"/>
+  <rect class="p" x="10" y="8" width="700" height="254" rx="6"/>
+  <text class="t" x="24" y="32">交易</text>
+  <text class="g" x="60" y="32">374 字节，2017 年 5 月 13 日</text>
+  <text class="s t" x="24" y="58">输入 vin</text>
+  <text class="s t" x="384" y="58">输出 vout</text>
+  <rect class="n" x="24" y="68" width="312" height="86" rx="5"/>
+  <text class="s t" x="36" y="90">输入 1</text>
+  <text class="r g" x="324" y="90">引用一笔此前的输出</text>
+  <text class="s" x="36" y="114">签名</text>
+  <text style="font-family:Menlo,Consolas,monospace;font-size:12px" x="76" y="114">30450221009aeaf8…</text>
+  <text class="s" x="36" y="138">公钥</text>
+  <text style="font-family:Menlo,Consolas,monospace;font-size:12px" x="76" y="138">0367414e7cf5…7133b82a3</text>
+  <rect class="n" x="384" y="68" width="312" height="86" rx="5"/>
+  <text class="s t" x="396" y="90">输出 1</text>
+  <text class="r g" x="684" y="90">锁定脚本为 P2PKH</text>
+  <text class="s" x="396" y="114">公钥 Hash</text>
+  <text style="font-family:Menlo,Consolas,monospace;font-size:12px" x="470" y="114">08c50e880c35…238de17895</text>
+  <text class="g" x="396" y="138">持有对应私钥者可花费</text>
+  <rect class="n" x="24" y="162" width="312" height="86" rx="5"/>
+  <text class="s t" x="36" y="184">输入 2</text>
+  <text class="r g" x="324" y="184">引用一笔此前的输出</text>
+  <text class="s" x="36" y="208">签名</text>
+  <text style="font-family:Menlo,Consolas,monospace;font-size:12px" x="76" y="208">3045022100abfc2b…</text>
+  <text class="s" x="36" y="232">公钥</text>
+  <text style="font-family:Menlo,Consolas,monospace;font-size:12px" x="76" y="232">03c7e3363b35…5c6a639d8f</text>
+  <rect class="n" x="384" y="162" width="312" height="86" rx="5"/>
+  <text class="s t" x="396" y="184">输出 2</text>
+  <text class="r g" x="684" y="184">锁定脚本为 P2PKH</text>
+  <text class="s" x="396" y="208">公钥 Hash</text>
+  <text style="font-family:Menlo,Consolas,monospace;font-size:12px" x="470" y="208">539c066fec9e…6d947e8c268</text>
+  <text class="g" x="396" y="232">持有对应私钥者可花费</text>
+  <path class="e" d="M336 158L383 158" marker-end="url(#transaction_example-a)"/>
+  <rect class="n" x="10" y="289" width="208" height="58" rx="5"/>
+  <text class="c t" x="114" y="313.5">输入总额</text>
+  <text class="c" x="114" y="332.5">28.83346565 BTC</text>
+  <rect class="n" x="256" y="289" width="208" height="58" rx="5"/>
+  <text class="c t" x="360" y="313.5">输出总额</text>
+  <text class="c" x="360" y="332.5">28.83265792 BTC</text>
+  <rect class="b" x="502" y="289" width="208" height="58" rx="5"/>
+  <text class="c t" x="606" y="313.5">交易费</text>
+  <text class="c" x="606" y="332.5">0.00080773 BTC</text>
+  <text class="c t" x="237" y="324">=</text>
+  <text class="c t" x="483" y="324">+</text>
+</svg>

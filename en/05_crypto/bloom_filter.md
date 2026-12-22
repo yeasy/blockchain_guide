@@ -12,9 +12,9 @@ Different keys can map to the same index. A hash table resolves these collisions
 
 ### More Efficient Lookups with Bloom Filters
 
-![Bloom filter](_images/bloom_filter.svg)
+![Inserting an item sets the three positions given by the hash functions to 1. A query checks the same positions and ends in a hit, a false positive, or a definite absence.](_images/bloom_filter.svg)
 
-*In the diagram, three hash functions map one item to three positions in a bit array. Inserting the item sets those bits to 1.*
+*Three hash functions map an item to three positions in a bit array, and inserting the item sets those bits to 1. Item w was never inserted, but x and y had already set all of its bits, which gives a false positive.*
 
 The array starts with all bits set to 0. To test membership, the filter computes the same hashes and checks the corresponding bits.
 

@@ -1,6 +1,6 @@
 ## The Hyperledger Project
 
-![Hyperledger project](_images/hyperledger_logo.png)
+<img src="_images/hyperledger_logo.png" width="260" alt="Hyperledger logo">
 
 In December 2015, the [Linux Foundation](https://www.linuxfoundation.org) announced the launch of Hyperledger as a collaborative project. On February 9, 2016, it announced [30 founding corporate members](https://www.linuxfoundation.org/press/press-release/linux-foundations-hyperledger-project-announces-30-founding-members-and-code-proposals-to-advance-blockchain-technology), including IBM, Accenture, Intel, J.P. Morgan, R3, Digital Asset (DAH), DTCC, Fujitsu, Hitachi, SWIFT, and Cisco. On September 16, 2024, the Linux Foundation officially launched [LF Decentralized Trust](https://www.lfdecentralizedtrust.org/announcements/linux-foundation-decentralized-trust-launches-with-17-projects-100-founding-members) (LFDT), bringing the Hyperledger Foundation, Trust Over IP, and other communities under one umbrella organization for decentralized trust technologies.
 
@@ -19,9 +19,7 @@ Hyperledger projects use the Apache License 2.0. This business-friendly license 
 * Prioritize code readability so developers can easily add and extend features and modules.
 * Follow a sustainable development path by continually adding and refining projects as requirements become clearer and new use cases emerge.
 
-The chart tracks Hyperledger membership from 2016 to May 2019. The labels mark the addition of new projects.
-
-![Hyperledger membership and project launches, 2016–2019](_images/community_growth.png)
+Membership grew from 30 in early 2016 to [270 in May 2019](https://www.lfdecentralizedtrust.org/announcements/2019/05/09/hyperledger-community-deployment-and-development-momentum-continues). The [overview of top-level projects](project.md) lists when each project joined the community.
 
 Companies from China that joined the community include Huawei, Baidu, and Tencent. Institutions and universities took part as associate members, including the Bank of England, MIT Connection Science, the UCLA Blockchain Lab, Peking University, and Zhejiang University.
 

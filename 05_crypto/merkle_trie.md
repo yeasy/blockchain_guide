@@ -1,8 +1,8 @@
 ## Merkle 树结构
 
-[Merkle 树](https://en.wikipedia.org/wiki/Merkle_tree)（又叫哈希树）由 Ralph Merkle 在 1979 年提出，广泛用于文件系统、P2P 系统和区块链。它通常是一棵二叉树，由一个根节点、一组中间节点和一组叶节点组成。下图是基于数据 D0……D3 构造的 Merkle 树。
+[Merkle 树](https://en.wikipedia.org/wiki/Merkle_tree)（又叫哈希树）由 Ralph Merkle 在 1979 年提出，广泛用于文件系统、P2P 系统和区块链。它通常是一棵二叉树，由一个根节点、一组中间节点和一组叶节点组成。下图是基于数据 D0……D3 构造的 Merkle 树，并标出了证明 D0 存在时用到的节点。
 
-![Merkle 树示例](_images/Merkle_tree.png)
+![由 D0 到 D3 构造的 Merkle 树：证明 D0 存在只需公开 D0、N1 和 N5，验证者依次算出 N0、N4 和 Root](_images/Merkle_tree.svg)
 
 其主要特点为：
 

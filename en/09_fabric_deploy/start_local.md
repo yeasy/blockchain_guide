@@ -11,19 +11,17 @@ Fabric 2.3 introduced the Channel Participation API, which creates application c
 * **Create the channel**. Use `osnadmin channel join` to submit the application channel’s genesis block and join the orderers to the channel.
 * **Join the channel**. Peers use the same genesis block to join the channel.
 
-The diagram below shows the legacy startup sequence for comparison.
+The diagram below shows the order of the steps, from preparing the configuration to joining the channel, and the files each step uses.
 
-![Legacy Fabric network startup with a system channel](_images/network_bootup.svg)
+![Network startup without a system channel. The identity files start the nodes, and the same genesis block is used to create the channel and to join it.](_images/network_bootup.svg)
 
-*The legacy workflow generated a system channel genesis block, channel creation transactions, and anchor peer updates before starting the nodes. For the current workflow, generate each application channel’s genesis block and join the orderers with `osnadmin channel join`. Peers join using the same block.*
+*Applies to Fabric 2.3 and later. The legacy workflow with a system channel also generated a system channel genesis block, channel creation transactions, and anchor peer updates before starting the nodes.*
 
 ### Planning the Initial Network Topology
 
 The example network has three orderers, four peers, and a client. The client generates the startup files and runs administrative commands.
 
-![Three Raft orderers and four peers in two organizations](_images/network_topology.svg)
-
-*The client at the bottom connects to the ordering service and the peers. Each organization has two peers on `businesschannel`.*
+![Topology of the example network: three fully connected orderers and two organizations with two peers each, all on businesschannel](_images/network_topology.svg)
 
 The ordering service uses Raft. Each organization, Org1 and Org2, designates `peer0` as its anchor peer for cross-organization discovery.
 
@@ -149,7 +147,7 @@ crypto-config
         `-- ...
 ```
 
-`ordererOrganizations` contains credentials for the ordering organization and its three orderers. `peerOrganizations` contains credentials for both peer organizations and their four peers. Each entity has an `msp` directory for identity credentials and a `tls` directory for TLS certificates and private keys.
+`ordererOrganizations` contains credentials for the ordering organization and its three orderers. `peerOrganizations` contains credentials for both peer organizations and their four peers.
 
 Each node and user directory contains an `msp` subdirectory for identity materials and a `tls` subdirectory for TLS certificates and private keys. Organizations with NodeOUs enabled use `config.yaml` to recognize administrators, peers, and clients from the organizational unit in their certificates, so their `admincerts` directories are empty.
 

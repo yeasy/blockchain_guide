@@ -6,9 +6,9 @@ At the time, the proliferation of altcoins was fragmenting the digital currency 
 
 A two-way peg links Bitcoin, the parent chain, to a sidechain. The peg locks bitcoin on the parent chain while an equivalent asset circulates on the sidechain. Returning the asset releases the original bitcoin.
 
-![Bitcoin sidechain](_images/sidechain.svg)
+![Two-way pegs link the Bitcoin parent chain to two sidechains. BTC is locked on the parent chain while an equivalent asset circulates on a sidechain.](_images/sidechain.svg)
 
-*The large circle represents the parent chain. Double arrows mark two-way pegs linking it to sidechains, which can in turn connect to other chains.*
+*Double arrows mark two-way pegs linking the parent chain to sidechains, which can in turn connect to other chains.*
 
 A sidechain can have its own ledger, consensus rules, transaction types, and scripting language. It can handle specialized or frequent transactions without issuing new BTC on the parent chain.
 
@@ -26,9 +26,9 @@ An SPV proof thus combines a chain of headers with evidence that a block contain
 
 The main challenge in designing a sidechain protocol is moving assets securely between the parent chain and the sidechain. The receiving chain must ensure that the coins on the sending chain are securely locked.
 
-![How a two-way sidechain peg works](_images/sidechain_workflow.svg)
+![In a two-way peg, an asset is locked on one chain, claimed on the other with an SPV proof after a confirmation period, and released for use after a contest period.](_images/sidechain_workflow.svg)
 
-*The parent chain is on the left and the sidechain on the right. Each crossing requires a confirmation period, an SPV proof, and a period during which participants can contest the transfer.*
+*This is the SPV design from the 2014 white paper, which Bitcoin does not yet support. Each crossing requires a confirmation period, an SPV proof, and a period during which participants can contest the transfer.*
 
 In the proposed SPV design, the two chains verify each other’s proofs as follows.
 

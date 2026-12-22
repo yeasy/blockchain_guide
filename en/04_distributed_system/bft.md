@@ -52,8 +52,12 @@ PBFT uses digital signatures, message authentication codes, and digests to preve
 The consensus process has three phases: Pre-Prepare, Prepare, and Commit. The pre-prepare and prepare phases ensure that requests are ordered consistently within a view. The prepare and commit phases ensure that committed requests are ordered consistently across views.
 
 * Pre-prepare phase: The primary assigns sequence number n to the request and sends each backup a signed pre-prepare message `<<PRE-PREPARE,view,n,digest>,message>`. Here, message is the client’s request and digest is its digest. The request itself can be sent by other means.
-* Prepare phase: Each backup checks the signature, view, sequence number, and digest of the pre-prepare message. If the message is valid, the backup sends the other replicas a signed prepare message `<PREPARE,view,n,digest,id>`. A node becomes prepared once it has a valid pre-prepare message and 2f matching prepare messages from distinct backups. This shows that 2f+1 replicas, including the primary, accept the sequence number.
+* Prepare phase: Each backup checks the signature, view, sequence number, and digest of the pre-prepare message. If the message is valid, the backup sends the other replicas a signed prepare message `<PREPARE,view,n,digest,id>`. A node becomes prepared once it has a valid pre-prepare message and 2f matching prepare messages from distinct backups, with a backup counting its own. This shows that 2f+1 replicas, including the primary, accept the sequence number.
 * Commit phase: A prepared node broadcasts a signed commit message `<COMMIT,view,n,digest,id>`. A node can execute the request once it has 2f+1 matching commit messages from distinct replicas, possibly including its own, and has executed all requests with lower sequence numbers.
+
+The figure below shows an example with 4 nodes (f = 1). Backup 3 is faulty and sends no messages, but the other three nodes still reach consensus.
+
+![The three phases of PBFT: a request is still executed when 1 of 4 nodes is faulty](_images/pbft_phases.svg)
 
 In normal operation, the number of messages per request grows with the square of the number of replicas. Unlike Raft, which handles only crash faults, PBFT does not assume that the primary is reliable, so it adds prepare and commit exchanges among replicas. If the primary acts maliciously or stops responding, the replicas time out and change views to replace it. PBFT also uses checkpoints to synchronize node state and clear local log data.
 

@@ -80,9 +80,9 @@ The subcommand supports the following options:
 
 The client normally reads a channel creation transaction from a file. If no file is supplied, it builds the transaction from the `SampleSingleMSPChannel` profile in the local `configtx.yaml`.
 
-![Legacy channel creation using the system channel](_images/channel_create_flow.svg)
+![Creating a channel on a legacy network. The orderer checks the update and creates the channel through system channel consensus, and the client then retrieves the genesis block](_images/channel_create_flow.svg)
 
-*The client submits a configuration update to the orderer. Once the channel exists, the client retrieves its genesis block through the Deliver service.*
+*The client submits a configuration update to the orderer. Once the channel exists, the client retrieves its genesis block through the Deliver service. This flow applies only to legacy networks with a system channel and is not supported in Fabric 3.x.*
 
 * The client calls `sendCreateChainTransaction()`, which reads the specified configuration transaction file or builds a transaction from the default profile. The transaction is wrapped in an Envelope with the channel header type CONFIG_UPDATE.
 * The client sends the configuration transaction to the ordering service.
@@ -95,9 +95,7 @@ The client normally reads a channel creation transaction from a file. If no file
 * The client retrieves the channel’s genesis block through the orderer’s `Deliver` gRPC service, as in `peer channel fetch`. The retrieval request carries `SeekInfo` and uses the `DELIVER_SEEK_INFO` header type.
 * By default, the client saves the block as `<channelID>.block` for nodes joining the channel.
 
-The configuration transaction wraps the signed `ConfigUpdateEnvelope` in an `Envelope`.
-
-![Channel configuration transaction structure](_images/channel_create_tx.png)
+The configuration transaction wraps the signed `ConfigUpdateEnvelope` in an `Envelope`. The structure is the same as for a channel update and is shown under “Updating the Channel Configuration” below.
 
 ### Joining a Channel
 
@@ -113,7 +111,7 @@ The subcommand supports the following option:
 peer channel join -b "/tmp/channel-artifacts/${APP_CHANNEL_BLOCK}"
 ```
 
-![Joining a peer to a channel](_images/channel_join_flow.svg)
+![Joining a channel. The client sends the genesis block in a signed proposal, and CSCC on the peer initializes the ledger without involving the orderer](_images/channel_join_flow.svg)
 
 *The administrator signs a proposal containing the genesis block. The target peer processes the request through CSCC and initializes its local ledger.*
 
@@ -123,9 +121,17 @@ peer channel join -b "/tmp/channel-artifacts/${APP_CHANNEL_BLOCK}"
 * The client sends the signed Proposal over gRPC to the target peer’s `ProcessProposal()` method. CSCC reads the TLS CA root certificates of existing channel members from the configuration block, adds them to the local trust store, and initializes the local chain.
 * Once initialization is complete, the peer can receive gossip messages and other traffic from the channel.
 
-The diagram below shows how `SignedProposal` encloses a `Proposal` and its invocation parameters.
+The diagram below shows how `SignedProposal` encloses a `Proposal` and its invocation parameters. In each frame, bold text names the structure and gray text names the field that holds it. The `list` and `getinfo` commands described below use the same structure and differ only in the blue fields.
 
-![SignedProposal for a CSCC JoinChain request](_images/channel_join_signed_proposal.png)
+![Nested SignedProposal structure for join. The header type, system chaincode name and arguments vary by command](_images/channel_join_signed_proposal.svg)
+
+The following table lists the values for the three commands. The channel ID is empty in all of them.
+
+Command | Header type | System chaincode | Arguments
+-- | -- | -- | --
+join | CONFIG | cscc | JoinChain, genesis block
+list | ENDORSER_TRANSACTION | cscc | GetChannels
+getinfo | ENDORSER_TRANSACTION | qscc | GetChainInfo, channel name
 
 After joining, run `peer channel list` to verify which channels the target peer has joined.
 
@@ -139,9 +145,9 @@ Channels peers has joined:
 businesschannel
 ```
 
-![Listing the channels a peer has joined](_images/channel_list_flow.svg)
+![The list and getinfo flow. The client sends a signed proposal and a system chaincode on the peer returns the result without involving the orderer](_images/channel_list_flow.svg)
 
-*The client calls `GetChannels` on CSCC and reads the channel list from the peer’s response. Only `JoinChain` requires a genesis block.*
+*The client calls `GetChannels` on CSCC and reads the channel list from the peer’s response. Only `JoinChain` requires a genesis block. The `getinfo` command described below exchanges the same messages.*
 
 * Create a `ChaincodeSpec` for CSCC with `GetChannels` as its sole argument.
 * Wrap the `ChaincodeSpec` in a `ChaincodeInvocationSpec`.
@@ -149,9 +155,7 @@ businesschannel
 * The client sends the signed Proposal over gRPC to the target peer’s `ProcessProposal()` method. CSCC returns the local channel information.
 * Extract and display the channel list from the peer’s response.
 
-The header type and arguments distinguish this request from a join request.
-
-![SignedProposal for a CSCC GetChannels request](_images/channel_list_signed_proposal.png)
+The header type and arguments distinguish this request from a join request. See the table under “Joining a Channel”.
 
 ### Fetching a Block
 
@@ -178,9 +182,9 @@ peer channel fetch newest /tmp/businesschannel-newest.block \
 setEnvs 1 0
 ```
 
-![Requesting a block from the ordering service](_images/channel_fetch_flow.svg)
+![Fetching a block. The client requests the target block from the Deliver service of an orderer or peer, and for config it fetches the newest block first](_images/channel_fetch_flow.svg)
 
-*The client sends a signed `SeekInfo` request to the orderer’s Deliver service and saves the returned block. To retrieve the latest configuration block, it first reads the last configuration index from the newest block.*
+*The client sends a signed `SeekInfo` request to the Deliver service of the orderer, or of the peer when `-o` is omitted, and saves the returned block. To retrieve the latest configuration block, it first reads the last configuration index from the newest block.*
 
 * Set `Start` and `Stop` in `SeekInfo` to the same block number to request a single block.
 * Sign the `Envelope` containing `SeekInfo` and send it to the ordering service over gRPC with `deliverClient`.
@@ -188,7 +192,7 @@ setEnvs 1 0
 
 Block retrieval uses the `DELIVER_SEEK_INFO` header type. Configuration updates use `CONFIG_UPDATE`.
 
-![Block retrieval envelope carrying SeekInfo](_images/channel_fetch_envelope.svg)
+![Block retrieval Envelope. The header type is DELIVER_SEEK_INFO, and SeekInfo selects the block with Start and Stop](_images/channel_fetch_envelope.svg)
 
 ### Updating the Channel Configuration
 
@@ -199,12 +203,22 @@ The subcommand supports the following options:
 * -c, --channelID string: Name of the channel to update.
 * -f, --file string: Transaction file to use for the channel update.
 
-In this exercise, `make update_anchors` has already set the anchor peers for both organizations, so there is no need to repeat that step. Older material often uses `configtxgen -outputAnchorPeersUpdate`, which was deprecated in Fabric 2.5 and removed in Fabric 3.x. The current approach is to retrieve the configuration, modify it, compute the difference, and wrap the difference in a configuration update transaction. The following example adds `peer1` as an anchor peer for Org1. It requires `configtxlator` and `jq`.
+In this exercise, `make update_anchors` has already set the anchor peers for both organizations, so there is no need to repeat that step. Older material often uses `configtxgen -outputAnchorPeersUpdate`, which was deprecated in Fabric 2.5 and removed in Fabric 3.x. The current approach is to retrieve the configuration, modify it, compute the difference, and wrap the difference in a configuration update transaction. The following example adds `peer1` as an anchor peer for Org1.
+
+The CLI container uses the official `fabric-peer` image, which includes neither `configtxlator` nor `jq`, so the update is computed on the host. First, fetch the current configuration to `/tmp/channel-artifacts` in the CLI container, which is `raft/channel-artifacts` on the host.
 
 ```bash
-# Fetch the current configuration and modify it
-peer channel fetch config config_block.pb \
+peer channel fetch config /tmp/channel-artifacts/config_block.pb \
   -c "$APP_CHANNEL" -o "$ORDERER0_URL" --tls --cafile "$ORDERER0_TLS_ROOTCERT"
+```
+
+Then, from the exercise directory on the host, use `jq` and the `configtxlator` binary from the Fabric release to modify the configuration and compute the update.
+
+```bash
+cd raft/channel-artifacts
+APP_CHANNEL=businesschannel
+
+# Decode and modify the configuration
 configtxlator proto_decode --input config_block.pb --type common.Block |
   jq '.data.data[0].payload.data.config' > config.json
 jq '.channel_group.groups.Application.groups.Org1MSP.values.AnchorPeers.value.anchor_peers
@@ -219,13 +233,16 @@ configtxlator proto_decode --input config_update.pb --type common.ConfigUpdate |
   jq --arg ch "$APP_CHANNEL" '{payload: {header: {channel_header: {channel_id: $ch, type: 2}},
       data: {config_update: .}}}' |
   configtxlator proto_encode --type common.Envelope --output config_update_in_envelope.pb
+```
 
-# Sign and submit
-peer channel update -f config_update_in_envelope.pb \
+Finally, return to the CLI container to sign and submit the update.
+
+```bash
+peer channel update -f /tmp/channel-artifacts/config_update_in_envelope.pb \
   -c "$APP_CHANNEL" -o "$ORDERER0_URL" --tls --cafile "$ORDERER0_TLS_ROOTCERT"
 ```
 
-![Updating the channel configuration](_images/channel_update_flow.svg)
+![Updating the channel configuration. The client submits directly to the orderer, which validates and orders the update, and peers then retrieve the configuration block](_images/channel_update_flow.svg)
 
 *For a channel update, the client submits a signed `CONFIG_UPDATE` envelope directly to the ordering service. This operation requires no chaincode endorsement.*
 
@@ -238,9 +255,9 @@ peer channel update -f config_update_in_envelope.pb \
     * Once ordering is complete, the orderer stores the new configuration transaction in the ledger for peers to retrieve.
 * The acknowledgment confirms submission. The ordering service completes processing asynchronously.
 
-The signed transaction contains a `ConfigUpdateEnvelope` with the update and the organizations’ signatures.
+The signed transaction contains a `ConfigUpdateEnvelope` with the update and the organizations’ signatures. The submitter then signs the whole payload.
 
-![Channel configuration transaction structure](_images/channel_update_tx.png)
+![Envelope of a channel configuration transaction. The ConfigUpdateEnvelope holds the update and the signatures of organization administrators](_images/channel_update_tx.svg)
 
 ### Getting Basic Channel Information
 
@@ -257,18 +274,14 @@ $ peer channel getinfo -c businesschannel
 Blockchain info: {"height":7,"currentBlockHash":"bHlVT/swOzeJ8JaTXyhStu40QL4JBxZBD695FISJf2o=","previousBlockHash":"ViDfGewz/GRg3wDz68dtg4s9NNojtq3ciBB4VcpGBuk="}
 ```
 
-![Retrieving channel ledger information from a peer](_images/channel_getinfo_flow.svg)
-
-*For `getinfo`, the client calls `GetChainInfo` on the query system chaincode (QSCC). The response includes the ledger height and the hashes of the current and previous blocks.*
+The message flow is the same as for `list` and appears in the figure under “Listing Channels a Peer Has Joined”. For `getinfo`, the client calls `GetChainInfo` on the query system chaincode (QSCC). The response includes the ledger height and the hashes of the current and previous blocks.
 
 * Construct a `ChaincodeSpec` for QSCC with two arguments, `GetChainInfo` and the channel name.
 * Wrap the `ChaincodeSpec` in a `ChaincodeInvocationSpec`.
 * Create and sign a `Proposal` with channel header type `ENDORSER_TRANSACTION`.
 * The client sends the signed Proposal over gRPC to the target peer’s `ProcessProposal()` method. QSCC returns basic information about the corresponding ledger.
 
-The proposal embeds the query name and channel ID in its invocation arguments.
-
-![SignedProposal for a QSCC GetChainInfo request](_images/channel_getinfo_signed_proposal.svg)
+The proposal embeds the query name and channel ID in its invocation arguments. See the table under “Joining a Channel”.
 
 ### Signing a Channel Configuration Update
 
@@ -281,5 +294,5 @@ The subcommand supports the following option:
 For example, the following command signs the configuration update generated earlier.
 
 ```bash
-$ peer channel signconfigtx -f config_update_in_envelope.pb
+$ peer channel signconfigtx -f /tmp/channel-artifacts/config_update_in_envelope.pb
 ```

@@ -66,13 +66,7 @@ Rollup 与以太坊之间的官方桥属于另一类：提款由主链合约根�
 
 Polkadot 的中继链验证者检查各平行链的区块，使平行链共享同一套安全保障，不必各自组织验证者。
 
-```mermaid
-flowchart LR
-    V[中继链验证者] --> R[中继链：最终性与共享安全]
-    R --- A[平行链 A]
-    R --- B[平行链 B]
-    A -- "XCM 消息" --> B
-```
+![中继链验证者检查各平行链的区块，平行链因此共享安全保障，并用 XCM 消息互通；与外部网络互通仍需要桥](_images/polkadot_relay_chain.svg)
 
 XCM 是消息格式，描述“转移资产”“支付费用”“执行调用”等指令，[消息由下列方式传输](https://developers.polkadot.com/wiki/learn/learn-xcm-transport/)：
 

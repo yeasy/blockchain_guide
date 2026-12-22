@@ -1,42 +1,60 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="597" viewBox="0 0 1000 597" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title">
-  <title id="title">A layered BaaS architecture with separate developer and administrator interfaces, shared platform services, and infrastructure drivers</title>
-  <rect x="0" y="0" width="1000" height="597" rx="0" fill="#fff" stroke="none" stroke-width="1.6"/>
-  <rect x="17" y="20" width="472" height="60" rx="10" fill="#245aa5" stroke="#245aa5" stroke-width="1.6"/>
-  <text x="253" y="57.9" font-size="23" font-weight="700" fill="#fff" text-anchor="middle">Application developers</text>
-  <rect x="16.5" y="104" width="229" height="58" rx="10" fill="#edf4ff" stroke="#245aa5" stroke-width="1.6"/>
-  <text x="131" y="139.9" font-size="20" font-weight="600" fill="#245aa5" text-anchor="middle">Request resources</text>
-  <rect x="260.5" y="104" width="229" height="58" rx="10" fill="#edf4ff" stroke="#245aa5" stroke-width="1.6"/>
-  <text x="375" y="139.9" font-size="20" font-weight="600" fill="#245aa5" text-anchor="middle">Call the blockchain</text>
-  <rect x="16.5" y="181" width="229" height="58" rx="10" fill="#edf4ff" stroke="#245aa5" stroke-width="1.6"/>
-  <text x="131" y="216.9" font-size="20" font-weight="600" fill="#245aa5" text-anchor="middle">Monitor activity</text>
-  <rect x="260.5" y="181" width="229" height="58" rx="10" fill="#edf4ff" stroke="#245aa5" stroke-width="1.6"/>
-  <text x="375" y="216.9" font-size="20" font-weight="600" fill="#245aa5" text-anchor="middle">Manage apps</text>
-  <rect x="511" y="20" width="472" height="60" rx="10" fill="#08786f" stroke="#08786f" stroke-width="1.6"/>
-  <text x="747" y="57.9" font-size="23" font-weight="700" fill="#fff" text-anchor="middle">Administrators</text>
-  <rect x="510.5" y="104" width="229" height="58" rx="10" fill="#e7f7f3" stroke="#08786f" stroke-width="1.6"/>
-  <text x="625" y="139.9" font-size="20" font-weight="600" fill="#08786f" text-anchor="middle">Manage users</text>
-  <rect x="754.5" y="104" width="229" height="58" rx="10" fill="#e7f7f3" stroke="#08786f" stroke-width="1.6"/>
-  <text x="869" y="139.9" font-size="20" font-weight="600" fill="#08786f" text-anchor="middle">Manage resources</text>
-  <rect x="510.5" y="181" width="229" height="58" rx="10" fill="#e7f7f3" stroke="#08786f" stroke-width="1.6"/>
-  <text x="625" y="216.9" font-size="20" font-weight="600" fill="#08786f" text-anchor="middle">Monitor systems</text>
-  <rect x="754.5" y="181" width="229" height="58" rx="10" fill="#e7f7f3" stroke="#08786f" stroke-width="1.6"/>
-  <text x="869" y="216.9" font-size="20" font-weight="600" fill="#08786f" text-anchor="middle">Analyze and respond</text>
-  <rect x="16.5" y="283.5" width="229" height="83" rx="10" fill="#f3f6fa" stroke="#162f49" stroke-width="1.6"/>
-  <text x="131" y="319.2" font-size="21" font-weight="600" fill="#162f49" text-anchor="middle">Orchestration</text>
-  <text x="131" y="345.3" font-size="21" font-weight="600" fill="#162f49" text-anchor="middle">engine</text>
-  <rect x="262.5" y="283.5" width="229" height="83" rx="10" fill="#f3f6fa" stroke="#162f49" stroke-width="1.6"/>
-  <text x="377" y="319.2" font-size="21" font-weight="600" fill="#162f49" text-anchor="middle">Monitoring</text>
-  <text x="377" y="345.3" font-size="21" font-weight="600" fill="#162f49" text-anchor="middle">services</text>
-  <rect x="508.5" y="283.5" width="229" height="83" rx="10" fill="#f3f6fa" stroke="#162f49" stroke-width="1.6"/>
-  <text x="623" y="332.2" font-size="21" font-weight="600" fill="#162f49" text-anchor="middle">Data analysis</text>
-  <rect x="754.5" y="283.5" width="229" height="83" rx="10" fill="#f3f6fa" stroke="#162f49" stroke-width="1.6"/>
-  <text x="869" y="332.2" font-size="21" font-weight="600" fill="#162f49" text-anchor="middle">Access control</text>
-  <rect x="19" y="410" width="308" height="72" rx="10" fill="#f4f6fa" stroke="#475e76" stroke-width="1.6"/>
-  <text x="173" y="453.6" font-size="22" font-weight="600" fill="#475e76" text-anchor="middle">Orchestration drivers</text>
-  <rect x="346" y="410" width="308" height="72" rx="10" fill="#f4f6fa" stroke="#475e76" stroke-width="1.6"/>
-  <text x="500" y="453.6" font-size="22" font-weight="600" fill="#475e76" text-anchor="middle">Data collectors</text>
-  <rect x="673" y="410" width="308" height="72" rx="10" fill="#f4f6fa" stroke="#475e76" stroke-width="1.6"/>
-  <text x="827" y="453.6" font-size="22" font-weight="600" fill="#475e76" text-anchor="middle">Monitors</text>
-  <rect x="19" y="515" width="962" height="64" rx="10" fill="#162f49" stroke="#162f49" stroke-width="1.6"/>
-  <text x="500" y="554.6" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">Physical servers, virtual machines and container platforms</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 474" width="720" height="474" role="img" aria-labelledby="bc-refarch-t bc-refarch-d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="bc-refarch-t">BaaS reference architecture</title>
+<desc id="bc-refarch-d">The top layer provides interfaces for application developers and platform administrators. The core layer handles orchestration, monitoring, data analysis, and access control. Below it, orchestration drivers manage the infrastructure, while monitors and data collectors send status and data back to the core. Physical servers, virtual machines, and container platforms form the bottom layer.</desc>
+<defs><marker id="bc-refarch-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#8D8D8D"/></marker></defs>
+<rect width="720" height="474" fill="#FFFFFF"/>
+<text x="12" y="80.8" font-size="13.5" font-weight="600">Interfaces</text>
+<text x="12" y="228.8" font-size="13.5" font-weight="600">Core</text>
+<text x="12" y="347.8" font-size="13.5" font-weight="600">Drivers and</text>
+<text x="12" y="365.8" font-size="13.5" font-weight="600">collectors</text>
+<text x="12" y="446.8" font-size="13.5" font-weight="600">Infrastructure</text>
+<rect x="118" y="10" width="290" height="132" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="263" y="34" font-size="13.5" font-weight="600" text-anchor="middle">Application developers</text>
+<rect x="130" y="46" width="130" height="36" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="195.0" y="68.8" text-anchor="middle">Request resources</text>
+<rect x="266" y="46" width="130" height="36" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="331.0" y="68.8" text-anchor="middle">Call blockchains</text>
+<rect x="130" y="90" width="130" height="36" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="195.0" y="112.8" text-anchor="middle">Monitor activity</text>
+<rect x="266" y="90" width="130" height="36" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="331.0" y="112.8" text-anchor="middle">Manage apps</text>
+<path d="M263 142L263 171" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#bc-refarch-a)"/>
+<rect x="420" y="10" width="290" height="132" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="565" y="34" font-size="13.5" font-weight="600" text-anchor="middle">Platform administrators</text>
+<rect x="432" y="46" width="130" height="36" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="497.0" y="68.8" text-anchor="middle">Manage users</text>
+<rect x="568" y="46" width="130" height="36" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="633.0" y="68.8" text-anchor="middle">Manage resources</text>
+<rect x="432" y="90" width="130" height="36" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="497.0" y="112.8" text-anchor="middle">Monitor systems</text>
+<rect x="568" y="90" width="130" height="36" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="633.0" y="112.8" text-anchor="middle">Analyze, respond</text>
+<path d="M565 142L565 171" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#bc-refarch-a)"/>
+<rect x="118" y="172" width="592" height="112" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<rect x="130" y="186" width="568" height="36" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="414.0" y="208.8" font-weight="600" text-anchor="middle">Access control</text>
+<rect x="130" y="232" width="184" height="40" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="222.0" y="256.8" font-weight="600" text-anchor="middle">Orchestration</text>
+<rect x="322" y="232" width="184" height="40" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="414.0" y="256.8" font-weight="600" text-anchor="middle">Monitoring</text>
+<rect x="514" y="232" width="184" height="40" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="606.0" y="256.8" font-weight="600" text-anchor="middle">Data analysis</text>
+<rect x="118" y="320" width="592" height="64" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<rect x="130" y="332" width="184" height="40" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="222.0" y="356.8" text-anchor="middle">Orchestration drivers</text>
+<rect x="322" y="332" width="184" height="40" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="414.0" y="356.8" text-anchor="middle">Monitors</text>
+<rect x="514" y="332" width="184" height="40" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="606.0" y="356.8" text-anchor="middle">Data collectors</text>
+<rect x="118" y="420" width="592" height="44" rx="8" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="414.0" y="447" text-anchor="middle">Physical servers, virtual machines, container platforms</text>
+<path d="M222 272L222 331" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#bc-refarch-a)"/>
+<path d="M222 372L222 419" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#bc-refarch-a)"/>
+<path d="M414 332L414 273" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#bc-refarch-a)"/>
+<path d="M414 420L414 373" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#bc-refarch-a)"/>
+<path d="M606 332L606 273" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#bc-refarch-a)"/>
+<path d="M606 420L606 373" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#bc-refarch-a)"/>
+<text x="232" y="307" font-size="12.5" fill="#525252">Tasks</text>
+<text x="424" y="307" font-size="12.5" fill="#525252">Status</text>
+<text x="616" y="307" font-size="12.5" fill="#525252">Data</text>
 </svg>

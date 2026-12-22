@@ -53,7 +53,9 @@
 
 交易内容可以在 [blockchain.com](https://www.blockchain.com/explorer) 等区块浏览器中查看。下图是一笔 2017 年的交易，有两个输入和两个输出。
 
-![比特币交易的例子](_images/transaction_example.png)
+![一笔有两个输入和两个输出的比特币交易：输入总额 28.83346565 BTC，等于输出总额 28.83265792 BTC 加交易费 0.00080773 BTC](_images/transaction_example.svg)
+
+*数值取自区块浏览器，签名、公钥和 Hash 只显示一部分。*
 
 #### 交易脚本
 
@@ -111,9 +113,11 @@ SegWit 激活后，区块容量由区块重量（block weight）限制：重量 
 
 客户端只凭区块头就能检查区块之间的链接和工作量证明；再加上 Merkle 证明，还能确认某笔交易是否在某个区块中。这就是简单支付验证（Simplified Payment Verification，SPV）的基本原理，“侧链”一节还会用到。完整验证交易则需要更多数据。
 
-下图是区块浏览器显示的区块 466150。
+下图以区块 466150 为例，给出区块头各字段的实际取值。
 
-![比特币区块的例子](_images/block_example.png)
+![区块 466150 的结构：区块头包含上一个区块头的 Hash 等六个字段，对区块头进行两次 SHA256 得到本区块的 Hash](_images/block_example.svg)
+
+*数值取自区块浏览器，区块产生于 2017 年 5 月 13 日，Hash 值只显示开头部分。*
 
 ### 创新设计
 

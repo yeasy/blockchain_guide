@@ -17,9 +17,7 @@ Two Hyperledger Labs projects offer similar functions as open source. [Fabric Op
 
 ### Operating the Network
 
-IBM first offered a Fabric trial service on its Bluemix cloud platform. It consolidated the Bluemix brand under IBM Cloud in 2017, and the service later evolved into IBM Blockchain Platform. The figure shows the console from the Bluemix period. Its validating peers belong to an early version of Fabric.
-
-![IBM Blockchain administration console from the Bluemix period, redrawn in English](_images/bluemix_dashboard.svg)
+IBM first offered a Fabric trial service on its Bluemix cloud platform. It consolidated the Bluemix brand under IBM Cloud in 2017, and the service later evolved into IBM Blockchain Platform. The console from the Bluemix period was built for an early version of Fabric. It listed the membership service and each validating peer with its endpoint, block height, and status.
 
 In the later IBM Blockchain Platform console, administrators could perform four common tasks.
 

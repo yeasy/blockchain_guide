@@ -1,0 +1,213 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="428" viewBox="0 0 720 428" id="bloom_filter" role="img" aria-labelledby="bloom_filter-title bloom_filter-desc">
+  <title id="bloom_filter-title">布隆过滤器的插入与查询</title>
+  <desc id="bloom_filter-desc">位串共 14 位，初始全为 0。插入元素 x 时，三个 Hash 函数算出第 1、4、7 位并置为 1；插入元素 y 时，第 7、10、12 位置为 1。查询时检查对应的三位：x 的三位都是 1，可能存在，实际已经插入；w 没有插入过，但第 4、7、10 位已被 x 和 y 置为 1，出现误报；z 的第 5 位为 0，一定不存在。</desc>
+  <style>
+    #bloom_filter { max-width: 100%; height: auto }
+    #bloom_filter text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
+    #bloom_filter .c { text-anchor: middle }
+    #bloom_filter .r { text-anchor: end }
+    #bloom_filter .s { font-size: 13px }
+    #bloom_filter .g { font-size: 12px; fill: #525252 }
+    #bloom_filter .t { font-weight: bold }
+    #bloom_filter .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #bloom_filter .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #bloom_filter .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #bloom_filter .b { fill: #EDF5FF; stroke: #4589FF }
+    #bloom_filter .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #bloom_filter .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #bloom_filter .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #bloom_filter .d { stroke-dasharray: 4 3 }
+    #bloom_filter .er { stroke: #FA4D56 }
+    #bloom_filter .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="bloom_filter-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="bloom_filter-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="bloom_filter-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="428" fill="#FFFFFF"/>
+  <rect class="p" x="10" y="8" width="700" height="176" rx="6"/>
+  <text class="t" x="24" y="32">插入</text>
+  <path class="e" d="M224 58L154 125" marker-end="url(#bloom_filter-a)"/>
+  <rect x="179" y="83.5" width="20" height="16" fill="#F7F8FA"/>
+  <text class="c g" x="189" y="96">H1</text>
+  <path class="e" d="M238 58L238 125" marker-end="url(#bloom_filter-a)"/>
+  <rect x="228" y="83.5" width="20" height="16" fill="#F7F8FA"/>
+  <text class="c g" x="238" y="96">H2</text>
+  <path class="e" d="M252 58L317 125" marker-end="url(#bloom_filter-a)"/>
+  <rect x="274.5" y="83.5" width="20" height="16" fill="#F7F8FA"/>
+  <text class="c g" x="284.5" y="96">H3</text>
+  <path class="e" d="M392 58L327 125" marker-end="url(#bloom_filter-a)"/>
+  <rect x="349.5" y="83.5" width="20" height="16" fill="#F7F8FA"/>
+  <text class="c g" x="359.5" y="96">H1</text>
+  <path class="e" d="M406 58L406 125" marker-end="url(#bloom_filter-a)"/>
+  <rect x="396" y="83.5" width="20" height="16" fill="#F7F8FA"/>
+  <text class="c g" x="406" y="96">H2</text>
+  <path class="e" d="M420 58L462 125" marker-end="url(#bloom_filter-a)"/>
+  <rect x="431" y="83.5" width="20" height="16" fill="#F7F8FA"/>
+  <text class="c g" x="441" y="96">H3</text>
+  <rect class="n" x="178" y="22" width="120" height="36" rx="18"/>
+  <text class="c" x="238" y="45">元素 x</text>
+  <rect class="n" x="346" y="22" width="120" height="36" rx="18"/>
+  <text class="c" x="406" y="45">元素 y</text>
+  <rect class="n" x="112" y="126" width="28" height="28"/>
+  <rect class="b" x="140" y="126" width="28" height="28"/>
+  <rect class="n" x="168" y="126" width="28" height="28"/>
+  <rect class="n" x="196" y="126" width="28" height="28"/>
+  <rect class="b" x="224" y="126" width="28" height="28"/>
+  <rect class="n" x="252" y="126" width="28" height="28"/>
+  <rect class="n" x="280" y="126" width="28" height="28"/>
+  <rect class="b" x="308" y="126" width="28" height="28"/>
+  <rect class="n" x="336" y="126" width="28" height="28"/>
+  <rect class="n" x="364" y="126" width="28" height="28"/>
+  <rect class="b" x="392" y="126" width="28" height="28"/>
+  <rect class="n" x="420" y="126" width="28" height="28"/>
+  <rect class="b" x="448" y="126" width="28" height="28"/>
+  <rect class="n" x="476" y="126" width="28" height="28"/>
+  <text class="c" x="126" y="145">0</text>
+  <text class="c" x="154" y="145">1</text>
+  <text class="c" x="182" y="145">0</text>
+  <text class="c" x="210" y="145">0</text>
+  <text class="c" x="238" y="145">1</text>
+  <text class="c" x="266" y="145">0</text>
+  <text class="c" x="294" y="145">0</text>
+  <text class="c" x="322" y="145">1</text>
+  <text class="c" x="350" y="145">0</text>
+  <text class="c" x="378" y="145">0</text>
+  <text class="c" x="406" y="145">1</text>
+  <text class="c" x="434" y="145">0</text>
+  <text class="c" x="462" y="145">1</text>
+  <text class="c" x="490" y="145">0</text>
+  <text class="c g" x="126" y="170">0</text>
+  <text class="c g" x="154" y="170">1</text>
+  <text class="c g" x="182" y="170">2</text>
+  <text class="c g" x="210" y="170">3</text>
+  <text class="c g" x="238" y="170">4</text>
+  <text class="c g" x="266" y="170">5</text>
+  <text class="c g" x="294" y="170">6</text>
+  <text class="c g" x="322" y="170">7</text>
+  <text class="c g" x="350" y="170">8</text>
+  <text class="c g" x="378" y="170">9</text>
+  <text class="c g" x="406" y="170">10</text>
+  <text class="c g" x="434" y="170">11</text>
+  <text class="c g" x="462" y="170">12</text>
+  <text class="c g" x="490" y="170">13</text>
+  <text class="s" x="24" y="145">位串</text>
+  <text class="s" x="522" y="136">3 个 Hash 函数各算出</text>
+  <text class="s" x="522" y="154">一个位置，把该位置为 1</text>
+  <rect class="p" x="10" y="196" width="700" height="222" rx="6"/>
+  <text class="t" x="24" y="220">查询</text>
+  <rect style="fill:none;stroke:#0F62FE;stroke-width:2.6" x="112" y="207" width="18" height="18" rx="2"/>
+  <text class="s" x="138" y="221">本次检查的三位</text>
+  <text class="s t" x="24" y="259">元素 x</text>
+  <text class="g" x="24" y="276">已插入</text>
+  <rect class="n" x="112" y="248" width="28" height="28"/>
+  <rect class="b" x="140" y="248" width="28" height="28"/>
+  <rect class="n" x="168" y="248" width="28" height="28"/>
+  <rect class="n" x="196" y="248" width="28" height="28"/>
+  <rect class="b" x="224" y="248" width="28" height="28"/>
+  <rect class="n" x="252" y="248" width="28" height="28"/>
+  <rect class="n" x="280" y="248" width="28" height="28"/>
+  <rect class="b" x="308" y="248" width="28" height="28"/>
+  <rect class="n" x="336" y="248" width="28" height="28"/>
+  <rect class="n" x="364" y="248" width="28" height="28"/>
+  <rect class="b" x="392" y="248" width="28" height="28"/>
+  <rect class="n" x="420" y="248" width="28" height="28"/>
+  <rect class="b" x="448" y="248" width="28" height="28"/>
+  <rect class="n" x="476" y="248" width="28" height="28"/>
+  <text class="c" x="126" y="267">0</text>
+  <text class="c" x="154" y="267">1</text>
+  <text class="c" x="182" y="267">0</text>
+  <text class="c" x="210" y="267">0</text>
+  <text class="c" x="238" y="267">1</text>
+  <text class="c" x="266" y="267">0</text>
+  <text class="c" x="294" y="267">0</text>
+  <text class="c" x="322" y="267">1</text>
+  <text class="c" x="350" y="267">0</text>
+  <text class="c" x="378" y="267">0</text>
+  <text class="c" x="406" y="267">1</text>
+  <text class="c" x="434" y="267">0</text>
+  <text class="c" x="462" y="267">1</text>
+  <text class="c" x="490" y="267">0</text>
+  <rect style="fill:none;stroke:#0F62FE;stroke-width:2.6" x="140" y="248" width="28" height="28" rx="2"/>
+  <rect style="fill:none;stroke:#0F62FE;stroke-width:2.6" x="224" y="248" width="28" height="28" rx="2"/>
+  <rect style="fill:none;stroke:#0F62FE;stroke-width:2.6" x="308" y="248" width="28" height="28" rx="2"/>
+  <path class="e" d="M504 262L524 262" marker-end="url(#bloom_filter-a)"/>
+  <rect class="n" x="525" y="240" width="168" height="44" rx="5"/>
+  <text class="c g" x="609" y="258">三位都是 1</text>
+  <text class="c s" x="609" y="276">可能存在，命中</text>
+  <text class="s t" x="24" y="317">元素 w</text>
+  <text class="g" x="24" y="334">未插入</text>
+  <rect class="n" x="112" y="306" width="28" height="28"/>
+  <rect class="b" x="140" y="306" width="28" height="28"/>
+  <rect class="n" x="168" y="306" width="28" height="28"/>
+  <rect class="n" x="196" y="306" width="28" height="28"/>
+  <rect class="b" x="224" y="306" width="28" height="28"/>
+  <rect class="n" x="252" y="306" width="28" height="28"/>
+  <rect class="n" x="280" y="306" width="28" height="28"/>
+  <rect class="b" x="308" y="306" width="28" height="28"/>
+  <rect class="n" x="336" y="306" width="28" height="28"/>
+  <rect class="n" x="364" y="306" width="28" height="28"/>
+  <rect class="b" x="392" y="306" width="28" height="28"/>
+  <rect class="n" x="420" y="306" width="28" height="28"/>
+  <rect class="b" x="448" y="306" width="28" height="28"/>
+  <rect class="n" x="476" y="306" width="28" height="28"/>
+  <text class="c" x="126" y="325">0</text>
+  <text class="c" x="154" y="325">1</text>
+  <text class="c" x="182" y="325">0</text>
+  <text class="c" x="210" y="325">0</text>
+  <text class="c" x="238" y="325">1</text>
+  <text class="c" x="266" y="325">0</text>
+  <text class="c" x="294" y="325">0</text>
+  <text class="c" x="322" y="325">1</text>
+  <text class="c" x="350" y="325">0</text>
+  <text class="c" x="378" y="325">0</text>
+  <text class="c" x="406" y="325">1</text>
+  <text class="c" x="434" y="325">0</text>
+  <text class="c" x="462" y="325">1</text>
+  <text class="c" x="490" y="325">0</text>
+  <rect style="fill:none;stroke:#0F62FE;stroke-width:2.6" x="224" y="306" width="28" height="28" rx="2"/>
+  <rect style="fill:none;stroke:#0F62FE;stroke-width:2.6" x="308" y="306" width="28" height="28" rx="2"/>
+  <rect style="fill:none;stroke:#0F62FE;stroke-width:2.6" x="392" y="306" width="28" height="28" rx="2"/>
+  <path class="e er" d="M504 320L524 320" marker-end="url(#bloom_filter-ar)"/>
+  <rect class="x" x="525" y="298" width="168" height="44" rx="5"/>
+  <text class="c g" x="609" y="316">三位都是 1</text>
+  <text class="c s" x="609" y="334">可能存在，实为误报</text>
+  <text class="s t" x="24" y="375">元素 z</text>
+  <text class="g" x="24" y="392">未插入</text>
+  <rect class="n" x="112" y="364" width="28" height="28"/>
+  <rect class="b" x="140" y="364" width="28" height="28"/>
+  <rect class="n" x="168" y="364" width="28" height="28"/>
+  <rect class="n" x="196" y="364" width="28" height="28"/>
+  <rect class="b" x="224" y="364" width="28" height="28"/>
+  <rect class="n" x="252" y="364" width="28" height="28"/>
+  <rect class="n" x="280" y="364" width="28" height="28"/>
+  <rect class="b" x="308" y="364" width="28" height="28"/>
+  <rect class="n" x="336" y="364" width="28" height="28"/>
+  <rect class="n" x="364" y="364" width="28" height="28"/>
+  <rect class="b" x="392" y="364" width="28" height="28"/>
+  <rect class="n" x="420" y="364" width="28" height="28"/>
+  <rect class="b" x="448" y="364" width="28" height="28"/>
+  <rect class="n" x="476" y="364" width="28" height="28"/>
+  <text class="c" x="126" y="383">0</text>
+  <text class="c" x="154" y="383">1</text>
+  <text class="c" x="182" y="383">0</text>
+  <text class="c" x="210" y="383">0</text>
+  <text class="c" x="238" y="383">1</text>
+  <text class="c" x="266" y="383">0</text>
+  <text class="c" x="294" y="383">0</text>
+  <text class="c" x="322" y="383">1</text>
+  <text class="c" x="350" y="383">0</text>
+  <text class="c" x="378" y="383">0</text>
+  <text class="c" x="406" y="383">1</text>
+  <text class="c" x="434" y="383">0</text>
+  <text class="c" x="462" y="383">1</text>
+  <text class="c" x="490" y="383">0</text>
+  <rect style="fill:none;stroke:#0F62FE;stroke-width:2.6" x="140" y="364" width="28" height="28" rx="2"/>
+  <rect style="fill:none;stroke:#0F62FE;stroke-width:2.6" x="252" y="364" width="28" height="28" rx="2"/>
+  <rect style="fill:none;stroke:#0F62FE;stroke-width:2.6" x="448" y="364" width="28" height="28" rx="2"/>
+  <path class="e" d="M504 378L524 378" marker-end="url(#bloom_filter-a)"/>
+  <rect class="n" x="525" y="356" width="168" height="44" rx="5"/>
+  <text class="c g" x="609" y="374">第 5 位为 0</text>
+  <text class="c s" x="609" y="392">一定不存在</text>
+</svg>

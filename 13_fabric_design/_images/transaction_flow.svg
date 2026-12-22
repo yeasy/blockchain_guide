@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="640" viewBox="0 0 720 640" id="transaction_flow" role="img" aria-labelledby="transaction_flow-title transaction_flow-desc">
+  <title id="transaction_flow-title">Fabric 的执行—排序—验证流程</title>
+  <desc id="transaction_flow-desc">执行阶段：客户端把签名的提案发给 Gateway Peer，Gateway 转发给所选的背书 Peer，背书 Peer 模拟执行链码，生成读写集，签名后返回。排序阶段：Gateway 组装交易信封，交给客户端签名，再把签名后的交易提交给排序服务，排序服务排定顺序并打包成区块。验证阶段：通道内所有 Peer 拉取区块，检查背书策略和读集版本，把整个区块写入区块链，只有有效交易更新世界状态，最后通过事件告知客户端结果。</desc>
+  <style>
+    #transaction_flow { max-width: 100%; height: auto }
+    #transaction_flow text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
+    #transaction_flow .c { text-anchor: middle }
+    #transaction_flow .r { text-anchor: end }
+    #transaction_flow .s { font-size: 13px }
+    #transaction_flow .g { font-size: 12px; fill: #525252 }
+    #transaction_flow .t { font-weight: bold }
+    #transaction_flow .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #transaction_flow .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #transaction_flow .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #transaction_flow .b { fill: #EDF5FF; stroke: #4589FF }
+    #transaction_flow .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #transaction_flow .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #transaction_flow .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #transaction_flow .d { stroke-dasharray: 4 3 }
+    #transaction_flow .er { stroke: #FA4D56 }
+    #transaction_flow .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="transaction_flow-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="transaction_flow-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="transaction_flow-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="640" fill="#FFFFFF"/>
+  <rect class="p" x="10" y="50" width="700" height="172" rx="6"/>
+  <text class="c s t" x="42" y="141">执行</text>
+  <rect class="p" x="10" y="230" width="700" height="196" rx="6"/>
+  <text class="c s t" x="42" y="333">排序</text>
+  <rect class="p" x="10" y="434" width="700" height="198" rx="6"/>
+  <text class="c s t" x="42" y="529">验证</text>
+  <text class="c s t" x="42" y="547">与提交</text>
+  <path style="stroke:#C6C6C6;stroke-width:1.2;fill:none" d="M120 42L120 632"/>
+  <path style="stroke:#C6C6C6;stroke-width:1.2;fill:none" d="M252 42L252 632"/>
+  <path style="stroke:#C6C6C6;stroke-width:1.2;fill:none" d="M384 42L384 632"/>
+  <path style="stroke:#C6C6C6;stroke-width:1.2;fill:none" d="M506 42L506 632"/>
+  <path style="stroke:#C6C6C6;stroke-width:1.2;fill:none" d="M644 42L644 632"/>
+  <rect class="n" x="74" y="6" width="92" height="36" rx="5"/>
+  <text class="c s t" x="120" y="29">客户端</text>
+  <rect class="n" x="198" y="6" width="108" height="36" rx="5"/>
+  <text class="c s t" x="252" y="29">Gateway Peer</text>
+  <rect class="n" x="334" y="6" width="100" height="36" rx="5"/>
+  <text class="c s t" x="384" y="29">背书 Peer</text>
+  <rect class="n" x="460" y="6" width="92" height="36" rx="5"/>
+  <text class="c s t" x="506" y="29">排序服务</text>
+  <rect class="n" x="594" y="6" width="100" height="36" rx="5"/>
+  <text class="c s t" x="644" y="29">所有 Peer</text>
+  <path class="e" d="M120 80L251 80" marker-end="url(#transaction_flow-a)"/>
+  <circle class="n" cx="137" cy="80" r="10"/>
+  <text class="c s" x="137" y="84.5">1</text>
+  <rect x="158.5" y="58.5" width="73" height="17" fill="#F7F8FA"/>
+  <text class="c s" x="195" y="71.5">签名的提案</text>
+  <path class="e" d="M252 105L383 105" marker-end="url(#transaction_flow-a)"/>
+  <rect x="288" y="83.5" width="60" height="17" fill="#F7F8FA"/>
+  <text class="c s" x="318" y="96.5">转发提案</text>
+  <rect class="n" x="293" y="121" width="182" height="50" rx="5"/>
+  <text class="c s" x="384" y="142">模拟执行链码</text>
+  <text class="c s" x="384" y="160">生成读写集，不改账本</text>
+  <circle class="n" cx="293" cy="134" r="10"/>
+  <text class="c s" x="293" y="138.5">2</text>
+  <circle class="n" cx="293" cy="158" r="10"/>
+  <text class="c s" x="293" y="162.5">3</text>
+  <path class="e" d="M384 204L253 204" marker-end="url(#transaction_flow-a)"/>
+  <circle class="n" cx="367" cy="204" r="10"/>
+  <text class="c s" x="367" y="208.5">4</text>
+  <rect x="266" y="182.5" width="86" height="17" fill="#F7F8FA"/>
+  <text class="c s" x="309" y="195.5">读写集和签名</text>
+  <path class="e" d="M252 260L121 260" marker-end="url(#transaction_flow-a)"/>
+  <circle class="n" cx="235" cy="260" r="10"/>
+  <text class="c s" x="235" y="264.5">5</text>
+  <rect x="134" y="238.5" width="86" height="17" fill="#F7F8FA"/>
+  <text class="c s" x="177" y="251.5">待签名的信封</text>
+  <rect class="n" x="74" y="270" width="92" height="26" rx="5"/>
+  <text class="c s" x="120" y="288">签名</text>
+  <path class="e" d="M120 325L251 325" marker-end="url(#transaction_flow-a)"/>
+  <circle class="n" cx="137" cy="325" r="10"/>
+  <text class="c s" x="137" y="329.5">6</text>
+  <rect x="152" y="303.5" width="86" height="17" fill="#F7F8FA"/>
+  <text class="c s" x="195" y="316.5">签名后的交易</text>
+  <path class="e" d="M252 350L505 350" marker-end="url(#transaction_flow-a)"/>
+  <rect x="349" y="328.5" width="60" height="17" fill="#F7F8FA"/>
+  <text class="c s" x="379" y="341.5">提交排序</text>
+  <rect class="n" x="422" y="369" width="168" height="46" rx="5"/>
+  <text class="c s" x="506" y="388">对交易排序</text>
+  <text class="c s" x="506" y="406">打包成区块</text>
+  <circle class="n" cx="422" cy="392" r="10"/>
+  <text class="c s" x="422" y="396.5">7</text>
+  <path class="e" d="M506 464L643 464" marker-end="url(#transaction_flow-a)"/>
+  <circle class="n" cx="523" cy="464" r="10"/>
+  <text class="c s" x="523" y="468.5">8</text>
+  <rect x="554" y="442.5" width="60" height="17" fill="#F7F8FA"/>
+  <text class="c s" x="584" y="455.5">交付区块</text>
+  <rect class="n" x="534" y="479" width="168" height="48" rx="5"/>
+  <text class="c s" x="618" y="499">逐笔检查背书策略</text>
+  <text class="c s" x="618" y="517">和读集版本（MVCC）</text>
+  <circle class="n" cx="534" cy="503" r="10"/>
+  <text class="c s" x="534" y="507.5">9</text>
+  <rect class="b" x="534" y="538" width="168" height="48" rx="5"/>
+  <text class="c s" x="618" y="558">写入整个区块，只有</text>
+  <text class="c s" x="618" y="576">有效交易更新世界状态</text>
+  <circle class="n" cx="534" cy="562" r="10"/>
+  <text class="c s" x="534" y="566.5">10</text>
+  <path class="e d" d="M644 614L121 614" marker-end="url(#transaction_flow-a)"/>
+  <circle class="n" cx="627" cy="614" r="10"/>
+  <text class="c s" x="627" y="618.5">11</text>
+  <rect x="313" y="592.5" width="138" height="17" fill="#F7F8FA"/>
+  <text class="c s" x="382" y="605.5">事件：交易有效或无效</text>
+</svg>

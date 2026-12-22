@@ -18,7 +18,7 @@ The table compares three common designs.
 
 ### Blockchains and Distributed Ledgers
 
-![A double-entry ledger](_images/ledger.jpg)
+![A handwritten double-entry ledger, with debits (Dr) on the left page and credits (Cr) on the right](_images/ledger.jpg)
 
 [Modern double-entry bookkeeping](https://en.wikipedia.org/wiki/Double-entry_bookkeeping) took shape in Italy between the late Middle Ages and the Renaissance and remains central to accounting today. It records both the source and destination of each transaction. The built-in cross-check makes records more reliable and easier to trace, but only within a single set of books. A blockchain gives several parties the same verifiable transaction history. **It extends reconciliation from one ledger to many parties.**
 
@@ -48,7 +48,7 @@ Public blockchains allow anyone to verify the ledger independently, but open par
 
 The figure below sketches the relationship between trust and decentralization. In general, greater decentralization increases trust, but the relationship is not linear. Trust often grows rapidly at first as control spreads among more independent parties and key resources become more widely distributed. Beyond a certain point, adding nodes alone does little to improve trust if a few parties still control most of the computing power, stake, development authority, or infrastructure.
 
-![Trust and degree of decentralization](_images/trust_curve.png)
+![Trust rises quickly with decentralization at first, then levels off (illustrative)](_images/trust_curve.svg)
 
 Blockchains can also be classified by purpose and use case. Currency chains support digital currencies, property rights chains record ownership, and crowdfunding chains support crowdfunding. General-purpose chains serve no single application. Their design must account for a broader range of requirements across different applications.
 

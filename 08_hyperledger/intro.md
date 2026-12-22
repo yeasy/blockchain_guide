@@ -1,6 +1,6 @@
 ## 超级账本项目简介
 
-![超级账本项目](_images/hyperledger_logo.png)
+<img src="_images/hyperledger_logo.png" width="260" alt="Hyperledger 标志">
 
 2015 年 12 月，[Linux 基金会](https://www.linuxfoundation.org)宣布启动超级账本（Hyperledger）联合项目；2016 年 2 月 9 日，公布了 [30 家创始企业成员](https://www.linuxfoundation.org/press/press-release/linux-foundations-hyperledger-project-announces-30-founding-members-and-code-proposals-to-advance-blockchain-technology)，包括 IBM、Accenture、Intel、J.P. Morgan、R3、Digital Asset（DAH）、DTCC、Fujitsu、Hitachi、SWIFT、Cisco 等。2024 年 9 月 16 日，Linux 基金会正式启动 [LF Decentralized Trust](https://www.lfdecentralizedtrust.org/announcements/linux-foundation-decentralized-trust-launches-with-17-projects-100-founding-members)（LFDT），将 Hyperledger Foundation、Trust Over IP 等社区纳入这一去中心化信任技术的伞形组织。
 
@@ -19,9 +19,7 @@ Sawtooth、Aries、Composer、Burrow、Quilt、Ursa、Grid、Transact、Avalon �
 * 重视代码可读性，便于添加和扩展功能与模块；
 * 保持可持续的演化路线，随需求和应用场景的变化增加和改进项目。
 
-下图展示 2016 年至 2019 年 5 月的会员增长，图中文字标出各项目加入的时间。
-
-![Hyperledger 会员增长与项目加入时间（2016—2019 年）](_images/community_growth.png)
+会员从 2016 年初的 30 家增加到 [2019 年 5 月的 270 家](https://www.lfdecentralizedtrust.org/announcements/2019/05/09/hyperledger-community-deployment-and-development-momentum-continues)，各项目进入社区的时间见[顶级项目介绍](project.md)。
 
 先后加入社区的中国企业有华为、百度、腾讯等；英格兰银行、MIT Connection Science、UCLA 区块链实验室、北京大学、浙江大学等机构和高校则以联合会员身份参与。
 

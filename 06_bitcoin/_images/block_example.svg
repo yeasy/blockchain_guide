@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="408" viewBox="0 0 720 408" id="block_example" role="img" aria-labelledby="block_example-title block_example-desc">
+  <title id="block_example-title">区块 466150 的结构</title>
+  <desc id="block_example-desc">区块 466150 由区块头、交易数量和全部交易组成，大小为 998.171 KB。80 字节的区块头包括版本号、上一个区块头的 Hash、Merkle 树根、时间戳、难度目标和 Nonce。上一个区块头的 Hash 指向区块 466149。对区块头进行两次 SHA256，得到本区块的 Hash，其开头是一串 0。区块共有 3189 笔交易，第一笔为 coinbase 交易，区块补贴 12.5 BTC，全部交易费合计 1.22474892 BTC。</desc>
+  <style>
+    #block_example { max-width: 100%; height: auto }
+    #block_example text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
+    #block_example .c { text-anchor: middle }
+    #block_example .r { text-anchor: end }
+    #block_example .s { font-size: 13px }
+    #block_example .g { font-size: 12px; fill: #525252 }
+    #block_example .t { font-weight: bold }
+    #block_example .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #block_example .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #block_example .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #block_example .b { fill: #EDF5FF; stroke: #4589FF }
+    #block_example .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #block_example .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #block_example .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #block_example .d { stroke-dasharray: 4 3 }
+    #block_example .er { stroke: #FA4D56 }
+    #block_example .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="block_example-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="block_example-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="block_example-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="408" fill="#FFFFFF"/>
+  <rect class="p" x="232" y="8" width="478" height="392" rx="6"/>
+  <text class="t" x="246" y="32">区块 466150</text>
+  <text class="r g" x="696" y="32">998.171 KB</text>
+  <rect class="n" x="244" y="46" width="454" height="222" rx="5"/>
+  <text class="t" x="258" y="70">区块头</text>
+  <text class="r g" x="684" y="70">80 字节</text>
+  <path style="stroke:#DDE1E6" d="M258 80L684 80"/>
+  <text class="s" x="258" y="100">版本号</text>
+  <text style="font-family:Menlo,Consolas,monospace;font-size:12px" x="404" y="100">0x20000002</text>
+  <text class="r g" x="684" y="100">4 字节</text>
+  <path style="stroke:#DDE1E6" d="M258 110L684 110"/>
+  <text class="s" x="258" y="130">上一个区块头的 Hash</text>
+  <text style="font-family:Menlo,Consolas,monospace;font-size:12px" x="404" y="130">0000000000000000000b43c3…</text>
+  <text class="r g" x="684" y="130">32 字节</text>
+  <path style="stroke:#DDE1E6" d="M258 140L684 140"/>
+  <text class="s" x="258" y="160">Merkle 树根</text>
+  <text style="font-family:Menlo,Consolas,monospace;font-size:12px" x="404" y="160">a26cff904e6f73806f2ed18e…</text>
+  <text class="r g" x="684" y="160">32 字节</text>
+  <path style="stroke:#DDE1E6" d="M258 170L684 170"/>
+  <text class="s" x="258" y="190">时间戳</text>
+  <text style="font-family:Menlo,Consolas,monospace;font-size:12px" x="404" y="190">2017-05-13 04:35:04 UTC</text>
+  <text class="r g" x="684" y="190">4 字节</text>
+  <path style="stroke:#DDE1E6" d="M258 200L684 200"/>
+  <text class="s" x="258" y="220">难度目标</text>
+  <text style="font-family:Menlo,Consolas,monospace;font-size:12px" x="404" y="220">402781863 (0x1801f6a7)</text>
+  <text class="r g" x="684" y="220">4 字节</text>
+  <path style="stroke:#DDE1E6" d="M258 230L684 230"/>
+  <text class="s" x="258" y="250">Nonce</text>
+  <text style="font-family:Menlo,Consolas,monospace;font-size:12px" x="404" y="250">509067181</text>
+  <text class="r g" x="684" y="250">4 字节</text>
+  <rect class="n" x="244" y="280" width="454" height="108" rx="5"/>
+  <text class="t" x="258" y="304">交易数量</text>
+  <text style="font-family:Menlo,Consolas,monospace;font-size:12px" x="404" y="304">3189</text>
+  <path style="stroke:#DDE1E6" d="M258 316L684 316"/>
+  <text class="t" x="258" y="350">全部交易</text>
+  <rect class="m" x="404" y="326" width="114" height="52" rx="4"/>
+  <text class="c g" x="461" y="348">coinbase</text>
+  <text class="c g" x="461" y="366">领取区块奖励</text>
+  <rect class="m" x="526" y="326" width="56" height="52" rx="4"/>
+  <text class="c g" x="554" y="357">交易 2</text>
+  <text class="c" x="597" y="356">…</text>
+  <rect class="m" x="610" y="326" width="74" height="52" rx="4"/>
+  <text class="c g" x="647" y="357">交易 3189</text>
+  <rect class="n" x="10" y="100" width="140" height="50" rx="5"/>
+  <text class="c t" x="80" y="120.5">区块 466149</text>
+  <text class="c g" x="80" y="139.5">上一个区块</text>
+  <path class="e" d="M244 125L151 125" marker-end="url(#block_example-a)"/>
+  <rect class="k" x="10" y="183" width="140" height="78" rx="5"/>
+  <text class="c s t" x="80" y="208">本区块的 Hash</text>
+  <text class="c" style="font-family:Menlo,Consolas,monospace;font-size:12px" x="80" y="227">000000000000</text>
+  <text class="c" style="font-family:Menlo,Consolas,monospace;font-size:12px" x="80" y="246">0000001cfb77…</text>
+  <path class="e" d="M244 222L151 222" marker-end="url(#block_example-a)"/>
+  <text class="c g" x="191" y="212">两次</text>
+  <text class="c g" x="191" y="240">SHA256</text>
+  <text class="c g" x="191" y="115">指向</text>
+</svg>

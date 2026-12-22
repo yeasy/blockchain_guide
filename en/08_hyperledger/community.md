@@ -4,9 +4,9 @@ Hyperledger’s governance evolved as its projects grew. In 2024, they came unde
 
 ### Basic Structure
 
-![Early Hyperledger governance structure](_images/orgnization.png)
+![LFDT governance structure. Project maintainers elect and the Governing Board selects the members of the Technical Advisory Council, which coordinates and evaluates the projects.](_images/orgnization.svg)
 
-*The diagram shows the former Technical Steering Committee (TSC), Governing Board, and Linux Foundation staff. *
+*The diagram shows the current LFDT structure. Hyperledger’s earlier structure consisted of a Technical Steering Committee (TSC), a Governing Board, and Linux Foundation staff.*
 
 The [LFDT charter](https://lf-decentralized-trust.github.io/governance/governing-documents/charter/) now distributes responsibilities as follows:
 

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320" id="pprof" role="img" aria-labelledby="pprof-title pprof-desc">
+  <title id="pprof-title">挖矿示例程序的 CPU 火焰图</title>
+  <desc id="pprof-desc">最上层为 root，占 100%。向下依次为 runtime.main 和 main.main，各占 97%，main.mine 占 96%，crypto/sha256.Sum256 占 92%。Sum256 调用的 Sum 占 71%，Write 占 9%，New 占 6%。Sum 之下依次为 checkSum 占 59%，Write 占 48%，block 占 40%，blockSHA2 占 36%。</desc>
+  <style>
+    #pprof { max-width: 100%; height: auto }
+    #pprof text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
+    #pprof .c { text-anchor: middle }
+    #pprof .r { text-anchor: end }
+    #pprof .s { font-size: 13px }
+    #pprof .g { font-size: 12px; fill: #525252 }
+    #pprof .t { font-weight: bold }
+    #pprof .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #pprof .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #pprof .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #pprof .b { fill: #EDF5FF; stroke: #4589FF }
+    #pprof .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #pprof .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #pprof .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #pprof .d { stroke-dasharray: 4 3 }
+    #pprof .er { stroke: #FA4D56 }
+    #pprof .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="pprof-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="pprof-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="pprof-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="320" fill="#FFFFFF"/>
+  <rect class="n" x="10" y="10" width="700" height="30" rx="0"/>
+  <text class="s" x="20" y="30">root</text>
+  <text class="r g" x="700" y="30">100%</text>
+  <rect class="n" x="10" y="40" width="677.6" height="30" rx="0"/>
+  <text class="s" x="20" y="60">runtime.main</text>
+  <text class="r g" x="677.6" y="60">97%</text>
+  <rect class="n" x="10" y="70" width="677.6" height="30" rx="0"/>
+  <text class="s" x="20" y="90">main.main</text>
+  <text class="r g" x="677.6" y="90">97%</text>
+  <rect class="n" x="10" y="100" width="674.8" height="30" rx="0"/>
+  <text class="s" x="20" y="120">main.mine</text>
+  <text class="r g" x="674.8" y="120">96%</text>
+  <rect class="b" x="10" y="130" width="641.2" height="30" rx="0"/>
+  <text class="s t" x="20" y="150">crypto/sha256.Sum256</text>
+  <text class="r g" x="641.2" y="150">92%</text>
+  <rect class="b" x="10" y="160" width="496.3" height="30" rx="0"/>
+  <text class="s" x="20" y="180">(*Digest).Sum</text>
+  <text class="r g" x="496.3" y="180">71%</text>
+  <rect class="b" x="506.3" y="160" width="63.7" height="30" rx="0"/>
+  <text class="c g" x="538.15" y="180">Write 9%</text>
+  <rect class="b" x="570" y="160" width="44.8" height="30" rx="0"/>
+  <text class="c g" x="592.4" y="180">New</text>
+  <rect class="b" x="10" y="190" width="412.3" height="30" rx="0"/>
+  <text class="s" x="20" y="210">(*Digest).checkSum</text>
+  <text class="r g" x="412.3" y="210">59%</text>
+  <rect class="b" x="10" y="220" width="336" height="30" rx="0"/>
+  <text class="s" x="20" y="240">(*Digest).Write</text>
+  <text class="r g" x="336" y="240">48%</text>
+  <rect class="b" x="10" y="250" width="276.5" height="30" rx="0"/>
+  <text class="s" x="20" y="270">block</text>
+  <text class="r g" x="276.5" y="270">40%</text>
+  <rect class="b" x="10" y="280" width="253.4" height="30" rx="0"/>
+  <text class="s" x="20" y="300">blockSHA2</text>
+  <text class="r g" x="253.4" y="300">36%</text>
+</svg>

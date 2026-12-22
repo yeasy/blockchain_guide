@@ -18,9 +18,9 @@ Competing in PoW incurs substantial costs for hardware, electricity, maintenance
 
 A supermarket checkout illustrates why miners tend to converge on one branch.
 
-![Two competing branches and a newcomer choosing which to extend](_images/pow.png)
+![A newcomer joins line A, which represents more waiting time. In the same way, miners extend branch A, which has more cumulative work.](_images/pow.svg)
 
-Suppose shoppers must form one line at the checkout. If a second line splits off, the manager honors the line whose shoppers have spent the most time waiting in total. Everyone else has to queue again. The newcomer in yellow would choose the green line if it represents more waiting time. Miners face a similar incentive to extend the valid branch with the most cumulative work.
+Suppose shoppers must form one line at the checkout. If a second line splits off, the manager honors the line whose shoppers have spent the most time waiting in total. Everyone else has to queue again. The newcomer in the figure chooses line A, which represents more waiting time. Miners face a similar incentive to extend the valid branch with the most cumulative work.
 
 The rule favoring the chain with the most cumulative work improves resistance to attack at the cost of wasting computation on blocks that never become part of the active chain. Some proposals make use of those blocks to increase transaction throughput. The GHOST protocol (“Secure high-rate transaction processing in bitcoin”) chooses branches by the work in their subtrees. Conflux (“Scaling Nakamoto Consensus to Thousands of Transactions per Second”) organizes blocks as a directed acyclic graph.
 

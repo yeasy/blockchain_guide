@@ -1,57 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="641" viewBox="0 0 1100 641" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title">
-  <title id="title">Installing chaincode on a peer</title>
-  <rect x="0" y="0" width="1100" height="641" rx="0" fill="#fff" stroke="none" stroke-width="1.6"/>
-  <rect x="16" y="8.5" width="438" height="55" rx="10" fill="#162f49" stroke="#162f49" stroke-width="1.6"/>
-  <text x="235" y="43.9" font-size="23" font-weight="700" fill="#fff" text-anchor="middle">Messages</text>
-  <rect x="16" y="84" width="438" height="268" rx="11" fill="#edf4ff" stroke="none" stroke-width="1.6"/>
-  <rect x="16" y="84" width="5" height="268" rx="2" fill="#245aa5" stroke="none" stroke-width="1.6"/>
-  <text x="37" y="119.6" font-size="22" font-weight="700" fill="#245aa5" text-anchor="start">Client → peer</text>
-  <text x="37" y="194.7" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">ProcessProposal(SignedProposal)</text>
-  <text x="37" y="220.7" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">ENDORSER_TRANSACTION</text>
-  <text x="37" y="246.7" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Chaincode ID: lscc</text>
-  <text x="37" y="272.8" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Empty channel ID</text>
-  <text x="37" y="298.8" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Arguments: install, CDS</text>
-  <path d="M235 355 L235 367.6" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(235 377) rotate(90.00)" fill="#475e76"/>
-  <rect x="16" y="380" width="438" height="242" rx="11" fill="#e7f7f3" stroke="none" stroke-width="1.6"/>
-  <rect x="16" y="380" width="5" height="242" rx="2" fill="#08786f" stroke="none" stroke-width="1.6"/>
-  <text x="37" y="415.6" font-size="22" font-weight="700" fill="#08786f" text-anchor="start">Peer → client</text>
-  <text x="37" y="490.7" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">ProposalResponse</text>
-  <text x="37" y="516.7" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Version: int32 · Timestamp: *Timestamp</text>
-  <text x="37" y="542.8" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Response: *Response · Payload: []byte</text>
-  <text x="37" y="568.8" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Endorsement: *Endorsement</text>
-  <rect x="484" y="8.5" width="600" height="55" rx="10" fill="#162f49" stroke="#162f49" stroke-width="1.6"/>
-  <text x="784" y="43.9" font-size="23" font-weight="700" fill="#fff" text-anchor="middle">Processing</text>
-  <rect x="484" y="84" width="294" height="133" rx="11" fill="#fff4df" stroke="none" stroke-width="1.6"/>
-  <rect x="484" y="84" width="5" height="133" rx="2" fill="#984f0e" stroke="none" stroke-width="1.6"/>
-  <text x="631" y="119.2" font-size="21" font-weight="700" fill="#984f0e" text-anchor="middle">Package supplied</text>
-  <text x="631" y="154.1" font-size="20" font-weight="400" fill="#162f49" text-anchor="middle">Decode the package.</text>
-  <text x="631" y="178.9" font-size="20" font-weight="400" fill="#162f49" text-anchor="middle">Check the name and</text>
-  <text x="631" y="203.7" font-size="20" font-weight="400" fill="#162f49" text-anchor="middle">version. Reject a mismatch.</text>
-  <rect x="790" y="84" width="294" height="133" rx="11" fill="#fff4df" stroke="none" stroke-width="1.6"/>
-  <rect x="790" y="84" width="5" height="133" rx="2" fill="#984f0e" stroke="none" stroke-width="1.6"/>
-  <text x="937" y="119.2" font-size="21" font-weight="700" fill="#984f0e" text-anchor="middle">Build from source</text>
-  <text x="937" y="166.5" font-size="20" font-weight="400" fill="#162f49" text-anchor="middle">Create a ChaincodeSpec</text>
-  <text x="937" y="191.3" font-size="20" font-weight="400" fill="#162f49" text-anchor="middle">and package the code.</text>
-  <path d="M784 220 L784 232.6" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(784 242) rotate(90.00)" fill="#475e76"/>
-  <rect x="484" y="245" width="600" height="107" rx="11" fill="#edf4ff" stroke="none" stroke-width="1.6"/>
-  <rect x="484" y="245" width="5" height="107" rx="2" fill="#245aa5" stroke="none" stroke-width="1.6"/>
-  <text x="505" y="280.6" font-size="22" font-weight="700" fill="#245aa5" text-anchor="start">Prepare the deployment specification</text>
-  <text x="505" y="314.2" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Use the ChaincodeDeploymentSpec (CDS) as the</text>
-  <text x="505" y="340.3" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">second argument to the LSCC install operation.</text>
-  <path d="M784 355 L784 367.6" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(784 377) rotate(90.00)" fill="#475e76"/>
-  <rect x="484" y="380" width="600" height="107" rx="11" fill="#edf4ff" stroke="none" stroke-width="1.6"/>
-  <rect x="484" y="380" width="5" height="107" rx="2" fill="#245aa5" stroke="none" stroke-width="1.6"/>
-  <text x="505" y="415.6" font-size="22" font-weight="700" fill="#245aa5" text-anchor="start">Build and sign the proposal</text>
-  <text x="505" y="449.2" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Wrap the LSCC ChaincodeSpec in a</text>
-  <text x="505" y="475.3" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">ChaincodeInvocationSpec. Leave the channel ID empty.</text>
-  <path d="M784 490 L784 502.6" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(784 512) rotate(90.00)" fill="#475e76"/>
-  <rect x="484" y="515" width="600" height="107" rx="11" fill="#e7f7f3" stroke="none" stroke-width="1.6"/>
-  <rect x="484" y="515" width="5" height="107" rx="2" fill="#08786f" stroke="none" stroke-width="1.6"/>
-  <text x="505" y="550.6" font-size="22" font-weight="700" fill="#08786f" text-anchor="start">Call ProcessProposal on the peer</text>
-  <text x="505" y="584.2" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Check the response status. The peer stores the</text>
-  <text x="505" y="610.3" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">package locally on success or returns an error.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 546" width="720" height="546" role="img" aria-labelledby="chaincode_install_flow-t chaincode_install_flow-d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="chaincode_install_flow-t">Legacy lifecycle: installing chaincode</title>
+<desc id="chaincode_install_flow-d">The client reads a ChaincodeDeploymentSpec from a package file or builds one from source, places it in a signed proposal for LSCC and sends it to the target peer. The peer checks the request and stores the package on its file system. Installation creates no transaction, so the orderer is not involved.</desc>
+<defs><marker id="chaincode_install_flow-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#6F6F6F"/></marker><marker id="chaincode_install_flow-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="546" fill="#FFFFFF"/>
+<path d="M140 64V536" stroke="#C6C6C6" stroke-width="1.2"/>
+<path d="M444 64V536" stroke="#C6C6C6" stroke-width="1.2"/>
+<path d="M652 64V536" stroke="#E0E0E0" stroke-width="1" stroke-dasharray="3 5"/>
+<rect x="16" y="14" width="248" height="50" rx="6" fill="#F7F8FA" stroke="#8D8D8D" stroke-width="1"/>
+<text x="140" y="34" font-weight="600" text-anchor="middle">Client</text>
+<text x="140" y="53" font-size="12.5" text-anchor="middle" fill="#525252">peer administrator</text>
+<rect x="316" y="14" width="256" height="50" rx="6" fill="#F7F8FA" stroke="#8D8D8D" stroke-width="1"/>
+<text x="444" y="34" font-weight="600" text-anchor="middle">Target peer</text>
+<text x="444" y="53" font-size="12.5" text-anchor="middle" fill="#525252">lifecycle system chaincode (LSCC)</text>
+<rect x="600" y="14" width="104" height="50" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="652" y="34" font-weight="600" text-anchor="middle" fill="#525252">Orderer</text>
+<text x="652" y="53" font-size="12.5" text-anchor="middle" fill="#525252">not involved</text>
+<path d="M22 78H258Q264 78 264 84V128H16V84Q16 78 22 78Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="140" y="98.5" text-anchor="middle">Package file: read the CDS</text>
+<text x="140" y="116.5" font-size="12.5" text-anchor="middle" fill="#525252">check any name and version supplied</text>
+<path d="M16 131H264V175Q264 181 258 181H22Q16 181 16 175V131Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="140" y="151.5" text-anchor="middle">Source only: build the CDS</text>
+<text x="140" y="169.5" font-size="12.5" text-anchor="middle" fill="#525252">ChaincodeSpec plus the code package</text>
+<rect x="16" y="195" width="248" height="50" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="140" y="215.5" text-anchor="middle">Build and sign the proposal</text>
+<text x="140" y="233.5" font-size="12.5" text-anchor="middle" fill="#525252">empty channel ID</text>
+<text x="292" y="271" font-size="13" text-anchor="middle">ProcessProposal(SignedProposal)</text>
+<text x="292" y="287" font-size="12.5" text-anchor="middle" fill="#525252">lscc: install, CDS</text>
+<path d="M140 298H444" fill="none" stroke="#6F6F6F" stroke-width="1.3" marker-end="url(#chaincode_install_flow-a)"/>
+<rect x="316" y="312" width="256" height="32" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="444" y="332.5" text-anchor="middle">Check format, signature and rights</text>
+<rect x="316" y="358" width="256" height="50" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1.5"/>
+<text x="444" y="378.5" text-anchor="middle">Store it on the local file system</text>
+<text x="444" y="396.5" font-size="12.5" text-anchor="middle" fill="#525252">in chaincodes/, such as test_cc.1.0</text>
+<text x="292" y="434" font-size="13" text-anchor="middle">ProposalResponse</text>
+<path d="M444 445H140" fill="none" stroke="#6F6F6F" stroke-width="1.3" marker-end="url(#chaincode_install_flow-a)"/>
+<path d="M22 459H258Q264 459 264 465V491H16V465Q16 459 22 459Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="140" y="479.5" text-anchor="middle">Success: installation complete</text>
+<path d="M16 494H264V520Q264 526 258 526H22Q16 526 16 520V494Z" fill="#FFF1F1" stroke="#FA4D56" stroke-width="1"/>
+<text x="140" y="514.5" text-anchor="middle">Error response: return an error</text>
 </svg>

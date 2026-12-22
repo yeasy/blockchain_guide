@@ -15,9 +15,7 @@ Hyperledger Labs 的 [Fabric Operations Console](https://github.com/hyperledger-
 
 ### 使用服务
 
-IBM 最初在 Bluemix 云平台上提供 Fabric 试用服务。Bluemix 品牌于 2017 年并入 IBM Cloud，这项服务后来发展为 IBM Blockchain Platform。下图是 Bluemix 时期的管理界面，其中的“验证同级”即 Fabric 早期版本的验证节点（Validating Peer）。
-
-![Bluemix 时期的 IBM Blockchain 管理界面](_images/bluemix_dashboard.png)
+IBM 最初在 Bluemix 云平台上提供 Fabric 试用服务。Bluemix 品牌于 2017 年并入 IBM Cloud，这项服务后来发展为 IBM Blockchain Platform。Bluemix 时期的管理界面对应 Fabric 的早期版本，逐行列出成员资格服务和各个验证节点（Validating Peer）的访问地址、区块高度和运行状态。
 
 在后来的 IBM Blockchain Platform 控制台中，管理员可以完成以下操作：
 1.  **创建节点**：部署 CA、Peer 和排序节点；

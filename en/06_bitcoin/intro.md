@@ -1,6 +1,6 @@
 ## The Bitcoin Project
 
-![Bitcoin project](_images/bitcoin_logo.png)
+<img src="_images/bitcoin_logo.png" width="240" alt="Bitcoin logo">
 
 Bitcoin (BTC) is a cryptocurrency based on blockchain technology. The Bitcoin network was the first public blockchain system tested at scale over an extended period.
 
@@ -10,17 +10,13 @@ The Bitcoin network has the following features:
 * **Pseudonymity.** Transactions are public, but addresses do not directly identify the people who control them.
 * **Predictable issuance.** The block subsidy halves every 210,000 blocks, limiting the total supply to approximately 21 million bitcoins. The schedule determines issuance only. Market prices and purchasing power still fluctuate.
 
-The chart from [blockchain.com](https://www.blockchain.com/charts/market-price?timespan=all) shows the price of bitcoin in US dollars from 2009 to 2019.
-
-![Bitcoin price in US dollars, 2009–2019](_images/bitcoin_price.png)
+A chart of bitcoin’s price history is available at [blockchain.com](https://www.blockchain.com/charts/market-price?timespan=all).
 
 ### Bitcoin Milestones
 
 #### 2008–2013
 
-![Bitcoin white paper announcement email](_images/bitcoin_wp.png)
-
-On October 31, 2008, Satoshi Nakamoto posted the Bitcoin white paper, “Bitcoin: A Peer-to-Peer Electronic Cash System,” to the metzdowd cryptography mailing list.
+On October 31, 2008, Satoshi Nakamoto posted the Bitcoin white paper, “Bitcoin: A Peer-to-Peer Electronic Cash System,” to the metzdowd cryptography mailing list. The email listed the main properties of the system: a peer-to-peer network prevents double spending, no mint or other trusted party is needed, participants can be anonymous, and new coins come from Hashcash-style proof of work.
 
 On January 3, 2009, Satoshi Nakamoto mined the first block, known as the [genesis block](https://mempool.space/block/000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f). It is timestamped 18:15:05 UTC and records that day’s front-page headline from *The Times*: “The Times 03/Jan/2009 Chancellor on brink of second bailout for banks.” The widely circulated claim that Nakamoto used a server in Helsinki lacks reliable evidence, and the actual mining location is unknown.
 

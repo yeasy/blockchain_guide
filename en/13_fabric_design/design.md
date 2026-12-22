@@ -47,9 +47,9 @@ A **membership service provider (MSP)** defines how Fabric validates an identity
 
 The diagram follows a transaction from the client’s proposal to the ledger update.
 
-![A submitting peer collects endorsements and sends the transaction to the ordering service. Peers validate the ordered transaction before applying state updates.](_images/transaction_flow.png)
+![Endorsing peers first simulate the transaction and sign the result. The ordering service then orders transactions into a block. Finally, all peers validate the block and update the ledger.](_images/transaction_flow.svg)
 
-The diagram uses the earlier term *submitting peer*. In the Gateway workflow described below, a trusted peer coordinates endorsement and submission on behalf of the client.
+The numbers match the steps below, and light blue marks the step that changes the ledger. A trusted Gateway peer coordinates endorsement and submission on behalf of the client. “All peers” means every peer on the channel, including the Gateway and endorsing peers.
 
 #### Phase 1. Execution and Endorsement
 

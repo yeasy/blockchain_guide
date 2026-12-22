@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="364" viewBox="0 0 720 364" id="transaction_state_change" role="img" aria-labelledby="transaction_state_change-title transaction_state_change-desc">
+  <title id="transaction_state_change-title">How a transaction changes account state</title>
+  <desc id="transaction_state_change-desc">Externally owned account A signs a transaction that calls contract C and transfers ether. The EVM runs the contract code and charges gas for each instruction. If there is enough gas, A’s nonce goes up by 1 and its balance falls by the transfer amount and the fee, while C’s balance rises, the code updates its storage, and events are emitted. If gas runs out, C’s balance and storage revert to their earlier values, but A’s nonce still goes up by 1 and A pays for the gas consumed.</desc>
+  <style>
+    #transaction_state_change { max-width: 100%; height: auto }
+    #transaction_state_change text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
+    #transaction_state_change .c { text-anchor: middle }
+    #transaction_state_change .r { text-anchor: end }
+    #transaction_state_change .s { font-size: 13px }
+    #transaction_state_change .g { font-size: 12px; fill: #525252 }
+    #transaction_state_change .t { font-weight: bold }
+    #transaction_state_change .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #transaction_state_change .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #transaction_state_change .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #transaction_state_change .b { fill: #EDF5FF; stroke: #4589FF }
+    #transaction_state_change .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #transaction_state_change .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #transaction_state_change .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #transaction_state_change .d { stroke-dasharray: 4 3 }
+    #transaction_state_change .er { stroke: #FA4D56 }
+    #transaction_state_change .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="transaction_state_change-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="transaction_state_change-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="transaction_state_change-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="364" fill="#FFFFFF"/>
+  <rect class="p" x="10" y="10" width="206" height="344" rx="6"/>
+  <text class="t" x="24" y="34">Before</text>
+  <rect class="n" x="22" y="48" width="182" height="76" rx="5"/>
+  <text class="s t" x="34" y="70">Account A (EOA)</text>
+  <text class="g" x="34" y="92">nonce</text>
+  <text class="s" x="84" y="92">n</text>
+  <text class="g" x="34" y="112">balance</text>
+  <text class="s" x="84" y="112">a</text>
+  <rect class="n" x="22" y="136" width="182" height="76" rx="5"/>
+  <text class="s t" x="34" y="158">Contract account C</text>
+  <text class="g" x="34" y="180">balance</text>
+  <text class="s" x="84" y="180">c</text>
+  <text class="g" x="34" y="200">storage</text>
+  <text class="s" x="84" y="200">s</text>
+  <rect class="b" x="22" y="230" width="182" height="112" rx="5"/>
+  <text class="s t" x="34" y="252">Transaction (signed by A)</text>
+  <text class="g" x="34" y="272">to</text>
+  <text class="g" x="94" y="272">C</text>
+  <text class="g" x="34" y="291">value</text>
+  <text class="g" x="94" y="291">v (transfer amount)</text>
+  <text class="g" x="34" y="310">data</text>
+  <text class="g" x="94" y="310">call data</text>
+  <text class="g" x="34" y="329">gasLimit</text>
+  <text class="g" x="94" y="329">gas cap</text>
+  <path class="n" d="M256.706 140H363.294L388 182L363.294 224H256.706L232 182Z"/>
+  <text class="c s" x="310" y="177.5">EVM runs the code</text>
+  <text class="c s" x="310" y="196.5">Enough gas?</text>
+  <path class="e" d="M216 182L231 182" marker-end="url(#transaction_state_change-a)"/>
+  <rect class="p" x="446" y="10" width="264" height="166" rx="6"/>
+  <text class="t" x="460" y="34">Success: new state written</text>
+  <rect class="p" x="446" y="190" width="264" height="164" rx="6"/>
+  <text class="t" x="460" y="214">Out of gas: changes revert</text>
+  <rect class="n" x="458" y="46" width="240" height="56" rx="5"/>
+  <text class="s t" x="470" y="68">A</text>
+  <text class="g" x="490" y="68">nonce</text>
+  <text class="s" style="font-family:Helvetica,Arial,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans CJK SC,sans-serif" x="552" y="68">n + 1</text>
+  <text class="g" x="490" y="88">balance</text>
+  <text class="s" style="font-family:Helvetica,Arial,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans CJK SC,sans-serif" x="552" y="88">a − v − fee</text>
+  <rect class="n" x="458" y="110" width="240" height="56" rx="5"/>
+  <text class="s t" x="470" y="132">C</text>
+  <text class="g" x="490" y="132">balance</text>
+  <text class="s" style="font-family:Helvetica,Arial,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans CJK SC,sans-serif" x="552" y="132">c + v</text>
+  <text class="g" x="490" y="152">storage</text>
+  <text class="s" style="font-family:Helvetica,Arial,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans CJK SC,sans-serif" x="552" y="152">updated; events emitted</text>
+  <rect class="n" x="458" y="226" width="240" height="56" rx="5"/>
+  <text class="s t" x="470" y="248">A</text>
+  <text class="g" x="490" y="248">nonce</text>
+  <text class="s" style="font-family:Helvetica,Arial,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans CJK SC,sans-serif" x="552" y="248">n + 1</text>
+  <text class="g" x="490" y="268">balance</text>
+  <text class="s" style="font-family:Helvetica,Arial,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans CJK SC,sans-serif" x="552" y="268">a − fee for gas used</text>
+  <rect class="x" x="458" y="290" width="240" height="56" rx="5"/>
+  <text class="s t" x="470" y="312">C</text>
+  <text class="g" x="490" y="312">balance</text>
+  <text class="s" style="font-family:Helvetica,Arial,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans CJK SC,sans-serif" x="552" y="312">c (unchanged)</text>
+  <text class="g" x="490" y="332">storage</text>
+  <text class="s" style="font-family:Helvetica,Arial,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Noto Sans CJK SC,sans-serif" x="552" y="332">s (unchanged)</text>
+  <path class="e" d="M310 140L310 99Q310 93 316 93L445 93" marker-end="url(#transaction_state_change-a)"/>
+  <rect x="358.4" y="83.5" width="27.2" height="19" fill="#FFFFFF"/>
+  <text class="c s" x="372" y="97.5">Yes</text>
+  <path class="e er" d="M310 224L310 266Q310 272 316 272L445 272" marker-end="url(#transaction_state_change-ar)"/>
+  <rect x="361.6" y="262.5" width="20.8" height="19" fill="#FFFFFF"/>
+  <text class="c s" x="372" y="276.5">No</text>
+</svg>

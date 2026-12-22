@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="618" viewBox="0 0 720 618" id="tls_handshake" role="img" aria-labelledby="tls_handshake-title tls_handshake-desc">
+  <title id="tls_handshake-title">RSA 密钥传输方式的 TLS 握手</title>
+  <desc id="tls_handshake-desc">第一步，客户端以明文发送 ClientHello，包含随机数 R1、协议版本、支持的加密套件和压缩算法。第二步，服务器以明文返回 ServerHello 和证书，包含随机数 R2、选定的协议版本和加密套件。第三步，客户端用预置的根证书验证证书链并检查域名。第四步，客户端生成 R3，用证书中的公钥加密后通过 ClientKeyExchange 发送，服务器用私钥解密，双方由 R1、R2、R3 计算出相同的主密钥。第五步，双方由主密钥派生会话密钥，互发 ChangeCipherSpec 和 Finished 校验握手过程，再用对称加密保护应用数据。</desc>
+  <style>
+    #tls_handshake { max-width: 100%; height: auto }
+    #tls_handshake text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
+    #tls_handshake .c { text-anchor: middle }
+    #tls_handshake .r { text-anchor: end }
+    #tls_handshake .s { font-size: 13px }
+    #tls_handshake .g { font-size: 12px; fill: #525252 }
+    #tls_handshake .t { font-weight: bold }
+    #tls_handshake .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #tls_handshake .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #tls_handshake .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #tls_handshake .b { fill: #EDF5FF; stroke: #4589FF }
+    #tls_handshake .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #tls_handshake .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #tls_handshake .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #tls_handshake .d { stroke-dasharray: 4 3 }
+    #tls_handshake .er { stroke: #FA4D56 }
+    #tls_handshake .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="tls_handshake-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="tls_handshake-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="tls_handshake-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="618" fill="#FFFFFF"/>
+  <rect class="p" x="10" y="52" width="700" height="68" rx="6"/>
+  <circle class="n" cx="32" cy="72" r="10"/>
+  <text class="c s" x="32" y="76.5">1</text>
+  <rect class="p" x="10" y="128" width="700" height="68" rx="6"/>
+  <circle class="n" cx="32" cy="148" r="10"/>
+  <text class="c s" x="32" y="152.5">2</text>
+  <rect class="p" x="10" y="204" width="700" height="52" rx="6"/>
+  <circle class="n" cx="32" cy="224" r="10"/>
+  <text class="c s" x="32" y="228.5">3</text>
+  <rect class="p" x="10" y="264" width="700" height="160" rx="6"/>
+  <circle class="n" cx="32" cy="284" r="10"/>
+  <text class="c s" x="32" y="288.5">4</text>
+  <rect class="p" x="10" y="432" width="700" height="178" rx="6"/>
+  <circle class="n" cx="32" cy="452" r="10"/>
+  <text class="c s" x="32" y="456.5">5</text>
+  <path style="stroke:#C6C6C6;stroke-width:1.2;fill:none" d="M170 40L170 612"/>
+  <path style="stroke:#C6C6C6;stroke-width:1.2;fill:none" d="M560 40L560 612"/>
+  <rect class="n" x="105" y="6" width="130" height="36" rx="5"/>
+  <text class="c t" x="170" y="29">客户端</text>
+  <rect class="n" x="495" y="6" width="130" height="36" rx="5"/>
+  <text class="c t" x="560" y="29">服务器</text>
+  <path class="e" d="M170 108L559 108" marker-end="url(#tls_handshake-a)"/>
+  <text class="c t" x="365" y="82">ClientHello</text>
+  <text class="c g" x="365" y="100">R1、协议版本、支持的加密套件和压缩算法（明文）</text>
+  <path class="e" d="M560 184L171 184" marker-end="url(#tls_handshake-a)"/>
+  <text class="c t" x="365" y="158">ServerHello、Certificate</text>
+  <text class="c g" x="365" y="176">R2、选定的版本和加密套件、服务器证书（明文）</text>
+  <rect class="n" x="70" y="214" width="200" height="32" rx="5"/>
+  <text class="c s" x="170" y="235">用根证书验证证书链，检查域名</text>
+  <path class="e eb" d="M170 320L559 320" marker-end="url(#tls_handshake-ab)"/>
+  <text class="c t" x="365" y="294">ClientKeyExchange</text>
+  <text class="c g" x="365" y="312">用服务器公钥加密的 R3</text>
+  <rect class="n" x="460" y="334" width="200" height="32" rx="5"/>
+  <text class="c s" x="560" y="355">用私钥解密，得到 R3</text>
+  <rect class="n" x="105" y="382" width="520" height="32" rx="5"/>
+  <text class="c s" x="365" y="403">双方由 R1、R2、R3 计算出相同的主密钥</text>
+  <rect class="n" x="105" y="444" width="520" height="32" rx="5"/>
+  <text class="c s" x="365" y="465">双方由主密钥派生会话密钥</text>
+  <path class="e" d="M171 528L559 528" marker-start="url(#tls_handshake-a)" marker-end="url(#tls_handshake-a)"/>
+  <text class="c t" x="365" y="502">ChangeCipherSpec、Finished</text>
+  <text class="c g" x="365" y="520">启用会话密钥，校验握手过程</text>
+  <path class="e" d="M171 590L559 590" marker-start="url(#tls_handshake-a)" marker-end="url(#tls_handshake-a)"/>
+  <text class="c t" x="365" y="564">应用数据</text>
+  <text class="c g" x="365" y="582">用会话密钥加密，如 AES</text>
+</svg>

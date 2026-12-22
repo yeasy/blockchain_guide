@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="366" viewBox="0 0 720 366" id="bittensor_subnet" role="img" aria-labelledby="bittensor_subnet-title bittensor_subnet-desc">
+  <title id="bittensor_subnet-title">Bittensor 子网的一轮评分与奖励</title>
+  <desc id="bittensor_subnet-desc">链下：验证者向矿工派发任务，矿工完成后返回结果，验证者据此评分。验证者把权重提交到链上。Yuma 共识剪裁偏离共识的评分，按每个 tempo 结算，发放子网代币奖励，默认由所有者获得 18%，矿工获得 41%，验证者及其质押者获得 41%。</desc>
+  <style>
+    #bittensor_subnet { max-width: 100%; height: auto }
+    #bittensor_subnet text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
+    #bittensor_subnet .c { text-anchor: middle }
+    #bittensor_subnet .r { text-anchor: end }
+    #bittensor_subnet .s { font-size: 13px }
+    #bittensor_subnet .g { font-size: 12px; fill: #525252 }
+    #bittensor_subnet .t { font-weight: bold }
+    #bittensor_subnet .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #bittensor_subnet .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #bittensor_subnet .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #bittensor_subnet .b { fill: #EDF5FF; stroke: #4589FF }
+    #bittensor_subnet .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #bittensor_subnet .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #bittensor_subnet .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #bittensor_subnet .d { stroke-dasharray: 4 3 }
+    #bittensor_subnet .er { stroke: #FA4D56 }
+    #bittensor_subnet .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="bittensor_subnet-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="bittensor_subnet-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="bittensor_subnet-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="366" fill="#FFFFFF"/>
+  <rect class="p" x="10" y="10" width="700" height="122" rx="6"/>
+  <text class="t" x="24" y="34">链下</text>
+  <rect class="n" x="126" y="51" width="176" height="62" rx="5"/>
+  <text class="c t" x="214" y="77">验证者</text>
+  <text class="c g" x="214" y="97">派发任务，评估结果</text>
+  <rect class="n" x="458" y="51" width="176" height="62" rx="5"/>
+  <text class="c t" x="546" y="77">矿工</text>
+  <text class="c g" x="546" y="97">提供推理、数据或算力</text>
+  <path class="e" d="M302 69L457 69" marker-end="url(#bittensor_subnet-a)"/>
+  <text class="c s" x="380" y="62">任务</text>
+  <path class="e" d="M458 97L303 97" marker-end="url(#bittensor_subnet-a)"/>
+  <text class="c s" x="380" y="114">结果</text>
+  <rect class="p" x="10" y="162" width="700" height="194" rx="6"/>
+  <text class="t" x="24" y="186">链上</text>
+  <path class="e" d="M214 113L214 183" marker-end="url(#bittensor_subnet-a)"/>
+  <rect x="184" y="137.5" width="60" height="19" fill="#FFFFFF"/>
+  <text class="c s" x="214" y="151.5">提交权重</text>
+  <rect class="b" x="112" y="184" width="204" height="60" rx="5"/>
+  <text class="c t" x="214" y="209">Yuma 共识</text>
+  <text class="c g" x="214" y="229">剪裁高于共识水平的评分</text>
+  <rect class="n" x="458" y="184" width="176" height="60" rx="5"/>
+  <text class="c t" x="546" y="209">子网代币奖励</text>
+  <text class="c g" x="546" y="229">按质押加权汇总</text>
+  <path class="e" d="M316 214L457 214" marker-end="url(#bittensor_subnet-a)"/>
+  <text class="c g" x="387" y="206">每个 tempo</text>
+  <rect class="n" x="65" y="298" width="170" height="48" rx="5"/>
+  <text class="c s" x="150" y="317.5">所有者</text>
+  <text class="c t" x="150" y="336.5">18%</text>
+  <rect class="n" x="275" y="298" width="170" height="48" rx="5"/>
+  <text class="c s" x="360" y="317.5">矿工</text>
+  <text class="c t" x="360" y="336.5">41%</text>
+  <rect class="n" x="485" y="298" width="170" height="48" rx="5"/>
+  <text class="c s" x="570" y="317.5">验证者及其质押者</text>
+  <text class="c t" x="570" y="336.5">41%</text>
+  <path class="e" d="M546 244L546 270Q546 276 540 276L156 276Q150 276 150 282L150 297" marker-end="url(#bittensor_subnet-a)"/>
+  <path class="e" d="M546 244L546 270Q546 276 540 276L366 276Q360 276 360 282L360 297" marker-end="url(#bittensor_subnet-a)"/>
+  <path class="e" d="M546 244L546 270Q546 276 552 276L564 276Q570 276 570 282L570 297" marker-end="url(#bittensor_subnet-a)"/>
+</svg>

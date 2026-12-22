@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 484" width="720" height="484" role="img" aria-labelledby="chaincode_instantiate_Envelope-t chaincode_instantiate_Envelope-d" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#161616">
+<title id="chaincode_instantiate_Envelope-t">背书后交易的 Envelope 结构</title>
+<desc id="chaincode_instantiate_Envelope-d">交易 Envelope 的头部取自提案。Data 中的 Transaction 包含提案载荷和背书结果两部分：前者说明调用了哪个链码，后者包含执行结果和各背书节点的签名。</desc>
+<defs><marker id="chaincode_instantiate_Envelope-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#6F6F6F"/></marker><marker id="chaincode_instantiate_Envelope-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="484" fill="#FFFFFF"/>
+<rect x="8" y="8" width="704" height="468" rx="6" fill="#F7F8FA" stroke="#A8A8A8"/>
+<text x="18" y="27"><tspan font-weight="600">Envelope</tspan></text>
+<rect x="18" y="36" width="684" height="394" rx="6" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="28" y="55"><tspan font-weight="600">Payload</tspan></text>
+<rect x="28" y="64" width="282.08" height="303" rx="6" fill="#F7F8FA" stroke="#A8A8A8"/>
+<text x="38" y="83"><tspan font-weight="600">Header</tspan></text>
+<text x="38" y="101" font-size="12.5" fill="#525252">取自提案</text>
+<rect x="38" y="109" width="262.08" height="138" rx="6" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="48" y="128"><tspan font-weight="600">ChannelHeader</tspan></text>
+<rect x="48" y="137" width="242.08" height="28" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="58" y="155.5" font-size="13">Type<tspan dx="8" font-size="12.5" fill="#525252">ENDORSER_TRANSACTION</tspan></text>
+<rect x="48" y="173" width="242.08" height="28" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="58" y="191.5" font-size="13">ChannelId<tspan dx="8" font-size="12.5" fill="#525252">目标通道</tspan></text>
+<rect x="48" y="209" width="242.08" height="28" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="58" y="227.5" font-size="13">TxId<tspan dx="8" font-size="12.5" fill="#525252">随机数与身份的哈希</tspan></text>
+<rect x="38" y="255" width="262.08" height="102" rx="6" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="48" y="274"><tspan font-weight="600">SignatureHeader</tspan></text>
+<rect x="48" y="283" width="242.08" height="28" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="58" y="301.5" font-size="13">Creator<tspan dx="8" font-size="12.5" fill="#525252">客户端身份</tspan></text>
+<rect x="48" y="319" width="242.08" height="28" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="58" y="337.5" font-size="13">Nonce<tspan dx="8" font-size="12.5" fill="#525252">随机数</tspan></text>
+<rect x="318.08" y="64" width="373.92" height="356" rx="6" fill="#F7F8FA" stroke="#A8A8A8"/>
+<text x="328.08" y="83"><tspan font-size="12.5" fill="#525252">Data</tspan><tspan font-weight="600" dx="8">Transaction</tspan></text>
+<rect x="328.08" y="92" width="353.92" height="318" rx="6" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="338.08" y="111"><tspan font-size="12.5" fill="#525252">Actions[]</tspan><tspan font-weight="600" dx="8">TransactionAction</tspan></text>
+<rect x="338.08" y="120" width="333.92" height="280" rx="6" fill="#F7F8FA" stroke="#A8A8A8"/>
+<text x="348.08" y="139"><tspan font-size="12.5" fill="#525252">Payload</tspan><tspan font-weight="600" dx="8">ChaincodeActionPayload</tspan></text>
+<rect x="348.08" y="148" width="313.92" height="83" rx="6" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="358.08" y="167"><tspan font-weight="600">ChaincodeProposalPayload</tspan></text>
+<text x="358.08" y="185" font-size="12.5" fill="#525252">取自提案，去掉 TransientMap</text>
+<rect x="358.08" y="193" width="293.92" height="28" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="368.08" y="211.5" font-size="13">Input<tspan dx="8" font-size="12.5" fill="#525252">调用的链码和参数</tspan></text>
+<rect x="348.08" y="239" width="313.92" height="151" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1.5"/>
+<text x="358.08" y="258"><tspan font-size="12.5" fill="#525252">Action</tspan><tspan font-weight="600" dx="8">ChaincodeEndorsedAction</tspan></text>
+<text x="358.08" y="276" font-size="12.5" fill="#525252">取自 Peer 的 ProposalResponse</text>
+<rect x="358.08" y="284" width="293.92" height="44" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="368.08" y="302" font-size="13">ProposalResponsePayload</text>
+<text x="368.08" y="320" font-size="12.5" fill="#525252">提案哈希、执行结果</text>
+<rect x="358.08" y="336" width="293.92" height="44" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="368.08" y="354" font-size="13">Endorsements[]</text>
+<text x="368.08" y="372" font-size="12.5" fill="#525252">背书节点的身份和签名</text>
+<rect x="18" y="438" width="684" height="28" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="28" y="456.5" font-size="13">Signature<tspan dx="8" font-size="12.5" fill="#525252">客户端对 Payload 的签名</tspan></text>
+</svg>

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="196" viewBox="0 0 720 196" id="sidechain" role="img" aria-labelledby="sidechain-title sidechain-desc">
+  <title id="sidechain-title">主链与侧链通过双向挂钩相连</title>
+  <desc id="sidechain-desc">比特币主链居中，通过双向挂钩分别与侧链 A 和侧链 B 相连，侧链 B 又通过双向挂钩与另一条链相连。BTC 在主链上锁定，等量的对应资产在侧链上流通。每条侧链有自己的账本、共识机制、交易类型和脚本。</desc>
+  <style>
+    #sidechain { max-width: 100%; height: auto }
+    #sidechain text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
+    #sidechain .c { text-anchor: middle }
+    #sidechain .r { text-anchor: end }
+    #sidechain .s { font-size: 13px }
+    #sidechain .g { font-size: 12px; fill: #525252 }
+    #sidechain .t { font-weight: bold }
+    #sidechain .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #sidechain .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #sidechain .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #sidechain .b { fill: #EDF5FF; stroke: #4589FF }
+    #sidechain .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #sidechain .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #sidechain .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #sidechain .d { stroke-dasharray: 4 3 }
+    #sidechain .er { stroke: #FA4D56 }
+    #sidechain .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="sidechain-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="sidechain-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="sidechain-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="196" fill="#FFFFFF"/>
+  <rect class="p" x="6" y="20" width="150" height="156" rx="6"/>
+  <text class="c t" x="81" y="46">侧链 A</text>
+  <path style="stroke:#8D8D8D;stroke-width:1.2" d="M30 84L132 84"/>
+  <rect class="n" x="30" y="75" width="18" height="18" rx="2"/>
+  <rect class="n" x="58" y="75" width="18" height="18" rx="2"/>
+  <rect class="n" x="86" y="75" width="18" height="18" rx="2"/>
+  <rect class="n" x="114" y="75" width="18" height="18" rx="2"/>
+  <text class="c g" x="81" y="133">自己的账本和共识</text>
+  <text class="c g" x="81" y="153">流通等量的对应资产</text>
+  <rect class="b" x="212" y="20" width="164" height="156" rx="6"/>
+  <text class="c t" x="294" y="46">主链（比特币）</text>
+  <path style="stroke:#8D8D8D;stroke-width:1.2" d="M229 84L359 84"/>
+  <rect class="n" x="229" y="75" width="18" height="18" rx="2"/>
+  <rect class="n" x="257" y="75" width="18" height="18" rx="2"/>
+  <rect class="n" x="285" y="75" width="18" height="18" rx="2"/>
+  <rect class="n" x="313" y="75" width="18" height="18" rx="2"/>
+  <rect class="n" x="341" y="75" width="18" height="18" rx="2"/>
+  <text class="c g" x="294" y="133">BTC 在此锁定</text>
+  <text class="c g" x="294" y="153">转回时解锁</text>
+  <path class="e" d="M157 84L211 84" marker-start="url(#sidechain-a)" marker-end="url(#sidechain-a)"/>
+  <text class="c g" x="184" y="55">双向</text>
+  <text class="c g" x="184" y="71">挂钩</text>
+  <rect class="p" x="432" y="20" width="150" height="156" rx="6"/>
+  <text class="c t" x="507" y="46">侧链 B</text>
+  <path style="stroke:#8D8D8D;stroke-width:1.2" d="M456 84L558 84"/>
+  <rect class="n" x="456" y="75" width="18" height="18" rx="2"/>
+  <rect class="n" x="484" y="75" width="18" height="18" rx="2"/>
+  <rect class="n" x="512" y="75" width="18" height="18" rx="2"/>
+  <rect class="n" x="540" y="75" width="18" height="18" rx="2"/>
+  <text class="c g" x="507" y="133">自己的账本和共识</text>
+  <text class="c g" x="507" y="153">流通等量的对应资产</text>
+  <path class="e" d="M377 84L431 84" marker-start="url(#sidechain-a)" marker-end="url(#sidechain-a)"/>
+  <text class="c g" x="404" y="55">双向</text>
+  <text class="c g" x="404" y="71">挂钩</text>
+  <rect class="p" x="638" y="20" width="76" height="156" rx="6"/>
+  <text class="c t" x="676" y="46">其他链</text>
+  <path style="stroke:#8D8D8D;stroke-width:1.2" d="M653 84L699 84"/>
+  <rect class="n" x="653" y="75" width="18" height="18" rx="2"/>
+  <rect class="n" x="681" y="75" width="18" height="18" rx="2"/>
+  <path class="e" d="M583 84L637 84" marker-start="url(#sidechain-a)" marker-end="url(#sidechain-a)"/>
+  <text class="c g" x="610" y="55">双向</text>
+  <text class="c g" x="610" y="71">挂钩</text>
+</svg>

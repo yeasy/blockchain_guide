@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 474" width="720" height="474" role="img" aria-labelledby="bc-refarch-t bc-refarch-d" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#161616">
+<title id="bc-refarch-t">BaaS 参考架构</title>
+<desc id="bc-refarch-d">最上层是应用开发者和平台管理员的操作界面。核心层包括资源编排、系统监控、数据分析和权限管理。下层的编排驱动管理基础设施，监控器和数据采集器把状态和数据送回核心层。最底层是物理机、虚拟机和容器云。</desc>
+<defs><marker id="bc-refarch-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#8D8D8D"/></marker></defs>
+<rect width="720" height="474" fill="#FFFFFF"/>
+<text x="12" y="80.8" font-size="13.5" font-weight="600">操作界面</text>
+<text x="12" y="228.8" font-size="13.5" font-weight="600">核心层</text>
+<text x="12" y="356.8" font-size="13.5" font-weight="600">驱动与采集</text>
+<text x="12" y="446.8" font-size="13.5" font-weight="600">基础设施</text>
+<rect x="118" y="10" width="290" height="132" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="263" y="34" font-size="13.5" font-weight="600" text-anchor="middle">应用开发者</text>
+<rect x="130" y="46" width="130" height="36" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="195.0" y="68.8" text-anchor="middle">资源申请</text>
+<rect x="266" y="46" width="130" height="36" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="331.0" y="68.8" text-anchor="middle">区块链调用</text>
+<rect x="130" y="90" width="130" height="36" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="195.0" y="112.8" text-anchor="middle">可视化与监控</text>
+<rect x="266" y="90" width="130" height="36" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="331.0" y="112.8" text-anchor="middle">应用管理</text>
+<path d="M263 142L263 171" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#bc-refarch-a)"/>
+<rect x="420" y="10" width="290" height="132" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="565" y="34" font-size="13.5" font-weight="600" text-anchor="middle">平台管理员</text>
+<rect x="432" y="46" width="130" height="36" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="497.0" y="68.8" text-anchor="middle">用户管理</text>
+<rect x="568" y="46" width="130" height="36" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="633.0" y="68.8" text-anchor="middle">资源管理</text>
+<rect x="432" y="90" width="130" height="36" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="497.0" y="112.8" text-anchor="middle">系统监控</text>
+<rect x="568" y="90" width="130" height="36" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="633.0" y="112.8" text-anchor="middle">分析响应</text>
+<path d="M565 142L565 171" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#bc-refarch-a)"/>
+<rect x="118" y="172" width="592" height="112" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<rect x="130" y="186" width="568" height="36" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="414.0" y="208.8" font-weight="600" text-anchor="middle">权限管理</text>
+<rect x="130" y="232" width="184" height="40" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="222.0" y="256.8" font-weight="600" text-anchor="middle">资源编排</text>
+<rect x="322" y="232" width="184" height="40" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="414.0" y="256.8" font-weight="600" text-anchor="middle">系统监控</text>
+<rect x="514" y="232" width="184" height="40" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="606.0" y="256.8" font-weight="600" text-anchor="middle">数据分析</text>
+<rect x="118" y="320" width="592" height="64" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<rect x="130" y="332" width="184" height="40" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="222.0" y="356.8" text-anchor="middle">编排驱动</text>
+<rect x="322" y="332" width="184" height="40" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="414.0" y="356.8" text-anchor="middle">监控器</text>
+<rect x="514" y="332" width="184" height="40" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="606.0" y="356.8" text-anchor="middle">数据采集器</text>
+<rect x="118" y="420" width="592" height="44" rx="8" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="414.0" y="447" text-anchor="middle">物理机、虚拟机、容器云</text>
+<path d="M222 272L222 331" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#bc-refarch-a)"/>
+<path d="M222 372L222 419" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#bc-refarch-a)"/>
+<path d="M414 332L414 273" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#bc-refarch-a)"/>
+<path d="M414 420L414 373" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#bc-refarch-a)"/>
+<path d="M606 332L606 273" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#bc-refarch-a)"/>
+<path d="M606 420L606 373" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#bc-refarch-a)"/>
+<text x="232" y="307" font-size="12.5" fill="#525252">下发任务</text>
+<text x="424" y="307" font-size="12.5" fill="#525252">状态</text>
+<text x="616" y="307" font-size="12.5" fill="#525252">数据</text>
+</svg>

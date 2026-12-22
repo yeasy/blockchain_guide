@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="276" viewBox="0 0 720 276" id="blockchain_application" role="img" aria-labelledby="blockchain_application-title blockchain_application-desc">
+  <title id="blockchain_application-title">区块链应用的典型结构</title>
+  <desc id="blockchain_application-desc">用户操作应用程序，应用程序调用部署在区块链网络中的智能合约，智能合约读写账本。应用程序可以订阅账本更新事件。在许可链中，证书颁发机构 CA 向应用程序颁发身份证书。</desc>
+  <style>
+    #blockchain_application { max-width: 100%; height: auto }
+    #blockchain_application text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
+    #blockchain_application .c { text-anchor: middle }
+    #blockchain_application .r { text-anchor: end }
+    #blockchain_application .s { font-size: 13px }
+    #blockchain_application .g { font-size: 12px; fill: #525252 }
+    #blockchain_application .t { font-weight: bold }
+    #blockchain_application .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #blockchain_application .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #blockchain_application .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #blockchain_application .b { fill: #EDF5FF; stroke: #4589FF }
+    #blockchain_application .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #blockchain_application .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #blockchain_application .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #blockchain_application .d { stroke-dasharray: 4 3 }
+    #blockchain_application .er { stroke: #FA4D56 }
+    #blockchain_application .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="blockchain_application-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="blockchain_application-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="blockchain_application-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="276" fill="#FFFFFF"/>
+  <rect class="n" x="10" y="174" width="96" height="44" rx="22"/>
+  <text class="c" x="58" y="201">用户</text>
+  <rect class="n" x="156" y="160" width="164" height="72" rx="5"/>
+  <text class="c t" x="238" y="191">应用程序</text>
+  <text class="c g" x="238" y="211">Web、移动或后端应用</text>
+  <path class="e" d="M106 196L155 196" marker-end="url(#blockchain_application-a)"/>
+  <rect class="n" x="150" y="10" width="176" height="60" rx="5"/>
+  <text class="c t" x="238" y="35">证书颁发机构（CA）</text>
+  <text class="c g" x="238" y="55">许可链需要</text>
+  <path class="e" d="M238 70L238 159" marker-end="url(#blockchain_application-a)"/>
+  <text class="s" x="248" y="118">颁发身份证书</text>
+  <rect class="p" x="468" y="10" width="242" height="256" rx="6"/>
+  <text class="t" x="482" y="34">区块链网络</text>
+  <rect class="b" x="501" y="54" width="176" height="60" rx="5"/>
+  <text class="c t" x="589" y="79">智能合约</text>
+  <text class="c g" x="589" y="99">承载业务规则</text>
+  <path class="n" d="M501 183A88 9 0 0 1 677 183V241A88 9 0 0 1 501 241Z"/>
+  <path class="n" style="fill:none" d="M501 183A88 9 0 0 0 677 183"/>
+  <text class="c t" x="589" y="213.5">账本</text>
+  <text class="c g" x="589" y="232.5">资产、所有权、交易记录</text>
+  <path class="e" d="M589 115L589 173" marker-start="url(#blockchain_application-a)" marker-end="url(#blockchain_application-a)"/>
+  <text class="s" x="601" y="149">读写</text>
+  <path class="e" d="M320 176L386 176Q392 176 392 170L392 90Q392 84 398 84L500 84" marker-end="url(#blockchain_application-a)"/>
+  <rect x="409" y="74.5" width="34" height="19" fill="#FFFFFF"/>
+  <text class="c s" x="426" y="88.5">调用</text>
+  <path class="e d" d="M501 216L321 216" marker-end="url(#blockchain_application-a)"/>
+  <text class="c s" x="394" y="236">账本更新事件</text>
+</svg>

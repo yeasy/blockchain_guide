@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 430" width="720" height="430" role="img" aria-labelledby="f-two_phase_commit-t f-two_phase_commit-d" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#161616">
+<title id="f-two_phase_commit-t">两阶段提交的过程</title>
+<desc id="f-two_phase_commit-d">准备阶段，协调者询问两个参与者能否提交；参与者执行事务、写入日志，然后答复同意或拒绝。提交阶段，协调者在全部同意时决定提交，否则决定回滚，先把决定写入日志，再通知两个参与者执行。参与者从投票同意到收到决定期间一直持有锁；协调者若在这段时间失效，参与者只能阻塞等待。</desc>
+<defs><marker id="f-two_phase_commit-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#8D8D8D"/></marker><marker id="f-two_phase_commit-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="430" fill="#FFFFFF"/>
+<rect x="10" y="54" width="700" height="166" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="20" y="76" font-weight="600">准备阶段</text>
+<text x="20" y="94" font-size="12" fill="#525252">投票</text>
+<rect x="10" y="228" width="700" height="192" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="20" y="250" font-weight="600">提交阶段</text>
+<path d="M232 44V420" stroke="#C6C6C6" stroke-width="1.2"/>
+<path d="M440 44V420" stroke="#C6C6C6" stroke-width="1.2"/>
+<path d="M630 44V420" stroke="#C6C6C6" stroke-width="1.2"/>
+<rect x="166" y="10" width="132" height="34" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="232" y="32" font-weight="600" text-anchor="middle">协调者</text>
+<rect x="374" y="10" width="132" height="34" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="440" y="32" font-weight="600" text-anchor="middle">参与者 1</text>
+<rect x="564" y="10" width="132" height="34" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="630" y="32" font-weight="600" text-anchor="middle">参与者 2</text>
+<path d="M232 80L440 114" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#f-two_phase_commit-a)"/>
+<path d="M232 80L630 114" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#f-two_phase_commit-a)"/>
+<text x="244" y="75" font-size="13">能否提交？</text>
+<rect x="380" y="118" width="310" height="32" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="535" y="138.5" font-size="13" text-anchor="middle">执行事务，写入日志</text>
+<rect x="435" y="166" width="10" height="196" rx="2" fill="#D0E2FF" stroke="#0F62FE"/>
+<rect x="625" y="166" width="10" height="196" rx="2" fill="#D0E2FF" stroke="#0F62FE"/>
+<path d="M435 170L233 206" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#f-two_phase_commit-a)"/>
+<path d="M625 170L233 206" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#f-two_phase_commit-a)"/>
+<text x="244" y="180" font-size="13">同意或拒绝</text>
+<text x="535" y="258" font-size="13" text-anchor="middle">已投票同意</text>
+<text x="535" y="276" font-size="13" text-anchor="middle">持有锁</text>
+<text x="535" y="294" font-size="13" text-anchor="middle">等待决定</text>
+<rect x="132" y="240" width="200" height="50" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="232" y="260.5" font-size="13" text-anchor="middle">全部同意则提交，否则回滚</text>
+<text x="232" y="278.5" font-size="13" text-anchor="middle">先把决定写入日志</text>
+<path d="M226 303L238 315M238 303L226 315" stroke="#FA4D56" stroke-width="2.4" stroke-linecap="round"/>
+<text x="248" y="305" font-size="12.5" fill="#A2191F">若在此时失效，</text>
+<text x="248" y="322" font-size="12.5" fill="#A2191F">参与者只能阻塞等待</text>
+<path d="M232 344L435 364" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#f-two_phase_commit-a)"/>
+<path d="M232 344L625 364" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#f-two_phase_commit-a)"/>
+<text x="220" y="349" font-size="13" text-anchor="end">提交或回滚</text>
+<rect x="380" y="372" width="310" height="32" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="535" y="392.5" font-size="13" text-anchor="middle">执行决定</text>
+</svg>

@@ -1,6 +1,6 @@
 ## 以太坊项目简介
 
-![以太坊项目](_images/ethereum_logo.png)
+<img src="_images/ethereum_logo.png" width="240" alt="以太坊标志">
 
 以太坊（Ethereum）项目的最初目标，是打造一个运行智能合约的平台（Platform for Smart Contract）。应用按照合约约定的逻辑自动执行，尽量不受停机、审查、欺诈和第三方干预的影响。
 

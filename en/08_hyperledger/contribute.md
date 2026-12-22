@@ -189,6 +189,6 @@ If the PR was squash-merged, Git considers the local branch unmerged and `git br
 
 ### Complete Workflow
 
-![Code submission workflow](_images/patchset-lifecycle.svg)
+![Code submission workflow: claim a task, create a branch, run checks, commit, and open a PR. A PR that is not approved is amended and reviewed again; an approved PR is merged.](_images/patchset-lifecycle.svg)
 
-The diagram summarizes the process from claiming a task to merging the code. Clone and fork the repository, create a branch, commit the change, and open a PR. Then revise it in response to review comments until it is merged. The diagram shows the older `hub` tool and `master` branch. Use the `gh` commands and `main` branch from this section instead.
+The diagram summarizes the process from claiming a task to merging the code. Fork and clone the repository, create a branch, commit the change, and open a PR. Then revise it in response to review comments until it is merged.

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 430" width="720" height="430" role="img" aria-labelledby="f-two_phase_commit-t f-two_phase_commit-d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="f-two_phase_commit-t">How two-phase commit works</title>
+<desc id="f-two_phase_commit-d">In the prepare phase, the coordinator asks two participants whether they can commit. Each executes the transaction, writes its log, and votes yes or no. In the commit phase, the coordinator decides to commit if every vote is yes and to roll back otherwise. It logs the decision first, then tells both participants to carry it out. From voting yes until the decision arrives, a participant holds its locks. If the coordinator fails in that window, the participants must block.</desc>
+<defs><marker id="f-two_phase_commit-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#8D8D8D"/></marker><marker id="f-two_phase_commit-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="430" fill="#FFFFFF"/>
+<rect x="10" y="54" width="700" height="166" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="20" y="76" font-weight="600">Prepare</text>
+<text x="20" y="94" font-size="12" fill="#525252">Voting</text>
+<rect x="10" y="228" width="700" height="192" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="20" y="250" font-weight="600">Commit</text>
+<path d="M232 44V420" stroke="#C6C6C6" stroke-width="1.2"/>
+<path d="M440 44V420" stroke="#C6C6C6" stroke-width="1.2"/>
+<path d="M630 44V420" stroke="#C6C6C6" stroke-width="1.2"/>
+<rect x="166" y="10" width="132" height="34" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="232" y="32" font-weight="600" text-anchor="middle">Coordinator</text>
+<rect x="374" y="10" width="132" height="34" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="440" y="32" font-weight="600" text-anchor="middle">Participant 1</text>
+<rect x="564" y="10" width="132" height="34" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="630" y="32" font-weight="600" text-anchor="middle">Participant 2</text>
+<path d="M232 80L440 114" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#f-two_phase_commit-a)"/>
+<path d="M232 80L630 114" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#f-two_phase_commit-a)"/>
+<text x="244" y="75" font-size="13">Can you commit?</text>
+<rect x="380" y="118" width="310" height="32" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="535" y="138.5" font-size="13" text-anchor="middle">Execute the transaction, write the log</text>
+<rect x="435" y="166" width="10" height="196" rx="2" fill="#D0E2FF" stroke="#0F62FE"/>
+<rect x="625" y="166" width="10" height="196" rx="2" fill="#D0E2FF" stroke="#0F62FE"/>
+<path d="M435 170L233 206" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#f-two_phase_commit-a)"/>
+<path d="M625 170L233 206" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#f-two_phase_commit-a)"/>
+<text x="244" y="180" font-size="13">Yes or no</text>
+<text x="535" y="258" font-size="13" text-anchor="middle">Voted yes:</text>
+<text x="535" y="276" font-size="13" text-anchor="middle">locks held</text>
+<text x="535" y="294" font-size="13" text-anchor="middle">until decision</text>
+<rect x="114" y="240" width="236" height="50" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="232" y="260.5" font-size="13" text-anchor="middle">All yes: commit; otherwise roll back</text>
+<text x="232" y="278.5" font-size="13" text-anchor="middle">Log the decision first</text>
+<path d="M226 303L238 315M238 303L226 315" stroke="#FA4D56" stroke-width="2.4" stroke-linecap="round"/>
+<text x="248" y="305" font-size="12.5" fill="#A2191F">If it fails here,</text>
+<text x="248" y="322" font-size="12.5" fill="#A2191F">participants block</text>
+<path d="M232 344L435 364" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#f-two_phase_commit-a)"/>
+<path d="M232 344L625 364" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#f-two_phase_commit-a)"/>
+<text x="220" y="349" font-size="13" text-anchor="end">Commit or roll back</text>
+<rect x="380" y="372" width="310" height="32" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="535" y="392.5" font-size="13" text-anchor="middle">Carry out the decision</text>
+</svg>

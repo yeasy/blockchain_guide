@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="472" viewBox="0 0 720 472" id="genius_act_timeline" role="img" aria-labelledby="genius_act_timeline-title genius_act_timeline-desc">
+  <title id="genius_act_timeline-title">GENIUS Act statutory dates and agency progress</title>
+  <desc id="genius_act_timeline-desc">Statutory dates are on the left and agency progress on the right. Both chambers passed the Act in June and July 2025, and it was signed on July 18. Agencies published proposed rules from December 2025 to September 2026. The statutory rulemaking deadline of July 18, 2026 was missed by every federal agency. The OCC issued its final rule on October 21, 2026. On December 14, 2026 the FDIC final rule was published in the Federal Register and the OCC began accepting applications and waiver requests. The Act and the OCC and FDIC rules take effect on January 18, 2027. From July 18, 2028, service providers may offer only payment stablecoins from permitted or registered issuers.</desc>
+  <style>
+    #genius_act_timeline { max-width: 100%; height: auto }
+    #genius_act_timeline text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
+    #genius_act_timeline .c { text-anchor: middle }
+    #genius_act_timeline .r { text-anchor: end }
+    #genius_act_timeline .s { font-size: 13px }
+    #genius_act_timeline .g { font-size: 12px; fill: #525252 }
+    #genius_act_timeline .t { font-weight: bold }
+    #genius_act_timeline .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #genius_act_timeline .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #genius_act_timeline .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #genius_act_timeline .b { fill: #EDF5FF; stroke: #4589FF }
+    #genius_act_timeline .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #genius_act_timeline .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #genius_act_timeline .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #genius_act_timeline .d { stroke-dasharray: 4 3 }
+    #genius_act_timeline .er { stroke: #FA4D56 }
+    #genius_act_timeline .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="genius_act_timeline-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="genius_act_timeline-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="genius_act_timeline-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="472" fill="#FFFFFF"/>
+  <text class="c t" x="133" y="24">The Act</text>
+  <text class="c t" x="587" y="24">Agencies</text>
+  <path style="stroke:#C6C6C6;stroke-width:2" d="M360 40L360 462"/>
+  <rect class="n" x="300" y="54" width="120" height="32" rx="16"/>
+  <text class="c s" x="360" y="75">Jun–Jul 2025</text>
+  <rect class="n" x="10" y="47" width="246" height="46" rx="5"/>
+  <text class="c s" x="133" y="66">Passed by both chambers</text>
+  <text class="c s" x="133" y="84">signed into law on July 18</text>
+  <path style="stroke:#8D8D8D;stroke-width:1.2" d="M256 70L300 70"/>
+  <rect class="n" x="300" y="108" width="120" height="44" rx="16"/>
+  <text class="c s" x="360" y="127">Dec 2025 to</text>
+  <text class="c s" x="360" y="143">Sep 2026</text>
+  <rect class="n" x="464" y="107" width="246" height="46" rx="5"/>
+  <text class="c s" x="587" y="135">Agencies publish proposed rules</text>
+  <path style="stroke:#8D8D8D;stroke-width:1.2" d="M420 130L464 130"/>
+  <rect class="n" x="300" y="174" width="120" height="32" rx="16"/>
+  <text class="c s" x="360" y="195">Jul 18, 2026</text>
+  <rect class="n" x="10" y="167" width="246" height="46" rx="5"/>
+  <text class="c s" x="133" y="195">Statutory rulemaking deadline</text>
+  <path style="stroke:#8D8D8D;stroke-width:1.2" d="M256 190L300 190"/>
+  <rect class="x" x="464" y="167" width="246" height="46" rx="5"/>
+  <text class="c s" x="587" y="195">Missed by every federal agency</text>
+  <path style="stroke:#FA4D56;stroke-width:1.2" d="M420 190L464 190"/>
+  <rect class="n" x="300" y="234" width="120" height="32" rx="16"/>
+  <text class="c s" x="360" y="255">Oct 21, 2026</text>
+  <rect class="n" x="464" y="227" width="246" height="46" rx="5"/>
+  <text class="c s" x="587" y="255">OCC issues its final rule</text>
+  <path style="stroke:#8D8D8D;stroke-width:1.2" d="M420 250L464 250"/>
+  <rect class="n" x="300" y="294" width="120" height="32" rx="16"/>
+  <text class="c s" x="360" y="315">Dec 14, 2026</text>
+  <rect class="n" x="464" y="287" width="246" height="46" rx="5"/>
+  <text class="c s" x="587" y="306">FDIC final rule in Federal Register</text>
+  <text class="c s" x="587" y="324">OCC opens applications and waivers</text>
+  <path style="stroke:#8D8D8D;stroke-width:1.2" d="M420 310L464 310"/>
+  <rect class="k" x="300" y="354" width="120" height="32" rx="16"/>
+  <text class="c s t" x="360" y="375">Jan 18, 2027</text>
+  <rect class="k" x="10" y="347" width="246" height="46" rx="5"/>
+  <text class="c s t" x="133" y="375">The Act takes effect</text>
+  <path style="stroke:#8D8D8D;stroke-width:1.2" d="M256 370L300 370"/>
+  <rect class="n" x="464" y="347" width="246" height="46" rx="5"/>
+  <text class="c s" x="587" y="375">OCC and FDIC rules take effect</text>
+  <path style="stroke:#8D8D8D;stroke-width:1.2" d="M420 370L464 370"/>
+  <rect class="n" x="300" y="414" width="120" height="32" rx="16"/>
+  <text class="c s" x="360" y="435">Jul 18, 2028</text>
+  <rect class="n" x="10" y="407" width="246" height="46" rx="5"/>
+  <text class="c s" x="133" y="426">Providers may offer only coins from</text>
+  <text class="c s" x="133" y="444">permitted or registered issuers</text>
+  <path style="stroke:#8D8D8D;stroke-width:1.2" d="M256 430L300 430"/>
+</svg>

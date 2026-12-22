@@ -1,46 +1,70 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="430" viewBox="0 0 900 430" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title">
-  <title id="title">Design 2. A distributed ledger with digest verification</title>
-  <rect x="0" y="0" width="900" height="430" rx="0" fill="#fff" stroke="none" stroke-width="1.6"/>
-  <text x="302" y="46.6" font-size="25" font-weight="700" fill="#162f49" text-anchor="middle">Ledger entries</text>
-  <text x="771" y="46.6" font-size="25" font-weight="700" fill="#162f49" text-anchor="middle">Participants</text>
-  <rect x="32" y="79" width="34" height="130" rx="4" fill="#245aa5" stroke="none" stroke-width="1.6"/>
-  <rect x="83" y="79" width="34" height="130" rx="4" fill="#08786f" stroke="none" stroke-width="1.6"/>
-  <rect x="134" y="79" width="34" height="130" rx="4" fill="#a23738" stroke="none" stroke-width="1.6"/>
-  <rect x="185" y="79" width="34" height="130" rx="4" fill="#984f0e" stroke="none" stroke-width="1.6"/>
-  <rect x="236" y="79" width="34" height="130" rx="4" fill="#08786f" stroke="none" stroke-width="1.6"/>
-  <rect x="287" y="79" width="34" height="130" rx="4" fill="#245aa5" stroke="none" stroke-width="1.6"/>
-  <rect x="338" y="79" width="34" height="130" rx="4" fill="#245aa5" stroke="none" stroke-width="1.6"/>
-  <rect x="389" y="79" width="34" height="130" rx="4" fill="#a23738" stroke="none" stroke-width="1.6"/>
-  <rect x="440" y="79" width="34" height="130" rx="4" fill="#984f0e" stroke="none" stroke-width="1.6"/>
-  <rect x="491" y="79" width="34" height="130" rx="4" fill="#a23738" stroke="none" stroke-width="1.6"/>
-  <rect x="542" y="79" width="34" height="130" rx="4" fill="#245aa5" stroke="none" stroke-width="1.6"/>
-  <circle cx="766" cy="79" r="16" fill="#245aa5" stroke="none" stroke-width="2"/>
-  <path d="M740 79 L618.2 100.4" stroke="#245aa5" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(609 102) rotate(170.04)" fill="#245aa5"/>
-  <circle cx="766" cy="123" r="16" fill="#08786f" stroke="none" stroke-width="2"/>
-  <path d="M740 123 L618.4 130.4" stroke="#08786f" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(609 131) rotate(176.51)" fill="#08786f"/>
-  <circle cx="766" cy="167" r="16" fill="#984f0e" stroke="none" stroke-width="2"/>
-  <path d="M740 167 L618.4 160.5" stroke="#984f0e" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(609 160) rotate(-176.94)" fill="#984f0e"/>
-  <circle cx="766" cy="211" r="16" fill="#a23738" stroke="none" stroke-width="2"/>
-  <path d="M740 211 L618.2 190.6" stroke="#a23738" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(609 189) rotate(-170.47)" fill="#a23738"/>
-  <path d="M32 248 L32 264" stroke="#475e76" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M219 248 L219 264" stroke="#475e76" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M219 256 L41.4 256" stroke="#984f0e" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(32 256) rotate(180.00)" fill="#984f0e"/>
-  <text x="125.5" y="286.2" font-size="21" font-weight="700" fill="#984f0e" text-anchor="middle">Digest 1</text>
-  <path d="M32 315 L32 331" stroke="#475e76" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M423 315 L423 331" stroke="#475e76" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M423 323 L41.4 323" stroke="#984f0e" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(32 323) rotate(180.00)" fill="#984f0e"/>
-  <text x="227.5" y="353.2" font-size="21" font-weight="700" fill="#984f0e" text-anchor="middle">Digest 2</text>
-  <path d="M32 382 L32 398" stroke="#475e76" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M576 382 L576 398" stroke="#475e76" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M576 390 L41.4 390" stroke="#984f0e" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(32 390) rotate(180.00)" fill="#984f0e"/>
-  <text x="304" y="420.2" font-size="21" font-weight="700" fill="#984f0e" text-anchor="middle">Digest 3</text>
-  <text x="745" y="295.9" font-size="22" font-weight="400" fill="#162f49" text-anchor="middle">Hash the entire</text>
-  <text x="745" y="323.2" font-size="22" font-weight="400" fill="#162f49" text-anchor="middle">history each time.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 384" width="720" height="384" role="img" aria-labelledby="f-dlt-02-t f-dlt-02-d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="f-dlt-02-t">Design 2. Hash the entire history each time</title>
+<desc id="f-dlt-02-d">The parties still share one ledger. After the first append, Record 1 is hashed to give Digest 1. After the second, Records 1 and 2 are hashed again to give Digest 2. The third covers Records 1 to 3 and the fourth Records 1 to 4. The input grows with the history.</desc>
+<defs><marker id="f-dlt-02-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#8D8D8D"/></marker><marker id="f-dlt-02-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="384" fill="#FFFFFF"/>
+<text x="20" y="26" font-weight="600">Participants</text>
+<text x="20" y="43" font-size="12.5" fill="#525252">all read, write</text>
+<rect x="10" y="78" width="700" height="64" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="20" y="115" font-weight="600">Shared ledger</text>
+<rect x="128" y="12" width="98" height="32" rx="16" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="177" y="33" text-anchor="middle">Party A</text>
+<path d="M177 45L177 77" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-start="url(#f-dlt-02-a)" marker-end="url(#f-dlt-02-a)"/>
+<rect x="128" y="90" width="98" height="40" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="177" y="115" text-anchor="middle">Record 1</text>
+<rect x="236" y="12" width="98" height="32" rx="16" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="285" y="33" text-anchor="middle">Party B</text>
+<path d="M285 45L285 77" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-start="url(#f-dlt-02-a)" marker-end="url(#f-dlt-02-a)"/>
+<rect x="236" y="90" width="98" height="40" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="285" y="115" text-anchor="middle">Record 2</text>
+<rect x="344" y="12" width="98" height="32" rx="16" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="393" y="33" text-anchor="middle">Party C</text>
+<path d="M393 45L393 77" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-start="url(#f-dlt-02-a)" marker-end="url(#f-dlt-02-a)"/>
+<rect x="344" y="90" width="98" height="40" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="393" y="115" text-anchor="middle">Record 3</text>
+<rect x="452" y="12" width="98" height="32" rx="16" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="501" y="33" text-anchor="middle">Party D</text>
+<path d="M501 45L501 77" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-start="url(#f-dlt-02-a)" marker-end="url(#f-dlt-02-a)"/>
+<rect x="452" y="90" width="98" height="40" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="501" y="115" text-anchor="middle">Record 4</text>
+<rect x="590" y="90" width="110" height="40" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="645" y="115" font-size="13.5" text-anchor="middle" fill="#525252">New record</text>
+<text x="339" y="170" font-size="12.5" text-anchor="middle" fill="#525252">Input to each computation</text>
+<text x="645" y="170" font-size="12.5" text-anchor="middle" fill="#525252">Resulting digest</text>
+<text x="20" y="207" font-size="13">Append 1</text>
+<rect x="128" y="186" width="98" height="32" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="177" y="207" font-size="13" text-anchor="middle">Record 1</text>
+<path d="M226 202L589 202" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#f-dlt-02-a)"/>
+<rect x="590" y="186" width="110" height="32" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="645" y="207" font-size="13" font-weight="600" text-anchor="middle">Digest 1</text>
+<text x="20" y="259" font-size="13">Append 2</text>
+<rect x="128" y="238" width="206" height="32" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="177" y="259" font-size="13" text-anchor="middle">Record 1</text>
+<text x="285" y="259" font-size="13" text-anchor="middle">Record 2</text>
+<path d="M231 238V270" stroke="#4589FF"/>
+<path d="M334 254L589 254" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#f-dlt-02-a)"/>
+<rect x="590" y="238" width="110" height="32" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="645" y="259" font-size="13" font-weight="600" text-anchor="middle">Digest 2</text>
+<text x="20" y="311" font-size="13">Append 3</text>
+<rect x="128" y="290" width="314" height="32" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="177" y="311" font-size="13" text-anchor="middle">Record 1</text>
+<text x="285" y="311" font-size="13" text-anchor="middle">Record 2</text>
+<path d="M231 290V322" stroke="#4589FF"/>
+<text x="393" y="311" font-size="13" text-anchor="middle">Record 3</text>
+<path d="M339 290V322" stroke="#4589FF"/>
+<path d="M442 306L589 306" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#f-dlt-02-a)"/>
+<rect x="590" y="290" width="110" height="32" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="645" y="311" font-size="13" font-weight="600" text-anchor="middle">Digest 3</text>
+<text x="20" y="363" font-size="13">Append 4</text>
+<rect x="128" y="342" width="422" height="32" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="177" y="363" font-size="13" text-anchor="middle">Record 1</text>
+<text x="285" y="363" font-size="13" text-anchor="middle">Record 2</text>
+<path d="M231 342V374" stroke="#4589FF"/>
+<text x="393" y="363" font-size="13" text-anchor="middle">Record 3</text>
+<path d="M339 342V374" stroke="#4589FF"/>
+<text x="501" y="363" font-size="13" text-anchor="middle">Record 4</text>
+<path d="M447 342V374" stroke="#4589FF"/>
+<path d="M550 358L589 358" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#f-dlt-02-a)"/>
+<rect x="590" y="342" width="110" height="32" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="645" y="363" font-size="13" font-weight="600" text-anchor="middle">Digest 4</text>
 </svg>

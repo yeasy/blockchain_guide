@@ -133,6 +133,8 @@ Orderer 和 Peer 都提供 Go 运行时、gRPC 请求和进程资源等指标。
 
 Prometheus 是拉取方式，由 Prometheus 主动访问 `/metrics`；StatsD 是推送方式，由 Peer 或 Orderer 将指标推送到 StatsD 服务。
 
-下图是 Prometheus 中 `chaincode_shim_request_duration_bucket` 指标的曲线。纵轴是请求的累计数量，每条曲线统计延迟不超过某一上限的链码 shim 请求。
+在 Prometheus 中查询 `chaincode_shim_request_duration_bucket` 时，每条曲线对应一个延迟上限（标签 `le`），取值是延迟不超过该上限的链码 shim 请求的累计数量。下图以 5 个请求为例，说明这些数值的读法。
 
-![使用 prometheus 监控 Fabric 网络](_images/prometheus.png)
+![直方图指标的读法：每个上限的计数都包含更小上限内的请求，相邻两行之差才是该区间的请求数](_images/prometheus.svg)
+
+*示意数据，只列出部分上限。*

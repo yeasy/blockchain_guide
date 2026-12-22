@@ -1,35 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="892" height="417" viewBox="0 0 892 417" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title">
-  <title id="title">Basic encryption and decryption process</title>
-  <rect x="0" y="0" width="892" height="417" rx="0" fill="#fff" stroke="none" stroke-width="1.6"/>
-  <rect x="19.5" y="58.5" width="199" height="93" rx="10" fill="#edf4ff" stroke="#245aa5" stroke-width="1.6"/>
-  <text x="119" y="99.0" font-size="22" font-weight="600" fill="#245aa5" text-anchor="middle">Plaintext</text>
-  <text x="119" y="126.2" font-size="22" font-weight="600" fill="#245aa5" text-anchor="middle">ABCDEFG</text>
-  <rect x="330.5" y="70" width="231" height="70" rx="10" fill="#162f49" stroke="#162f49" stroke-width="1.6"/>
-  <text x="446" y="113.3" font-size="24" font-weight="700" fill="#fff" text-anchor="middle">Encrypt</text>
-  <rect x="672.5" y="58.5" width="199" height="93" rx="10" fill="#e7f7f3" stroke="#08786f" stroke-width="1.6"/>
-  <text x="772" y="99.0" font-size="22" font-weight="600" fill="#08786f" text-anchor="middle">Ciphertext</text>
-  <text x="772" y="126.2" font-size="22" font-weight="600" fill="#08786f" text-anchor="middle">0sTn%u9#</text>
-  <path d="M219 105 L320.6 105" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(330 105) rotate(0.00)" fill="#475e76"/>
-  <path d="M562 105 L662.6 105" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(672 105) rotate(0.00)" fill="#475e76"/>
-  <text x="446" y="39.6" font-size="22" font-weight="700" fill="#984f0e" text-anchor="middle">Encryption key</text>
-  <path d="M446 51 L446 60.6" stroke="#984f0e" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(446 70) rotate(90.00)" fill="#984f0e"/>
-  <rect x="19.5" y="261.5" width="199" height="93" rx="10" fill="#edf4ff" stroke="#245aa5" stroke-width="1.6"/>
-  <text x="119" y="301.9" font-size="22" font-weight="600" fill="#245aa5" text-anchor="middle">Ciphertext</text>
-  <text x="119" y="329.2" font-size="22" font-weight="600" fill="#245aa5" text-anchor="middle">0sTn%u9#</text>
-  <rect x="330.5" y="273" width="231" height="70" rx="10" fill="#162f49" stroke="#162f49" stroke-width="1.6"/>
-  <text x="446" y="316.3" font-size="24" font-weight="700" fill="#fff" text-anchor="middle">Decrypt</text>
-  <rect x="672.5" y="261.5" width="199" height="93" rx="10" fill="#e7f7f3" stroke="#08786f" stroke-width="1.6"/>
-  <text x="772" y="301.9" font-size="22" font-weight="600" fill="#08786f" text-anchor="middle">Plaintext</text>
-  <text x="772" y="329.2" font-size="22" font-weight="600" fill="#08786f" text-anchor="middle">ABCDEFG</text>
-  <path d="M219 308 L320.6 308" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(330 308) rotate(0.00)" fill="#475e76"/>
-  <path d="M562 308 L662.6 308" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(672 308) rotate(0.00)" fill="#475e76"/>
-  <text x="446" y="242.6" font-size="22" font-weight="700" fill="#984f0e" text-anchor="middle">Decryption key</text>
-  <path d="M446 254 L446 263.6" stroke="#984f0e" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(446 273) rotate(90.00)" fill="#984f0e"/>
-  <path d="M29 182 L864 182" stroke="#dce5ee" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="206" viewBox="0 0 720 206" id="basic_flow" role="img" aria-labelledby="basic_flow-title basic_flow-desc">
+  <title id="basic_flow-title">Basic encryption and decryption process</title>
+  <desc id="basic_flow-desc">Plaintext becomes ciphertext through the encryption algorithm and encryption key, and the decryption algorithm and decryption key recover the plaintext. In symmetric cryptography both keys are the same shared key. In asymmetric cryptography the recipient’s public key encrypts and the recipient’s private key decrypts.</desc>
+  <style>
+    #basic_flow { max-width: 100%; height: auto }
+    #basic_flow text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
+    #basic_flow .c { text-anchor: middle }
+    #basic_flow .r { text-anchor: end }
+    #basic_flow .s { font-size: 13px }
+    #basic_flow .g { font-size: 12px; fill: #525252 }
+    #basic_flow .t { font-weight: bold }
+    #basic_flow .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #basic_flow .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #basic_flow .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #basic_flow .b { fill: #EDF5FF; stroke: #4589FF }
+    #basic_flow .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #basic_flow .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #basic_flow .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #basic_flow .d { stroke-dasharray: 4 3 }
+    #basic_flow .er { stroke: #FA4D56 }
+    #basic_flow .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="basic_flow-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="basic_flow-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="basic_flow-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="206" fill="#FFFFFF"/>
+  <rect class="n" x="10" y="135" width="110" height="58" rx="5"/>
+  <text class="c t" x="65" y="159.5">Plaintext</text>
+  <text class="c" x="65" y="178.5">ABCDEFG</text>
+  <rect class="n" x="305" y="135" width="110" height="58" rx="5"/>
+  <text class="c t" x="360" y="159.5">Ciphertext</text>
+  <text class="c" x="360" y="178.5">0sTn%u9#</text>
+  <rect class="n" x="600" y="135" width="110" height="58" rx="5"/>
+  <text class="c t" x="655" y="159.5">Plaintext</text>
+  <text class="c" x="655" y="178.5">ABCDEFG</text>
+  <rect class="n" x="162" y="142" width="100" height="44" rx="22"/>
+  <text class="c" x="212" y="169">Encrypt</text>
+  <rect class="n" x="458" y="142" width="100" height="44" rx="22"/>
+  <text class="c" x="508" y="169">Decrypt</text>
+  <rect class="b" x="58" y="10" width="268" height="80" rx="5"/>
+  <text class="c t" x="192" y="35">Encryption key</text>
+  <text class="c s" x="192" y="55">Symmetric: the shared key</text>
+  <text class="c s" x="192" y="75">Asymmetric: recipient’s public key</text>
+  <rect class="b" x="394" y="10" width="268" height="80" rx="5"/>
+  <text class="c t" x="528" y="35">Decryption key</text>
+  <text class="c s" x="528" y="55">Symmetric: the same key</text>
+  <text class="c s" x="528" y="75">Asymmetric: recipient’s private key</text>
+  <path class="e" d="M212 90L212 141" marker-end="url(#basic_flow-a)"/>
+  <path class="e" d="M508 90L508 141" marker-end="url(#basic_flow-a)"/>
+  <path class="e" d="M120 164L161 164" marker-end="url(#basic_flow-a)"/>
+  <path class="e" d="M262 164L304 164" marker-end="url(#basic_flow-a)"/>
+  <path class="e" d="M415 164L457 164" marker-end="url(#basic_flow-a)"/>
+  <path class="e" d="M558 164L599 164" marker-end="url(#basic_flow-a)"/>
 </svg>

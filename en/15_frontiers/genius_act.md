@@ -12,19 +12,9 @@ The United States previously had no federal law written for stablecoins. Issuers
 
 The Act takes effect on the earlier of two dates: 18 months after enactment, or 120 days after the primary federal regulators issue final rules. The Office of the Comptroller of the Currency (OCC) issued the first final rule on October 21, 2026. Because 120 days from then falls after the 18-month mark, the Act takes effect on January 18, 2027. It also required the agencies to finish their rules by July 18, 2026, but no federal agency met that deadline.
 
-```mermaid
-timeline
-    title GENIUS Act Legislation and Implementation
-    June-July 2025 : Passed by the Senate and the House
-                   : Signed into law on July 18
-    December 2025 to September 2026 : Agencies publish proposed rules
-    July 18, 2026 : Statutory rulemaking deadline, missed by the federal agencies
-    October 21, 2026 : OCC issues its final rule
-    December 14, 2026 : FDIC final rule published in the Federal Register
-                      : OCC begins accepting applications and waiver requests
-    January 18, 2027 : The Act and the OCC and FDIC rules take effect
-    July 18, 2028 : Service providers may offer only payment stablecoins from permitted or registered issuers
-```
+The figure sets the Act’s dates against the agencies’ progress.
+
+![GENIUS Act timeline. Every federal agency missed the rulemaking deadline of July 18, 2026. The OCC and FDIC issued final rules later, and the Act takes effect on January 18, 2027.](_images/genius_act_timeline.svg)
 
 Progress differs by agency:
 
@@ -182,19 +172,9 @@ The MiCA column is based on Articles 16, 48 to 54, 143, and 149 of the [regulati
 | Japan | Fiat-pegged stablecoins are regulated as “electronic payment instruments” under the Payment Services Act, and intermediaries must register |
 | Mainland China | In February 2026, the People’s Bank of China and seven other agencies [reiterated](https://www.pbc.gov.cn/tiaofasi/144941/3581332/2026020619591971323/index.html) that virtual currency business is illegal financial activity, and barred any organization or individual from issuing renminbi-pegged stablecoins overseas without approval |
 
-```mermaid
-timeline
-    title Milestones in Stablecoin Regulation
-    August 2023 : Singapore's MAS settles its stablecoin framework
-    June 2024 : MiCA stablecoin provisions start to apply in the EU
-    July 2025 : GENIUS Act signed in the United States
-    August 2025 : Hong Kong's Stablecoins Ordinance takes effect
-    March 2026 : Canada's Stablecoin Act receives royal assent
-    April 2026 : Hong Kong grants its first stablecoin issuer licenses
-    June 2026 : UK FCA publishes final rules
-    January 2027 : GENIUS Act takes effect
-    October 2027 : New UK regime starts
-```
+The figure shows the main dates for six jurisdictions, including the United States and the European Union, whose rules are described above.
+
+![Timeline of stablecoin regulation in six jurisdictions. Rules already apply in the EU and Hong Kong, take effect in the US in January 2027 and in the UK in October 2027, and await effective dates in Canada.](_images/stablecoin_regulation_timeline.svg)
 
 These regimes take similar approaches to full backing, redemption at par, and issuer licensing. They differ mainly in eligible reserves, access for foreign issuers, and effective dates.
 

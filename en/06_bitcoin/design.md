@@ -53,7 +53,9 @@ If the transaction passes these checks and meets the node's relay policy, the no
 
 Block explorers such as [blockchain.com](https://www.blockchain.com/explorer) display transaction details. The figure shows a 2017 transaction with two inputs and two outputs.
 
-![Example Bitcoin transaction](_images/transaction_example.png)
+![A Bitcoin transaction with two inputs and two outputs. The total input of 28.83346565 BTC equals the total output of 28.83265792 BTC plus a fee of 0.00080773 BTC.](_images/transaction_example.svg)
+
+*The values come from a block explorer. Signatures, public keys, and hashes are shortened.*
 
 #### Transaction Scripts
 
@@ -111,9 +113,11 @@ The block header contains the following fields:
 
 Block headers let a client check links between blocks and verify proof of work. With a Merkle proof, the client can also check whether a particular transaction appears in a block. This is the basis of simplified payment verification (SPV), which reappears in the section on sidechains. Full transaction validation requires additional data.
 
-The figure shows block 466150 in a block explorer.
+The figure uses block 466150 to show actual values for each field in the block header.
 
-![Block explorer view of Bitcoin block 466150](_images/block_example.png)
+![Structure of block 466150. The header has six fields, including the hash of the previous header. Applying SHA256 twice to the header gives the hash of this block.](_images/block_example.svg)
+
+*The values come from a block explorer. The block was produced on May 13, 2017, and only the start of each hash is shown.*
 
 ### Design Innovations
 

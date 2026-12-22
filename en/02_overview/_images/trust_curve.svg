@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" role="img" aria-labelledby="f-trust_curve-t f-trust_curve-d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="f-trust_curve-t">Trust and degree of decentralization (illustrative)</title>
+<desc id="f-trust_curve-d">The horizontal axis is the degree of decentralization and the vertical axis is trust. Early on, trust rises quickly as independent parties are added and key resources are spread more widely. Beyond a certain point, if computing power, stake, development rights, or infrastructure remain with a few parties, adding nodes alone flattens the curve. The curve is illustrative, not measured.</desc>
+<defs><marker id="f-trust_curve-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#8D8D8D"/></marker><marker id="f-trust_curve-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="300" fill="#FFFFFF"/>
+<rect x="40" y="34" width="290" height="228" fill="#EDF5FF"/><rect x="330" y="34" width="360" height="228" fill="#F7F8FA"/>
+<path d="M330 34V262" stroke="#A8A8A8" stroke-dasharray="4 3"/>
+<path d="M40 262C76 150 150 92 330 78S600 66 680 64" fill="none" stroke="#0F62FE" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M40 262L40 14" fill="none" stroke="#8D8D8D" stroke-width="1.6" marker-end="url(#f-trust_curve-a)"/>
+<path d="M40 262L706 262" fill="none" stroke="#8D8D8D" stroke-width="1.6" marker-end="url(#f-trust_curve-a)"/>
+<text x="50" y="24" font-weight="600">Trust</text>
+<text x="706" y="285" font-weight="600" text-anchor="end">Decentralization</text>
+<text x="40" y="285" font-size="12.5" fill="#525252">Illustrative curve</text>
+<text x="232" y="178" font-weight="600" text-anchor="middle">Early on: fast growth</text>
+<text x="232" y="199" font-size="13" text-anchor="middle" fill="#393939">More independent parties</text>
+<text x="232" y="220" font-size="13" text-anchor="middle" fill="#393939">Key resources spread wider</text>
+<text x="510" y="150" font-weight="600" text-anchor="middle">Later: little improvement</text>
+<text x="510" y="171" font-size="13" text-anchor="middle" fill="#393939">Computing power, stake, development rights,</text>
+<text x="510" y="192" font-size="13" text-anchor="middle" fill="#393939">or infrastructure still held by a few;</text>
+<text x="510" y="213" font-size="13" text-anchor="middle" fill="#393939">only the number of nodes grows</text>
+</svg>

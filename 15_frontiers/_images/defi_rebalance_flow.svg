@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="336" viewBox="0 0 720 336" id="defi_rebalance_flow" role="img" aria-labelledby="defi_rebalance_flow-title defi_rebalance_flow-desc">
+  <title id="defi_rebalance_flow-title">自动调整流动性区间的决策流程</title>
+  <desc id="defi_rebalance_flow-desc">模型根据价格、波动率和池内流动性预测波动率与成交量，优化器计算候选区间，再判断预期增量收益是否高于调整成本。不高于则保持头寸；高于则交给策略合约检查滑点、额度和频率，通过后撤出并重新注入流动性，被拒绝则保持头寸。模型只给出建议，资金权限由策略合约限定。</desc>
+  <style>
+    #defi_rebalance_flow { max-width: 100%; height: auto }
+    #defi_rebalance_flow text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
+    #defi_rebalance_flow .c { text-anchor: middle }
+    #defi_rebalance_flow .r { text-anchor: end }
+    #defi_rebalance_flow .s { font-size: 13px }
+    #defi_rebalance_flow .g { font-size: 12px; fill: #525252 }
+    #defi_rebalance_flow .t { font-weight: bold }
+    #defi_rebalance_flow .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #defi_rebalance_flow .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #defi_rebalance_flow .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #defi_rebalance_flow .b { fill: #EDF5FF; stroke: #4589FF }
+    #defi_rebalance_flow .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #defi_rebalance_flow .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #defi_rebalance_flow .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #defi_rebalance_flow .d { stroke-dasharray: 4 3 }
+    #defi_rebalance_flow .er { stroke: #FA4D56 }
+    #defi_rebalance_flow .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="defi_rebalance_flow-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="defi_rebalance_flow-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="defi_rebalance_flow-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="336" fill="#FFFFFF"/>
+  <rect class="p" x="10" y="10" width="700" height="136" rx="6"/>
+  <text class="t" x="24" y="34">模型与优化器：只给出建议</text>
+  <rect class="n" x="22" y="65" width="144" height="54" rx="27"/>
+  <text class="c s" x="94" y="88">价格、波动率</text>
+  <text class="c s" x="94" y="106">池内流动性</text>
+  <rect class="n" x="204" y="65" width="128" height="54" rx="5"/>
+  <text class="c s" x="268" y="88">模型预测</text>
+  <text class="c s" x="268" y="106">波动率与成交量</text>
+  <rect class="n" x="372" y="65" width="128" height="54" rx="5"/>
+  <text class="c s" x="436" y="88">优化器计算</text>
+  <text class="c s" x="436" y="106">候选区间</text>
+  <path class="n" d="M542.235 61H681.765L700 92L681.765 123H542.235L524 92Z"/>
+  <text class="c s" x="612" y="87.5">预期增量收益</text>
+  <text class="c s" x="612" y="106.5">高于调整成本？</text>
+  <path class="e" d="M166 92L203 92" marker-end="url(#defi_rebalance_flow-a)"/>
+  <path class="e" d="M332 92L371 92" marker-end="url(#defi_rebalance_flow-a)"/>
+  <path class="e" d="M500 92L523 92" marker-end="url(#defi_rebalance_flow-a)"/>
+  <rect class="p" x="218" y="178" width="492" height="148" rx="6"/>
+  <text class="t" x="232" y="202">策略合约：限定资金权限</text>
+  <path class="e" d="M612 123L612 221" marker-end="url(#defi_rebalance_flow-a)"/>
+  <rect x="597" y="152.5" width="30" height="19" fill="#FFFFFF"/>
+  <text class="c s" x="612" y="166.5">是</text>
+  <path class="k" d="M545.176 222H678.824L700 258L678.824 294H545.176L524 258Z"/>
+  <text class="c s" x="612" y="254">检查是否通过？</text>
+  <text class="c s" x="612" y="272">滑点、额度、频率</text>
+  <rect class="n" x="236" y="231" width="168" height="54" rx="27"/>
+  <text class="c s" x="320" y="254">撤出并重新</text>
+  <text class="c s" x="320" y="272">注入流动性</text>
+  <path class="e" d="M524 258L405 258" marker-end="url(#defi_rebalance_flow-a)"/>
+  <rect x="447.5" y="248.5" width="34" height="19" fill="#F7F8FA"/>
+  <text class="c s" x="464.5" y="262.5">通过</text>
+  <rect class="n" x="22" y="234" width="144" height="48" rx="24"/>
+  <text class="c s" x="94" y="263">保持头寸</text>
+  <path class="e" d="M559.176 123L559.176 156Q559.176 162 553.176 162L100 162Q94 162 94 168L94 233" marker-end="url(#defi_rebalance_flow-a)"/>
+  <rect x="285" y="152.5" width="30" height="19" fill="#FFFFFF"/>
+  <text class="c s" x="300" y="166.5">否</text>
+  <path class="e er" d="M612 294L612 306Q612 312 606 312L100 312Q94 312 94 306L94 283" marker-end="url(#defi_rebalance_flow-ar)"/>
+  <rect x="423" y="302.5" width="34" height="19" fill="#F7F8FA"/>
+  <text class="c s" x="440" y="316.5">拒绝</text>
+</svg>

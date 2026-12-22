@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 526" width="720" height="526" role="img" aria-labelledby="chaincode_install_structure-t chaincode_install_structure-d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="chaincode_install_structure-t">SignedProposal structure for legacy chaincode commands, with install as the example</title>
+<desc id="chaincode_install_structure-d">The payload of the SignedProposal wraps down to a ChaincodeSpec. For install it calls lscc with the arguments install and a ChaincodeDeploymentSpec, which holds the chaincode name, version, path and code package. The channel ID, chaincode name and arguments vary by command.</desc>
+<defs><marker id="chaincode_install_structure-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#6F6F6F"/></marker><marker id="chaincode_install_structure-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="526" fill="#FFFFFF"/>
+<rect x="8" y="8" width="704" height="510" rx="6" fill="#F7F8FA" stroke="#A8A8A8"/>
+<text x="18" y="27"><tspan font-weight="600">SignedProposal</tspan></text>
+<rect x="18" y="36" width="684" height="436" rx="6" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="28" y="55"><tspan font-size="12.5" fill="#525252">ProposalBytes</tspan><tspan font-weight="600" dx="8">Proposal</tspan></text>
+<rect x="28" y="64" width="295.2" height="286" rx="6" fill="#F7F8FA" stroke="#A8A8A8"/>
+<text x="38" y="83"><tspan font-weight="600">Header</tspan></text>
+<rect x="38" y="92" width="275.2" height="138" rx="6" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="48" y="111"><tspan font-weight="600">ChannelHeader</tspan></text>
+<rect x="48" y="120" width="255.2" height="28" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="58" y="138.5" font-size="13">Type<tspan dx="8" font-size="12.5" fill="#525252">ENDORSER_TRANSACTION</tspan></text>
+<rect x="48" y="156" width="255.2" height="28" rx="4" fill="#EDF5FF" stroke="#4589FF" stroke-width="1.5"/>
+<text x="58" y="174.5" font-size="13">ChannelId<tspan dx="8" font-size="12.5" fill="#525252">empty</tspan></text>
+<rect x="48" y="192" width="255.2" height="28" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="58" y="210.5" font-size="13">TxId<tspan dx="8" font-size="12.5" fill="#525252">hash of nonce and identity</tspan></text>
+<rect x="38" y="238" width="275.2" height="102" rx="6" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="48" y="257"><tspan font-weight="600">SignatureHeader</tspan></text>
+<rect x="48" y="266" width="255.2" height="28" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="58" y="284.5" font-size="13">Creator<tspan dx="8" font-size="12.5" fill="#525252">client identity</tspan></text>
+<rect x="48" y="302" width="255.2" height="28" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="58" y="320.5" font-size="13">Nonce<tspan dx="8" font-size="12.5" fill="#525252">random number</tspan></text>
+<rect x="331.2" y="64" width="360.8" height="398" rx="6" fill="#F7F8FA" stroke="#A8A8A8"/>
+<text x="341.2" y="83"><tspan font-size="12.5" fill="#525252">Payload</tspan><tspan font-weight="600" dx="8">ChaincodeProposalPayload</tspan></text>
+<rect x="341.2" y="92" width="340.8" height="28" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="351.2" y="110.5" font-size="13">TransientMap<tspan dx="8" font-size="12.5" fill="#525252">data passed with --transient</tspan></text>
+<rect x="341.2" y="128" width="340.8" height="324" rx="6" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="351.2" y="147"><tspan font-size="12.5" fill="#525252">Input</tspan><tspan font-weight="600" dx="8">ChaincodeInvocationSpec</tspan></text>
+<rect x="351.2" y="156" width="320.8" height="286" rx="6" fill="#F7F8FA" stroke="#A8A8A8"/>
+<text x="361.2" y="175"><tspan font-weight="600">ChaincodeSpec</tspan></text>
+<rect x="361.2" y="184" width="300.8" height="28" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="371.2" y="202.5" font-size="13">Type<tspan dx="8" font-size="12.5" fill="#525252">GOLANG</tspan></text>
+<rect x="361.2" y="220" width="300.8" height="28" rx="4" fill="#EDF5FF" stroke="#4589FF" stroke-width="1.5"/>
+<text x="371.2" y="238.5" font-size="13">ChaincodeId.Name<tspan dx="8" font-size="12.5" fill="#525252">lscc</tspan></text>
+<rect x="361.2" y="256" width="300.8" height="176" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1.5"/>
+<text x="371.2" y="275"><tspan font-weight="600">Input.Args</tspan></text>
+<rect x="371.2" y="284" width="280.8" height="28" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="381.2" y="302.5" font-size="13">&quot;install&quot;</text>
+<rect x="371.2" y="320" width="280.8" height="102" rx="6" fill="#F7F8FA" stroke="#A8A8A8"/>
+<text x="381.2" y="339"><tspan font-weight="600">ChaincodeDeploymentSpec</tspan></text>
+<rect x="381.2" y="348" width="260.8" height="28" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="391.2" y="366.5" font-size="13">ChaincodeSpec<tspan dx="8" font-size="12.5" fill="#525252">name, version, path</tspan></text>
+<rect x="381.2" y="384" width="260.8" height="28" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="391.2" y="402.5" font-size="13">CodePackage<tspan dx="8" font-size="12.5" fill="#525252">source code and data</tspan></text>
+<rect x="18" y="480" width="684" height="28" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="28" y="498.5" font-size="13">Signature<tspan dx="8" font-size="12.5" fill="#525252">client signature over ProposalBytes</tspan></text>
+</svg>

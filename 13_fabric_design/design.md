@@ -46,9 +46,9 @@ Peer 节点维护账本数据（区块链和世界状态），并执行智能合
 
 下图给出一笔交易从提案到账本更新的过程。
 
-![示例交易过程](_images/transaction_flow.png)
+![Fabric 交易流程：背书 Peer 先模拟执行并签名，排序服务再把交易排序并打包成区块，最后所有 Peer 验证区块并更新账本](_images/transaction_flow.svg)
 
-图中的 submitting peer 是早期术语。在下面介绍的 Gateway 流程中，由受信任的 Gateway Peer 代表客户端协调背书和提交。
+图中的编号对应下面的步骤，浅蓝为账本发生变化的一步。受信任的 Gateway Peer 代表客户端协调背书和提交。“所有 Peer”指通道内的全部 Peer，包括 Gateway Peer 和背书 Peer。
 
 #### 阶段一：提案与执行（Execute / Endorsement）
 

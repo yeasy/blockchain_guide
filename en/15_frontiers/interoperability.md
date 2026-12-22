@@ -66,13 +66,7 @@ The official bridges between rollups and Ethereum are a separate category. A con
 
 Validators of the Polkadot Relay Chain check the blocks of each parachain. Parachains therefore share one security system and do not need to recruit their own validators.
 
-```mermaid
-flowchart LR
-    V[Relay Chain validators] --> R["Relay Chain: finality and shared security"]
-    R --- A[Parachain A]
-    R --- B[Parachain B]
-    A -- "XCM message" --> B
-```
+![Relay Chain validators check the blocks of each parachain, so parachains share security and exchange XCM messages. Connecting to outside networks still requires a bridge.](_images/polkadot_relay_chain.svg)
 
 XCM is a message format with instructions such as “transfer assets,” “pay fees,” and “execute a call.” [The messages travel in three ways](https://developers.polkadot.com/wiki/learn/learn-xcm-transport/):
 

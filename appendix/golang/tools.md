@@ -294,8 +294,10 @@ $ go tool pprof -top main cpu.prof
 $ go tool pprof -http=localhost:8080 main cpu.prof
 ```
 
-下图是另一个程序的火焰图，每一格的宽度表示该函数及其调用的函数所占的比例。
+下图按这个程序的采样结果绘制了火焰图。上层函数调用下层函数，每一格的宽度表示该函数及其调用的函数所占的 CPU 时间比例。
 
-![pprof Web 界面](_images/pprof.png)
+![挖矿示例程序的 CPU 火焰图：Sum256 及其调用的函数约占 92% 的 CPU 时间](_images/pprof.svg)
+
+*浅蓝为 `Sum256` 及其调用的函数，占比低于 3% 的函数未画出。采样使用 Go 1.27，具体比例因机器和 Go 版本而异。*
 
 如需记录 trace 文件，可以在代码中使用 `runtime/trace` 包，再用前面介绍的 `go tool trace` 分析。

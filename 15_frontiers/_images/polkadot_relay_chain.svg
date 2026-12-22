@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="276" viewBox="0 0 720 276" id="polkadot_relay_chain" role="img" aria-labelledby="polkadot_relay_chain-title polkadot_relay_chain-desc">
+  <title id="polkadot_relay_chain-title">中继链与平行链的共享安全</title>
+  <desc id="polkadot_relay_chain-desc">平行链 A 和平行链 B 把区块交给中继链，由中继链验证者检查并给出最终性，两条平行链因此共享同一套安全保障。XCM 消息由平行链 A 发往平行链 B。以太坊等外部网络不在共享安全的范围内，互通仍需要桥。</desc>
+  <style>
+    #polkadot_relay_chain { max-width: 100%; height: auto }
+    #polkadot_relay_chain text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
+    #polkadot_relay_chain .c { text-anchor: middle }
+    #polkadot_relay_chain .r { text-anchor: end }
+    #polkadot_relay_chain .s { font-size: 13px }
+    #polkadot_relay_chain .g { font-size: 12px; fill: #525252 }
+    #polkadot_relay_chain .t { font-weight: bold }
+    #polkadot_relay_chain .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #polkadot_relay_chain .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #polkadot_relay_chain .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #polkadot_relay_chain .b { fill: #EDF5FF; stroke: #4589FF }
+    #polkadot_relay_chain .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #polkadot_relay_chain .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #polkadot_relay_chain .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #polkadot_relay_chain .d { stroke-dasharray: 4 3 }
+    #polkadot_relay_chain .er { stroke: #FA4D56 }
+    #polkadot_relay_chain .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="polkadot_relay_chain-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="polkadot_relay_chain-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="polkadot_relay_chain-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="276" fill="#FFFFFF"/>
+  <rect class="p" x="10" y="10" width="520" height="256" rx="6"/>
+  <text class="t" x="24" y="34">共享安全的范围</text>
+  <rect class="b" x="60" y="52" width="420" height="60" rx="5"/>
+  <text class="c t" x="270" y="77">中继链</text>
+  <text class="c g" x="270" y="97">验证者检查各平行链的区块，提供最终性</text>
+  <rect class="n" x="55" y="184" width="150" height="60" rx="5"/>
+  <text class="c t" x="130" y="209">平行链 A</text>
+  <text class="c g" x="130" y="229">不必自组验证者</text>
+  <path class="e" d="M108 184L108 113" marker-end="url(#polkadot_relay_chain-a)"/>
+  <path class="e" d="M152 112L152 183" marker-end="url(#polkadot_relay_chain-a)"/>
+  <rect x="93" y="140.5" width="30" height="17" fill="#F7F8FA"/>
+  <text class="c g" x="108" y="153.5">区块</text>
+  <rect x="130" y="140.5" width="52" height="17" fill="#F7F8FA"/>
+  <text class="c g" x="156" y="153.5">安全保障</text>
+  <rect class="n" x="335" y="184" width="150" height="60" rx="5"/>
+  <text class="c t" x="410" y="209">平行链 B</text>
+  <text class="c g" x="410" y="229">不必自组验证者</text>
+  <path class="e" d="M388 184L388 113" marker-end="url(#polkadot_relay_chain-a)"/>
+  <path class="e" d="M432 112L432 183" marker-end="url(#polkadot_relay_chain-a)"/>
+  <rect x="373" y="140.5" width="30" height="17" fill="#F7F8FA"/>
+  <text class="c g" x="388" y="153.5">区块</text>
+  <rect x="410" y="140.5" width="52" height="17" fill="#F7F8FA"/>
+  <text class="c g" x="436" y="153.5">安全保障</text>
+  <path class="e" d="M205 214L334 214" marker-end="url(#polkadot_relay_chain-a)"/>
+  <text class="c s" x="270" y="206">XCM 消息</text>
+  <text class="c g" x="270" y="233">异步，无跨链回滚</text>
+  <rect class="n d" x="586" y="184" width="124" height="60" rx="5"/>
+  <text class="c s t" x="648" y="209">外部网络</text>
+  <text class="c g" x="648" y="229">以太坊等</text>
+  <path class="e d" d="M486 214L585 214" marker-start="url(#polkadot_relay_chain-a)" marker-end="url(#polkadot_relay_chain-a)"/>
+  <rect x="548" y="187.5" width="20" height="17" fill="#FFFFFF"/>
+  <text class="c s" x="558" y="200.5">桥</text>
+</svg>

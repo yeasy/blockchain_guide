@@ -1,54 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="563" viewBox="0 0 1100 563" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title">
-  <title id="title">Listing installed or instantiated chaincode</title>
-  <rect x="0" y="0" width="1100" height="563" rx="0" fill="#fff" stroke="none" stroke-width="1.6"/>
-  <rect x="16" y="8.5" width="438" height="55" rx="10" fill="#162f49" stroke="#162f49" stroke-width="1.6"/>
-  <text x="235" y="43.9" font-size="23" font-weight="700" fill="#fff" text-anchor="middle">Messages</text>
-  <rect x="16" y="84" width="438" height="229" rx="11" fill="#edf4ff" stroke="none" stroke-width="1.6"/>
-  <rect x="16" y="84" width="5" height="229" rx="2" fill="#245aa5" stroke="none" stroke-width="1.6"/>
-  <text x="37" y="119.6" font-size="22" font-weight="700" fill="#245aa5" text-anchor="start">Client → peer</text>
-  <text x="37" y="175.2" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">ProcessProposal(SignedProposal)</text>
-  <text x="37" y="201.2" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">ENDORSER_TRANSACTION</text>
-  <text x="37" y="227.2" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Chaincode ID: lscc</text>
-  <text x="37" y="253.3" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">getinstalledchaincodes</text>
-  <text x="37" y="279.3" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">or getchaincodes</text>
-  <path d="M235 316 L235 328.6" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(235 338) rotate(90.00)" fill="#475e76"/>
-  <rect x="16" y="341" width="438" height="203" rx="11" fill="#e7f7f3" stroke="none" stroke-width="1.6"/>
-  <rect x="16" y="341" width="5" height="203" rx="2" fill="#08786f" stroke="none" stroke-width="1.6"/>
-  <text x="37" y="376.6" font-size="22" font-weight="700" fill="#08786f" text-anchor="start">Peer → client</text>
-  <text x="37" y="432.2" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">ProposalResponse</text>
-  <text x="37" y="458.2" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Version: int32 · Timestamp: *Timestamp</text>
-  <text x="37" y="484.3" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Response: *Response · Payload: []byte</text>
-  <text x="37" y="510.3" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Endorsement: *Endorsement</text>
-  <rect x="484" y="8.5" width="600" height="55" rx="10" fill="#162f49" stroke="#162f49" stroke-width="1.6"/>
-  <text x="784" y="43.9" font-size="23" font-weight="700" fill="#fff" text-anchor="middle">Processing</text>
-  <rect x="484" y="84" width="600" height="81" rx="11" fill="#edf4ff" stroke="none" stroke-width="1.6"/>
-  <rect x="484" y="84" width="5" height="81" rx="2" fill="#245aa5" stroke="none" stroke-width="1.6"/>
-  <text x="505" y="119.6" font-size="22" font-weight="700" fill="#245aa5" text-anchor="start">Create an LSCC invocation</text>
-  <text x="505" y="153.2" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Choose the query and its channel scope.</text>
-  <path d="M784 168 L784 180.6" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(784 190) rotate(90.00)" fill="#475e76"/>
-  <rect x="484" y="193" width="294" height="107" rx="11" fill="#fff4df" stroke="none" stroke-width="1.6"/>
-  <rect x="484" y="193" width="5" height="107" rx="2" fill="#984f0e" stroke="none" stroke-width="1.6"/>
-  <text x="631" y="228.2" font-size="21" font-weight="700" fill="#984f0e" text-anchor="middle">Installed on the peer</text>
-  <text x="631" y="262.5" font-size="20" font-weight="400" fill="#162f49" text-anchor="middle">getinstalledchaincodes</text>
-  <text x="631" y="287.3" font-size="20" font-weight="400" fill="#162f49" text-anchor="middle">Leave the channel ID empty.</text>
-  <rect x="790" y="193" width="294" height="107" rx="11" fill="#fff4df" stroke="none" stroke-width="1.6"/>
-  <rect x="790" y="193" width="5" height="107" rx="2" fill="#984f0e" stroke="none" stroke-width="1.6"/>
-  <text x="937" y="228.2" font-size="21" font-weight="700" fill="#984f0e" text-anchor="middle">Active on a channel</text>
-  <text x="937" y="262.5" font-size="20" font-weight="400" fill="#162f49" text-anchor="middle">getchaincodes</text>
-  <text x="937" y="287.3" font-size="20" font-weight="400" fill="#162f49" text-anchor="middle">Use the target channel ID.</text>
-  <path d="M784 303 L784 315.6" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(784 325) rotate(90.00)" fill="#475e76"/>
-  <rect x="484" y="328" width="600" height="81" rx="11" fill="#edf4ff" stroke="none" stroke-width="1.6"/>
-  <rect x="484" y="328" width="5" height="81" rx="2" fill="#245aa5" stroke="none" stroke-width="1.6"/>
-  <text x="505" y="363.6" font-size="22" font-weight="700" fill="#245aa5" text-anchor="start">Sign and send the proposal</text>
-  <text x="505" y="397.2" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Invoke ProcessProposal on the target peer.</text>
-  <path d="M784 412 L784 424.6" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(784 434) rotate(90.00)" fill="#475e76"/>
-  <rect x="484" y="437" width="600" height="107" rx="11" fill="#e7f7f3" stroke="none" stroke-width="1.6"/>
-  <rect x="484" y="437" width="5" height="107" rx="2" fill="#08786f" stroke="none" stroke-width="1.6"/>
-  <text x="505" y="472.6" font-size="22" font-weight="700" fill="#08786f" text-anchor="start">Check the proposal response</text>
-  <text x="505" y="506.2" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">Return an error on failure. Otherwise, decode and</text>
-  <text x="505" y="532.3" font-size="21" font-weight="400" fill="#162f49" text-anchor="start">display the chaincode list.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 472" width="720" height="472" role="img" aria-labelledby="chaincode_list_flow-t chaincode_list_flow-d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="chaincode_list_flow-t">Legacy lifecycle: listing installed or instantiated chaincode</title>
+<desc id="chaincode_list_flow-d">The client sends a signed proposal to LSCC on the peer. With --installed it asks for chaincode installed on that peer and leaves the channel ID empty. With --instantiated it asks for chaincode instantiated on a given channel. The peer answers directly and the orderer is not involved.</desc>
+<defs><marker id="chaincode_list_flow-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#6F6F6F"/></marker><marker id="chaincode_list_flow-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="472" fill="#FFFFFF"/>
+<path d="M140 64V462" stroke="#C6C6C6" stroke-width="1.2"/>
+<path d="M444 64V462" stroke="#C6C6C6" stroke-width="1.2"/>
+<path d="M652 64V462" stroke="#E0E0E0" stroke-width="1" stroke-dasharray="3 5"/>
+<rect x="16" y="14" width="248" height="50" rx="6" fill="#F7F8FA" stroke="#8D8D8D" stroke-width="1"/>
+<text x="140" y="34" font-weight="600" text-anchor="middle">Client</text>
+<text x="140" y="53" font-size="12.5" text-anchor="middle" fill="#525252">peer chaincode list</text>
+<rect x="316" y="14" width="256" height="50" rx="6" fill="#F7F8FA" stroke="#8D8D8D" stroke-width="1"/>
+<text x="444" y="34" font-weight="600" text-anchor="middle">Peer</text>
+<text x="444" y="53" font-size="12.5" text-anchor="middle" fill="#525252">lifecycle system chaincode (LSCC)</text>
+<rect x="600" y="14" width="104" height="50" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="652" y="34" font-weight="600" text-anchor="middle" fill="#525252">Orderer</text>
+<text x="652" y="53" font-size="12.5" text-anchor="middle" fill="#525252">not involved</text>
+<rect x="16" y="78" width="248" height="50" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="140" y="98.5" text-anchor="middle">Build and sign the proposal</text>
+<text x="140" y="116.5" font-size="12.5" text-anchor="middle" fill="#525252">type ENDORSER_TRANSACTION</text>
+<text x="292" y="154" font-size="13" text-anchor="middle">ProcessProposal(SignedProposal)</text>
+<path d="M140 165H444" fill="none" stroke="#6F6F6F" stroke-width="1.3" marker-end="url(#chaincode_list_flow-a)"/>
+<path d="M322 179H566Q572 179 572 185V247H316V185Q316 179 322 179Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="444" y="199.5" text-anchor="middle">--installed: on this peer</text>
+<text x="444" y="217.5" font-size="12.5" text-anchor="middle" fill="#525252">getinstalledchaincodes</text>
+<text x="444" y="235.5" font-size="12.5" text-anchor="middle" fill="#525252">empty channel ID</text>
+<path d="M316 250H572V312Q572 318 566 318H322Q316 318 316 312V250Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="444" y="270.5" text-anchor="middle">--instantiated: on the channel</text>
+<text x="444" y="288.5" font-size="12.5" text-anchor="middle" fill="#525252">getchaincodes</text>
+<text x="444" y="306.5" font-size="12.5" text-anchor="middle" fill="#525252">channel ID set to the target channel</text>
+<text x="292" y="344" font-size="13" text-anchor="middle">ProposalResponse</text>
+<text x="292" y="360" font-size="12.5" text-anchor="middle" fill="#525252">chaincode list</text>
+<path d="M444 371H140" fill="none" stroke="#6F6F6F" stroke-width="1.3" marker-end="url(#chaincode_list_flow-a)"/>
+<path d="M22 385H258Q264 385 264 391V417H16V391Q16 385 22 385Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="140" y="405.5" text-anchor="middle">Success: print the result</text>
+<path d="M16 420H264V446Q264 452 258 452H22Q16 452 16 446V420Z" fill="#FFF1F1" stroke="#FA4D56" stroke-width="1"/>
+<text x="140" y="440.5" text-anchor="middle">Error response: return an error</text>
 </svg>

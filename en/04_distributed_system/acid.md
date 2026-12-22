@@ -27,6 +27,10 @@ Two-phase commit is simple and easy to implement, and it is widely used in relat
 * After voting yes, a participant must hold its locks until the coordinator’s decision arrives. Other transactions cannot use the affected data in the meantime.
 * The coordinator is a single point of failure. If it fails after participants vote but before its decision reaches them, the participants are left in doubt. They can neither commit nor roll back and must block until the coordinator recovers.
 
+The figure below shows two participants. The blue bars mark the period in which a participant that has voted yes holds its locks. If the coordinator fails during that period, the participants can only block and wait.
+
+![Two-phase commit: participants vote, then commit or roll back as the coordinator decides](_images/two_phase_commit.svg)
+
 With durable logs and correct recovery mechanisms, two-phase commit guarantees atomicity. Inconsistencies can arise only if logs are lost, an operator forces a commit or rollback, or the implementation is faulty.
 
 ### Three-Phase Commit

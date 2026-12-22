@@ -35,7 +35,9 @@ signpackage | 本地操作 | 为给定链码包添加签名（旧生命周期）
 
 这些操作管理了链码的整个生命周期，如下图所示。
 
-![链码生命周期](_images/chaincode_lifecycle.png)
+![旧链码生命周期：源码或打包文件安装到 Peer 后，在通道内实例化或升级，容器停止后在下次调用时重新启动](_images/chaincode_lifecycle.svg)
+
+*适用于 Fabric 1.x，以及未启用 `V2_0` 应用能力的 2.x 通道。*
 
 链码先安装到 Peer 节点，再在 Peer 所属的某个通道内实例化，之后应用可以通过 invoke 或 query 调用链码。链码容器停止后，Peer 会在下次调用时重新启动它。用户还可以将链码升级到新的版本。
 
@@ -119,7 +121,9 @@ CIP 文件中主要包括如下数据。
 
 链码安装的整体实现流程如下图所示。
 
-![链码安装过程](_images/chaincode_install_flow.png)
+![安装链码：客户端把部署规范放进调用 LSCC 的签名提案，Peer 检查后保存到本地，排序节点不参与](_images/chaincode_install_flow.svg)
+
+*适用于 Fabric 1.x，以及未启用 `V2_0` 应用能力的 2.x 通道。*
 
 主要步骤包括：
 
@@ -133,9 +137,22 @@ CIP 文件中主要包括如下数据。
 * 将带签名的提案结构通过 EndorserClient 经由 gRPC 通道发送给 Peer 的 `ProcessProposal()` 接口。
 * Peer 执行 LSCC 的安装逻辑，检查格式、签名和权限等，通过则将链码包保存到本地文件系统。
 
-下图给出了链码安装过程中的 SignedProposal 数据结构。大部分链码操作命令的结构与此类似，差异在于 ChannelHeader 和 ChaincodeSpec 中的参数。
+下图给出了链码安装过程中的 SignedProposal 数据结构。大部分链码操作命令的结构与此类似，差异在于 ChannelHeader 和 ChaincodeSpec 中的参数，即图中的蓝色部分。外框上的粗体是结构类型，灰字是它所在的字段。
 
-![链码安装过程中所涉及的数据结构](_images/chaincode_install_structure.png)
+![SignedProposal 的嵌套结构，以 install 为例：通道 ID、链码名称和参数随命令而变](_images/chaincode_install_structure.svg)
+
+*适用于 Fabric 1.x，以及未启用 `V2_0` 应用能力的 2.x 通道。*
+
+各命令的取值如下表所示，头部类型均为 ENDORSER_TRANSACTION。
+
+命令 | 通道 ID | 链码名称 | 参数
+-- | -- | -- | --
+install | 空 | lscc | install、CDS
+instantiate | 目标通道 | lscc | deploy、通道 ID、CDS、背书策略、escc、vscc、集合配置
+upgrade | 目标通道 | lscc | upgrade，其余与 instantiate 相同
+`list --installed` | 空 | lscc | getinstalledchaincodes
+`list --instantiated` | 目标通道 | lscc | getchaincodes
+invoke、query | 目标通道 | 用户链码 | `-c` 指定的参数
 
 ### 实例化链码
 
@@ -174,7 +191,9 @@ instantiate 命令可以通过 `--collections-config` 参数指定私有数据�
 
 链码实例化实现的整体流程如下图所示。
 
-![链码实例化过程](_images/chaincode_instantiate_flow.png)
+![实例化链码：一个 Peer 启动链码并背书，客户端组装交易提交排序，各 Peer 验证提交后链码在通道内生效](_images/chaincode_instantiate_flow.svg)
+
+*适用于 Fabric 1.x，以及未启用 `V2_0` 应用能力的 2.x 通道。*
 
 主要步骤包括：
 
@@ -183,13 +202,11 @@ instantiate 命令可以通过 `--collections-config` 参数指定私有数据�
 * 根据 ProposalResponse 消息，创建一个 SignedTX（Envelope 结构的交易，带有签名）。
 * 使用 BroadcastClient 将交易发给 Orderer。Orderer 在通道内排序并生成区块，由 Peer 获取、验证和提交。
 
-其中，SignedProposal 结构如下图所示。
+SignedProposal 的结构和取值见上文“安装链码”中的结构图和表。
 
-![链码实例化时的 SignedProposal 结构](_images/chaincode_instantiate_signedproposal.png)
+交易 Envelope 结构如下图所示，蓝色部分取自 Peer 返回的 ProposalResponse，头部和提案载荷取自原提案。invoke 提交的交易也采用这一结构。
 
-交易 Envelope 结构如下图所示。
-
-![交易 Envelope 结构](_images/chaincode_instantiate_Envelope.png)
+![交易的 Envelope：头部和提案载荷取自原提案，执行结果和背书签名取自 ProposalResponse](_images/chaincode_instantiate_Envelope.svg)
 
 Peer 返回的 ProposalResponse 消息定义如下。
 
@@ -230,7 +247,9 @@ invoke 命令不支持指定链码版本，所调用的版本由通道当前的�
 
 实现上，基本过程如下图所示。
 
-![链码调用过程](_images/chaincode_invoke_flow.png)
+![调用链码：Peer 模拟执行并背书，query 到此结束；invoke 继续组装交易、提交排序，由 Peer 验证后更新世界状态](_images/chaincode_invoke_flow.svg)
+
+*Fabric 2.x 和 3.x 的 `peer chaincode invoke` 和 `query` 沿用这一流程。*
 
 主要步骤包括：
 
@@ -239,13 +258,7 @@ invoke 命令不支持指定链码版本，所调用的版本由通道当前的�
 * 根据 ProposalResponse 消息，创建一个 SignedTX（Envelope 结构的交易，带有签名）。
 * 调用 BroadcastClient 将交易发给 Orderer 排序，由 Peer 获取、验证和提交区块。
 
-在此过程中，发给 Peer 节点的交易提案数据结构如下图所示。
-
-![链码调用过程发给 Peer 节点的交易提案](_images/chaincode_invoke_signedproposal.png)
-
-发给排序服务的交易数据结构如下图所示。
-
-![链码调用过程发给排序服务的交易结构](_images/chaincode_invoke_Envelope.png)
+在此过程中，发给 Peer 节点的交易提案见“安装链码”中的结构图和表，发给排序服务的交易见“实例化链码”中的 Envelope 结构图。两者的结构不变，只是 ChaincodeSpec 中填写用户链码的名称和调用参数。
 
 invoke 默认在排序服务接受交易后返回，不等待 Peer 验证。未通过验证的交易仍会留在区块中，但不更新世界状态。要确认交易是否生效，可以加上 `--waitForEvent` 参数，或在之后查询状态。
 
@@ -271,11 +284,7 @@ $ peer chaincode query \
 
 Fabric 2.5 LTS 和 3.x 则重新打包、安装链码，由各组织批准序列号递增后的新定义，再提交到通道，见 [升级链码](chaincode_v2.md)。
 
-链码升级的整体流程如下图所示。
-
-![链码升级过程](_images/chaincode_upgrade_flow.png)
-
-主要步骤与实例化相同，只是 LSCC 的 ChaincodeSpec 结构中，Input 的类型为“upgrade”。
+升级的流程与实例化相同，见上文“实例化链码”中的流程图，只是 LSCC 的 ChaincodeSpec 结构中，Input 的类型为“upgrade”。
 
 ### 查询链码安装和实例化信息（旧生命周期）
 
@@ -304,7 +313,9 @@ Name: exp02, Version: 1.0, Path: examples/chaincode/go/chaincode_example02, Escc
 
 实现流程如下图所示。
 
-![链码列出安装和实例化过程](_images/chaincode_list_flow.png)
+![查询链码：LSCC 按选项返回本 Peer 已安装的链码或通道内已实例化的链码，排序节点不参与](_images/chaincode_list_flow.svg)
+
+*适用于 Fabric 1.x，以及未启用 `V2_0` 应用能力的 2.x 通道。*
 
 * 首先，根据输入参数创建一个 LSCC 的链码调用规范。LSCC 的 ChaincodeSpec 结构中，Input 参数根据查询类型设置为 getinstalledchaincodes 或 getchaincodes。
 * 将调用规范封装为一个 Proposal 结构，头部类型为 ENDORSER_TRANSACTION，通道 ID 设置为空（查询安装信息）或给定的通道（查询实例化信息）。
@@ -359,6 +370,8 @@ $ peer chaincode signpackage ccpack.out signedccpack.out
 * `getChaincodeInstallPackage()` 方法为 ChaincodeDeploymentSpec 结构添加实例化策略和签名信息等，生成一个 SignedChaincodeDeploymentSpec，并进一步作为 Data 生成一个 Envelope 结构，其中 ChannelHeader 指定为 CHAINCODE_PACKAGE。
 * 将 Envelope 结构序列化，写到指定的本地文件。
 
-其中，Envelope 结构如下图所示。
+其中，Envelope 结构如下图所示，拥有者的签名写在 OwnerEndorsements 列表中。
 
-![打包过程中的 Envelope 结构](_images/chaincode_package_Envelope.png)
+![链码打包文件的 Envelope：包含部署规范、实例化策略和拥有者签名列表](_images/chaincode_package_Envelope.svg)
+
+*适用于 Fabric 1.x，以及未启用 `V2_0` 应用能力的 2.x 通道。*

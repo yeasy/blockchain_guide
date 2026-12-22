@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 392" width="720" height="392" role="img" aria-labelledby="f-blockchain_example-t f-blockchain_example-d" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#161616">
+<title id="f-blockchain_example-t">改动旧区块会使后面的区块对不上</title>
+<desc id="f-blockchain_example-d">三个区块依次相连，每块记录上一块的哈希，本块的哈希由全部内容算出。第一行，原有的链首尾相符。第二行，区块 1 的转账由 5 改为 50，哈希随之改变，与区块 2 记录的值不符。第三行，再把区块 2 记录的值改过来并重算它的哈希，区块 3 又对不上。哈希只写前 4 位。</desc>
+<defs><marker id="f-blockchain_example-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#8D8D8D"/></marker><marker id="f-blockchain_example-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="392" fill="#FFFFFF"/>
+<rect x="10" y="10" width="700" height="116" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="20" y="64" font-weight="600">原有的链</text>
+<text x="20" y="84" font-size="12.5" fill="#525252">各块相符</text>
+<rect x="132" y="18" width="162" height="100" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="213" y="37" font-size="13.5" font-weight="600" text-anchor="middle">区块 1</text>
+<path d="M142 45H284M142 90H284" stroke="#DDE1E6"/>
+<text x="142" y="62" font-size="12.5" fill="#525252">上一块的哈希</text>
+<text x="284" y="62" font-size="13" font-weight="600" text-anchor="end">无</text>
+<text x="142" y="81" font-size="12.5" fill="#525252">交易</text>
+<text x="284" y="81" font-size="13" text-anchor="end">A → B：5</text>
+<text x="142" y="108" font-size="12.5" fill="#525252">本块的哈希</text>
+<text x="284" y="108" font-size="13" font-weight="600" text-anchor="end">cc35</text>
+<rect x="334" y="18" width="162" height="100" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="415" y="37" font-size="13.5" font-weight="600" text-anchor="middle">区块 2</text>
+<path d="M344 45H486M344 90H486" stroke="#DDE1E6"/>
+<text x="344" y="62" font-size="12.5" fill="#525252">上一块的哈希</text>
+<text x="486" y="62" font-size="13" font-weight="600" text-anchor="end">cc35</text>
+<text x="344" y="81" font-size="12.5" fill="#525252">交易</text>
+<text x="486" y="81" font-size="13" text-anchor="end">C → D：8</text>
+<text x="344" y="108" font-size="12.5" fill="#525252">本块的哈希</text>
+<text x="486" y="108" font-size="13" font-weight="600" text-anchor="end">c740</text>
+<path d="M294 104L306 104Q314 104 314 96L314 66Q314 58 322 58L334 58" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<circle cx="314.0" cy="81.0" r="9.5" fill="#FFFFFF" stroke="#8D8D8D"/>
+<path d="M310.0 78.8H318.0M310.0 83.2H318.0" stroke="#525252" stroke-width="1.5"/>
+<rect x="536" y="18" width="162" height="100" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="617" y="37" font-size="13.5" font-weight="600" text-anchor="middle">区块 3</text>
+<path d="M546 45H688M546 90H688" stroke="#DDE1E6"/>
+<text x="546" y="62" font-size="12.5" fill="#525252">上一块的哈希</text>
+<text x="688" y="62" font-size="13" font-weight="600" text-anchor="end">c740</text>
+<text x="546" y="81" font-size="12.5" fill="#525252">交易</text>
+<text x="688" y="81" font-size="13" text-anchor="end">E → F：2</text>
+<text x="546" y="108" font-size="12.5" fill="#525252">本块的哈希</text>
+<text x="688" y="108" font-size="13" font-weight="600" text-anchor="end">c5aa</text>
+<path d="M496 104L508 104Q516 104 516 96L516 66Q516 58 524 58L536 58" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<circle cx="516.0" cy="81.0" r="9.5" fill="#FFFFFF" stroke="#8D8D8D"/>
+<path d="M512.0 78.8H520.0M512.0 83.2H520.0" stroke="#525252" stroke-width="1.5"/>
+<rect x="10" y="136" width="700" height="116" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="20" y="190" font-weight="600">改动区块 1</text>
+<text x="20" y="210" font-size="12.5" fill="#A2191F">区块 2 对不上</text>
+<rect x="132" y="144" width="162" height="100" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="213" y="163" font-size="13.5" font-weight="600" text-anchor="middle">区块 1</text>
+<path d="M142 171H284M142 216H284" stroke="#DDE1E6"/>
+<text x="142" y="188" font-size="12.5" fill="#525252">上一块的哈希</text>
+<text x="284" y="188" font-size="13" font-weight="600" text-anchor="end">无</text>
+<text x="142" y="207" font-size="12.5" fill="#525252">交易</text>
+<text x="284" y="207" font-size="13" font-weight="600" text-anchor="end" fill="#A2191F">A → B：50</text>
+<text x="142" y="234" font-size="12.5" fill="#525252">本块的哈希</text>
+<text x="284" y="234" font-size="13" font-weight="600" text-anchor="end" fill="#A2191F">d7bd</text>
+<rect x="334" y="144" width="162" height="100" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="415" y="163" font-size="13.5" font-weight="600" text-anchor="middle">区块 2</text>
+<path d="M344 171H486M344 216H486" stroke="#DDE1E6"/>
+<text x="344" y="188" font-size="12.5" fill="#525252">上一块的哈希</text>
+<text x="486" y="188" font-size="13" font-weight="600" text-anchor="end">cc35</text>
+<text x="344" y="207" font-size="12.5" fill="#525252">交易</text>
+<text x="486" y="207" font-size="13" text-anchor="end">C → D：8</text>
+<text x="344" y="234" font-size="12.5" fill="#525252">本块的哈希</text>
+<text x="486" y="234" font-size="13" font-weight="600" text-anchor="end">c740</text>
+<path d="M294 230L306 230Q314 230 314 222L314 192Q314 184 322 184L334 184" fill="none" stroke="#FA4D56" stroke-width="1.2"/>
+<circle cx="314.0" cy="207.0" r="9.5" fill="#FFF1F1" stroke="#FA4D56"/>
+<path d="M310.0 204.8H318.0M310.0 209.2H318.0M317.0 201.5L311.0 212.5" stroke="#A2191F" stroke-width="1.5"/>
+<rect x="536" y="144" width="162" height="100" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="617" y="163" font-size="13.5" font-weight="600" text-anchor="middle">区块 3</text>
+<path d="M546 171H688M546 216H688" stroke="#DDE1E6"/>
+<text x="546" y="188" font-size="12.5" fill="#525252">上一块的哈希</text>
+<text x="688" y="188" font-size="13" font-weight="600" text-anchor="end">c740</text>
+<text x="546" y="207" font-size="12.5" fill="#525252">交易</text>
+<text x="688" y="207" font-size="13" text-anchor="end">E → F：2</text>
+<text x="546" y="234" font-size="12.5" fill="#525252">本块的哈希</text>
+<text x="688" y="234" font-size="13" font-weight="600" text-anchor="end">c5aa</text>
+<path d="M496 230L508 230Q516 230 516 222L516 192Q516 184 524 184L536 184" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<circle cx="516.0" cy="207.0" r="9.5" fill="#FFFFFF" stroke="#8D8D8D"/>
+<path d="M512.0 204.8H520.0M512.0 209.2H520.0" stroke="#525252" stroke-width="1.5"/>
+<rect x="10" y="262" width="700" height="116" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="20" y="316" font-weight="600">再重算区块 2</text>
+<text x="20" y="336" font-size="12.5" fill="#A2191F">区块 3 又对不上</text>
+<rect x="132" y="270" width="162" height="100" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="213" y="289" font-size="13.5" font-weight="600" text-anchor="middle">区块 1</text>
+<path d="M142 297H284M142 342H284" stroke="#DDE1E6"/>
+<text x="142" y="314" font-size="12.5" fill="#525252">上一块的哈希</text>
+<text x="284" y="314" font-size="13" font-weight="600" text-anchor="end">无</text>
+<text x="142" y="333" font-size="12.5" fill="#525252">交易</text>
+<text x="284" y="333" font-size="13" font-weight="600" text-anchor="end" fill="#A2191F">A → B：50</text>
+<text x="142" y="360" font-size="12.5" fill="#525252">本块的哈希</text>
+<text x="284" y="360" font-size="13" font-weight="600" text-anchor="end" fill="#A2191F">d7bd</text>
+<rect x="334" y="270" width="162" height="100" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="415" y="289" font-size="13.5" font-weight="600" text-anchor="middle">区块 2</text>
+<path d="M344 297H486M344 342H486" stroke="#DDE1E6"/>
+<text x="344" y="314" font-size="12.5" fill="#525252">上一块的哈希</text>
+<text x="486" y="314" font-size="13" font-weight="600" text-anchor="end" fill="#A2191F">d7bd</text>
+<text x="344" y="333" font-size="12.5" fill="#525252">交易</text>
+<text x="486" y="333" font-size="13" text-anchor="end">C → D：8</text>
+<text x="344" y="360" font-size="12.5" fill="#525252">本块的哈希</text>
+<text x="486" y="360" font-size="13" font-weight="600" text-anchor="end" fill="#A2191F">1cc0</text>
+<path d="M294 356L306 356Q314 356 314 348L314 318Q314 310 322 310L334 310" fill="none" stroke="#8D8D8D" stroke-width="1.2"/>
+<circle cx="314.0" cy="333.0" r="9.5" fill="#FFFFFF" stroke="#8D8D8D"/>
+<path d="M310.0 330.8H318.0M310.0 335.2H318.0" stroke="#525252" stroke-width="1.5"/>
+<rect x="536" y="270" width="162" height="100" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="617" y="289" font-size="13.5" font-weight="600" text-anchor="middle">区块 3</text>
+<path d="M546 297H688M546 342H688" stroke="#DDE1E6"/>
+<text x="546" y="314" font-size="12.5" fill="#525252">上一块的哈希</text>
+<text x="688" y="314" font-size="13" font-weight="600" text-anchor="end">c740</text>
+<text x="546" y="333" font-size="12.5" fill="#525252">交易</text>
+<text x="688" y="333" font-size="13" text-anchor="end">E → F：2</text>
+<text x="546" y="360" font-size="12.5" fill="#525252">本块的哈希</text>
+<text x="688" y="360" font-size="13" font-weight="600" text-anchor="end">c5aa</text>
+<path d="M496 356L508 356Q516 356 516 348L516 318Q516 310 524 310L536 310" fill="none" stroke="#FA4D56" stroke-width="1.2"/>
+<circle cx="516.0" cy="333.0" r="9.5" fill="#FFF1F1" stroke="#FA4D56"/>
+<path d="M512.0 330.8H520.0M512.0 335.2H520.0M519.0 327.5L513.0 338.5" stroke="#A2191F" stroke-width="1.5"/>
+</svg>

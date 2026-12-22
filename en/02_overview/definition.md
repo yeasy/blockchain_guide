@@ -30,7 +30,9 @@ Viewed as a state machine, the ledger moves from one state to the next as nodes 
 
 The ledger is designed to be append-only. Each block after the first records its predecessor’s hash. Altering an earlier block changes its hash and breaks the link to the next block. Nodes also validate transactions and use a consensus mechanism to determine which chain to follow.
 
-![Example of a blockchain structure](_images/blockchain_example.png)
+![Altering Block 1 breaks its link with Block 2, and rehashing Block 2 breaks its link with Block 3](_images/blockchain_example.svg)
+
+The transactions and hashes are examples, and only the first four digits of each hash are shown. Hiding a change to an old block means recomputing every block after it.
 
 ### How a Blockchain Works in Bitcoin
 

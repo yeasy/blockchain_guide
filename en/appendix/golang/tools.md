@@ -294,8 +294,10 @@ Add the `-http` flag to explore flame graphs, call graphs, and source code in a 
 $ go tool pprof -http=localhost:8080 main cpu.prof
 ```
 
-The flame graph below comes from a different program. The width of each box shows the share of resources used by a function and the functions it calls.
+The flame graph below is drawn from a profile of this program. Each function is called by the one above it, and the width of each box shows the share of CPU time used by a function and the functions it calls.
 
-![pprof web interface](_images/pprof.png)
+![CPU flame graph of the mining example. Sum256 and the functions it calls take about 92% of the CPU time.](_images/pprof.svg)
+
+*Light blue marks `Sum256` and the functions it calls. Functions below 3% are omitted. The profile was taken with Go 1.27, and the shares vary with the machine and Go version.*
 
 To record a trace file from your own code, use the `runtime/trace` package, then analyze the file with `go tool trace` as described above.

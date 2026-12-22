@@ -4,9 +4,9 @@
 
 ### 基本结构
 
-![Hyperledger 早期社区组织结构](_images/orgnization.png)
+![LFDT 的治理结构：技术咨询委员会的成员由项目维护者选举和管理董事会选定，负责协调和评估各项目](_images/orgnization.svg)
 
-*图中为早期结构，由技术指导委员会（Technical Steering Committee，TSC）、管理董事会和 Linux 基金会组成。*
+*图中为 LFDT 的现行结构。超级账本早期的治理结构由技术指导委员会（Technical Steering Committee，TSC）、管理董事会和 Linux 基金会组成。*
 
 按照 LFDT 的[章程](https://lf-decentralized-trust.github.io/governance/governing-documents/charter/)，目前的职责分工如下：
 

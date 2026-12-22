@@ -54,6 +54,12 @@ Gas measures the work a transaction performs. Some EVM instructions have a fixed
 
 If a transaction runs out of gas, execution stops and the contract’s state changes revert. The sender still pays for the gas consumed.
 
+The figure compares the two outcomes when externally owned account A calls contract C and transfers ether to it.
+
+![On success, A pays the transfer amount and the fee, and C’s balance and storage are updated. If gas runs out, C’s state is unchanged but A still pays for the gas consumed.](_images/transaction_state_change.svg)
+
+*The letters n, a, c, and s are values before execution, and v is the transfer amount.*
+
 Under EIP-1559, the effective price per unit of gas is
 
 `min(maxFeePerGas, baseFee + maxPriorityFeePerGas)`

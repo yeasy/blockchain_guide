@@ -1,99 +1,78 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="984" height="860" viewBox="0 0 984 860" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title">
-  <title id="title">How a two-way sidechain peg works</title>
-  <rect x="0" y="0" width="984" height="860" rx="0" fill="#fff" stroke="none" stroke-width="1.6"/>
-  <text x="227" y="41.6" font-size="25" font-weight="700" fill="#245aa5" text-anchor="middle">Main chain</text>
-  <rect x="189" y="74" width="76" height="36" rx="6" fill="#edf4ff" stroke="#245aa5" stroke-width="1.6"/>
-  <path d="M227 110 L227 137" stroke="#245aa5" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(227 146) rotate(90.00)" fill="#245aa5"/>
-  <rect x="189" y="146" width="76" height="36" rx="6" fill="#edf4ff" stroke="#245aa5" stroke-width="1.6"/>
-  <path d="M227 182 L227 209" stroke="#245aa5" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(227 218) rotate(90.00)" fill="#245aa5"/>
-  <rect x="189" y="218" width="76" height="36" rx="6" fill="#edf4ff" stroke="#245aa5" stroke-width="1.6"/>
-  <path d="M227 254 L227 281" stroke="#245aa5" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(227 290) rotate(90.00)" fill="#245aa5"/>
-  <rect x="189" y="290" width="76" height="36" rx="6" fill="#edf4ff" stroke="#245aa5" stroke-width="1.6"/>
-  <path d="M227 326 L227 353" stroke="#245aa5" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(227 362) rotate(90.00)" fill="#245aa5"/>
-  <rect x="189" y="362" width="76" height="36" rx="6" fill="#edf4ff" stroke="#245aa5" stroke-width="1.6"/>
-  <path d="M227 398 L227 425" stroke="#245aa5" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(227 434) rotate(90.00)" fill="#245aa5"/>
-  <rect x="189" y="434" width="76" height="36" rx="6" fill="#edf4ff" stroke="#245aa5" stroke-width="1.6"/>
-  <path d="M227 470 L227 497" stroke="#245aa5" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 4"/>
-  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(227 506) rotate(90.00)" fill="#245aa5"/>
-  <rect x="189" y="506" width="76" height="36" rx="6" fill="#edf4ff" stroke="#245aa5" stroke-width="1.6"/>
-  <path d="M227 542 L227 569" stroke="#245aa5" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(227 578) rotate(90.00)" fill="#245aa5"/>
-  <rect x="189" y="578" width="76" height="36" rx="6" fill="#edf4ff" stroke="#245aa5" stroke-width="1.6"/>
-  <path d="M227 614 L227 641" stroke="#245aa5" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(227 650) rotate(90.00)" fill="#245aa5"/>
-  <rect x="189" y="650" width="76" height="36" rx="6" fill="#edf4ff" stroke="#245aa5" stroke-width="1.6"/>
-  <path d="M227 686 L227 713" stroke="#245aa5" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(227 722) rotate(90.00)" fill="#245aa5"/>
-  <rect x="189" y="722" width="76" height="36" rx="6" fill="#edf4ff" stroke="#245aa5" stroke-width="1.6"/>
-  <path d="M227 758 L227 785" stroke="#245aa5" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(227 794) rotate(90.00)" fill="#245aa5"/>
-  <rect x="189" y="794" width="76" height="36" rx="6" fill="#edf4ff" stroke="#245aa5" stroke-width="1.6"/>
-  <text x="754" y="41.6" font-size="25" font-weight="700" fill="#08786f" text-anchor="middle">Sidechain</text>
-  <rect x="716" y="74" width="76" height="36" rx="6" fill="#e7f7f3" stroke="#08786f" stroke-width="1.6"/>
-  <path d="M754 110 L754 137" stroke="#08786f" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(754 146) rotate(90.00)" fill="#08786f"/>
-  <rect x="716" y="146" width="76" height="36" rx="6" fill="#e7f7f3" stroke="#08786f" stroke-width="1.6"/>
-  <path d="M754 182 L754 209" stroke="#08786f" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(754 218) rotate(90.00)" fill="#08786f"/>
-  <rect x="716" y="218" width="76" height="36" rx="6" fill="#e7f7f3" stroke="#08786f" stroke-width="1.6"/>
-  <path d="M754 254 L754 281" stroke="#08786f" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(754 290) rotate(90.00)" fill="#08786f"/>
-  <rect x="716" y="290" width="76" height="36" rx="6" fill="#e7f7f3" stroke="#08786f" stroke-width="1.6"/>
-  <path d="M754 326 L754 353" stroke="#08786f" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(754 362) rotate(90.00)" fill="#08786f"/>
-  <rect x="716" y="362" width="76" height="36" rx="6" fill="#e7f7f3" stroke="#08786f" stroke-width="1.6"/>
-  <path d="M754 398 L754 425" stroke="#08786f" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(754 434) rotate(90.00)" fill="#08786f"/>
-  <rect x="716" y="434" width="76" height="36" rx="6" fill="#e7f7f3" stroke="#08786f" stroke-width="1.6"/>
-  <path d="M754 470 L754 497" stroke="#08786f" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 4"/>
-  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(754 506) rotate(90.00)" fill="#08786f"/>
-  <rect x="716" y="506" width="76" height="36" rx="6" fill="#e7f7f3" stroke="#08786f" stroke-width="1.6"/>
-  <path d="M754 542 L754 569" stroke="#08786f" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(754 578) rotate(90.00)" fill="#08786f"/>
-  <rect x="716" y="578" width="76" height="36" rx="6" fill="#e7f7f3" stroke="#08786f" stroke-width="1.6"/>
-  <path d="M754 614 L754 641" stroke="#08786f" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(754 650) rotate(90.00)" fill="#08786f"/>
-  <rect x="716" y="650" width="76" height="36" rx="6" fill="#e7f7f3" stroke="#08786f" stroke-width="1.6"/>
-  <path d="M754 686 L754 713" stroke="#08786f" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(754 722) rotate(90.00)" fill="#08786f"/>
-  <rect x="716" y="722" width="76" height="36" rx="6" fill="#e7f7f3" stroke="#08786f" stroke-width="1.6"/>
-  <path d="M754 758 L754 785" stroke="#08786f" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12 5.4 V-5.4 Z" transform="translate(754 794) rotate(90.00)" fill="#08786f"/>
-  <rect x="716" y="794" width="76" height="36" rx="6" fill="#e7f7f3" stroke="#08786f" stroke-width="1.6"/>
-  <text x="102" y="86.2" font-size="21" font-weight="500" fill="#162f49" text-anchor="middle">Lock bitcoin</text>
-  <text x="102" y="112.3" font-size="21" font-weight="500" fill="#162f49" text-anchor="middle">in an output.</text>
-  <text x="385" y="188.2" font-size="21" font-weight="500" fill="#162f49" text-anchor="middle">Confirmation</text>
-  <text x="385" y="214.3" font-size="21" font-weight="500" fill="#162f49" text-anchor="middle">period</text>
-  <text x="608" y="373.2" font-size="21" font-weight="500" fill="#162f49" text-anchor="middle">Contest</text>
-  <text x="608" y="399.3" font-size="21" font-weight="500" fill="#162f49" text-anchor="middle">period</text>
-  <text x="870" y="459.2" font-size="21" font-weight="500" fill="#162f49" text-anchor="middle">Release coins.</text>
-  <text x="870" y="496.2" font-size="21" font-weight="500" fill="#162f49" text-anchor="middle">Circulation</text>
-  <text x="870" y="548.2" font-size="21" font-weight="500" fill="#162f49" text-anchor="middle">Lock coins</text>
-  <text x="870" y="574.3" font-size="21" font-weight="500" fill="#162f49" text-anchor="middle">in an output.</text>
-  <text x="608" y="632.2" font-size="21" font-weight="500" fill="#162f49" text-anchor="middle">Confirmation</text>
-  <text x="608" y="658.3" font-size="21" font-weight="500" fill="#162f49" text-anchor="middle">period</text>
-  <text x="385" y="758.2" font-size="21" font-weight="500" fill="#162f49" text-anchor="middle">Contest</text>
-  <text x="385" y="784.3" font-size="21" font-weight="500" fill="#162f49" text-anchor="middle">period</text>
-  <text x="100" y="816.2" font-size="21" font-weight="500" fill="#162f49" text-anchor="middle">Release bitcoin.</text>
-  <rect x="411.5" y="238.5" width="157" height="53" rx="10" fill="#fff4df" stroke="#984f0e" stroke-width="1.6"/>
-  <text x="490" y="272.2" font-size="21" font-weight="600" fill="#984f0e" text-anchor="middle">SPV proof</text>
-  <path d="M268 248 L400.6 248" stroke="#984f0e" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(410 248) rotate(0.00)" fill="#984f0e"/>
-  <path d="M570 282 L702.6 282" stroke="#984f0e" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(712 282) rotate(0.00)" fill="#984f0e"/>
-  <rect x="411.5" y="667.5" width="157" height="53" rx="10" fill="#fff4df" stroke="#984f0e" stroke-width="1.6"/>
-  <text x="490" y="701.2" font-size="21" font-weight="600" fill="#984f0e" text-anchor="middle">SPV proof</text>
-  <path d="M712 677 L579.4 677" stroke="#984f0e" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(570 677) rotate(180.00)" fill="#984f0e"/>
-  <path d="M410 711 L277.4 711" stroke="#984f0e" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(268 711) rotate(180.00)" fill="#984f0e"/>
-  <path d="M285 155 h10 v78 h-10" stroke="#475e76" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M696 340 h-10 v78 h10" stroke="#475e76" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M696 599 h-10 v78 h10" stroke="#475e76" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M285 725 h10 v78 h-10" stroke="#475e76" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="584" viewBox="0 0 720 584" id="sidechain_workflow" role="img" aria-labelledby="sidechain_workflow-title sidechain_workflow-desc">
+  <title id="sidechain_workflow-title">How a two-way sidechain peg works</title>
+  <desc id="sidechain_workflow-desc">Moving to the sidechain: the user sends bitcoin to a special output on the parent chain, which locks it. After a confirmation period builds up work, the user creates a sidechain transaction that names the locked output and supplies an SPV proof. After a contest period that guards against double spending, the asset circulates on the sidechain. Moving back reverses the steps: the user sends the asset to a special output on the sidechain, waits for the confirmation period, and supplies an SPV proof to the parent chain to unlock the original output. After the contest period the bitcoin circulates again.</desc>
+  <style>
+    #sidechain_workflow { max-width: 100%; height: auto }
+    #sidechain_workflow text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
+    #sidechain_workflow .c { text-anchor: middle }
+    #sidechain_workflow .r { text-anchor: end }
+    #sidechain_workflow .s { font-size: 13px }
+    #sidechain_workflow .g { font-size: 12px; fill: #525252 }
+    #sidechain_workflow .t { font-weight: bold }
+    #sidechain_workflow .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #sidechain_workflow .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #sidechain_workflow .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #sidechain_workflow .b { fill: #EDF5FF; stroke: #4589FF }
+    #sidechain_workflow .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #sidechain_workflow .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #sidechain_workflow .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #sidechain_workflow .d { stroke-dasharray: 4 3 }
+    #sidechain_workflow .er { stroke: #FA4D56 }
+    #sidechain_workflow .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="sidechain_workflow-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="sidechain_workflow-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="sidechain_workflow-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="584" fill="#FFFFFF"/>
+  <text class="c t" x="166" y="22">Parent chain (Bitcoin)</text>
+  <text class="c t" x="554" y="22">Sidechain</text>
+  <rect class="p" x="10" y="36" width="700" height="264" rx="6"/>
+  <rect class="p" x="10" y="312" width="700" height="264" rx="6"/>
+  <text class="r s t" x="696" y="60">Moving to the sidechain</text>
+  <text class="s t" x="24" y="336">Moving back</text>
+  <rect class="n" x="28" y="62" width="276" height="44" rx="5"/>
+  <text class="c s" x="166" y="80">Send bitcoin to a special output</text>
+  <text class="c g" x="166" y="98">bitcoin is locked on the parent chain</text>
+  <rect class="n" x="28" y="126" width="276" height="44" rx="5"/>
+  <text class="c s" x="166" y="144">Wait for the confirmation period</text>
+  <text class="c g" x="166" y="162">enough work accumulates</text>
+  <rect class="n" x="416" y="126" width="276" height="44" rx="5"/>
+  <text class="c s" x="554" y="144">Claim the bitcoin in a transaction</text>
+  <text class="c g" x="554" y="162">names the locked output, adds the proof</text>
+  <rect class="n" x="416" y="190" width="276" height="44" rx="5"/>
+  <text class="c s" x="554" y="208">Wait for the contest period</text>
+  <text class="c g" x="554" y="226">guards against double spending</text>
+  <rect class="n" x="416" y="252" width="276" height="36" rx="18"/>
+  <text class="c s" x="554" y="275">The asset circulates on the sidechain</text>
+  <rect class="n" x="416" y="338" width="276" height="44" rx="5"/>
+  <text class="c s" x="554" y="356">Send the asset to a special output</text>
+  <text class="c g" x="554" y="374">the asset is locked on the sidechain</text>
+  <rect class="n" x="416" y="402" width="276" height="44" rx="5"/>
+  <text class="c s" x="554" y="420">Wait for the confirmation period</text>
+  <text class="c g" x="554" y="438">enough work accumulates</text>
+  <rect class="n" x="28" y="402" width="276" height="44" rx="5"/>
+  <text class="c s" x="166" y="420">Supply the proof on the parent chain</text>
+  <text class="c g" x="166" y="438">unlocks the original output</text>
+  <rect class="n" x="28" y="466" width="276" height="44" rx="5"/>
+  <text class="c s" x="166" y="484">Wait for the contest period</text>
+  <text class="c g" x="166" y="502">guards against double spending</text>
+  <rect class="n" x="28" y="528" width="276" height="36" rx="18"/>
+  <text class="c s" x="166" y="551">Bitcoin circulates on the parent chain again</text>
+  <path class="e" d="M166 106L166 125" marker-end="url(#sidechain_workflow-a)"/>
+  <path class="e" d="M554 170L554 189" marker-end="url(#sidechain_workflow-a)"/>
+  <path class="e" d="M554 234L554 251" marker-end="url(#sidechain_workflow-a)"/>
+  <path class="e d" d="M554 288L554 337" marker-end="url(#sidechain_workflow-a)"/>
+  <path class="e" d="M554 382L554 401" marker-end="url(#sidechain_workflow-a)"/>
+  <path class="e" d="M166 446L166 465" marker-end="url(#sidechain_workflow-a)"/>
+  <path class="e" d="M166 510L166 527" marker-end="url(#sidechain_workflow-a)"/>
+  <path class="e eb" d="M304 148L415 148" marker-end="url(#sidechain_workflow-ab)"/>
+  <path class="e eb" d="M416 424L305 424" marker-end="url(#sidechain_workflow-ab)"/>
+  <rect class="b" x="332" y="127" width="56" height="42" rx="4"/>
+  <text class="c s" x="360" y="144.5">SPV</text>
+  <text class="c s" x="360" y="161.5">proof</text>
+  <rect class="b" x="332" y="403" width="56" height="42" rx="4"/>
+  <text class="c s" x="360" y="420.5">SPV</text>
+  <text class="c s" x="360" y="437.5">proof</text>
 </svg>

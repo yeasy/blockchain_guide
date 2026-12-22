@@ -1,29 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="896" height="470" viewBox="0 0 896 470" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title">
-  <title id="title">A client application, certificate authority, smart contract, and ledger</title>
-  <rect x="0" y="0" width="896" height="470" rx="0" fill="#fff" stroke="none" stroke-width="1.6"/>
-  <rect x="571" y="54" width="294" height="374" rx="20" fill="#e7f7f3" stroke="#08786f" stroke-width="1.6"/>
-  <text x="718" y="104.6" font-size="22" font-weight="700" fill="#08786f" text-anchor="middle">Blockchain network</text>
-  <rect x="610" y="155" width="216" height="80" rx="10" fill="#e7f7f3" stroke="#08786f" stroke-width="1.6"/>
-  <text x="718" y="202.6" font-size="22" font-weight="600" fill="#08786f" text-anchor="middle">Smart contract</text>
-  <rect x="610" y="307" width="216" height="80" rx="10" fill="#e7f7f3" stroke="#08786f" stroke-width="1.6"/>
-  <text x="718" y="354.6" font-size="22" font-weight="600" fill="#08786f" text-anchor="middle">Ledger</text>
-  <path d="M718 235 L718 297.6" stroke="#08786f" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(718 307) rotate(90.00)" fill="#08786f"/>
-  <rect x="23" y="35" width="286" height="80" rx="10" fill="#edf4ff" stroke="#245aa5" stroke-width="1.6"/>
-  <text x="166" y="82.6" font-size="22" font-weight="600" fill="#245aa5" text-anchor="middle">Certificate authority</text>
-  <rect x="23" y="213.5" width="286" height="95" rx="10" fill="#edf4ff" stroke="#245aa5" stroke-width="1.6"/>
-  <text x="166" y="268.6" font-size="22" font-weight="600" fill="#245aa5" text-anchor="middle">Client application</text>
-  <rect x="77.5" y="376.5" width="177" height="65" rx="10" fill="#f3f6fa" stroke="#162f49" stroke-width="1.6"/>
-  <text x="166" y="416.6" font-size="22" font-weight="600" fill="#162f49" text-anchor="middle">User</text>
-  <path d="M166 115 L166 203.6" stroke="#245aa5" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(166 213) rotate(90.00)" fill="#245aa5"/>
-  <text x="187" y="171.9" font-size="20" font-weight="500" fill="#245aa5" text-anchor="start">Issue certificate</text>
-  <path d="M166 376 L166 318.4" stroke="#475e76" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(166 309) rotate(-90.00)" fill="#475e76"/>
-  <path d="M309 238 L600.7 196.3" stroke="#245aa5" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(610 195) rotate(-8.13)" fill="#245aa5"/>
-  <text x="439" y="187.9" font-size="20" font-weight="600" fill="#245aa5" text-anchor="middle">Invoke contract</text>
-  <path d="M571 283 L318.4 283" stroke="#08786f" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 6"/>
-  <path d="M0 0 L-12.5 5.625 V-5.625 Z" transform="translate(309 283) rotate(180.00)" fill="#08786f"/>
-  <text x="439" y="332.9" font-size="20" font-weight="600" fill="#08786f" text-anchor="middle">Ledger update events</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="276" viewBox="0 0 720 276" id="blockchain_application" role="img" aria-labelledby="blockchain_application-title blockchain_application-desc">
+  <title id="blockchain_application-title">Typical structure of a blockchain application</title>
+  <desc id="blockchain_application-desc">A user operates the client application, which invokes a smart contract deployed on the blockchain network. The smart contract reads and writes the ledger, and the application can subscribe to ledger update events. On a permissioned network, a certificate authority issues the application its identity certificate.</desc>
+  <style>
+    #blockchain_application { max-width: 100%; height: auto }
+    #blockchain_application text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
+    #blockchain_application .c { text-anchor: middle }
+    #blockchain_application .r { text-anchor: end }
+    #blockchain_application .s { font-size: 13px }
+    #blockchain_application .g { font-size: 12px; fill: #525252 }
+    #blockchain_application .t { font-weight: bold }
+    #blockchain_application .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #blockchain_application .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #blockchain_application .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #blockchain_application .b { fill: #EDF5FF; stroke: #4589FF }
+    #blockchain_application .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #blockchain_application .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #blockchain_application .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #blockchain_application .d { stroke-dasharray: 4 3 }
+    #blockchain_application .er { stroke: #FA4D56 }
+    #blockchain_application .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="blockchain_application-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="blockchain_application-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="blockchain_application-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="276" fill="#FFFFFF"/>
+  <rect class="n" x="10" y="174" width="96" height="44" rx="22"/>
+  <text class="c" x="58" y="201">User</text>
+  <rect class="n" x="156" y="160" width="164" height="72" rx="5"/>
+  <text class="c t" x="238" y="191">Client application</text>
+  <text class="c g" x="238" y="211">web, mobile, or backend</text>
+  <path class="e" d="M106 196L155 196" marker-end="url(#blockchain_application-a)"/>
+  <rect class="n" x="150" y="10" width="176" height="60" rx="5"/>
+  <text class="c t" x="238" y="35">Certificate authority</text>
+  <text class="c g" x="238" y="55">permissioned networks</text>
+  <path class="e" d="M238 70L238 159" marker-end="url(#blockchain_application-a)"/>
+  <text class="s" x="248" y="118">Issue certificate</text>
+  <rect class="p" x="468" y="10" width="242" height="256" rx="6"/>
+  <text class="t" x="482" y="34">Blockchain network</text>
+  <rect class="b" x="501" y="54" width="176" height="60" rx="5"/>
+  <text class="c t" x="589" y="79">Smart contract</text>
+  <text class="c g" x="589" y="99">business rules</text>
+  <path class="n" d="M501 183A88 9 0 0 1 677 183V241A88 9 0 0 1 501 241Z"/>
+  <path class="n" style="fill:none" d="M501 183A88 9 0 0 0 677 183"/>
+  <text class="c t" x="589" y="213.5">Ledger</text>
+  <text class="c g" x="589" y="232.5">assets, ownership, records</text>
+  <path class="e" d="M589 115L589 173" marker-start="url(#blockchain_application-a)" marker-end="url(#blockchain_application-a)"/>
+  <text class="s" x="601" y="149">Read and write</text>
+  <path class="e" d="M320 176L386 176Q392 176 392 170L392 90Q392 84 398 84L500 84" marker-end="url(#blockchain_application-a)"/>
+  <rect x="402.8" y="74.5" width="46.4" height="19" fill="#FFFFFF"/>
+  <text class="c s" x="426" y="88.5">Invoke</text>
+  <path class="e d" d="M501 216L321 216" marker-end="url(#blockchain_application-a)"/>
+  <text class="c s" x="394" y="236">Ledger update events</text>
 </svg>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 860" width="720" height="860" role="img" aria-labelledby="chaincode_lifecycle_v2-t chaincode_lifecycle_v2-d" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#161616">
+<title id="chaincode_lifecycle_v2-t">现行链码生命周期</title>
+<desc id="chaincode_lifecycle_v2-d">四个阶段依次为打包、安装、批准和提交。打包在本地完成；要运行链码的组织各自安装；各组织分别批准同一份定义；最后由一个组织提交。提交时，各 Peer 只在本组织已批准同一定义时背书；区块验证阶段检查背书是否满足生命周期背书策略，默认要求多数组织。</desc>
+<defs><marker id="chaincode_lifecycle_v2-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#6F6F6F"/></marker><marker id="chaincode_lifecycle_v2-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="860" fill="#FFFFFF"/>
+<rect x="8" y="78" width="704" height="92" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<rect x="8" y="180" width="704" height="106" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<rect x="8" y="296" width="704" height="169" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<rect x="8" y="475" width="704" height="371" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<path d="M118 64V850" stroke="#C6C6C6" stroke-width="1.2"/>
+<path d="M360 64V850" stroke="#C6C6C6" stroke-width="1.2"/>
+<path d="M602 64V850" stroke="#C6C6C6" stroke-width="1.2"/>
+<rect x="16" y="14" width="204" height="50" rx="6" fill="#F7F8FA" stroke="#8D8D8D" stroke-width="1"/>
+<text x="118" y="34" font-weight="600" text-anchor="middle">组织管理员</text>
+<text x="118" y="53" font-size="12.5" text-anchor="middle" fill="#525252">peer lifecycle chaincode</text>
+<rect x="258" y="14" width="204" height="50" rx="6" fill="#F7F8FA" stroke="#8D8D8D" stroke-width="1"/>
+<text x="360" y="34" font-weight="600" text-anchor="middle">Peer</text>
+<text x="360" y="53" font-size="12.5" text-anchor="middle" fill="#525252">各组织的 Peer</text>
+<rect x="500" y="14" width="204" height="50" rx="6" fill="#F7F8FA" stroke="#8D8D8D" stroke-width="1"/>
+<text x="602" y="34" font-weight="600" text-anchor="middle">排序节点</text>
+<text x="602" y="53" font-size="12.5" text-anchor="middle" fill="#525252">通道内排序</text>
+<rect x="12" y="82" width="696" height="24" fill="#F7F8FA"/>
+<text x="20" y="99"><tspan font-weight="600">1 打包</tspan><tspan font-size="12.5" fill="#525252" dx="8">由一个组织打包后分发，或各组织自行打包</tspan></text>
+<rect x="16" y="114" width="204" height="50" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="118" y="134.5" text-anchor="middle">package</text>
+<text x="118" y="152.5" font-size="12.5" text-anchor="middle" fill="#525252">生成 .tar.gz 链码包</text>
+<rect x="12" y="184" width="696" height="24" fill="#F7F8FA"/>
+<text x="20" y="201"><tspan font-weight="600">2 安装</tspan><tspan font-size="12.5" fill="#525252" dx="8">每个要运行链码的组织，在自己的 Peer 上执行</tspan></text>
+<text x="239" y="228" font-size="13" text-anchor="middle">install：链码包</text>
+<path d="M118 239H360" fill="none" stroke="#6F6F6F" stroke-width="1.3" marker-end="url(#chaincode_lifecycle_v2-a)"/>
+<text x="239" y="261" font-size="13" text-anchor="middle">包标识符（Package ID）</text>
+<path d="M360 272H118" fill="none" stroke="#6F6F6F" stroke-width="1.3" marker-end="url(#chaincode_lifecycle_v2-a)"/>
+<rect x="12" y="300" width="696" height="24" fill="#F7F8FA"/>
+<text x="20" y="317"><tspan font-weight="600">3 批准</tspan><tspan font-size="12.5" fill="#525252" dx="8">每个组织在自己的 Peer 上执行；不运行链码的组织也可批准</tspan></text>
+<text x="239" y="344" font-size="13" text-anchor="middle">approveformyorg：链码定义</text>
+<text x="239" y="360" font-size="12.5" text-anchor="middle" fill="#525252">运行链码的组织附上包标识符</text>
+<path d="M118 371H360" fill="none" stroke="#6F6F6F" stroke-width="1.3" marker-end="url(#chaincode_lifecycle_v2-a)"/>
+<text x="239" y="393" font-size="13" text-anchor="middle">背书</text>
+<path d="M360 404H118" fill="none" stroke="#6F6F6F" stroke-width="1.3" marker-end="url(#chaincode_lifecycle_v2-a)"/>
+<rect x="311.25" y="411" width="97.5" height="35" fill="#F7F8FA"/>
+<text x="360" y="424" font-size="13" text-anchor="middle">批准交易</text>
+<text x="360" y="440" font-size="12.5" text-anchor="middle" fill="#525252">排序后记入账本</text>
+<path d="M118 451H602" fill="none" stroke="#6F6F6F" stroke-width="1.3" marker-end="url(#chaincode_lifecycle_v2-a)"/>
+<rect x="12" y="479" width="696" height="24" fill="#F7F8FA"/>
+<text x="20" y="496"><tspan font-weight="600">4 提交</tspan><tspan font-size="12.5" fill="#525252" dx="8">由一个组织执行，向足够多组织的 Peer 收集背书</tspan></text>
+<text x="239" y="523" font-size="13" text-anchor="middle">commit：同一份定义</text>
+<path d="M118 534H360" fill="none" stroke="#6F6F6F" stroke-width="1.3" marker-end="url(#chaincode_lifecycle_v2-a)"/>
+<rect x="258" y="544" width="204" height="50" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="360" y="564.5" text-anchor="middle">核对本组织的批准</text>
+<text x="360" y="582.5" font-size="12.5" text-anchor="middle" fill="#525252">已批准同一定义才背书</text>
+<text x="239" y="614" font-size="13" text-anchor="middle">各组织的背书</text>
+<path d="M360 625H118" fill="none" stroke="#6F6F6F" stroke-width="1.3" marker-end="url(#chaincode_lifecycle_v2-a)"/>
+<rect x="329" y="632" width="62" height="19" fill="#F7F8FA"/>
+<text x="360" y="645" font-size="13" text-anchor="middle">提交交易</text>
+<path d="M118 656H602" fill="none" stroke="#6F6F6F" stroke-width="1.3" marker-end="url(#chaincode_lifecycle_v2-a)"/>
+<text x="481" y="676" font-size="13" text-anchor="middle">区块</text>
+<path d="M602 687H360" fill="none" stroke="#6F6F6F" stroke-width="1.3" marker-end="url(#chaincode_lifecycle_v2-a)"/>
+<rect x="258" y="695" width="204" height="68" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1.5"/>
+<text x="360" y="715.5" text-anchor="middle">检查多数批准</text>
+<text x="360" y="733.5" font-size="12.5" text-anchor="middle" fill="#525252">背书须满足生命周期背书策略</text>
+<text x="360" y="751.5" font-size="12.5" text-anchor="middle" fill="#525252">默认为多数组织</text>
+<path d="M264 773H456Q462 773 462 779V805H258V779Q258 773 264 773Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="360" y="793.5" text-anchor="middle">满足：定义在通道内生效</text>
+<path d="M258 808H462V834Q462 840 456 840H264Q258 840 258 834V808Z" fill="#FFF1F1" stroke="#FA4D56" stroke-width="1"/>
+<text x="360" y="828.5" text-anchor="middle">不满足：交易无效</text>
+</svg>

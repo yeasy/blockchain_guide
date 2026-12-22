@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="290" viewBox="0 0 720 290" id="zkml_pipeline" role="img" aria-labelledby="zkml_pipeline-title zkml_pipeline-desc">
+  <title id="zkml_pipeline-title">ZKML：链下推理并证明，链上只验证证明</title>
+  <desc id="zkml_pipeline-desc">链下由证明者完成：把模型与输入量化并编译为电路，运行推理并生成证明。证明者把输出和证明提交到链上，合约只验证证明，不重新运行模型。验证通过后使用推理结果，未通过则拒绝。</desc>
+  <style>
+    #zkml_pipeline { max-width: 100%; height: auto }
+    #zkml_pipeline text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
+    #zkml_pipeline .c { text-anchor: middle }
+    #zkml_pipeline .r { text-anchor: end }
+    #zkml_pipeline .s { font-size: 13px }
+    #zkml_pipeline .g { font-size: 12px; fill: #525252 }
+    #zkml_pipeline .t { font-weight: bold }
+    #zkml_pipeline .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #zkml_pipeline .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #zkml_pipeline .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #zkml_pipeline .b { fill: #EDF5FF; stroke: #4589FF }
+    #zkml_pipeline .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #zkml_pipeline .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #zkml_pipeline .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #zkml_pipeline .d { stroke-dasharray: 4 3 }
+    #zkml_pipeline .er { stroke: #FA4D56 }
+    #zkml_pipeline .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="zkml_pipeline-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="zkml_pipeline-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="zkml_pipeline-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="290" fill="#FFFFFF"/>
+  <rect class="p" x="10" y="10" width="700" height="112" rx="6"/>
+  <text class="t" x="24" y="34">链下：证明者</text>
+  <rect class="n" x="35" y="51" width="150" height="54" rx="5"/>
+  <text class="c" x="110" y="83">模型与输入</text>
+  <rect class="n" x="247" y="51" width="190" height="54" rx="5"/>
+  <text class="c" x="342" y="73.5">量化并编译为电路</text>
+  <text class="c g" x="342" y="92.5">浮点运算转为有限域运算</text>
+  <rect class="n" x="490" y="51" width="196" height="54" rx="5"/>
+  <text class="c" x="588" y="73.5">推理并生成证明</text>
+  <text class="c g" x="588" y="92.5">用时远高于直接推理</text>
+  <path class="e" d="M185 78L246 78" marker-end="url(#zkml_pipeline-a)"/>
+  <path class="e" d="M437 78L489 78" marker-end="url(#zkml_pipeline-a)"/>
+  <rect class="p" x="10" y="154" width="700" height="126" rx="6"/>
+  <text class="t" x="24" y="178">链上：合约</text>
+  <path class="e" d="M588 105L588 190" marker-end="url(#zkml_pipeline-a)"/>
+  <rect x="551.5" y="128.5" width="73" height="19" fill="#FFFFFF"/>
+  <text class="c s" x="588" y="142.5">输出与证明</text>
+  <path class="n" d="M516.471 192H659.529L676 220L659.529 248H516.471L500 220Z"/>
+  <text class="c s" x="588" y="215.5">验证证明</text>
+  <text class="c s" x="588" y="234.5">是否通过？</text>
+  <rect class="n" x="267" y="198" width="150" height="44" rx="22"/>
+  <text class="c" x="342" y="225">使用推理结果</text>
+  <path class="e" d="M500 220L418 220" marker-end="url(#zkml_pipeline-a)"/>
+  <rect x="438.5" y="210.5" width="34" height="19" fill="#F7F8FA"/>
+  <text class="c s" x="455.5" y="224.5">通过</text>
+  <rect class="x" x="35" y="198" width="150" height="44" rx="5"/>
+  <text class="c" x="110" y="225">拒绝结果</text>
+  <path class="e er" d="M588 248L588 260Q588 266 582 266L116 266Q110 266 110 260L110 243" marker-end="url(#zkml_pipeline-ar)"/>
+  <rect x="318.5" y="256.5" width="47" height="19" fill="#F7F8FA"/>
+  <text class="c s" x="342" y="270.5">未通过</text>
+</svg>

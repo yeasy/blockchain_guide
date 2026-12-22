@@ -52,6 +52,12 @@
 
 如果交易在执行结束前耗尽燃料，执行会终止并回滚状态变更，已消耗的燃料仍要付费。
 
+下图以外部账户 A 调用合约 C 并转入以太币为例，比较这两种结果对账户状态的影响。
+
+![执行成功时，A 支付转账金额和燃料费，C 的余额和存储随之更新；燃料耗尽时，C 的状态不变，A 仍要支付已消耗的燃料费](_images/transaction_state_change.svg)
+
+*n、a、c、s 为执行前的取值，v 为转账金额。*
+
 EIP-1559 之后，每单位 Gas 的实际价格为
 
 `min(maxFeePerGas, baseFee + maxPriorityFeePerGas)`

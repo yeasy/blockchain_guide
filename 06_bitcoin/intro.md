@@ -1,6 +1,6 @@
 ## 比特币项目简介
 
-![比特币项目](_images/bitcoin_logo.png)
+<img src="_images/bitcoin_logo.png" width="240" alt="比特币标志">
 
 比特币（Bitcoin，BTC）是基于区块链技术的一种加密货币；比特币网络是首个经过大规模、长时间检验的公有区块链系统。
 
@@ -10,17 +10,13 @@
 * 化名性：交易记录公开可查，但地址并不直接表明控制者的身份；
 * 发行规则透明：区块补贴每 210,000 个区块减半一次，总量上限约为 2100 万枚。规则只决定发行量，市场价格和购买力仍会波动。
 
-下图来自 [blockchain.com](https://www.blockchain.com/charts/market-price?timespan=all) 网站，展示了 2009 年至 2019 年的比特币价格（以美元为单位）。
-
-![比特币汇率历史](_images/bitcoin_price.png)
+比特币的历史价格走势可在 [blockchain.com](https://www.blockchain.com/charts/market-price?timespan=all) 查询。
 
 ### 比特币大事记
 
 #### 2008 ~ 2013
 
-![比特币白皮书邮件](_images/bitcoin_wp.png)
-
-2008 年 10 月 31 日，中本聪在 metzdowd 的密码学邮件列表发布比特币白皮书：“比特币：一种点对点的电子现金系统（Bitcoin: A Peer-to-Peer Electronic Cash System）”。
+2008 年 10 月 31 日，中本聪在 metzdowd 的密码学邮件列表发布比特币白皮书：“比特币：一种点对点的电子现金系统（Bitcoin: A Peer-to-Peer Electronic Cash System）”。邮件列出了系统的主要特性：由点对点网络防止双花，不需要铸币机构或其他可信方，参与者可以匿名，新币由 Hashcash 式的工作量证明产生。
 
 2009 年 1 月 3 日，中本聪挖出首个区块，即[创世区块](https://mempool.space/block/000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f)（Genesis Block），其时间戳为 18:15:05（UTC），并在其中记录了当天泰晤士报的头版标题：“The Times 03/Jan/2009 Chancellor on brink of second bailout for banks（财政大臣考虑再次紧急援助银行危机）”。流传的“赫尔辛基服务器”一说缺乏可靠证据，实际挖矿地点不可考。
 

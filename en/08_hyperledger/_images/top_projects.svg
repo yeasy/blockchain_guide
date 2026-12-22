@@ -1,42 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="954" height="604" viewBox="0 0 954 604" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title">
-  <title id="title">Historical classification of Hyperledger projects</title>
-  <rect x="0" y="0" width="954" height="604" rx="0" fill="#fff" stroke="none" stroke-width="1.6"/>
-  <rect x="23" y="23.5" width="284" height="63" rx="10" fill="#245aa5" stroke="#245aa5" stroke-width="1.6"/>
-  <text x="165" y="63.3" font-size="24" font-weight="700" fill="#fff" text-anchor="middle">Frameworks</text>
-  <rect x="23" y="112" width="284" height="52" rx="10" fill="#edf4ff" stroke="#245aa5" stroke-width="1.6"/>
-  <text x="165" y="145.9" font-size="23" font-weight="500" fill="#245aa5" text-anchor="middle">Fabric</text>
-  <rect x="23" y="180" width="284" height="52" rx="10" fill="#edf4ff" stroke="#245aa5" stroke-width="1.6"/>
-  <text x="165" y="213.9" font-size="23" font-weight="500" fill="#245aa5" text-anchor="middle">Indy</text>
-  <rect x="23" y="248" width="284" height="52" rx="10" fill="#edf4ff" stroke="#245aa5" stroke-width="1.6"/>
-  <text x="165" y="281.9" font-size="23" font-weight="500" fill="#245aa5" text-anchor="middle">Iroha</text>
-  <rect x="23" y="316" width="284" height="52" rx="10" fill="#edf4ff" stroke="#245aa5" stroke-width="1.6"/>
-  <text x="165" y="349.9" font-size="23" font-weight="500" fill="#245aa5" text-anchor="middle">Sawtooth</text>
-  <rect x="335" y="23.5" width="284" height="63" rx="10" fill="#08786f" stroke="#08786f" stroke-width="1.6"/>
-  <text x="477" y="63.3" font-size="24" font-weight="700" fill="#fff" text-anchor="middle">Tools</text>
-  <rect x="335" y="112" width="284" height="52" rx="10" fill="#e7f7f3" stroke="#08786f" stroke-width="1.6"/>
-  <text x="477" y="145.9" font-size="23" font-weight="500" fill="#08786f" text-anchor="middle">Avalon</text>
-  <rect x="335" y="180" width="284" height="52" rx="10" fill="#e7f7f3" stroke="#08786f" stroke-width="1.6"/>
-  <text x="477" y="213.9" font-size="23" font-weight="500" fill="#08786f" text-anchor="middle">Besu</text>
-  <rect x="335" y="248" width="284" height="52" rx="10" fill="#e7f7f3" stroke="#08786f" stroke-width="1.6"/>
-  <text x="477" y="281.9" font-size="23" font-weight="500" fill="#08786f" text-anchor="middle">Burrow</text>
-  <rect x="335" y="316" width="284" height="52" rx="10" fill="#e7f7f3" stroke="#08786f" stroke-width="1.6"/>
-  <text x="477" y="349.9" font-size="23" font-weight="500" fill="#08786f" text-anchor="middle">Caliper</text>
-  <rect x="335" y="384" width="284" height="52" rx="10" fill="#e7f7f3" stroke="#08786f" stroke-width="1.6"/>
-  <text x="477" y="417.9" font-size="23" font-weight="500" fill="#08786f" text-anchor="middle">Cello</text>
-  <rect x="335" y="452" width="284" height="52" rx="10" fill="#e7f7f3" stroke="#08786f" stroke-width="1.6"/>
-  <text x="477" y="485.9" font-size="23" font-weight="500" fill="#08786f" text-anchor="middle">Composer</text>
-  <rect x="335" y="520" width="284" height="52" rx="10" fill="#e7f7f3" stroke="#08786f" stroke-width="1.6"/>
-  <text x="477" y="553.9" font-size="23" font-weight="500" fill="#08786f" text-anchor="middle">Explorer</text>
-  <rect x="647" y="23.5" width="284" height="63" rx="10" fill="#984f0e" stroke="#984f0e" stroke-width="1.6"/>
-  <text x="789" y="63.3" font-size="24" font-weight="700" fill="#fff" text-anchor="middle">Libraries</text>
-  <rect x="647" y="112" width="284" height="52" rx="10" fill="#fff4df" stroke="#984f0e" stroke-width="1.6"/>
-  <text x="789" y="145.9" font-size="23" font-weight="500" fill="#984f0e" text-anchor="middle">Aries</text>
-  <rect x="647" y="180" width="284" height="52" rx="10" fill="#fff4df" stroke="#984f0e" stroke-width="1.6"/>
-  <text x="789" y="213.9" font-size="23" font-weight="500" fill="#984f0e" text-anchor="middle">Grid</text>
-  <rect x="647" y="248" width="284" height="52" rx="10" fill="#fff4df" stroke="#984f0e" stroke-width="1.6"/>
-  <text x="789" y="281.9" font-size="23" font-weight="500" fill="#984f0e" text-anchor="middle">Quilt</text>
-  <rect x="647" y="316" width="284" height="52" rx="10" fill="#fff4df" stroke="#984f0e" stroke-width="1.6"/>
-  <text x="789" y="349.9" font-size="23" font-weight="500" fill="#984f0e" text-anchor="middle">Transact</text>
-  <rect x="647" y="384" width="284" height="52" rx="10" fill="#fff4df" stroke="#984f0e" stroke-width="1.6"/>
-  <text x="789" y="417.9" font-size="23" font-weight="500" fill="#984f0e" text-anchor="middle">Ursa</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 476" width="720" height="476" role="img" aria-labelledby="bc-top-projects-t bc-top-projects-d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="bc-top-projects-t">Hyperledger projects by category and current status</title>
+<desc id="bc-top-projects-d">Frameworks: Fabric, Iroha, Indy, and Besu have graduated; Sawtooth and Burrow are archived. Tools: Cello, Caliper, and Explorer moved to Labs; Composer and Avalon are archived. Libraries: Aries, Quilt, Transact, Ursa, and Grid are all archived. Other LFDT projects: Cacti, FireFly, and Hiero have graduated; AnonCreds, Identus, Web3j, Paladin, and Chaguar are incubating.</desc>
+<rect width="720" height="476" fill="#FFFFFF"/>
+<rect x="108" y="10" width="196" height="360" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="206.0" y="33" font-weight="600" text-anchor="middle">Graduated</text>
+<rect x="311" y="10" width="196" height="360" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="409.0" y="33" font-weight="600" text-anchor="middle">Moved to Labs</text>
+<rect x="514" y="10" width="196" height="360" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="612.0" y="33" font-weight="600" text-anchor="middle">Archived</text>
+<path d="M10 46H710" stroke="#DDE1E6" stroke-width="1"/>
+<text x="12" y="100" font-weight="600">Frameworks</text>
+<rect x="117" y="61.0" width="86" height="30" rx="4" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="160.0" y="80.8" text-anchor="middle">Fabric</text>
+<rect x="209" y="61.0" width="86" height="30" rx="4" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="252.0" y="80.8" text-anchor="middle">Iroha</text>
+<rect x="117" y="99.0" width="86" height="30" rx="4" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="160.0" y="118.8" text-anchor="middle">Indy</text>
+<rect x="209" y="99.0" width="86" height="30" rx="4" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="252.0" y="118.8" text-anchor="middle">Besu</text>
+<text x="409.0" y="100" text-anchor="middle" fill="#6F6F6F">—</text>
+<rect x="523" y="80.0" width="86" height="30" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="566.0" y="99.8" text-anchor="middle">Sawtooth</text>
+<rect x="615" y="80.0" width="86" height="30" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="658.0" y="99.8" text-anchor="middle">Burrow</text>
+<path d="M10 144H710" stroke="#DDE1E6" stroke-width="1"/>
+<text x="12" y="198" font-weight="600">Tools</text>
+<text x="206.0" y="198" text-anchor="middle" fill="#6F6F6F">—</text>
+<rect x="320" y="159.0" width="86" height="30" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="363.0" y="178.8" text-anchor="middle">Cello</text>
+<rect x="412" y="159.0" width="86" height="30" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="455.0" y="178.8" text-anchor="middle">Caliper</text>
+<rect x="320" y="197.0" width="86" height="30" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="363.0" y="216.8" text-anchor="middle">Explorer</text>
+<text x="415" y="216.5" font-size="12.5" fill="#525252">Repo archived</text>
+<rect x="523" y="178.0" width="86" height="30" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="566.0" y="197.8" text-anchor="middle">Composer</text>
+<rect x="615" y="178.0" width="86" height="30" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="658.0" y="197.8" text-anchor="middle">Avalon</text>
+<path d="M10 242H710" stroke="#DDE1E6" stroke-width="1"/>
+<text x="12" y="311" font-weight="600">Libraries</text>
+<text x="206.0" y="311" text-anchor="middle" fill="#6F6F6F">—</text>
+<text x="409.0" y="311" text-anchor="middle" fill="#6F6F6F">—</text>
+<rect x="523" y="253.0" width="86" height="30" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="566.0" y="272.8" text-anchor="middle">Aries</text>
+<rect x="615" y="253.0" width="86" height="30" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="658.0" y="272.8" text-anchor="middle">Quilt</text>
+<rect x="523" y="291.0" width="86" height="30" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="566.0" y="310.8" text-anchor="middle">Transact</text>
+<rect x="615" y="291.0" width="86" height="30" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="658.0" y="310.8" text-anchor="middle">Ursa</text>
+<rect x="523" y="329.0" width="86" height="30" rx="4" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="566.0" y="348.8" text-anchor="middle">Grid</text>
+<rect x="10" y="386" width="700" height="80" rx="8" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="26" y="409" font-size="13.5" font-weight="600">Other representative LFDT projects</text>
+<text x="26" y="431" font-size="12.5" fill="#525252">Graduated: Cacti, FireFly, Hiero</text>
+<text x="26" y="451" font-size="12.5" fill="#525252">Incubating: AnonCreds, Identus, Web3j, Paladin, Chaguar (formerly Fabric-X)</text>
 </svg>

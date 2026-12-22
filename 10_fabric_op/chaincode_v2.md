@@ -15,15 +15,11 @@ Fabric 2.0 引入了新的链码生命周期（Chaincode Lifecycle）。在 1.x 
 
 如果定义要求初始化，需要先完成初始化。之后便可调用或查询链码。
 
-```mermaid
-flowchart TD
-    A["打包链码"] --> B["在需要运行链码的 Peer 上安装"]
-    B --> C["运行链码的组织批准定义并关联本地包 ID"]
-    E["其他组织可直接批准同一定义"] --> D["满足生命周期背书策略后，将定义提交通道"]
-    C --> D
-```
+![现行链码生命周期：各组织分别安装和批准，由一个组织提交，Peer 验证区块时检查是否达到多数批准](_images/chaincode_lifecycle_v2.svg)
 
 图 10-1：Fabric 2.x 及以后版本的链码部署流程。
+
+提交时有两道检查：Peer 先核对本组织是否已批准同一份定义，批准过才背书；各 Peer 验证区块时，再检查这些背书是否满足生命周期背书策略。提交前可用 `peer lifecycle chaincode checkcommitreadiness` 查看哪些组织已经批准。
 
 ### 在实验网络中部署 exp02
 

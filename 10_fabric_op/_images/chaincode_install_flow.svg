@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 546" width="720" height="546" role="img" aria-labelledby="chaincode_install_flow-t chaincode_install_flow-d" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#161616">
+<title id="chaincode_install_flow-t">旧生命周期：安装链码</title>
+<desc id="chaincode_install_flow-d">客户端从打包文件读出或从源码构造 ChaincodeDeploymentSpec，放进调用 LSCC 的签名提案，发给目标 Peer。Peer 检查后把链码包保存到本地文件系统。安装不产生交易，排序节点不参与。</desc>
+<defs><marker id="chaincode_install_flow-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#6F6F6F"/></marker><marker id="chaincode_install_flow-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="546" fill="#FFFFFF"/>
+<path d="M140 64V536" stroke="#C6C6C6" stroke-width="1.2"/>
+<path d="M444 64V536" stroke="#C6C6C6" stroke-width="1.2"/>
+<path d="M652 64V536" stroke="#E0E0E0" stroke-width="1" stroke-dasharray="3 5"/>
+<rect x="16" y="14" width="248" height="50" rx="6" fill="#F7F8FA" stroke="#8D8D8D" stroke-width="1"/>
+<text x="140" y="34" font-weight="600" text-anchor="middle">客户端</text>
+<text x="140" y="53" font-size="12.5" text-anchor="middle" fill="#525252">Peer 的管理员</text>
+<rect x="316" y="14" width="256" height="50" rx="6" fill="#F7F8FA" stroke="#8D8D8D" stroke-width="1"/>
+<text x="444" y="34" font-weight="600" text-anchor="middle">目标 Peer</text>
+<text x="444" y="53" font-size="12.5" text-anchor="middle" fill="#525252">生命周期系统链码（LSCC）</text>
+<rect x="600" y="14" width="104" height="50" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="652" y="34" font-weight="600" text-anchor="middle" fill="#525252">排序节点</text>
+<text x="652" y="53" font-size="12.5" text-anchor="middle" fill="#525252">不参与</text>
+<path d="M22 78H258Q264 78 264 84V128H16V84Q16 78 22 78Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="140" y="98.5" text-anchor="middle">有打包文件：读出 CDS</text>
+<text x="140" y="116.5" font-size="12.5" text-anchor="middle" fill="#525252">核对命令中给出的名称和版本</text>
+<path d="M16 131H264V175Q264 181 258 181H22Q16 181 16 175V131Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="140" y="151.5" text-anchor="middle">只有源码：构造 CDS</text>
+<text x="140" y="169.5" font-size="12.5" text-anchor="middle" fill="#525252">ChaincodeSpec 加上链码包数据</text>
+<rect x="16" y="195" width="248" height="50" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="140" y="215.5" text-anchor="middle">构造并签名提案</text>
+<text x="140" y="233.5" font-size="12.5" text-anchor="middle" fill="#525252">通道 ID 为空</text>
+<text x="292" y="271" font-size="13" text-anchor="middle">ProcessProposal(SignedProposal)</text>
+<text x="292" y="287" font-size="12.5" text-anchor="middle" fill="#525252">lscc：install、CDS</text>
+<path d="M140 298H444" fill="none" stroke="#6F6F6F" stroke-width="1.3" marker-end="url(#chaincode_install_flow-a)"/>
+<rect x="316" y="312" width="256" height="32" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="444" y="332.5" text-anchor="middle">检查格式、签名和权限</text>
+<rect x="316" y="358" width="256" height="50" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1.5"/>
+<text x="444" y="378.5" text-anchor="middle">保存到本地文件系统</text>
+<text x="444" y="396.5" font-size="12.5" text-anchor="middle" fill="#525252">chaincodes/ 目录下，如 test_cc.1.0</text>
+<text x="292" y="434" font-size="13" text-anchor="middle">ProposalResponse</text>
+<path d="M444 445H140" fill="none" stroke="#6F6F6F" stroke-width="1.3" marker-end="url(#chaincode_install_flow-a)"/>
+<path d="M22 459H258Q264 459 264 465V491H16V465Q16 459 22 459Z" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="140" y="479.5" text-anchor="middle">响应正常：安装完成</text>
+<path d="M16 494H264V520Q264 526 258 526H22Q16 526 16 520V494Z" fill="#FFF1F1" stroke="#FA4D56" stroke-width="1"/>
+<text x="140" y="514.5" text-anchor="middle">响应出错：返回错误</text>
+</svg>

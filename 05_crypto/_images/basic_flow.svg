@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="206" viewBox="0 0 720 206" id="basic_flow" role="img" aria-labelledby="basic_flow-title basic_flow-desc">
+  <title id="basic_flow-title">加解密的基本过程</title>
+  <desc id="basic_flow-desc">明文经加密算法和加密密钥变成密文，密文经解密算法和解密密钥恢复为明文。对称加密的两个密钥相同，由双方共享；非对称加密用接收者的公钥加密，用接收者的私钥解密。</desc>
+  <style>
+    #basic_flow { max-width: 100%; height: auto }
+    #basic_flow text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
+    #basic_flow .c { text-anchor: middle }
+    #basic_flow .r { text-anchor: end }
+    #basic_flow .s { font-size: 13px }
+    #basic_flow .g { font-size: 12px; fill: #525252 }
+    #basic_flow .t { font-weight: bold }
+    #basic_flow .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #basic_flow .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #basic_flow .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #basic_flow .b { fill: #EDF5FF; stroke: #4589FF }
+    #basic_flow .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #basic_flow .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #basic_flow .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #basic_flow .d { stroke-dasharray: 4 3 }
+    #basic_flow .er { stroke: #FA4D56 }
+    #basic_flow .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="basic_flow-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="basic_flow-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="basic_flow-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="206" fill="#FFFFFF"/>
+  <rect class="n" x="10" y="135" width="110" height="58" rx="5"/>
+  <text class="c t" x="65" y="159.5">明文</text>
+  <text class="c" x="65" y="178.5">ABCDEFG</text>
+  <rect class="n" x="305" y="135" width="110" height="58" rx="5"/>
+  <text class="c t" x="360" y="159.5">密文</text>
+  <text class="c" x="360" y="178.5">0sTn%u9#</text>
+  <rect class="n" x="600" y="135" width="110" height="58" rx="5"/>
+  <text class="c t" x="655" y="159.5">明文</text>
+  <text class="c" x="655" y="178.5">ABCDEFG</text>
+  <rect class="n" x="162" y="142" width="100" height="44" rx="22"/>
+  <text class="c" x="212" y="169">加密算法</text>
+  <rect class="n" x="458" y="142" width="100" height="44" rx="22"/>
+  <text class="c" x="508" y="169">解密算法</text>
+  <rect class="b" x="94" y="10" width="236" height="80" rx="5"/>
+  <text class="c t" x="212" y="35">加密密钥</text>
+  <text class="c s" x="212" y="55">对称加密：双方共享的密钥</text>
+  <text class="c s" x="212" y="75">非对称加密：接收者的公钥</text>
+  <rect class="b" x="390" y="10" width="236" height="80" rx="5"/>
+  <text class="c t" x="508" y="35">解密密钥</text>
+  <text class="c s" x="508" y="55">对称加密：同一个密钥</text>
+  <text class="c s" x="508" y="75">非对称加密：接收者的私钥</text>
+  <path class="e" d="M212 90L212 141" marker-end="url(#basic_flow-a)"/>
+  <path class="e" d="M508 90L508 141" marker-end="url(#basic_flow-a)"/>
+  <path class="e" d="M120 164L161 164" marker-end="url(#basic_flow-a)"/>
+  <path class="e" d="M262 164L304 164" marker-end="url(#basic_flow-a)"/>
+  <path class="e" d="M415 164L457 164" marker-end="url(#basic_flow-a)"/>
+  <path class="e" d="M558 164L599 164" marker-end="url(#basic_flow-a)"/>
+</svg>

@@ -15,15 +15,11 @@ Deploying chaincode in Fabric 2.5 LTS and Fabric 3.x involves four main steps, a
 
 If the definition requires initialization, initialize the chaincode first. You can then invoke or query it.
 
-```mermaid
-flowchart TD
-    A["Package the chaincode"] --> B["Install it on peers that need to run it"]
-    B --> C["Organizations that run the chaincode approve the definition and associate it with a local package ID"]
-    E["Other organizations can approve the same definition directly"] --> D["Once the lifecycle endorsement policy is satisfied, commit the definition to the channel"]
-    C --> D
-```
+![The current chaincode lifecycle. Organizations install and approve separately, one organization commits, and peers check for a majority when they validate the block](_images/chaincode_lifecycle_v2.svg)
 
 Figure 10-1. Chaincode deployment in Fabric 2.x and later.
+
+The commit involves two checks. A peer endorses only if its own organization has approved the same definition. When peers validate the block, they check that these endorsements satisfy the lifecycle endorsement policy. Before committing, run `peer lifecycle chaincode checkcommitreadiness` to see which organizations have approved.
 
 ### Deploying exp02 on the Test Network
 

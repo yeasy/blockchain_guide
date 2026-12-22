@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="400" viewBox="0 0 720 400" id="stablecoin_regulation_timeline" role="img" aria-labelledby="stablecoin_regulation_timeline-title stablecoin_regulation_timeline-desc">
+  <title id="stablecoin_regulation_timeline-title">主要司法辖区稳定币监管的进度</title>
+  <desc id="stablecoin_regulation_timeline-desc">横轴为 2023 至 2027 年，每行一个司法辖区。空心圆表示确定框架、签署或发布规则，实心圆表示开始生效或适用。新加坡 2023 年 8 月确定稳定币框架。欧盟 MiCA 稳定币条款 2024 年 6 月开始适用。美国 GENIUS Act 2025 年 7 月签署，2027 年 1 月生效。香港《稳定币条例》2025 年 8 月生效，2026 年 4 月发出首批牌照。加拿大《稳定币法》2026 年 3 月获御准，生效日待定。英国 FCA 2026 年 6 月发布最终规则，2027 年 10 月新制度实施。</desc>
+  <style>
+    #stablecoin_regulation_timeline { max-width: 100%; height: auto }
+    #stablecoin_regulation_timeline text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
+    #stablecoin_regulation_timeline .c { text-anchor: middle }
+    #stablecoin_regulation_timeline .r { text-anchor: end }
+    #stablecoin_regulation_timeline .s { font-size: 13px }
+    #stablecoin_regulation_timeline .g { font-size: 12px; fill: #525252 }
+    #stablecoin_regulation_timeline .t { font-weight: bold }
+    #stablecoin_regulation_timeline .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #stablecoin_regulation_timeline .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #stablecoin_regulation_timeline .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #stablecoin_regulation_timeline .b { fill: #EDF5FF; stroke: #4589FF }
+    #stablecoin_regulation_timeline .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #stablecoin_regulation_timeline .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #stablecoin_regulation_timeline .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #stablecoin_regulation_timeline .d { stroke-dasharray: 4 3 }
+    #stablecoin_regulation_timeline .er { stroke: #FA4D56 }
+    #stablecoin_regulation_timeline .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="stablecoin_regulation_timeline-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="stablecoin_regulation_timeline-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="stablecoin_regulation_timeline-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="400" fill="#FFFFFF"/>
+  <path style="stroke:#DDE1E6;stroke-width:1" d="M126 30L126 352"/>
+  <text class="c s t" x="184" y="22">2023 年</text>
+  <path style="stroke:#DDE1E6;stroke-width:1" d="M242 30L242 352"/>
+  <text class="c s t" x="300" y="22">2024 年</text>
+  <path style="stroke:#DDE1E6;stroke-width:1" d="M358 30L358 352"/>
+  <text class="c s t" x="416" y="22">2025 年</text>
+  <path style="stroke:#DDE1E6;stroke-width:1" d="M474 30L474 352"/>
+  <text class="c s t" x="532" y="22">2026 年</text>
+  <path style="stroke:#DDE1E6;stroke-width:1" d="M590 30L590 352"/>
+  <text class="c s t" x="648" y="22">2027 年</text>
+  <path style="stroke:#DDE1E6;stroke-width:1" d="M706 30L706 352"/>
+  <rect class="p" x="10" y="40" width="700" height="52" rx="0"/>
+  <rect class="p" x="10" y="144" width="700" height="52" rx="0"/>
+  <rect class="p" x="10" y="248" width="700" height="52" rx="0"/>
+  <path style="stroke:#DDE1E6;stroke-width:1" d="M126 40L126 352"/>
+  <path style="stroke:#DDE1E6;stroke-width:1" d="M242 40L242 352"/>
+  <path style="stroke:#DDE1E6;stroke-width:1" d="M358 40L358 352"/>
+  <path style="stroke:#DDE1E6;stroke-width:1" d="M474 40L474 352"/>
+  <path style="stroke:#DDE1E6;stroke-width:1" d="M590 40L590 352"/>
+  <path style="stroke:#DDE1E6;stroke-width:1" d="M706 40L706 352"/>
+  <text class="s t" x="20" y="71">新加坡</text>
+  <circle style="fill:#FFFFFF;stroke:#161616;stroke-width:1.6" cx="198.5" cy="66" r="7"/>
+  <text class="s" style="paint-order:stroke;stroke:#F7F8FA;stroke-width:5;stroke-linejoin:round" x="211.5" y="71">8 月确定框架</text>
+  <text class="s t" x="20" y="123">欧盟</text>
+  <circle style="fill:#0F62FE;stroke:#0F62FE;stroke-width:1.6" cx="295.167" cy="118" r="7"/>
+  <text class="s" style="paint-order:stroke;stroke:#FFFFFF;stroke-width:5;stroke-linejoin:round" x="308.167" y="123">6 月 MiCA 稳定币条款适用</text>
+  <text class="s t" x="20" y="175">美国</text>
+  <path style="stroke:#8D8D8D;stroke-width:1.4;fill:none" d="M420.833 170L594.833 170"/>
+  <circle style="fill:#FFFFFF;stroke:#161616;stroke-width:1.6" cx="420.833" cy="170" r="7"/>
+  <text class="r s" style="paint-order:stroke;stroke:#F7F8FA;stroke-width:5;stroke-linejoin:round" x="407.833" y="175">7 月 GENIUS Act 签署</text>
+  <circle style="fill:#0F62FE;stroke:#0F62FE;stroke-width:1.6" cx="594.833" cy="170" r="7"/>
+  <text class="s" style="paint-order:stroke;stroke:#F7F8FA;stroke-width:5;stroke-linejoin:round" x="607.833" y="175">1 月生效</text>
+  <text class="s t" x="20" y="227">中国香港</text>
+  <path style="stroke:#8D8D8D;stroke-width:1.4;fill:none" d="M430.5 222L507.833 222"/>
+  <circle style="fill:#0F62FE;stroke:#0F62FE;stroke-width:1.6" cx="430.5" cy="222" r="7"/>
+  <text class="r s" style="paint-order:stroke;stroke:#FFFFFF;stroke-width:5;stroke-linejoin:round" x="417.5" y="227">8 月《稳定币条例》生效</text>
+  <circle style="fill:#A8A8A8;stroke:#8D8D8D;stroke-width:1.6" cx="507.833" cy="222" r="7"/>
+  <text class="s" style="paint-order:stroke;stroke:#FFFFFF;stroke-width:5;stroke-linejoin:round" x="520.833" y="227">4 月首批牌照</text>
+  <text class="s t" x="20" y="279">加拿大</text>
+  <path style="stroke:#8D8D8D;stroke-width:1.4;fill:none;stroke-dasharray:4 3" d="M498.167 274L532.167 274"/>
+  <text class="s" style="paint-order:stroke;stroke:#F7F8FA;stroke-width:5" x="540.167" y="279">生效日待定</text>
+  <circle style="fill:#FFFFFF;stroke:#161616;stroke-width:1.6" cx="498.167" cy="274" r="7"/>
+  <text class="r s" style="paint-order:stroke;stroke:#F7F8FA;stroke-width:5;stroke-linejoin:round" x="485.167" y="279">3 月《稳定币法》获御准</text>
+  <text class="s t" x="20" y="331">英国</text>
+  <path style="stroke:#8D8D8D;stroke-width:1.4;fill:none" d="M527.167 326L681.833 326"/>
+  <circle style="fill:#FFFFFF;stroke:#161616;stroke-width:1.6" cx="527.167" cy="326" r="7"/>
+  <text class="r s" style="paint-order:stroke;stroke:#FFFFFF;stroke-width:5;stroke-linejoin:round" x="514.167" y="331">6 月 FCA 发布最终规则</text>
+  <circle style="fill:#0F62FE;stroke:#0F62FE;stroke-width:1.6" cx="681.833" cy="326" r="7"/>
+  <text class="c s" style="paint-order:stroke;stroke:#FFFFFF;stroke-width:5;stroke-linejoin:round" x="660" y="349">10 月新制度实施</text>
+  <circle style="fill:#FFFFFF;stroke:#161616;stroke-width:1.6" cx="126" cy="380" r="7"/>
+  <text class="g" x="139" y="385">确定框架、签署或发布规则</text>
+  <circle style="fill:#0F62FE;stroke:#0F62FE;stroke-width:1.6" cx="330" cy="380" r="7"/>
+  <text class="g" x="343" y="385">生效或开始适用</text>
+  <circle style="fill:#A8A8A8;stroke:#8D8D8D;stroke-width:1.6" cx="512" cy="380" r="7"/>
+  <text class="g" x="525" y="385">发放牌照</text>
+</svg>

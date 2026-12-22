@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="584" viewBox="0 0 720 584" id="sidechain_workflow" role="img" aria-labelledby="sidechain_workflow-title sidechain_workflow-desc">
+  <title id="sidechain_workflow-title">侧链双向挂钩的过程</title>
+  <desc id="sidechain_workflow-desc">转到侧链：用户在主链把比特币发往特殊输出，比特币随之锁定；等待确认期，积累工作量；用户在侧链创建交易，指明锁定的输出并附上 SPV 证明；等待竞争期，以防双花；对应资产在侧链流通。转回主链时反向操作：用户在侧链把资产发往特殊输出，等待确认期后，向主链提供 SPV 证明，解锁原先锁定的输出，竞争期过后比特币恢复流通。</desc>
+  <style>
+    #sidechain_workflow { max-width: 100%; height: auto }
+    #sidechain_workflow text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
+    #sidechain_workflow .c { text-anchor: middle }
+    #sidechain_workflow .r { text-anchor: end }
+    #sidechain_workflow .s { font-size: 13px }
+    #sidechain_workflow .g { font-size: 12px; fill: #525252 }
+    #sidechain_workflow .t { font-weight: bold }
+    #sidechain_workflow .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #sidechain_workflow .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #sidechain_workflow .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #sidechain_workflow .b { fill: #EDF5FF; stroke: #4589FF }
+    #sidechain_workflow .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #sidechain_workflow .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #sidechain_workflow .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #sidechain_workflow .d { stroke-dasharray: 4 3 }
+    #sidechain_workflow .er { stroke: #FA4D56 }
+    #sidechain_workflow .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="sidechain_workflow-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="sidechain_workflow-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="sidechain_workflow-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="584" fill="#FFFFFF"/>
+  <text class="c t" x="166" y="22">主链（比特币）</text>
+  <text class="c t" x="554" y="22">侧链</text>
+  <rect class="p" x="10" y="36" width="700" height="264" rx="6"/>
+  <rect class="p" x="10" y="312" width="700" height="264" rx="6"/>
+  <text class="r s t" x="696" y="60">转到侧链</text>
+  <text class="s t" x="24" y="336">转回主链</text>
+  <rect class="n" x="36" y="62" width="260" height="44" rx="5"/>
+  <text class="c s" x="166" y="80">把比特币发往一个特殊的输出</text>
+  <text class="c g" x="166" y="98">比特币在主链上锁定</text>
+  <rect class="n" x="36" y="126" width="260" height="44" rx="5"/>
+  <text class="c s" x="166" y="144">等待确认期</text>
+  <text class="c g" x="166" y="162">积累足够的工作量</text>
+  <rect class="n" x="424" y="126" width="260" height="44" rx="5"/>
+  <text class="c s" x="554" y="144">创建交易提取比特币</text>
+  <text class="c g" x="554" y="162">指明锁定的输出，附上证明</text>
+  <rect class="n" x="424" y="190" width="260" height="44" rx="5"/>
+  <text class="c s" x="554" y="208">等待竞争期</text>
+  <text class="c g" x="554" y="226">防止双花攻击</text>
+  <rect class="n" x="424" y="252" width="260" height="36" rx="18"/>
+  <text class="c s" x="554" y="275">对应资产在侧链上流通</text>
+  <rect class="n" x="424" y="338" width="260" height="44" rx="5"/>
+  <text class="c s" x="554" y="356">把资产发往一个特殊的输出</text>
+  <text class="c g" x="554" y="374">资产在侧链上锁定</text>
+  <rect class="n" x="424" y="402" width="260" height="44" rx="5"/>
+  <text class="c s" x="554" y="420">等待确认期</text>
+  <text class="c g" x="554" y="438">积累足够的工作量</text>
+  <rect class="n" x="36" y="402" width="260" height="44" rx="5"/>
+  <text class="c s" x="166" y="420">在主链上提供证明</text>
+  <text class="c g" x="166" y="438">解锁原先锁定的输出</text>
+  <rect class="n" x="36" y="466" width="260" height="44" rx="5"/>
+  <text class="c s" x="166" y="484">等待竞争期</text>
+  <text class="c g" x="166" y="502">防止双花攻击</text>
+  <rect class="n" x="36" y="528" width="260" height="36" rx="18"/>
+  <text class="c s" x="166" y="551">比特币在主链上恢复流通</text>
+  <path class="e" d="M166 106L166 125" marker-end="url(#sidechain_workflow-a)"/>
+  <path class="e" d="M554 170L554 189" marker-end="url(#sidechain_workflow-a)"/>
+  <path class="e" d="M554 234L554 251" marker-end="url(#sidechain_workflow-a)"/>
+  <path class="e d" d="M554 288L554 337" marker-end="url(#sidechain_workflow-a)"/>
+  <path class="e" d="M554 382L554 401" marker-end="url(#sidechain_workflow-a)"/>
+  <path class="e" d="M166 446L166 465" marker-end="url(#sidechain_workflow-a)"/>
+  <path class="e" d="M166 510L166 527" marker-end="url(#sidechain_workflow-a)"/>
+  <path class="e eb" d="M296 148L423 148" marker-end="url(#sidechain_workflow-ab)"/>
+  <path class="e eb" d="M424 424L297 424" marker-end="url(#sidechain_workflow-ab)"/>
+  <rect class="b" x="323" y="134" width="74" height="28" rx="4"/>
+  <text class="c s" x="360" y="153">SPV 证明</text>
+  <rect class="b" x="323" y="410" width="74" height="28" rx="4"/>
+  <text class="c s" x="360" y="429">SPV 证明</text>
+</svg>
