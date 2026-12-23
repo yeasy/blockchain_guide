@@ -66,7 +66,7 @@ A system that avoids these problems needs a reliable record of transactions and 
 
 The ledger must record transactions accurately and impartially and resist tampering. Banks charge for keeping such records. When all parties accept a bank’s database as authoritative, settling a dispute is straightforward. But what happens when money moves across several banks? Which bank could guarantee that its systems would always be available and its records universally accepted?
 
-Bitcoin’s answer was a distributed ledger that anyone could inspect and no individual could unilaterally control. Its blockchain allows participants to check the integrity of the transaction history.
+Bitcoin’s answer was a distributed ledger that anyone could inspect. As long as honest miners control a majority of the computing power, it is difficult for any single participant to rewrite transaction records after multiple confirmations. Its blockchain allows participants to check the integrity of the transaction history.
 
 The Bitcoin protocol also limits supply to about 21 million bitcoins. The subsidy for each new block halves every 210,000 blocks, or roughly every four years. Economic conditions do not alter this schedule. What changes automatically is the mining difficulty. Every 2,016 blocks the protocol adjusts it to keep the average interval between blocks near ten minutes. The supply cap means the long-run rate of issuance approaches zero. Market demand and supply still determine price and purchasing power, so the issuance schedule alone cannot predict inflation or deflation. See [The Bitcoin Project](../06_bitcoin/intro.md).
 

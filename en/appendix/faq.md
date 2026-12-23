@@ -16,7 +16,7 @@ A: They serve different purposes. Distributed databases manage data for applicat
 
 **Q: What types of blockchains are there?**
 
-A: By degree of openness, blockchain deployments fall into three categories: public, consortium, and private blockchains. By function, they include digital currency blockchains designed primarily to support digital currencies (such as Bitcoin), general-purpose blockchains that support smart contracts (such as Ethereum), and distributed ledger platforms designed for complex business applications (such as Hyperledger).
+A: By degree of openness, blockchain deployments fall into three categories: public, consortium, and private blockchains. By function, they include digital currency blockchains designed primarily to support digital currencies (such as Bitcoin), general-purpose blockchains that support smart contracts (such as Ethereum), and distributed ledger platforms designed for complex business applications (such as Hyperledger Fabric).
 
 **Q: How does a blockchain guard against malicious behavior?**
 

@@ -7,7 +7,7 @@ Learn how distributed ledgers work, from Bitcoin and Ethereum to enterprise appl
 ## Where to Start
 
 - **[Learn the fundamentals](02_overview/README.md).** Start with distributed ledgers, then follow [a Bitcoin transaction](06_bitcoin/design.md).
-- **[Write a smart contract](07_ethereum/smart_contract_labs.md).** Review [the basics of Ethereum](07_ethereum/README.md), then deploy and call a contract in Remix.
+- **[Write a smart contract](07_ethereum/smart_contract_labs.md).** Review [the basics of Ethereum](07_ethereum/concept.md), then deploy and call a contract in Remix.
 - **[Build a consortium network](09_fabric_deploy/start_docker.md).** Start a Fabric network, then [deploy chaincode and verify a transfer between organizations](10_fabric_op/chaincode_v2.md).
 
 ## About This Book

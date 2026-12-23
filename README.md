@@ -7,7 +7,7 @@
 ## 从哪里开始
 
 - **[先搞懂基本原理](02_overview/README.md)** · 从分布式记账读到[比特币如何完成交易](06_bitcoin/design.md)。
-- **[想写智能合约](07_ethereum/smart_contract_labs.md)** · 了解[以太坊的核心概念](07_ethereum/README.md)，再用 Remix 部署并调用合约。
+- **[想写智能合约](07_ethereum/smart_contract_labs.md)** · 了解[以太坊的核心概念](07_ethereum/concept.md)，再用 Remix 部署并调用合约。
 - **[想搭建企业联盟链](09_fabric_deploy/start_docker.md)** · 启动 Fabric 网络，[部署链码并验证跨组织转账](10_fabric_op/chaincode_v2.md)。
 
 ## 关于本书
