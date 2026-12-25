@@ -165,7 +165,7 @@ class WorkflowTests(unittest.TestCase):
                 self.assertEqual(
                     [line.strip() for line in lines if "uses:" in line],
                     ["- uses: yeasy/AgentGo/.github/actions/dependency-automerge"
-                     "@7e264b13ce67ce1bcda82ea8d1016d15d4ee1a44 # commit 7e264b1"],
+                     "@e985105c70b761ba4c111c610a615c4e30079f3e # commit e985105"],
                 )
                 continue
             for line_no, line in enumerate(lines, 1):
