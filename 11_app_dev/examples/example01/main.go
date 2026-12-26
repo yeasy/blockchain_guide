@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"log"
 
 	"github.com/hyperledger/fabric-contract-api-go/v2/contractapi"
 )
@@ -39,10 +40,9 @@ func (s *SmartContract) Read(ctx contractapi.TransactionContextInterface, key st
 func main() {
 	chaincode, err := contractapi.NewChaincode(&SmartContract{})
 	if err != nil {
-		fmt.Printf("Error creating chaincode: %s", err)
-		return
+		log.Fatalf("create chaincode: %v", err)
 	}
 	if err := chaincode.Start(); err != nil {
-		fmt.Printf("Error starting chaincode: %s", err)
+		log.Fatalf("start chaincode: %v", err)
 	}
 }

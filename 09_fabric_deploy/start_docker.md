@@ -38,31 +38,35 @@ docker compose -f docker-compose-2orgs-4peers-raft.yaml -f compose-loopback.yaml
 
 ### 创建通道并加入节点
 
-先确认三个排序节点的管理端点均已就绪，再运行通道命令。
+以下命令等三个排序节点的管理端点都就绪后才创建通道。若探测失败，按提示的端口检查相应节点。
 
 ```bash
-for port in 9443 10443 11443; do
-  curl -fsS --retry 12 --retry-delay 1 --retry-all-errors \
-    "http://127.0.0.1:$port/participation/v1/channels" >/dev/null || break
-done
-```
+(
+  set -e
+  for port in 9443 10443 11443; do
+    curl -fsS --retry 12 --retry-delay 1 --retry-all-errors \
+      "http://127.0.0.1:$port/participation/v1/channels" >/dev/null || {
+        echo "Orderer on port $port is not ready" >&2
+        exit 1
+      }
+  done
 
-三个端点均返回成功后，继续运行：
-
-```bash
-make -j1 channel_test
-sleep 5   # 等待排序节点选出 Raft leader
-make -j1 update_anchors
-make -j1 test_channel_list test_channel_getinfo
+  make -j1 channel_test
+  sleep 5   # 等待排序节点选出 Raft leader
+  make -j1 update_anchors
+  make -j1 test_channel_list test_channel_getinfo
+)
 ```
 
 `channel_test` 先用通道参与 API 让 3 个排序节点加入 `businesschannel`，再让 4 个 Peer 加入同一通道。可用下面的命令分别核对 3 个排序节点。响应的 `channels` 中应包含 `businesschannel`。
 
 ```bash
-for port in 9443 10443 11443; do
-  curl -fsS "http://127.0.0.1:$port/participation/v1/channels"
-  printf '\n'
-done
+(
+  for port in 9443 10443 11443; do
+    curl -fsS "http://127.0.0.1:$port/participation/v1/channels" || exit 1
+    printf '\n'
+  done
+)
 ```
 
 接下来阅读[第 10 章的链码生命周期](../10_fabric_op/chaincode_v2.md)，完成批准、提交、转账和查询。

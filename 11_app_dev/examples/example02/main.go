@@ -2,6 +2,8 @@ package main
 
 import (
 	"fmt"
+	"log"
+	"math"
 	"strconv"
 
 	"github.com/hyperledger/fabric-contract-api-go/v2/contractapi"
@@ -14,7 +16,7 @@ type SmartContract struct {
 
 type Account struct {
 	Name    string `json:"name"`
-	Balance int    `json:"balance"`
+	Balance int64  `json:"balance"`
 }
 
 // InitAccounts creates two accounts with their opening balances.
@@ -26,6 +28,9 @@ func (s *SmartContract) InitAccounts(ctx contractapi.TransactionContextInterface
 	bValue, err := parseAmount(bBalance)
 	if err != nil {
 		return fmt.Errorf("invalid balance for %s: %w", b, err)
+	}
+	if a == "" || b == "" {
+		return fmt.Errorf("account names must not be empty")
 	}
 	if a == b {
 		return fmt.Errorf("account names must differ")
@@ -64,6 +69,10 @@ func (s *SmartContract) Transfer(ctx contractapi.TransactionContextInterface, fr
 		return nil, fmt.Errorf("account %s has insufficient balance", from)
 	}
 
+	if toBalance > math.MaxInt64-value {
+		return nil, fmt.Errorf("balance limit exceeded for account %s", to)
+	}
+
 	fromBalance -= value
 	toBalance += value
 
@@ -91,15 +100,15 @@ func (s *SmartContract) Delete(ctx contractapi.TransactionContextInterface, name
 	return ctx.GetStub().DelState(name)
 }
 
-func parseAmount(value string) (int, error) {
-	amount, err := strconv.Atoi(value)
+func parseAmount(value string) (int64, error) {
+	amount, err := strconv.ParseInt(value, 10, 64)
 	if err != nil {
 		return 0, fmt.Errorf("expected integer amount: %w", err)
 	}
 	return amount, nil
 }
 
-func getBalance(ctx contractapi.TransactionContextInterface, name string) (int, error) {
+func getBalance(ctx contractapi.TransactionContextInterface, name string) (int64, error) {
 	data, err := ctx.GetStub().GetState(name)
 	if err != nil {
 		return 0, fmt.Errorf("failed to read account %s: %w", name, err)
@@ -110,20 +119,19 @@ func getBalance(ctx contractapi.TransactionContextInterface, name string) (int, 
 	return parseAmount(string(data))
 }
 
-func putBalance(ctx contractapi.TransactionContextInterface, name string, balance int) error {
+func putBalance(ctx contractapi.TransactionContextInterface, name string, balance int64) error {
 	if name == "" {
 		return fmt.Errorf("account name must not be empty")
 	}
-	return ctx.GetStub().PutState(name, []byte(strconv.Itoa(balance)))
+	return ctx.GetStub().PutState(name, []byte(strconv.FormatInt(balance, 10)))
 }
 
 func main() {
 	chaincode, err := contractapi.NewChaincode(&SmartContract{})
 	if err != nil {
-		fmt.Printf("Error creating chaincode: %s", err)
-		return
+		log.Fatalf("create chaincode: %v", err)
 	}
 	if err := chaincode.Start(); err != nil {
-		fmt.Printf("Error starting chaincode: %s", err)
+		log.Fatalf("start chaincode: %v", err)
 	}
 }

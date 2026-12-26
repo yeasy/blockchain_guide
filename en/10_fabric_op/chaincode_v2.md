@@ -13,7 +13,7 @@ Deploying chaincode in Fabric 2.5 LTS and Fabric 3.x involves four main steps, a
 3.  **Approve**. Each organization independently decides whether to approve a specific chaincode definition, including its version, endorsement policy, and other parameters.
 4.  **Commit**. Once enough organizations approve the definition to satisfy the lifecycle endorsement policy (a majority by default), the definition is committed to the channel and takes effect.
 
-If the definition requires initialization, initialize the chaincode first. You can then invoke or query it.
+If the definition requires initialization and the current version has not been initialized, initialize it before invoking or querying the chaincode.
 
 ![The current chaincode lifecycle. Organizations install and approve separately, one organization commits, and peers check for a majority when they validate the block](_images/chaincode_lifecycle_v2.svg)
 
@@ -39,22 +39,34 @@ Both package types follow the same approval and commit process. A source package
 #### 2. Have Both Organizations Approve the Same Definition
 
 ```bash
-make -j1 test_cc_approveformyorg
+(
+  set -e
+  make -j1 test_cc_approveformyorg
 
-docker exec -i fabric-cli bash -se <<'FABRIC'
+  ready=$(docker exec -i fabric-cli bash -se <<'FABRIC'
 cd /tmp
-source scripts/func.sh
-setEnvs 1 0
+source scripts/func.sh >&2
+setEnvs 1 0 >&2
 peer lifecycle chaincode queryapproved \
-  --channelID "$APP_CHANNEL" --name "$CC_02_NAME" --sequence 1 --output json
+  --channelID "$APP_CHANNEL" --name "$CC_02_NAME" --sequence 1 --output json >&2
 peer lifecycle chaincode checkcommitreadiness \
   --channelID "$APP_CHANNEL" --name "$CC_02_NAME" \
   --version "$CC_INIT_VERSION" --sequence 1 --init-required \
   --signature-policy "OR ('Org1MSP.member','Org2MSP.member')" --output json
 FABRIC
+  )
+  printf '%s\n' "$ready"
+  printf '%s\n' "$ready" | python3 -c '
+import json, sys
+approvals = json.load(sys.stdin)["approvals"]
+for org in ("Org1MSP", "Org2MSP"):
+    if approvals.get(org) is not True:
+        sys.exit(f"{org} has not approved this definition")
+'
+)
 ```
 
-The script runs `peer lifecycle chaincode approveformyorg` separately as an administrator of Org1 and Org2. In the approval query results, verify that the version is `1.0` and the sequence number is `1`. The commit readiness check should return `true` for both `Org1MSP` and `Org2MSP`. Run this check before committing. The parameters must match the approved definition, including the initialization requirement and signature policy.
+The script runs `peer lifecycle chaincode approveformyorg` as an administrator of each organization. Check that Org1 approved version `1.0` at sequence `1`. The readiness check uses the same initialization requirement and endorsement policy as the approved definition. A successful query can still return `false`. Proceed to step 3 only if the check succeeds and both `Org1MSP` and `Org2MSP` show `true`.
 
 All organizations must approve the same definition parameters. Each organization chooses its own package ID. An organization that approves the definition but does not run the chaincode can omit the local package ID.
 
@@ -78,7 +90,7 @@ make -j1 test_cc_invoke_query
 
 The chaincode definition in this example requires initialization. On the first invocation, the script uses `--isInit` to set the balances of accounts `a` and `b` to 100 and 200, respectively. The script then uses `peer chaincode invoke` to make two transfers of 10 each from `a` to `b`. It uses `peer chaincode query` to read the balance of `a` from peers in different organizations. On a fresh ledger, the three queries should return **100, 90, and 80**, in that order. After the transactions are committed, both organizations can query the same ledger and read a balance of 80 for `a` and 220 for `b`.
 
-To run all four steps at once, run `make -j1 cc_test` after creating the channel and configuring the anchor peers. You can then skip the individual commands. The lifecycle exercise assumes an uninitialized test ledger. Rerunning the transfer test on the same ledger will cause the balance assertions to fail. If you need to repeat the exercise, first follow the [lab cleanup instructions](../09_fabric_deploy/start_docker.md) to stop and clean up the current lab environment. Then restart the network and rejoin the channel.
+Use a fresh ledger for this exercise. On the same ledger, a second initialization of version `1.0` fails, and rerunning the transfers changes the expected balances. To repeat the exercise, follow the [lab cleanup instructions](../09_fabric_deploy/start_docker.md), restart the network, and rejoin the channel.
 
 ### Upgrading Chaincode
 
@@ -88,9 +100,9 @@ In Fabric 2.x and 3.x, upgrading chaincode requires updating its definition. The
 2.  **Approve**. Organizations approve the new definition. Be sure to **increment the sequence number** (for example, `--sequence 2`), update the version number, and specify the new `package-id`.
 3.  **Commit**. Commit the new definition.
 
-To change only definition parameters such as the endorsement policy, there is no need to repackage or reinstall the chaincode. Approve and commit the definition again with an incremented sequence number.
+To change only the endorsement policy, increment the sequence number, then approve and commit the new definition. Each peer continues to use the package its organization selected. You can keep the same version without repackaging or reinstalling the code.
 
-After the definition takes effect, each peer uses the package its organization associated with the definition during approval. If the new sequence requires initialization, initialize it before invoking other functions.
+With `--init-required`, Fabric compares the current version with the version recorded at initialization. For example, suppose you initialized version `1.0` at sequence `1`. If you change the policy at sequence `2` and keep version `1.0`, do not use `--isInit` again. Fabric would reject the duplicate initialization. If you upgrade to `1.1` and still require initialization, invoke the initialization function with `--isInit` before other calls.
 
 ### Summary
 

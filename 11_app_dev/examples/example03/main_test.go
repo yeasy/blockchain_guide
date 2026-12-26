@@ -1,6 +1,7 @@
 package main
 
 import (
+	"math"
 	"testing"
 
 	"github.com/yeasy/blockchain_guide/11_app_dev/internal/testledger"
@@ -52,5 +53,33 @@ func TestSupplyConservationIncrementalIDsAndRejections(t *testing.T) {
 	}
 	if _, err := contract.Transfer(ctx, "0", "0", "1"); err == nil {
 		t.Fatal("self-transfer must be rejected")
+	}
+}
+
+func TestIssueChecksSupplyEvenAfterAllocation(t *testing.T) {
+	ctx, _ := testledger.New("issue-limit", 100)
+	contract := new(SmartContract)
+	if _, err := contract.InitLedger(ctx, "central", "9223372036854775806"); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := contract.IssueCoin(ctx, "1"); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := contract.CreateBank(ctx, "bank"); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := contract.IssueCoinToBank(ctx, "0", "1"); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := contract.IssueCoin(ctx, "1"); err == nil {
+		t.Fatal("issuing more than the maximum supply succeeded")
+	}
+	central, _ := contract.GetCenterBank(ctx)
+	bank, _ := contract.GetBankByID(ctx, "0")
+	if central.TotalNumber != math.MaxInt64 || central.RestNumber != math.MaxInt64-1 || bank.RestNumber != 1 {
+		t.Fatalf("unexpected supply: central=%+v bank=%+v", central, bank)
+	}
+	if _, err := contract.GetTransactionByID(ctx, "2"); err == nil {
+		t.Fatal("rejected issuance must not create a transaction")
 	}
 }

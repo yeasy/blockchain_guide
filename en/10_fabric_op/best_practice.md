@@ -30,7 +30,7 @@ For the upgrade procedure, see [The Chaincode Lifecycle](chaincode_v2.md). Once 
 
 The new chaincode must be able to read state data written by the previous version. First, test reads and writes on a test network with data that has the same structure as in production. Then approve and commit the definition on the production channel.
 
-The Fabric documentation [recommends placing initialization logic in ordinary chaincode functions](https://hyperledger-fabric.readthedocs.io/en/release-2.5/upgrade_to_newest_version.html) that check the initialization state themselves. If you use `--init-required`, invoke the chaincode once with `--isInit` after the commit, and make sure that the initialization logic does not overwrite existing state.
+The Fabric documentation [recommends using ordinary chaincode functions for initialization](https://hyperledger-fabric.readthedocs.io/en/release-2.5/upgrade_to_newest_version.html). Check the initialization state in the function to avoid overwriting existing data. With `--init-required`, use `--isInit` only when the current version has not been initialized. If you change the policy and keep the same version, do not initialize it again just because the sequence number increased.
 
 ### Organizational Structure
 

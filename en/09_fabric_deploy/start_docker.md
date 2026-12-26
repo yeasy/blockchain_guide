@@ -38,31 +38,35 @@ The output should list three orderers, four peers, and one `fabric-cli` containe
 
 ### Creating the Channel and Joining the Nodes
 
-Before running the channel commands, verify that the administration endpoints for all three orderers are ready.
+The following commands create the channel only after all three orderer administration endpoints respond. If a request fails, check the orderer on the port shown in the error.
 
 ```bash
-for port in 9443 10443 11443; do
-  curl -fsS --retry 12 --retry-delay 1 --retry-all-errors \
-    "http://127.0.0.1:$port/participation/v1/channels" >/dev/null || break
-done
-```
+(
+  set -e
+  for port in 9443 10443 11443; do
+    curl -fsS --retry 12 --retry-delay 1 --retry-all-errors \
+      "http://127.0.0.1:$port/participation/v1/channels" >/dev/null || {
+        echo "Orderer on port $port is not ready" >&2
+        exit 1
+      }
+  done
 
-Once all three endpoints return a successful response, run the following commands.
-
-```bash
-make -j1 channel_test
-sleep 5   # Wait for the orderers to elect a Raft leader
-make -j1 update_anchors
-make -j1 test_channel_list test_channel_getinfo
+  make -j1 channel_test
+  sleep 5   # Wait for the orderers to elect a Raft leader
+  make -j1 update_anchors
+  make -j1 test_channel_list test_channel_getinfo
+)
 ```
 
 `channel_test` uses the Channel Participation API to join all three orderers to `businesschannel`, then joins the four peers. Check each orderer with the commands below. Each response should list `businesschannel` in the `channels` field.
 
 ```bash
-for port in 9443 10443 11443; do
-  curl -fsS "http://127.0.0.1:$port/participation/v1/channels"
-  printf '\n'
-done
+(
+  for port in 9443 10443 11443; do
+    curl -fsS "http://127.0.0.1:$port/participation/v1/channels" || exit 1
+    printf '\n'
+  done
+)
 ```
 
 Next, follow [Chaincode Lifecycle in Chapter 10](../10_fabric_op/chaincode_v2.md) to approve and commit the chaincode definition, transfer funds, and query the balances.

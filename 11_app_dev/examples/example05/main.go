@@ -5,6 +5,8 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
+	"log"
+	"math"
 	"strconv"
 
 	"github.com/hyperledger/fabric-contract-api-go/v2/contractapi"
@@ -23,8 +25,8 @@ type SmartContract struct {
 
 type Home struct {
 	Address string `json:"address"`
-	Energy  int    `json:"energy"`
-	Money   int    `json:"money"`
+	Energy  int64  `json:"energy"`
+	Money   int64  `json:"money"`
 	ID      int    `json:"id"`
 	Status  int    `json:"status"`
 	PriKey  string `json:"priKey"`
@@ -35,8 +37,8 @@ type EnergyTransaction struct {
 	BuyerAddress     string `json:"buyerAddress"`
 	BuyerAddressSign string `json:"buyerAddressSign"`
 	SellerAddress    string `json:"sellerAddress"`
-	Energy           int    `json:"energy"`
-	Money            int    `json:"money"`
+	Energy           int64  `json:"energy"`
+	Money            int64  `json:"money"`
 	ID               int    `json:"id"`
 	Time             int64  `json:"time"`
 }
@@ -100,6 +102,10 @@ func (s *SmartContract) BuyByAddress(ctx contractapi.TransactionContextInterface
 		return nil, fmt.Errorf("buyer has insufficient money")
 	}
 
+	if seller.Money > math.MaxInt64-energyValue || buyer.Energy > math.MaxInt64-energyValue {
+		return nil, fmt.Errorf("trade would exceed the money or energy limit")
+	}
+
 	seller.Energy -= energyValue
 	seller.Money += energyValue
 	buyer.Energy += energyValue
@@ -139,7 +145,7 @@ func (s *SmartContract) ChangeStatus(ctx contractapi.TransactionContextInterface
 	if !validSignature(address, signature) {
 		return nil, fmt.Errorf("invalid owner signature")
 	}
-	statusValue, err := parseNonNegativeAmount(status)
+	statusValue, err := strconv.Atoi(status)
 	if err != nil {
 		return nil, err
 	}
@@ -238,7 +244,7 @@ func validSignature(address string, signature string) bool {
 	return signature == address+"1"
 }
 
-func parsePositiveAmount(value string) (int, error) {
+func parsePositiveAmount(value string) (int64, error) {
 	amount, err := parseNonNegativeAmount(value)
 	if err != nil {
 		return 0, err
@@ -249,8 +255,8 @@ func parsePositiveAmount(value string) (int, error) {
 	return amount, nil
 }
 
-func parseNonNegativeAmount(value string) (int, error) {
-	amount, err := strconv.Atoi(value)
+func parseNonNegativeAmount(value string) (int64, error) {
+	amount, err := strconv.ParseInt(value, 10, 64)
 	if err != nil {
 		return 0, fmt.Errorf("amount must be an integer: %w", err)
 	}
@@ -335,10 +341,9 @@ func energyTransactionKey(id int) string {
 func main() {
 	chaincode, err := contractapi.NewChaincode(&SmartContract{})
 	if err != nil {
-		fmt.Printf("Error creating chaincode: %s", err)
-		return
+		log.Fatalf("create chaincode: %v", err)
 	}
 	if err := chaincode.Start(); err != nil {
-		fmt.Printf("Error starting chaincode: %s", err)
+		log.Fatalf("start chaincode: %v", err)
 	}
 }

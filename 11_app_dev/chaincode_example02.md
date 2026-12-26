@@ -4,7 +4,7 @@
 
 ### 主要交易函数
 
-* `InitAccounts`：初始化两个账户及其余额，拒绝重名账户和负数余额。再次调用会覆盖已有余额；
+* `InitAccounts`：先检查两个账户名都非空且不重名、余额都非负，再写入两个账户。再次调用会覆盖已有余额；
 * `Transfer`：从一个账户向另一个账户转账；
 * `ReadAccount`：读取账户余额；
 * `Delete`：删除账户。
@@ -15,6 +15,8 @@
 import "github.com/hyperledger/fabric-contract-api-go/v2/contractapi"
 ```
 
-`Transfer` 要求金额为正数、两个账户都存在且付款账户余额充足。它还会拒绝向自身转账，否则对同一个键的两次写入会改变总余额。客户端应用通过 Gateway API 以 submit 方式调用 `Transfer`，以 evaluate 方式调用 `ReadAccount`。
+余额用非负的 `int64` 整数表示。`Transfer` 要求两个账户都存在且不同、金额为正、付款账户余额充足。加款前先检查 `toBalance > math.MaxInt64 - value` 是否成立。例如，收款账户余额为 `9223372036854775806` 时，还能转入 1。再转入 1 就会超过上限，交易失败，双方余额不变。
+
+客户端应用通过 Gateway API 以 submit 方式调用 `Transfer`，以 evaluate 方式调用 `ReadAccount`。
 
 示例没有检查调用者身份，任何能够提交交易的客户端都可以转移他人的余额。正式合约应通过 `ctx.GetClientIdentity()` 确认调用者有权操作付款账户。

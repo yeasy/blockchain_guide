@@ -6,17 +6,16 @@
 * `Write` creates or updates the value for a specified key.
 * `Read` retrieves the value for a specified key.
 
-The entry point calls `contractapi.NewChaincode` to create the chaincode instance, then `Start` to connect to the peer and wait for transaction requests.
+The entry point calls `contractapi.NewChaincode` to create the chaincode, then `Start` to connect to the peer and wait for requests. If either call fails, `log.Fatalf` writes the error to standard error and exits with status `1`.
 
 ```go
 func main() {
 	chaincode, err := contractapi.NewChaincode(&SmartContract{})
 	if err != nil {
-		fmt.Printf("Error creating chaincode: %s", err)
-		return
+		log.Fatalf("create chaincode: %v", err)
 	}
 	if err := chaincode.Start(); err != nil {
-		fmt.Printf("Error starting chaincode: %s", err)
+		log.Fatalf("start chaincode: %v", err)
 	}
 }
 ```

@@ -30,7 +30,7 @@ FABRIC_LOGGING_SPEC=warning:grpc=error
 
 新版本链码应能正确读取旧版本写入的状态数据。建议先在测试网络上，用与生产环境结构相同的数据验证新版本的读写，再在生产通道上批准和提交。
 
-官方[建议把初始化逻辑写入普通的链码函数](https://hyperledger-fabric.readthedocs.io/en/release-2.5/upgrade_to_newest_version.html)，并自行检查初始化状态。如果使用 `--init-required`，提交后须先用 `--isInit` 调用一次，初始化逻辑不能覆盖原有状态。
+官方[建议用普通链码函数完成初始化](https://hyperledger-fabric.readthedocs.io/en/release-2.5/upgrade_to_newest_version.html)。函数应先检查初始化状态，避免覆盖已有数据。启用 `--init-required` 后，只有当前版本尚未初始化时才带 `--isInit` 调用。若同一版本已初始化，只改策略并递增序列号，就不要再初始化。
 
 ### 组织结构
 

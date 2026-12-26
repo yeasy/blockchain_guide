@@ -5,6 +5,8 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
+	"log"
+	"math"
 	"strconv"
 
 	"github.com/hyperledger/fabric-contract-api-go/v2/contractapi"
@@ -32,11 +34,11 @@ type ExpressOrder struct {
 	ReceiverAddress       string   `json:"receiverAddress"`
 	SenderPhone           string   `json:"senderPhone"`
 	ReceiverPhone         string   `json:"receiverPhone"`
-	ExpressMoney          int      `json:"expressMoney"`
+	ExpressMoney          int64    `json:"expressMoney"`
 	ExpressMoneyType      string   `json:"expressMoneyType"`
-	ExpressMoneySenderPay int      `json:"expressMoneySenderPay"`
+	ExpressMoneySenderPay int64    `json:"expressMoneySenderPay"`
 	ExpressPointAddresses []string `json:"expressPointAddresses"`
-	PayingMoney           int      `json:"payingMoney"`
+	PayingMoney           int64    `json:"payingMoney"`
 	ExpressOrderSign      string   `json:"expressOrderSign"`
 }
 
@@ -47,14 +49,14 @@ type User struct {
 	PriKey   string `json:"priKey"`
 	PubKey   string `json:"pubKey"`
 	Phone    string `json:"phone"`
-	Money    int    `json:"money"`
+	Money    int64  `json:"money"`
 }
 
 type Express struct {
 	Name                  string   `json:"name"`
 	Location              string   `json:"location"`
 	Phone                 string   `json:"phone"`
-	Money                 int      `json:"money"`
+	Money                 int64    `json:"money"`
 	ExpressPointAddresses []string `json:"expressPointAddresses"`
 	Address               string   `json:"address"`
 	PriKey                string   `json:"priKey"`
@@ -96,6 +98,13 @@ func (s *SmartContract) CreateExpress(ctx contractapi.TransactionContextInterfac
 	moneyValue, err := parseNonNegativeAmount(money)
 	if err != nil {
 		return nil, err
+	}
+	existing, err := ctx.GetStub().GetState(expressStateKey)
+	if err != nil {
+		return nil, fmt.Errorf("failed to read carrier: %w", err)
+	}
+	if existing != nil {
+		return nil, fmt.Errorf("a carrier already exists")
 	}
 	address := newAddress(ctx, "express")
 	express := &Express{
@@ -175,6 +184,9 @@ func (s *SmartContract) CreateExpressOrder(ctx contractapi.TransactionContextInt
 	if err != nil {
 		return nil, err
 	}
+	if _, err := readUser(ctx, receiverAddress); err != nil {
+		return nil, err
+	}
 	if payType == senderPaysCode {
 		if sender.Money < senderPayValue {
 			return nil, fmt.Errorf("sender has insufficient money")
@@ -183,9 +195,6 @@ func (s *SmartContract) CreateExpressOrder(ctx contractapi.TransactionContextInt
 		if err := putJSON(ctx, userKey(senderAddress), sender); err != nil {
 			return nil, err
 		}
-	}
-	if _, err := readUser(ctx, receiverAddress); err != nil {
-		return nil, err
 	}
 
 	id, err := nextID(ctx, orderCounterKey)
@@ -266,15 +275,18 @@ func (s *SmartContract) FinishExpressOrder(ctx contractapi.TransactionContextInt
 		return nil, err
 	}
 
+	credit := order.ExpressMoneySenderPay
 	if order.ExpressMoneyType == receiverPaysCode {
-		if receiver.Money < order.PayingMoney {
+		credit = order.PayingMoney
+		if receiver.Money < credit {
 			return nil, fmt.Errorf("receiver has insufficient money")
 		}
-		receiver.Money -= order.PayingMoney
-		express.Money += order.PayingMoney
-	} else {
-		express.Money += order.ExpressMoneySenderPay
+		receiver.Money -= credit
 	}
+	if express.Money > math.MaxInt64-credit {
+		return nil, fmt.Errorf("carrier balance limit exceeded")
+	}
+	express.Money += credit
 	order.ExpressOrderSign = signedOrderState
 	order.PayingMoney = 0
 	order.ExpressMoneySenderPay = 0
@@ -352,7 +364,7 @@ func validSignature(address string, signature string) bool {
 	return signature == address+"1"
 }
 
-func parsePositiveAmount(value string) (int, error) {
+func parsePositiveAmount(value string) (int64, error) {
 	amount, err := parseNonNegativeAmount(value)
 	if err != nil {
 		return 0, err
@@ -363,8 +375,8 @@ func parsePositiveAmount(value string) (int, error) {
 	return amount, nil
 }
 
-func parseNonNegativeAmount(value string) (int, error) {
-	amount, err := strconv.Atoi(value)
+func parseNonNegativeAmount(value string) (int64, error) {
+	amount, err := strconv.ParseInt(value, 10, 64)
 	if err != nil {
 		return 0, fmt.Errorf("amount must be an integer: %w", err)
 	}
@@ -450,10 +462,9 @@ func expressOrderKey(id int) string {
 func main() {
 	chaincode, err := contractapi.NewChaincode(&SmartContract{})
 	if err != nil {
-		fmt.Printf("Error creating chaincode: %s", err)
-		return
+		log.Fatalf("create chaincode: %v", err)
 	}
 	if err := chaincode.Start(); err != nil {
-		fmt.Printf("Error starting chaincode: %s", err)
+		log.Fatalf("start chaincode: %v", err)
 	}
 }

@@ -38,3 +38,41 @@ func TestEnergyTradeConservesAssetsAndStatusLifecycle(t *testing.T) {
 		t.Fatal("unknown status must be rejected")
 	}
 }
+
+func TestTradeChecksBothReceivingBalances(t *testing.T) {
+	const nearLimit = "9223372036854775806"
+	for _, test := range []struct{ name, money, energy string }{
+		{"seller money", nearLimit, "0"},
+		{"buyer energy", "0", nearLimit},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			ctx, stub := testledger.New("seller", 100)
+			contract := new(SmartContract)
+			seller, err := contract.CreateUser(ctx, "2", test.money)
+			if err != nil {
+				t.Fatal(err)
+			}
+			stub.SetTransaction("buyer", 101)
+			buyer, err := contract.CreateUser(ctx, test.energy, "2")
+			if err != nil {
+				t.Fatal(err)
+			}
+			buy := func() error {
+				_, err := contract.BuyByAddress(ctx, seller.Address, buyer.Address+"1", buyer.Address, "1")
+				return err
+			}
+			if err := buy(); err != nil {
+				t.Fatal(err)
+			}
+			if err := buy(); err == nil {
+				t.Fatal("trade above the balance limit succeeded")
+			}
+			currentSeller, _ := contract.GetHomeByAddress(ctx, seller.Address)
+			currentBuyer, _ := contract.GetHomeByAddress(ctx, buyer.Address)
+			if currentSeller.Energy != 1 || currentBuyer.Money != 1 ||
+				currentSeller.Money != seller.Money+1 || currentBuyer.Energy != buyer.Energy+1 {
+				t.Fatalf("unexpected balances: seller=%+v buyer=%+v", currentSeller, currentBuyer)
+			}
+		})
+	}
+}

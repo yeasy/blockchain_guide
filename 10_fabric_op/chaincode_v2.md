@@ -13,7 +13,7 @@ Fabric 2.0 引入了新的链码生命周期（Chaincode Lifecycle）。在 1.x 
 3.  **批准（Approve）**：各组织的管理员分别批准链码定义，包括名称、版本、序列号和背书策略等。
 4.  **提交（Commit）**：批准的组织满足生命周期背书策略（默认为多数组织）后，将链码定义提交到通道，正式生效。
 
-如果定义要求初始化，需要先完成初始化。之后便可调用或查询链码。
+若定义要求初始化，且当前版本尚未初始化，先完成初始化，再调用或查询链码。
 
 ![现行链码生命周期：各组织分别安装和批准，由一个组织提交，Peer 验证区块时检查是否达到多数批准](_images/chaincode_lifecycle_v2.svg)
 
@@ -39,22 +39,34 @@ make -j1 test_cc_queryinstalled
 #### 2. 两个组织批准相同的定义
 
 ```bash
-make -j1 test_cc_approveformyorg
+(
+  set -e
+  make -j1 test_cc_approveformyorg
 
-docker exec -i fabric-cli bash -se <<'FABRIC'
+  ready=$(docker exec -i fabric-cli bash -se <<'FABRIC'
 cd /tmp
-source scripts/func.sh
-setEnvs 1 0
+source scripts/func.sh >&2
+setEnvs 1 0 >&2
 peer lifecycle chaincode queryapproved \
-  --channelID "$APP_CHANNEL" --name "$CC_02_NAME" --sequence 1 --output json
+  --channelID "$APP_CHANNEL" --name "$CC_02_NAME" --sequence 1 --output json >&2
 peer lifecycle chaincode checkcommitreadiness \
   --channelID "$APP_CHANNEL" --name "$CC_02_NAME" \
   --version "$CC_INIT_VERSION" --sequence 1 --init-required \
   --signature-policy "OR ('Org1MSP.member','Org2MSP.member')" --output json
 FABRIC
+  )
+  printf '%s\n' "$ready"
+  printf '%s\n' "$ready" | python3 -c '
+import json, sys
+approvals = json.load(sys.stdin)["approvals"]
+for org in ("Org1MSP", "Org2MSP"):
+    if approvals.get(org) is not True:
+        sys.exit(f"{org} has not approved this definition")
+'
+)
 ```
 
-脚本分别用 Org1 和 Org2 的管理员身份运行 `peer lifecycle chaincode approveformyorg`。查询批准结果时，核对版本 `1.0` 和序列号 `1`。检查提交就绪状态时，`Org1MSP` 和 `Org2MSP` 均应显示 `true`。就绪检查应在提交前执行，参数要与已批准定义一致，其中包括初始化要求和签名策略。
+脚本分别以两个组织的管理员身份运行 `peer lifecycle chaincode approveformyorg`。先核对 Org1 批准的版本 `1.0` 和序列号 `1`。就绪检查使用与批准时相同的初始化要求和背书策略。查询成功也可能返回 `false`。只有检查通过，且 `Org1MSP` 和 `Org2MSP` 都为 `true`，才执行第 3 步。
 
 各组织批准的定义参数需要一致。包标识符是组织本地选择，批准定义但不运行链码的组织可以不绑定本地包标识符。
 
@@ -78,7 +90,7 @@ make -j1 test_cc_invoke_query
 
 本例的链码定义要求初始化，脚本首次调用时会使用 `--isInit`，为账户 `a`、`b` 分别设置余额 100 和 200。之后脚本用 `peer chaincode invoke` 执行两笔转账，每笔从 `a` 转 10 到 `b`，并用 `peer chaincode query` 在不同组织的 Peer 上读取 `a`。新账本上的三个查询结果应依次是 **100、90、80**。两个组织在交易提交后查询同一账本，都能读到 `a` 为 80、`b` 为 220。
 
-如果只想快速完成以上四步，可在创建通道并设置锚节点后运行 `make -j1 cc_test`，无需再执行分步命令。生命周期练习使用未初始化的实验账本。在同一账本上重跑转账测试会遇到余额断言失败。确需重做时，请先按 [实验清理说明](../09_fabric_deploy/start_docker.md) 停止并清理本次实验，再重新启动和加入通道。
+本实验使用尚未初始化的账本。在同一账本上重复初始化版本 `1.0` 会失败，重复转账也会改变预期余额。确需重做时，先按[实验清理说明](../09_fabric_deploy/start_docker.md)清理本次实验，再启动网络并加入通道。
 
 ### 升级链码
 
@@ -88,9 +100,9 @@ make -j1 test_cc_invoke_query
 2.  **批准**：各组织批准新的定义，其中序列号加 1（如 `--sequence 2`），更新版本号，并指向新的包标识符。
 3.  **提交**：提交新的定义。
 
-如果只修改背书策略等定义参数，不更换代码，则无需重新打包和安装，只需用递增后的序列号重新批准和提交。
+如果只改背书策略，递增序列号，重新批准和提交定义即可。各 Peer 继续运行本组织指定的链码包，版本不变，无须重新打包和安装。
 
-新定义提交生效后，各 Peer 按本组织批准时关联的包运行链码。若新定义仍要求初始化，需按新序列号的要求完成初始化。
+启用 `--init-required` 后，Fabric 会比较当前版本和初始化时记录的版本。假设序列号为 `1` 时已初始化版本 `1.0`。只改策略，把序列号增至 `2`，版本仍为 `1.0`，就不要再带 `--isInit` 调用，否则 Fabric 会拒绝重复初始化。若升级到 `1.1` 且仍要求初始化，则先带 `--isInit` 调用初始化函数。
 
 ### 总结
 

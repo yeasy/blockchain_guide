@@ -6,17 +6,16 @@
 * `Write`：创建或更新指定 key 的 value；
 * `Read`：读取指定 key 的 value。
 
-代码入口用 `contractapi.NewChaincode` 创建链码实例，再调用 `Start` 连接 Peer 并等待交易请求。
+入口函数用 `contractapi.NewChaincode` 创建链码实例，再调用 `Start` 连接 Peer 并等待交易请求。任一步出错，`log.Fatalf` 都会把错误写入标准错误输出，并以状态码 `1` 退出。
 
 ```go
 func main() {
 	chaincode, err := contractapi.NewChaincode(&SmartContract{})
 	if err != nil {
-		fmt.Printf("Error creating chaincode: %s", err)
-		return
+		log.Fatalf("create chaincode: %v", err)
 	}
 	if err := chaincode.Start(); err != nil {
-		fmt.Printf("Error starting chaincode: %s", err)
+		log.Fatalf("start chaincode: %v", err)
 	}
 }
 ```

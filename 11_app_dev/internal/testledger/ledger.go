@@ -2,6 +2,8 @@ package testledger
 
 import (
 	"encoding/json"
+	"errors"
+	"maps"
 	"time"
 
 	"github.com/hyperledger/fabric-chaincode-go/v2/shim"
@@ -15,6 +17,7 @@ import (
 type Stub struct {
 	shim.ChaincodeStubInterface
 	state     map[string][]byte
+	pending   map[string][]byte
 	txID      string
 	timestamp *timestamppb.Timestamp
 }
@@ -42,18 +45,42 @@ func (s *Stub) GetTxTimestamp() (*timestamppb.Timestamp, error) {
 	return s.timestamp, nil
 }
 
+// Transaction stages writes and deletes. Reads see the previous commit, even
+// after a write in the same call. A failed call discards the staged changes.
+func (s *Stub) Transaction(call func() error) error {
+	if s.pending != nil {
+		return errors.New("nested test transaction")
+	}
+	// GetState and PutState copy the byte slices, so a shallow map copy suffices.
+	s.pending = maps.Clone(s.state)
+	defer func() { s.pending = nil }()
+	if err := call(); err != nil {
+		return err
+	}
+	s.state = s.pending
+	return nil
+}
+
+// Direct writes outside Transaction set up fixtures for individual method tests.
+func (s *Stub) writeState() map[string][]byte {
+	if s.pending != nil {
+		return s.pending
+	}
+	return s.state
+}
+
 func (s *Stub) GetState(key string) ([]byte, error) {
 	value := s.state[key]
 	return append([]byte(nil), value...), nil
 }
 
 func (s *Stub) PutState(key string, value []byte) error {
-	s.state[key] = append([]byte(nil), value...)
+	s.writeState()[key] = append([]byte(nil), value...)
 	return nil
 }
 
 func (s *Stub) DelState(key string) error {
-	delete(s.state, key)
+	delete(s.writeState(), key)
 	return nil
 }
 

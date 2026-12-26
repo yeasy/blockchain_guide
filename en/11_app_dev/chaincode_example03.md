@@ -20,7 +20,9 @@
 * `Transfer` transfers funds between companies.
 * `GetCenterBank`, `GetBankByID`, `GetCompanyByID`, `GetTransactionByID`, `GetBanks`, `GetCompanies`, and `GetTransactions` read state.
 
-The contract uses Fabric transaction timestamps because peers with different local clocks would otherwise produce different results. Every allocation and transfer checks the payer’s balance, and a company cannot transfer funds to itself. The sum of all available balances at the central bank, commercial banks, and companies therefore always equals the total currency issued.
+The contract uses Fabric transaction timestamps so that differences in peers’ local clocks do not affect the result. All amounts use `int64`. Before issuing more currency, the central bank checks the total supply as well as its available balance. Once the total reaches `math.MaxInt64`, allocating one unit to a bank reduces the central bank’s balance but leaves the total unchanged. Issuing another unit must still fail.
+
+Each allocation or transfer checks that the sender has enough funds and the recipient has room for the credit. A company cannot transfer funds to itself. After each successful operation, the available balances of the central bank, commercial banks, and companies add up to the total supply.
 
 Two issues must be resolved before production use:
 

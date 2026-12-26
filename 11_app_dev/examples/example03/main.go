@@ -3,6 +3,8 @@ package main
 import (
 	"encoding/json"
 	"fmt"
+	"log"
+	"math"
 	"strconv"
 
 	"github.com/hyperledger/fabric-contract-api-go/v2/contractapi"
@@ -22,21 +24,21 @@ type SmartContract struct {
 
 type CenterBank struct {
 	Name        string `json:"name"`
-	TotalNumber int    `json:"totalNumber"`
-	RestNumber  int    `json:"restNumber"`
+	TotalNumber int64  `json:"totalNumber"`
+	RestNumber  int64  `json:"restNumber"`
 }
 
 type Bank struct {
 	ID          int    `json:"id"`
 	Name        string `json:"name"`
-	TotalNumber int    `json:"totalNumber"`
-	RestNumber  int    `json:"restNumber"`
+	TotalNumber int64  `json:"totalNumber"`
+	RestNumber  int64  `json:"restNumber"`
 }
 
 type Company struct {
 	ID     int    `json:"id"`
 	Name   string `json:"name"`
-	Number int    `json:"number"`
+	Number int64  `json:"number"`
 }
 
 type Transaction struct {
@@ -46,7 +48,7 @@ type Transaction struct {
 	ToType   int   `json:"toType"`
 	ToID     int   `json:"toId"`
 	Time     int64 `json:"time"`
-	Number   int   `json:"number"`
+	Number   int64 `json:"number"`
 }
 
 // InitLedger creates the central bank and its initial issued balance. It can run only once.
@@ -108,6 +110,9 @@ func (s *SmartContract) IssueCoin(ctx contractapi.TransactionContextInterface, a
 	if err != nil {
 		return nil, err
 	}
+	if centerBank.TotalNumber > math.MaxInt64-value || centerBank.RestNumber > math.MaxInt64-value {
+		return nil, fmt.Errorf("currency supply limit exceeded")
+	}
 	centerBank.TotalNumber += value
 	centerBank.RestNumber += value
 	if err := putJSON(ctx, centerBankKey, centerBank); err != nil {
@@ -135,6 +140,9 @@ func (s *SmartContract) IssueCoinToBank(ctx contractapi.TransactionContextInterf
 		return nil, err
 	}
 
+	if bank.TotalNumber > math.MaxInt64-value || bank.RestNumber > math.MaxInt64-value {
+		return nil, fmt.Errorf("bank balance limit exceeded")
+	}
 	centerBank.RestNumber -= value
 	bank.TotalNumber += value
 	bank.RestNumber += value
@@ -171,6 +179,9 @@ func (s *SmartContract) IssueCoinToCompany(ctx contractapi.TransactionContextInt
 		return nil, err
 	}
 
+	if company.Number > math.MaxInt64-value {
+		return nil, fmt.Errorf("company balance limit exceeded")
+	}
 	bank.RestNumber -= value
 	company.Number += value
 
@@ -209,6 +220,9 @@ func (s *SmartContract) Transfer(ctx contractapi.TransactionContextInterface, fr
 		return nil, err
 	}
 
+	if to.Number > math.MaxInt64-value {
+		return nil, fmt.Errorf("company balance limit exceeded")
+	}
 	from.Number -= value
 	to.Number += value
 
@@ -302,7 +316,7 @@ func (s *SmartContract) GetTransactions(ctx contractapi.TransactionContextInterf
 	return transactions, nil
 }
 
-func parseIDAndAmount(id string, amount string) (int, int, error) {
+func parseIDAndAmount(id string, amount string) (int, int64, error) {
 	parsedID, err := strconv.Atoi(id)
 	if err != nil {
 		return 0, 0, fmt.Errorf("id must be an integer: %w", err)
@@ -314,8 +328,8 @@ func parseIDAndAmount(id string, amount string) (int, int, error) {
 	return parsedID, value, nil
 }
 
-func parsePositiveAmount(value string) (int, error) {
-	amount, err := strconv.Atoi(value)
+func parsePositiveAmount(value string) (int64, error) {
+	amount, err := strconv.ParseInt(value, 10, 64)
 	if err != nil {
 		return 0, fmt.Errorf("amount must be an integer: %w", err)
 	}
@@ -325,7 +339,7 @@ func parsePositiveAmount(value string) (int, error) {
 	return amount, nil
 }
 
-func recordTransaction(ctx contractapi.TransactionContextInterface, fromType int, fromID int, toType int, toID int, amount int) (*Transaction, error) {
+func recordTransaction(ctx contractapi.TransactionContextInterface, fromType int, fromID int, toType int, toID int, amount int64) (*Transaction, error) {
 	id, err := nextID(ctx, transferCounterKey)
 	if err != nil {
 		return nil, err
@@ -436,10 +450,9 @@ func transactionKey(id int) string {
 func main() {
 	chaincode, err := contractapi.NewChaincode(&SmartContract{})
 	if err != nil {
-		fmt.Printf("Error creating chaincode: %s", err)
-		return
+		log.Fatalf("create chaincode: %v", err)
 	}
 	if err := chaincode.Start(); err != nil {
-		fmt.Printf("Error starting chaincode: %s", err)
+		log.Fatalf("start chaincode: %v", err)
 	}
 }
