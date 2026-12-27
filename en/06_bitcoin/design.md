@@ -8,7 +8,7 @@ An ordinary Bitcoin transaction spends one or more **unspent transaction outputs
 
 To spend an output, the payer must satisfy the conditions in its locking script, typically by supplying a signature. Each new output specifies the conditions under which a recipient can spend it.
 
-The total input value must equal or exceed the total output value. The difference is the fee earned by the miner who includes the transaction in a block. The protocol sets no fixed fee. Nodes decide whether to relay a transaction based on local policy, the state of their mempool, and the fee rate, usually expressed in sat/vB or BTC/kvB. Wallets estimate fee rates based on the desired confirmation time. In 2025, Bitcoin Core lowered its default minimum relay fee rate from 1 sat/vB to 0.1 sat/vB. Fees reward miners and discourage floods of low-cost transactions.
+In an ordinary transaction, the total input value must equal or exceed the total output value. The difference is the fee earned by the miner who includes the transaction in a block. The protocol sets no fixed fee. Nodes decide whether to relay a transaction based on local policy, the state of their mempool, and the fee rate, usually expressed in sat/vB or BTC/kvB. Wallets estimate fee rates based on the desired confirmation time. In 2025, Bitcoin Core lowered its default minimum relay fee rate from 1 sat/vB to 0.1 sat/vB. Fees reward miners and discourage floods of low-cost transactions.
 
 The smallest unit is the *satoshi*, one hundred millionth (10⁻⁸) of a bitcoin. The protocol represents amounts as 64-bit integers in satoshis. The full supply is about 2.1×10¹⁵ satoshis. Because this is below 2⁵³, JavaScript’s Number type can also represent it exactly.
 

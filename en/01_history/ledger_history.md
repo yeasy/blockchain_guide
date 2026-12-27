@@ -73,7 +73,7 @@ Double entry makes transactions easier to trace, but a single party still contro
 
 That arrangement is convenient. It also leaves the owner at risk of losing the only copy. When several parties keep separate records of a transaction, reconciling discrepancies can be difficult.
 
-Distributed systems suggest another approach. The parties maintain a single *distributed ledger* together. Each can trace a transaction through its stages. The design also offers ways to improve capacity, efficiency, reliability, and compliance.
+Could the parties maintain a single ledger together and spend less time reconciling their records? That is the idea behind a *distributed ledger*.
 
 Two questions remained open for years. How could participants prevent one of their number from altering or destroying records? Who would decide which transactions to enter?
 

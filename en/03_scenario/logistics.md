@@ -4,7 +4,7 @@ Logistics and supply chains were identified early as a promising area for blockc
 
 The industry involves many parties that manage interlinked flows of goods, funds, and information. Each party keeps its own supply chain records, with little visibility into the others’. This costs time and money, and problems such as fraudulent pickups or counterfeit goods are difficult to investigate.
 
-When the parties share one record on a blockchain, they can check status in real time and trace goods throughout production and delivery. When disputes arise, evidence is easier to gather. For example, a carrier can scan a QR code to prove that goods have reached a designated area and automatically collect an agreed fee. In cold chain transportation, temperature sensors can record readings on the blockchain in real time. A blockchain, however, only makes records hard to alter once written. Whether a QR code scan or sensor reading is true in the first place still depends on the equipment and procedures.
+A shared ledger lets participants check the status of a shipment, trace goods from production to delivery, and consult the records in a dispute. For example, the carrier scans a code to record delivery, and the system settles the freight charge as agreed. In a cold chain, sensors can also record temperature readings on the blockchain. Once recorded, these entries are difficult to alter. Verifying that the goods actually arrived and that the readings were accurate still requires reliable equipment and procedures.
 
 California-based Skuchain offers blockchain-based inventory financing and control. Buyers gain control over inventory, while suppliers receive working capital.
 

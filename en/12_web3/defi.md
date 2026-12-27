@@ -43,7 +43,7 @@ Estimates differ because some measure searcher profits and others measure valida
 
 Lending protocols such as **Aave** and **Compound** allow users to deposit assets to earn interest or borrow against collateral worth more than the loan.
 
-#### Comparing Lending Markets
+#### Comparing Metrics Across Protocols
 
 Key lending protocol metrics include total assets supplied, total assets borrowed, utilization, collateral risk parameters, and liquidation thresholds. These metrics vary by asset and chain. A single “average interest rate” cannot adequately represent an entire protocol.
 

@@ -6,7 +6,7 @@ In an **order–execute** architecture, as used by Bitcoin and Ethereum, validat
 
 Fabric separates these tasks into three phases, **execute**, **order**, and **validate**. Designated peers simulate a transaction before the network agrees on its place in a block.
 
-Four groups of components support this model. Clients propose transactions, peers execute and validate them, orderers establish their sequence, and identity services establish who may participate.
+Four groups of components support this model. Clients propose transactions, peers execute and validate them, orderers establish their sequence, and membership services verify identities. Policies determine what each identity may do.
 
 ### Core Components and Their Roles
 

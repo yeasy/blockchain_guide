@@ -4,7 +4,7 @@
 
 Fabric 是面向企业联盟的开源分布式账本平台。部署它的关键在于先选定版本线，再准备好身份材料、通道配置和节点参数。
 
-第一次实践可以从[容器方式启动 Fabric 网络](start_docker.md)开始。配套 Compose 使用 Fabric 3.1.4，在本机启动 Raft 网络并建立 `businesschannel`。想了解身份材料、初始区块和节点配置的细节，可以继续阅读[本地手动启动](start_local.md)。
+有 ARM64 Docker 环境的读者，可以从[容器方式启动 Fabric 网络](start_docker.md)入手。先用 Compose 在本机启动 Fabric 3.1.4 Raft 网络，再创建 `businesschannel` 并让节点加入。身份材料、初始区块和节点配置的细节见[本地手动启动](start_local.md)。
 
 ## 版本选择与迁移边界
 

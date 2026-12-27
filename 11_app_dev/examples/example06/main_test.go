@@ -62,6 +62,33 @@ func TestOrderLifecycleConservationIncrementalIDsAndDuplicates(t *testing.T) {
 	}
 }
 
+func TestCashOnDeliveryRejectsSenderPrepayment(t *testing.T) {
+	ctx, stub := testledger.New("sender", 100)
+	contract := new(SmartContract)
+	sender, err := contract.CreateUser(ctx, "sender", "a", "1", "20")
+	if err != nil {
+		t.Fatal(err)
+	}
+	stub.SetTransaction("receiver", 101)
+	receiver, err := contract.CreateUser(ctx, "receiver", "b", "2", "20")
+	if err != nil {
+		t.Fatal(err)
+	}
+	stub.SetTransaction("order", 102)
+	if _, err := contract.CreateExpressOrder(ctx, "a", "b", sender.Address, receiver.Address, "1", "2", receiverPaysCode, "10", "10"); err == nil {
+		t.Fatal("cash on delivery accepted a sender prepayment")
+	}
+	if count, err := currentID(ctx, orderCounterKey); err != nil || count != 0 {
+		t.Fatalf("order counter = %d, %v", count, err)
+	}
+	for _, user := range []*User{sender, receiver} {
+		saved, err := contract.GetUserByAddress(ctx, user.Address)
+		if err != nil || saved.Money != 20 {
+			t.Fatalf("balance changed: %+v, %v", saved, err)
+		}
+	}
+}
+
 func TestSecondCarrierCannotReplaceBalanceOrPoints(t *testing.T) {
 	ctx, stub := testledger.New("carrier-a", 100)
 	contract := new(SmartContract)

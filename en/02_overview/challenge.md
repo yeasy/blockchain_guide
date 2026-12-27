@@ -42,7 +42,7 @@ Overall, open-source blockchain systems can already meet the performance require
 
 Conventional distributed systems can scale out by adding nodes to increase overall processing capacity. Most blockchain systems are different. Their performance depends heavily on the processing capacity of individual nodes.
 
-In the Bitcoin and Ethereum networks, for example, every full node verifies all transactions and maintains the complete ledger state. Ethereum nodes also execute every smart contract. The capacity of an individual node thus limits the network as a whole. In consensus protocols that require several rounds of voting among nodes, adding nodes also increases communication overhead and latency. The problem is especially pronounced on public networks with many low-performance nodes.
+In Bitcoin and Ethereum, full nodes on the same network validate the same transactions and maintain the ledger state. Ethereum full nodes also execute the contract code invoked by those transactions. Adding full nodes does not divide this work among them. In protocols that require several rounds of voting, more voters usually mean more messages and may increase the time it takes to reach consensus.
 
 The fundamental solution is to relax the requirement that every node perform all processing and let the nodes complete it collectively. Projects such as Hyperledger already use this approach. Another measure is to minimize processing at the core layer and distribute transactions across multiple layers. Consortium blockchains can also use high-performance machines as core nodes and less powerful machines as proxy access nodes.
 

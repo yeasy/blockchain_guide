@@ -4,4 +4,4 @@
 
 云计算让用户无需配置底层硬件即可获得计算资源。运行区块链网络则还要协调分布式节点、管理身份并监控安全。区块链即服务（Blockchain as a Service，BaaS）把这些工作集中到云平台上，开发者不必逐一管理各个组件，就能创建和使用区块链网络。
 
-本章首先介绍 BaaS 的概念、参考架构和考量指标，之后回顾 IBM Blockchain Platform 和微软 Azure Blockchain Service。这两项服务均已停止支持，团队也可以在云主机或 Kubernetes 上自行部署。最后以超级账本 Cello 项目为例，介绍如何搭建可定制的区块链服务平台。
+本章首先介绍 BaaS 的概念、参考架构和考量指标，之后回顾 IBM Blockchain Platform 和微软 Azure Blockchain Service。这两项服务均已停止支持，团队也可以在云主机或 Kubernetes 上自行部署区块链网络。最后以超级账本 Cello 项目为例，介绍如何搭建可定制的区块链服务平台。

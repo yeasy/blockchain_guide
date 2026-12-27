@@ -179,6 +179,9 @@ func (s *SmartContract) CreateExpressOrder(ctx contractapi.TransactionContextInt
 	if payType == senderPaysCode && senderPayValue < fee {
 		return nil, fmt.Errorf("sender prepayment must cover the express fee")
 	}
+	if payType == receiverPaysCode && senderPayValue != 0 {
+		return nil, fmt.Errorf("sender prepayment must be zero for payment on delivery")
+	}
 
 	sender, err := readUser(ctx, senderAddress)
 	if err != nil {

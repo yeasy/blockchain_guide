@@ -4,7 +4,7 @@ Each area in this chapter ties off-chain assets, devices, or computation to on-c
 
 ### AI and Blockchain
 
-AI agents can use on-chain accounts to make payments and call contracts. ERC-8004, x402, ACP, and MPP handle identity, payment, and checkout, but none of them guarantees the quality of a service. Reported registrations and payment volumes also include many placeholders and artificial transactions. Off-chain computation can be checked through scoring, validity proofs, fraud proofs, or repeated execution, each with different costs and trust assumptions. ZKML can prove that a given model produced an output. It cannot prove that the conclusion is right, and new systems should avoid the BN254 curve, which is no longer secure. When an agent manages assets, deterministic code and contracts should limit its permissions.
+AI agents can use on-chain accounts to make payments and call contracts. ERC-8004 identifies agents. Agents can use x402 and MPP to pay for services and the Agentic Commerce Protocol (ACP), co-developed by Stripe, for checkout. None of these protocols guarantees service quality. Exclude placeholder registrations when counting active agents. When estimating actual payment volume, exclude self-dealing and transfers that route funds back to the payer. Off-chain computation can be checked through scoring, validity proofs, fraud proofs, or repeated execution, each with different costs and trust assumptions. ZKML can prove that a given model produced an output. It cannot prove that the conclusion is right, and new systems should avoid the BN254 curve, which is no longer secure. When an agent manages assets, deterministic code and contracts should limit its permissions.
 
 ### DePIN: Decentralized Physical Infrastructure
 

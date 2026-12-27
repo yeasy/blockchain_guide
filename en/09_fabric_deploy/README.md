@@ -4,7 +4,7 @@
 
 Fabric is an open source distributed ledger platform for enterprise consortia. To deploy it, first choose a release series, then prepare the identity materials, channel configuration, and node settings.
 
-Begin with [Running a Fabric Network in Containers](start_docker.md). The supplied Compose configuration starts a local Fabric 3.1.4 network with Raft ordering and creates `businesschannel`. For details on certificates, keys, genesis blocks, and node configuration, see [Starting a Local Fabric Network](start_local.md).
+If you have Docker running on ARM64, start with [Running a Fabric Network in Containers](start_docker.md). Use Compose to start a local Fabric 3.1.4 network with Raft ordering. Then create `businesschannel` and join the nodes to it. For details on certificates, keys, genesis blocks, and node configuration, see [Starting a Local Fabric Network](start_local.md).
 
 ## Version Selection and Migration Constraints
 

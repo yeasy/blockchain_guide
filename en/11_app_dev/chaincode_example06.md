@@ -20,6 +20,6 @@
 * `FinishExpressOrder` lets the recipient confirm delivery and complete payment.
 * `GetExpressOrderByID`, `GetExpress`, `GetUserByAddress`, and `GetExpressPointByAddress` read state.
 
-The sender can prepay, or the recipient can pay on delivery. A prepayment may exceed the shipping fee. The logistics company receives the entire prepayment when delivery is confirmed. If the credit would put the company’s balance above `math.MaxInt64`, confirmation fails. Any prepayment stays with the order, and the recipient is not charged.
+If the sender prepays, the payment must cover at least the shipping fee. The logistics company receives the full prepayment upon delivery confirmation. If the recipient pays on delivery, the sender’s prepayment must be zero. If the credit would put the company’s balance above `math.MaxInt64`, confirmation fails. Any prepayment stays with the order, and the recipient is not charged.
 
 A service location can appear only once in a company’s list or an order’s route. Once the recipient confirms delivery, the contract rejects further confirmations and route changes. As in the previous two examples, the simulated private keys are stored on the ledger for demonstration only. In production, the client keeps the private key, and the contract integrates with established identity verification, payment, and risk management systems.
