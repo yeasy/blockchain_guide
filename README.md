@@ -14,7 +14,7 @@
 
 本书面向想了解区块链原理与实际应用的读者。没有技术背景的读者可以先读基本概念和应用场景，开发者可以从以太坊或 Fabric 的章节开始。
 
-<img src="_images/open-source-cover.jpg" width="150" alt="《区块链技术指南》开源版封面">
+<img src="cover.jpg" width="150" alt="《区块链技术指南》开源版封面">
 
 <a name="zheng-shi-chu-ban"></a>
 <a name="jin-jie-yue-du"></a>
