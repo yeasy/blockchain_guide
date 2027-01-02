@@ -2,7 +2,7 @@
 
 ### Definition
 
-Homomorphic encryption allows computation directly on ciphertext. The result is still encrypted, and decrypting it gives the same value as computing on the plaintext. The party doing the computation never needs to see the data.
+Homomorphic encryption allows computation directly on ciphertext. The result is still encrypted, and decrypting it gives the same value as computing on the plaintext, up to the scheme’s approximation error where applicable. The party doing the computation never needs to see the data.
 
 Take an encryption algorithm `E`, a decryption algorithm `D`, and an operation $$\triangle{}$$ on plaintext. Suppose there is an operation $$\circ{}$$ on ciphertext that satisfies the following equation:
 

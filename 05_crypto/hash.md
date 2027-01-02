@@ -2,7 +2,7 @@
 
 ### 定义
 
-Hash（哈希或散列）算法，又称指纹（fingerprint）或摘要（digest）算法，将任意长度的二进制明文串映射为较短的（通常是固定长度的）二进制串，即 Hash 值，并且很难找到映射为相同 Hash 值的不同明文。
+Hash（哈希或散列）算法，又称指纹（fingerprint）或摘要（digest）算法，将任意长度的二进制输入串映射为通常具有固定长度的二进制串，即 Hash 值，并且很难找到映射为相同 Hash 值的不同输入。
 
 例如计算 “hello blockchain world, this is yeasy@github” 的 SHA-256 Hash 值。
 

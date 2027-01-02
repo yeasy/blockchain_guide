@@ -2,7 +2,7 @@
 
 ### Definition
 
-Hash algorithms, also known as fingerprint or digest algorithms, map a binary plaintext string of arbitrary length to a shorter, usually fixed-length binary string called a hash value. It is difficult to find two different plaintexts that produce the same hash value.
+Hash algorithms, also known as fingerprint or digest algorithms, map a binary input string of arbitrary length to a usually fixed-length binary string called a hash value. It is difficult to find two different plaintexts that produce the same hash value.
 
 For example, the following command computes the SHA-256 hash of “hello blockchain world, this is yeasy@github”.
 
